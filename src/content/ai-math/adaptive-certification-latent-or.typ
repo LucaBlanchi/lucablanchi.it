@@ -1,5 +1,5 @@
 #show: paper.with(
-  title: "Approximation Algorithms and Adaptivity Gaps for Graph Probing",
+  title: "Graph Probing: A Constant-Factor Approximation and Tight Adaptivity Gaps",
   abstract: "In Graph Probing, vertices are independently active and probing an edge reveals whether either endpoint is active. The goal is to find k active edges using as few probes as possible in expectation. If fewer than k edges are active, every edge must be probed. We give a polynomial-time (4 − 1/k)-approximation for graphs. For hypergraphs the approximation ratio is linear in the maximum edge size. When the observed active edges must span a matroid of rank k, we obtain a logarithmic approximation in k, with matching logarithmic hardness in the worst case. For graphs and hypergraphs with at most n vertices, the worst-case ratio of the optimal fixed-order cost to the optimal adaptive cost is asymptotic to n/ln n. For graphs with at most m edges this ratio has order √(m/log* m), even when restricted to trees with identically distributed vertex states.",
   date: "2026-12-07",
 )

@@ -1,5 +1,5 @@
 #show: paper.with(
-  title: "Quantum Query Complexity of Boolean Functions at Small Error",
+  title: "Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error",
   abstract: "For every fixed error probability ε with 0 < ε < 1/10, there exist total n-bit Boolean functions whose bounded-error quantum query complexity is at least n/2 + Ω(√n). This matches the additive term in van Dam’s oracle interrogation bound. For q queries, let γ be the probability that a binomial random variable with parameters n and 1/2 exceeds q. The maximum over Boolean functions of the minimum worst-case error lies between γ²/32 and γ. If the two output probabilities are only required to be sums of squares of degree-q polynomials, the corresponding error is Θ(γ²). For nonadaptive algorithms we obtain a lower bound of γ/4 for the inner product function in even dimensions. This gives sharp asymptotics for the maximum nonadaptive query complexity in the moderate- and large-deviation regimes for all input lengths. With n − 1 queries we determine the maximum worst-case error for unrestricted algorithms and the optimal nonadaptive error for each bent function.",
   date: "2026-12-07",
 )
