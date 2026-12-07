@@ -174,7 +174,8 @@ using tensor powers to bound the number of nearby cells independently of $k$. Re
 occur in higher-order Cheeger inequalities \[9\]. The proof of Theorem 3 uses quantitative
 Faber--Krahn stability \[10\] for the shape of the components and heat traces for the rest of
 the spectrum. For stability of the Dirichlet spectrum near a single ball under a
-first-eigenvalue hypothesis, see \[11\].
+first-eigenvalue hypothesis, see \[11\]. For two equal balls, de Villeroché \[16\] controls
+the full spectrum quantitatively by the second-eigenvalue deficit.
 
 = 2. Commutator and Fourier identities
 <commutator-and-fourier-identities>
@@ -574,7 +575,8 @@ the current row maximum.
 
 == 3.4. Comparison with the earlier Fourier relaxation
 <comparison-with-the-earlier-fourier-relaxation>
-The following admissible pair bounds the optimized coefficient in Wang and Xie's relaxation \[7, Section 4\].
+Wang and Xie \[7, Remark 4.3\] identify an upper bound inherent in their relaxation.
+The admissible pair below places its optimized planar coefficient below $0.7$.
 
 In dimension two their scalar relaxation uses radial functions
 $f \, g$ satisfying
@@ -1967,3 +1969,6 @@ for some partial differential operators, #emph[Trans. Amer. Math. Soc.] #strong[
 
 \[15\] E. H. Lieb and M. Loss, #emph[Analysis];, 2nd ed., Graduate Studies in Mathematics 14,
 American Mathematical Society, 2001.
+
+#link("https://arxiv.org/abs/2506.05870v3")[\[16\]] A. de Villeroché, Quantitative stability control of the full spectrum of the Dirichlet
+Laplacian by the second eigenvalue, preprint, arXiv:2506.05870v3 (2026).
