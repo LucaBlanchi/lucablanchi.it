@@ -1,6 +1,6 @@
 #show: paper.with(
-  title: "Lower Bounds for Dirichlet Eigenvalues in the Plane and a Faber–Krahn Limit for Clustered Eigenvalues",
-  abstract: "For every bounded open set of area A in the plane, the kth Dirichlet eigenvalue satisfies Aλₖ ≥ 3πk. A finite system of Fourier moment and transport inequalities, evaluated in rational arithmetic, gives the coefficient 0.75007 relative to the Weyl term. In dimension d ≥ 2, if the first k eigenvalues have mean close to λₖ, the rescaled volume per eigenvalue admits a sharper lower bound whose limiting constant is attained by k congruent balls. Near equality the domain approaches a disjoint union of congruent balls in relative measure, and its spectral counting measure divided by k converges to that of one ball. The estimates are uniform in k.",
+  title: "Lower Bounds for Dirichlet Eigenvalues and a Faber–Krahn Limit for Clustered Eigenvalues",
+  abstract: "For every planar open set of finite positive area A, the kth Dirichlet eigenvalue is at least 0.75007 times its Weyl value 4πk/A. A signed Fourier moment strictly improves the optimized Wang–Xie coefficient in each fixed dimension d ≥ 2 and gives an explicit coefficient of 0.771 in dimension three. In dimension d ≥ 2, if the first k eigenvalues have mean close to λₖ, the rescaled volume per eigenvalue admits a sharper lower bound whose limiting constant is attained by k congruent balls. Near equality the domain approaches a disjoint union of congruent balls in relative measure, and its spectral counting measure divided by k converges to that of one ball. The estimates are uniform in k.",
   date: "2026-12-07",
 )
 #set heading(numbering: none)
@@ -8,6 +8,15 @@
 #let numbered(n, body) = {
   set math.equation(numbering: (..) => [(#n)])
   body
+}
+
+#let asset(file, label) = {
+  let path = "/ai-math/checks/dirichlet/" + file
+  if sys.inputs.at("format", default: "pdf") == "html" {
+    html.elem("a", attrs: (href: path, download: file), label)
+  } else {
+    link("https://lucablanchi.it" + path, label)
+  }
 }
 
 = 1. Introduction
@@ -46,15 +55,9 @@ For arbitrary bounded planar open sets, Speciel \[6\] obtained
 $ c_k gt.eq frac(2 m_k, 4 m_k - 1) gt.eq 2 / 3 . $
 ]
 
-For a fixed domain, Weyl's law gives $m_k arrow.r 1 \/ 2$ and $c_k arrow.r 1$ as $k arrow.r infinity$, so the first inequality is asymptotically sharp along its spectrum. Wang and Xie \[7\] developed a coupled
-scalar--vector Fourier relaxation, reporting a numerical planar trial value of $0.681188$ in the
-second version of their preprint. Their variational coefficient is defined rigorously, but that
-particular numerical evaluation is not certified in \[7\].
+For a fixed domain, Weyl's law gives $m_k arrow.r 1 \/ 2$ and $c_k arrow.r 1$ as $k arrow.r infinity$, so the first inequality is asymptotically sharp along its spectrum. Wang and Xie obtain a dimension-dependent coefficient by optimizing a coupled scalar--vector Fourier bound \[7, Theorem 4.1\]. For particular choices of their parameter they report numerical values of $0.681188$ in dimension two and $0.748347$ in dimension three \[7, Table 1\].
 
-The following bound holds uniformly in the index and in the domain.
-
-#strong[Theorem 1 (planar individual bound).] For every nonempty bounded open set
-$Omega subset bb(R)^2$ of area $A$ and every $k gt.eq 1$,
+#strong[Theorem 1 (individual eigenvalues).] For every planar open set of finite positive area and every $k gt.eq 1$,
 #numbered("1.3")[
 $ A lambda_k (Omega) gt.eq 3 pi k . $
 ]
@@ -62,7 +65,7 @@ More precisely, the rational estimate in §4 gives
 #numbered("1.4")[
 $ c_k gt.eq 0.75007 . $
 ]
-We combine matrix-valued Fourier moments with differential identities for the density and current of filtered spectral projections. The latter identities couple frequencies through transitions across the spectral cutoff. Section 4 reduces the resulting inequalities to a finite calculation in rational arithmetic.
+More generally, on open sets of finite positive measure in each fixed dimension $d gt.eq 2$, the coefficient in the individual Weyl lower bound can be taken strictly larger than the optimized constant of \[7, Theorem 4.1\]. The signed Fourier moment in §2.1 gives the strict comparison and an explicit coefficient of $0.771$ in dimension three. Additional planar moment and transport constraints yield (1.4).
 
 For the second question, suppose the mean of the first $k$ eigenvalues is close to $lambda_k$. A
 disjoint union of $k$ congruent balls gives equality of these eigenvalues. We ask how little
@@ -171,9 +174,32 @@ the full spectrum quantitatively by the second-eigenvalue deficit.
 
 = 2. Commutator and Fourier identities
 <commutator-and-fourier-identities>
-== 2.1. Compressed momentum
+== 2.1. The radial Fourier current
+Prove Theorem 1 first on bounded sets and dilate so that $lambda_k=1$. Put $p=d\/2$ and let $P$ project onto the first $k$ real orthonormal eigenfunctions. At frequency $xi=r theta$, with $|theta|=1$, set $q=P exp(i xi dot x)\/sqrt(A)$, $M_j=P(-i partial_j)P$, and
+$ f=parallel q parallel^2, quad g=sum_j parallel M_j q parallel^2, quad H=⟨q,sum_j theta_j M_j q⟩ . $
+With $dif I=dif xi\/omega_d$, write $M=integral f dif I=(2pi)^d k\/(omega_d A)$; the eigenvalue coefficient is $M^(-1\/p)$. Integration by parts against the plane wave and projection of the gradient onto $P$ and $I-P$ give
+$ |H| lt.eq sqrt(f g), quad |r f-H| lt.eq sqrt((1-f)(f-g)), quad 0 lt.eq g lt.eq f lt.eq 1 . $
+Indeed the projected pairing is $H$, the full pairing is $r f$, and $parallel nabla q parallel^2 lt.eq f$ by the cutoff. The commutator estimate of \[7, (3.38)\] gives $integral (r^2 f+g\/p) dif I lt.eq M$. We also retain the signed moment
+$ integral r H dif I = integral g dif I . $
+To see the sign, the entries of $q$ are proportional to the conjugate Fourier transforms of the eigenfunctions extended by zero. Plancherel gives $integral q q^* dif I=(M\/k) I_P$ and $integral xi_j q q^* dif I=(M\/k) M_j$. Both sides of the signed identity thus equal $(M\/k)sum_j "Tr"(M_j^2)$.
+
+For $a>1$ and $0 lt.eq gamma < 1\/p$, let $J_gamma (a)$ be the integral, with radial measure $d r^(d-1) dif r$, of the pointwise maximum of
+$ (a-r^2) f - g\/p - gamma (r H-g) $
+subject to the displayed pointwise bounds. Integration gives $(a-1) M lt.eq J_gamma (a)$. At $gamma=0$, elimination of $H$ recovers exactly the Wang--Xie relaxation \[7, (3.33), (4.1)--(4.3)\].
+
+To prove strict improvement, fix $0<t=r^2<a$, $t eq.not 1$. For fixed $f$ the least admissible $g$ is $Psi=f [sqrt(t) f-sqrt((1-f)(1-t f))]_+^2$ on $0 lt.eq f lt.eq min(1,1\/t)$ \[7, Lemma 3.6\]. Every maximizer at $gamma=0$ has $f>1\/(1+t)$: at this threshold the penalty grows quadratically while $(a-t)f$ grows linearly. Also $f<1$: for $t>1$ this follows from the cap, and for $0<t<1$ decreasing $f$ from one by $h$ decreases $Psi$ by $2sqrt(t(1-t)h)+O(h)$. At the minimum $g=Psi>0$ the two upper bounds on $H$ and $r f-H$ sum to $r f$. Hence $H=sqrt(f g)$. The formula for $Psi$ gives $0<sqrt(g\/f) lt.eq r f<r$, so $r H-g=sqrt(f g)(r-sqrt(g\/f))>0$ at every maximizer.
+
+By compactness the right derivative of the pointwise maximum at zero is the largest value of $g-r H$ on its maximizing set. For $t>a$ the maximizer has $f=0$. The difference quotients are bounded on a common compact frequency interval since the objective is at most $(a-r^2+gamma r)f$. Dominated convergence therefore gives a strictly negative right derivative of $J_gamma (a)$ at zero. The Wang--Xie quotient $((a-1)\/J_0 (a))^(1\/p)$ attains its maximum in the interior: it is continuous, $J_0 (1)>0$, and the admissible choice $f=1\/(1+t)$, $g=0$ on $t<a\/2$ gives $J_0 (a)\/a gt.eq (p\/2) integral_0^(a\/2) t^(p-1)\/(1+t) dif t arrow.r infinity$ for every $p gt.eq 1$. Taking small positive $gamma$ at this maximizer proves the strict comparison.
+
+#strong[The three-dimensional bound.] For every open set of finite positive volume in $bb(R)^3$ and every $k gt.eq 1$,
+$ lambda_k (Omega) gt.eq 0.771 (6 pi^2 k\/A)^(2\/3) . $
+For the explicit coefficient put $x=sqrt(g\/f)$ and $y=sqrt((1-f)\/f)$ when $f>0$. Then $r lt.eq x+y sqrt(1-x^2)$ and $H\/f gt.eq max(-x,r-y sqrt(1-x^2))$. Substitution bounds the objective by
+$ frac(a-r^2-(1\/p-gamma)x^2-gamma r max(-x,r-y sqrt(1-x^2)),1+y^2) . $
+Take $(a,gamma)=(1.781,0.372)$. On each radial shell the #asset("current.py")[supplementary calculation] bounds the last expression by a rational height $U$. Exceeding $U$ would impose an upper bound on $y$ from the first branch and a strict quadratic inequality from the second. Subdivision in $x$ and outward rounding exclude this possibility. Beyond $r=2$ the objective is nonpositive. Summing the heights against the exact shell volumes gives $((a-1)\/J_gamma (a))^(2\/3)>771\/1000$. The supplement also verifies the same coefficient for $d=4,5,6$, and (1.1) implies it for $d gt.eq 7$. For arbitrary open sets of finite measure, exhaustion by $Omega inter B_R$ preserves each bound by the min--max principle and density of compactly supported smooth functions in $H_0^1 (Omega)$.
+
+== 2.2. Compressed momentum in the plane
 <compressed-momentum>
-We first work in dimension two. By dilation, assume $lambda_k = 1$. Let $P$ be the orthogonal
+For the planar refinement, work on a bounded open set. By dilation, assume $lambda_k = 1$. Let $P$ be the orthogonal
 projection onto the span of the first $k$ real orthonormal eigenfunctions $u_i$. We write $D$
 for the matrix $"diag" \( lambda_1 \, dots.h \, lambda_k \)$ on this space and use complex
 scalars for the Fourier calculations. The inner product is conjugate-linear in its first entry.
@@ -240,7 +266,7 @@ The difference quotient is $sum_(r = 0)^(p - 1) lambda_i^r lambda_j^(p - 1 - r)$
 terms may be included because $b_(i j) = 0$ there. The resulting sum is exactly the second term
 on the left of (2.4). $square.stroked.tiny$
 
-== 2.2. The distribution of crossing transitions
+== 2.3. The distribution of crossing transitions
 Let $Q=I-P$, let $D_Q$ be the restriction of $D_Omega$ to $"Ran" Q$, and set $W=I-D$, $R_a=Q T_a P$. For a pair of operators write $[A,B]=A B-B A$.
 In particular $D_Q succ.curly.eq I$ and $sum_a R_a^* R_a=D-K$. On pairs $i lt.eq k<j$ of unequal energy put
 $ p_(i j)=2 b_(i j)/(k (lambda_j-lambda_i)), quad X=lambda_i, quad Y=lambda_j, quad w=1-X, quad t=1/Y. $
@@ -248,7 +274,7 @@ Assign zero weight to pairs of equal energy. Internal terms cancel on summing (2
 $ gamma_(p,l)=M bb(E)_nu[w^p t^l], quad 0 lt.eq p lt.eq 5, quad -1 lt.eq l lt.eq 2. $
 Weighting (2.3) by $lambda_i$ and $lambda_i^2$ gives $bb(E)X=alpha="Tr"(D+K) \/ k$ and $bb(E)X^2=chi="Tr"(D^2+2D K) \/ k$ by the divided-difference calculation in Lemma 2.1. Also $bb(E)(Y-X)=2 "Tr"(D-K) \/ k$, so $bb(E)Y=4m_k-alpha lt.eq 3$. By (1.1), $M lt.eq 2$. All stored moments therefore lie in $[0,6]$, including those with $l=-1$.
 
-== 2.3. A trace estimate
+== 2.4. A trace estimate
 The operators $(T_1 plus.minus i T_2) D_Omega^(-1 \/ 2)$ are isometries: the mixed terms cancel by integration by parts on compactly supported smooth functions and then by density in $H_0^1$. Subtracting the average of their two range projections from the identity gives the positive contraction
 $ B=I-sum_a (T_a D_Omega^(-1/2))(T_a D_Omega^(-1/2))^*. $
 In the real eigenbasis let $a_i=⟨u_i,B u_i⟩ \/ lambda_i$. The trace estimate of Speciel \[6\] takes the form $sum_i a_i lt.eq A \/ (4 pi)$. Indeed, off equal energies put
@@ -277,7 +303,7 @@ Equation (3.1) permits the following reductions. Integration of $K^p_(i j)$ give
 
 Two identities couple these Fourier integrals to the transitions. For $p=i+j$, expanding the trace of the high Gram block gives
 $ 2 cal(I)(G_(n,i j))=gamma_(p,n-1)-gamma_(p,n)+gamma_(p+1,n), $
-since $Y-X=Y-1+w$. Weighting (2.3) by $w^p$ instead gives $gamma_(p,0)=cal(I)(U_p)-(M \/ k) sum_(h=0)^(p-1) sum_a "Tr"(W^h M_a W^(p-1-h) M_a)$, with an empty sum for $p=0$. Each trace here is one of the integrated $K$ entries. Finally $cal(I)(U_p-L_(i j)-G_(1,i j))=(M \/ k)"Tr"(W^p P B P)$; partial sums over $p$ are at most one by §2.3 and $sum_p W^p=D^(-1)$.
+since $Y-X=Y-1+w$. Weighting (2.3) by $w^p$ instead gives $gamma_(p,0)=cal(I)(U_p)-(M \/ k) sum_(h=0)^(p-1) sum_a "Tr"(W^h M_a W^(p-1-h) M_a)$, with an empty sum for $p=0$. Each trace here is one of the integrated $K$ entries. Finally $cal(I)(U_p-L_(i j)-G_(1,i j))=(M \/ k)"Tr"(W^p P B P)$; partial sums over $p$ are at most one by §2.4 and $sum_p W^p=D^(-1)$.
 
 == 3.2. Filtered derivatives in frequency
 Write $X_a=P x_a P$, $Z_a=Q x_a P$. On crossing pairs let $(S_a)_(j i)=(R_a)_(j i) \/ (Y-X)$, zero on equal energies. The coordinate commutator gives $[W,X_a]=2i M_a$ and $D_Q Z_a-Z_a D=-2i R_a$. Every equal-energy crossing has $X=Y=1$. Consequently
@@ -340,15 +366,7 @@ $ c^T z lt.eq b^T y+d^T s+sum_j max(e_j l_j,e_j h_j). $
 ]
 This follows by applying the inequalities and maximizing each residual term on its interval.
 
-#let asset(file, label) = {
-  let path = "/ai-math/checks/dirichlet/" + file
-  if sys.inputs.at("format", default: "pdf") == "html" {
-    html.elem("a", attrs: (href: path, download: file), label)
-  } else {
-    link("https://lucablanchi.it" + path, label)
-  }
-}
-Download the #asset("model.py")[model], #asset("verify.py")[verifier] and #asset("witness.json.gz")[rational witness] into one directory and run `python3 verify.py` with assertions enabled. Only the Python standard library is required. A #asset("SHA256SUMS")[SHA-256 manifest] identifies the supplementary files. The model has 3,534 coordinates. The witness uses 283 scalar inequality multipliers, 89 equality multipliers and 2,512 quadratic tests. The verifier evaluates (4.1) with rational arithmetic and compares the reciprocal with $75007 \/ 100000$ by integer multiplication. The resulting upper bound for $M$ has decimal expansion $1.333204312369 dots.h$. Its exact reciprocal begins $0.750072581315 dots.h$. Dilation now gives Theorem 1. $square.stroked.tiny$
+Download the #asset("model.py")[model], #asset("verify.py")[verifier] and #asset("witness.json.gz")[rational witness] into one directory and run `python3 verify.py` with assertions enabled. Only the Python standard library is required. A #asset("SHA256SUMS")[SHA-256 manifest] identifies the supplementary files. The model has 3,534 coordinates. The witness uses 283 scalar inequality multipliers, 89 equality multipliers and 2,512 quadratic tests. The verifier evaluates (4.1) with rational arithmetic and compares the reciprocal with $75007 \/ 100000$ by integer multiplication. The resulting upper bound for $M$ has decimal expansion $1.333204312369 dots.h$. Its exact reciprocal begins $0.750072581315 dots.h$. Dilation and exhaustion as in §2.1 give (1.4). $square.stroked.tiny$
 
 
 = 5. Quantitative decomposition of orthogonal projections
@@ -1611,7 +1629,7 @@ $ w^2 lt.eq mu lt.eq ell lt.eq 1, quad ell^2 lt.eq d_2 lt.eq ell, $
 $ u(r-w)^2 lt.eq (1-u)(ell-mu), quad (R-ell w)^2 lt.eq (d_2-ell^2)(mu-w^2). $
 The first compatibility estimate follows by pairing $Q e$ with $Q T_theta q$, the second by Cauchy--Schwarz after removing the components parallel to $v$. With averaging against $u/M$ under $cal(I)$, equation (3.1) gives the means of
 $ r^2+mu, quad r^2(ell+2mu), quad mu-r w, quad r^2-ell, quad r^2 ell-d_2, quad r^2 mu-r R $
-as $alpha,chi,0,0,0,0$, respectively. These scalar constraints, even with the trace bound of §2.3, cannot give (1.3). The #asset("barrier.py")[rational example] takes $alpha=chi=1$ and has reciprocal mass $0.73207429478 dots.h$. It specifies constant states on 40 annuli, realizes their mixtures by angular sectors and checks the pointwise constraints at the worst endpoint for $(r-w)^2$. Integrating each state against $2r dif r$ and solving six linear equations gives nonnegative rational mixture weights. Outside these annuli take zero occupation. The script checks the six means and the trace bound exactly.
+as $alpha,chi,0,0,0,0$, respectively. These scalar constraints, even with the trace bound of §2.4, cannot give (1.3). The #asset("barrier.py")[rational example] takes $alpha=chi=1$ and has reciprocal mass $0.73207429478 dots.h$. It specifies constant states on 40 annuli, realizes their mixtures by angular sectors and checks the pointwise constraints at the worst endpoint for $(r-w)^2$. Integrating each state against $2r dif r$ and solving six linear equations gives nonnegative rational mixture weights. Outside these annuli take zero occupation. The script checks the six means and the trace bound exactly.
 
 A filter already separates this example from spectral data. For $delta>0$ put $S=W+delta I$ and solve $S L_a+L_a S=2 M_a$. The divided difference of $f(x)=log(1+x/delta)$ is at least $2/(x+y+2delta)$ by Jensen's inequality for the reciprocal. Weighting (2.3) by $f(1-lambda_i)$, as in Lemma 2.1, gives $sum_a "Tr"(L_a S L_a) lt.eq "Tr" f(W)$ by the entrywise formula for $L_a$. Since $w="Re"⟨S v,L_theta v⟩$, weighted Cauchy--Schwarz, (3.1) and concavity of $f$ give
 $ cal(I)(u w^2/(1-ell+delta)) lt.eq cal(I)(u log(1+(1-ell)/delta)). $
