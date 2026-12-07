@@ -1,20 +1,22 @@
 ---
+import { sections } from "../data/site";
+
 interface Props {
   currentPath?: string;
 }
 
 const { currentPath = "/" } = Astro.props;
 const isHomePage = currentPath === "/";
-const isDraftsPage = currentPath === "/drafts.html" || currentPath.startsWith("/drafts/");
-const isLifeSimulationPage = currentPath === "/life-simulation.html";
+const sectionPath = currentPath.startsWith("/drafts/") ? "/drafts.html" : currentPath;
 ---
 
 <header class="top-nav">
   <div class="shell nav-shell">
     <a class="brand-link" href="/" aria-current={isHomePage ? "page" : undefined}>Home</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="/drafts.html" aria-current={isDraftsPage ? "page" : undefined}>Draft concepts</a>
-      <a href="/life-simulation.html" aria-current={isLifeSimulationPage ? "page" : undefined}>Life simulation</a>
+      {sections.map(({ href, title }) => (
+        <a href={href} aria-current={sectionPath === href ? "page" : undefined}>{title}</a>
+      ))}
     </nav>
   </div>
 </header>

@@ -11,6 +11,19 @@ export const site = {
   updatedDate: "2026-11-06",
 } as const;
 
+export const sections = [
+  {
+    href: "/drafts.html",
+    title: "Draft concepts",
+    description: "Draft concepts and working notes.",
+  },
+  {
+    href: "/life-simulation.html",
+    title: "Life simulation",
+    description: "Programmable organisms evolving on a grid through energy, food, reproduction, and mutation.",
+  },
+];
+
 export const author = {
   id: `${site.origin}/#luca-blanchi`,
   name: "Luca Blanchi",

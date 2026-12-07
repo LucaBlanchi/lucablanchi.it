@@ -1,4 +1,5 @@
 ---
+import { sections } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -9,15 +10,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 >
   <main class="shell index-shell">
     <section class="section-grid" aria-label="Sections">
-      <a class="section-card" href="/drafts.html">
-        <span>Draft concepts</span>
-        <p>Draft concepts and working notes.</p>
-      </a>
-
-      <a class="section-card" href="/life-simulation.html">
-        <span>Life simulation</span>
-        <p>Programmable organisms evolving on a grid through energy, food, reproduction, and mutation.</p>
-      </a>
+      {sections.map((section) => (
+        <a class="section-card" href={section.href}>
+          <span>{section.title}</span>
+          <p>{section.description}</p>
+        </a>
+      ))}
     </section>
   </main>
 </BaseLayout>

@@ -8,10 +8,7 @@ interface Props {
   description: string;
   lang?: "it" | "en";
   currentPath?: string;
-  showFooter?: boolean;
   bodyClass?: string;
-  styles?: string[];
-  scripts?: string[];
 }
 
 const {
@@ -19,19 +16,8 @@ const {
   description,
   lang = "en",
   currentPath = "/",
-  showFooter = true,
-  bodyClass,
-  styles = [],
-  scripts = []
+  bodyClass
 } = Astro.props;
-
-const styleList = styles.filter(
-  (style, index, all) => all.indexOf(style) === index
-);
-
-const scriptList = ["/assets/site.js", ...scripts].filter(
-  (script, index, all) => all.indexOf(script) === index
-);
 
 const seo = getSeoData({ title, description, currentPath, lang });
 ---
@@ -42,7 +28,7 @@ const seo = getSeoData({ title, description, currentPath, lang });
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{seo.htmlTitle}</title>
-    <meta name="description" content={seo.description}>
+    <meta name="description" content={description}>
     {seo.metas.map((meta) => meta.name ? <meta name={meta.name} content={meta.content}> : <meta property={meta.property} content={meta.content}>)}
     {seo.links.map((link) => (
       <link
@@ -54,13 +40,12 @@ const seo = getSeoData({ title, description, currentPath, lang });
       >
     ))}
     <link rel="stylesheet" href="/assets/site.css">
-    {styleList.map((style) => <link rel="stylesheet" href={style}>)}
+    <slot name="head" />
     <script type="application/ld+json" set:html={seo.schemaJson}></script>
   </head>
   <body class={bodyClass}>
     <SiteHeader currentPath={currentPath} />
     <slot />
-    {showFooter && <SiteFooter />}
-    {scriptList.map((script) => <script is:inline src={script}></script>)}
+    <SiteFooter />
   </body>
 </html>

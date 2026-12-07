@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Game META theory",
+    "it": "Teoria del Meta"
+  },
+  "description": {
+    "en": "A draft about populations of strategies, game graphs, simplex dynamics, and categorical operations.",
+    "it": "Una bozza su popolazioni di strategie, grafi di gioco, dinamiche nel simplesso e operazioni categoriali."
+  },
+  "dateTime": "2021-12-01",
+  "aiAssisted": true
+}

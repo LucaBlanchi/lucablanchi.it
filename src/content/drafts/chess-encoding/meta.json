@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Chess encoding",
+    "it": "Codifica degli scacchi"
+  },
+  "description": {
+    "en": "Encoding chess moves, positions, games, and game graphs using as few bits as reasonably possible while keeping positions readable and reconstructible.",
+    "it": "Codificare mosse, posizioni, partite e grafi di partite di scacchi con il minor numero di bit ragionevole, senza perdere leggibilità e ricostruibilità."
+  },
+  "dateTime": "2026-06-10",
+  "aiAssisted": true
+}

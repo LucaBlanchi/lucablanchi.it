@@ -1,37 +1,31 @@
 # lucablanchi.it
 
-Static personal site built with Astro, with two sections: Draft concepts and
-Life simulation.
+Static Astro site. Use Node.js 22.12.0 or newer (`nvm use` selects the project version).
 
-## Requirements
+    npm ci
+    npm run dev
 
-- Node.js 22.12.0 or newer
-- npm
+`npm run build` generates the site in `dist/`. Use `npm run preview` to serve that build.
 
-If you use `nvm`, run `nvm use`.
+## Writing a draft
 
-## Scripts
+Each folder in `src/content/drafts/` is one article. Its name sets the public URL
+(`/drafts/<folder>.html`).
 
-```sh
-npm install
-npm run dev
-npm run build
-npm run preview
-```
+- `meta.json` contains the English and Italian titles and summaries, the publication
+  date (`dateTime`, YYYY-MM-DD), and optionally `aiAssisted: true`.
+- `en.md` and `it.md` contain the article in each language. Start headings at level two.
+  Markdown also accepts semantic HTML for equations with subscripts, superscripts,
+  and explicit line breaks.
 
-The build outputs static files to `dist/`, preserving the existing `.html` URLs.
+Copy an existing folder to add a draft. The article page, chronological listing,
+sitemap and full text index pick it up at build time.
 
-## Content
+## Changing the design
 
-Draft metadata lives in `src/data/drafts.ts`; bilingual content lives in
-`src/pages/drafts/` and uses `ArticleLayout.astro`. Draft AI notices are opt-in:
-set `aiAssisted: true` on an entry. Omitting the field leaves the notice off for
-future drafts.
+`src/layouts/` defines the site shell and bilingual article layout. The pages
+and components in `src/pages/` and `src/components/` provide navigation, cards,
+language tabs and the chess demo. Site styling lives in `public/assets/site.css`.
 
-Life simulation uses `src/pages/life-simulation/index.astro` and the browser
-modules in `public/life-simulation/`. The files in its `dist/` subdirectory are
-required runtime assets, not disposable output from the Astro build.
-
-Navigation, site metadata, the sitemap, and text indexes describe the two active
-sections. Retired content remains recoverable from Git history. Local research
-and review notes in `.review/` are ignored by Git and excluded from the site.
+Life simulation has its own page, stylesheet and browser modules under
+`public/life-simulation/`. Its nested `dist/` contains versioned runtime modules.

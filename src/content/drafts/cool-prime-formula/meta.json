@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "A cool formula with primes",
+    "it": "Una formula carina con i numeri primi"
+  },
+  "description": {
+    "en": "An informal heuristic about primes, written as a nested formula and compressed into an infinite product.",
+    "it": "Un'euristica informale sui numeri primi, scritta come formula annidata e poi compressa in una produttoria."
+  },
+  "dateTime": "2026-06-12",
+  "aiAssisted": true
+}

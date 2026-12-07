@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Largest Number Game",
+    "it": "Gioco del numero più grande"
+  },
+  "description": {
+    "en": "A draft about short descriptions, enormous numbers, and Ackermann-style recursion.",
+    "it": "Una bozza su un gioco di descrizioni corte, numeri enormi e ricorsioni alla Ackermann."
+  },
+  "dateTime": "2026-06-13",
+  "aiAssisted": true
+}

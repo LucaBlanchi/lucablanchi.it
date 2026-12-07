@@ -1,0 +1,35 @@
+<section class="implementation-lab" aria-labelledby="implementation-title">
+  <h2 id="implementation-title">Implementation (41/175/189 algorithm)</h2>
+
+  <div class="implementation-panel">
+    <div class="implementation-grid">
+      <label class="field">
+        <span>FEN</span>
+        <textarea id="fen-input" spellcheck="false">rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</textarea>
+      </label>
+
+      <label class="field">
+        <span class="field-heading">
+          Bits
+          <span class="bit-counter" aria-live="polite">
+            <output id="bit-count">0</output>
+            bits
+          </span>
+        </span>
+        <textarea id="bits-output" spellcheck="false"></textarea>
+      </label>
+    </div>
+
+    <div class="demo-actions" aria-label="Conversion controls">
+      <button class="action-button" id="encode-fen" type="button">FEN -> bits</button>
+      <button class="action-button secondary" id="decode-bits" type="button">Bits -> FEN</button>
+    </div>
+
+    <p class="demo-status" id="demo-status" role="status" aria-live="polite"></p>
+  </div>
+
+  <p class="source-note">
+    <a href="/assets/chess-encoding-demo.js" download>Download chess-encoding-demo.js</a>
+  </p>
+</section>
+<script is:inline src="/assets/chess-encoding-demo.js"></script>

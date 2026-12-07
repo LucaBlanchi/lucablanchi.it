@@ -22,35 +22,19 @@ export interface SeoLink {
   hreflang?: string;
 }
 
-export interface SeoData {
-  htmlTitle: string;
-  description: string;
-  canonicalUrl: string;
-  robots: string;
-  keywords: string;
-  metas: SeoMeta[];
-  links: SeoLink[];
-  schemaJson: string;
-}
-
 const robots = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
 
-export function getSeoData(input: SeoInput): SeoData {
+export function getSeoData(input: SeoInput) {
   const currentPath = normalizePath(input.currentPath);
   const canonicalUrl = absoluteUrl(currentPath);
   const draft = drafts.find((item) => item.href === currentPath);
   const htmlTitle = getHtmlTitle(input.title, currentPath);
-  const pageKeywords = keywordsForPage(currentPath, input.title, draft);
   const links = buildLinks(canonicalUrl, draft);
   const metas = buildMetas(input, canonicalUrl, htmlTitle, draft);
   const schema = buildSchema(input, canonicalUrl, currentPath, draft);
 
   return {
     htmlTitle,
-    description: input.description,
-    canonicalUrl,
-    robots,
-    keywords: pageKeywords.join(", "),
     metas,
     links,
     schemaJson: JSON.stringify(schema).replace(/</g, "\\u003c"),

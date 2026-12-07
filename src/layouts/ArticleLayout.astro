@@ -1,86 +1,79 @@
 ---
-import DraftVisual from "../components/DraftVisual.astro";
 import LanguageTabs from "../components/LanguageTabs.astro";
-import SectionBackLink from "../components/SectionBackLink.astro";
 import BaseLayout from "./BaseLayout.astro";
 import type { Draft } from "../data/drafts";
 import { formatDraftDate } from "../data/drafts";
-import type { DraftVisual as DraftVisualData } from "../data/drafts";
 
 interface Props {
   draft: Draft;
-  visual?: DraftVisualData;
-  extraScripts?: string[];
 }
 
-const { draft, visual = draft.visual, extraScripts = [] } = Astro.props;
+const { draft } = Astro.props;
 ---
 
 <BaseLayout
   title={`${draft.title.en} - Draft`}
   description={draft.description.en}
-  lang="en"
   currentPath={draft.href}
-  scripts={extraScripts}
 >
   <main class="shell article-shell">
     <article class="draft-article">
       <header class="article-header">
-        <SectionBackLink href="/drafts.html" label="Back to Draft concepts" labelIt="Torna alle bozze" />
+        <a class="section-back-link" href="/drafts.html">
+          <span class="section-back-arrow" aria-hidden="true">←</span>
+          <span data-l10n-text data-l10n-en="Back to Draft concepts" data-l10n-it="Torna alle bozze">Back to Draft concepts</span>
+        </a>
 
-        <div class="article-title-row">
-          <div class="article-heading">
-            <div class="article-meta">
-              <span
-                data-l10n-text
-                data-l10n-en="Draft"
-                data-l10n-it="Bozza"
-              >
-                Draft
-              </span>
-              <time
-                datetime={draft.dateTime}
-                data-l10n-date={draft.dateTime}
-              >
-                {formatDraftDate(draft.dateTime, "en")}
-              </time>
-            </div>
-
-            <h1
+        <div class="article-heading">
+          <div class="article-meta">
+            <span
               data-l10n-text
-              data-l10n-en={draft.title.en}
-              data-l10n-it={draft.title.it}
+              data-l10n-en="Draft"
+              data-l10n-it="Bozza"
             >
-              {draft.title.en}
-            </h1>
-            <p
-              data-l10n-text
-              data-l10n-en={draft.description.en}
-              data-l10n-it={draft.description.it}
+              Draft
+            </span>
+            <time
+              datetime={draft.dateTime}
+              data-l10n-date={draft.dateTime}
             >
-              {draft.description.en}
-            </p>
-
-            {draft.aiAssisted && (
-              <p
-                class="draft-ai-notice"
-                data-l10n-text
-                data-l10n-en="This article may have been partly written or reviewed by AI."
-                data-l10n-it="Questo articolo potrebbe essere stato in parte scritto o revisionato da IA."
-              >
-                This article may have been partly written or reviewed by AI.
-              </p>
-            )}
-
-            <LanguageTabs />
+              {formatDraftDate(draft.dateTime, "en")}
+            </time>
           </div>
 
-          <DraftVisual visual={visual} className="article-visual" />
+          <h1
+            data-l10n-text
+            data-l10n-en={draft.title.en}
+            data-l10n-it={draft.title.it}
+          >
+            {draft.title.en}
+          </h1>
+          <p
+            data-l10n-text
+            data-l10n-en={draft.description.en}
+            data-l10n-it={draft.description.it}
+          >
+            {draft.description.en}
+          </p>
+
+          {draft.aiAssisted && (
+            <p
+              class="draft-ai-notice"
+              data-l10n-text
+              data-l10n-en="This article may have been partly written or reviewed by AI."
+              data-l10n-it="Questo articolo potrebbe essere stato in parte scritto o revisionato da IA."
+            >
+              This article may have been partly written or reviewed by AI.
+            </p>
+          )}
+
+          <LanguageTabs />
         </div>
       </header>
 
       <section
         class="article-body language-panel"
+        lang="en"
         id="panel-en"
         role="tabpanel"
         aria-labelledby="tab-en"
@@ -91,6 +84,7 @@ const { draft, visual = draft.visual, extraScripts = [] } = Astro.props;
 
       <section
         class="article-body language-panel"
+        lang="it"
         id="panel-it"
         role="tabpanel"
         aria-labelledby="tab-it"
@@ -103,4 +97,5 @@ const { draft, visual = draft.visual, extraScripts = [] } = Astro.props;
       <slot name="afterPanels" />
     </article>
   </main>
+  <script is:inline src="/assets/site.js"></script>
 </BaseLayout>

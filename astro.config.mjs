@@ -1,7 +1,8 @@
+import { unified } from "@astrojs/markdown-remark";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  output: "static",
+  markdown: { processor: unified({ smartypants: false }) },
   trailingSlash: "ignore",
   build: {
     format: "file"
