@@ -603,9 +603,14 @@ textarea:focus {
   text-wrap: balance;
 }
 
-.paper-download {
-  display: inline-block;
+.paper-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
   margin-block: .6rem 1.25rem;
+}
+
+.paper-download {
   border: 1px solid rgba(45, 101, 216, .28);
   border-radius: .5rem;
   padding: .55rem .8rem;

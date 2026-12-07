@@ -1,6 +1,6 @@
 #show: paper.with(
   title: "Lower Bounds for Dirichlet Eigenvalues in the Plane and a Faber–Krahn Limit for Clustered Eigenvalues",
-  abstract: "For every bounded open set in the plane, the kth Dirichlet eigenvalue is at least 0.71899 times the corresponding Weyl term. The proof combines Fourier moment identities with an integer-arithmetic bound on a variational integral. In dimensions two and higher we also consider domains whose first k eigenvalues have mean close to the kth eigenvalue. We give a lower bound for the volume per eigenvalue after rescaling the kth eigenvalue to one. The leading constant is the volume of a ball with first eigenvalue one. Near equality the domain approaches a disjoint union of congruent balls in relative measure, and its counting measure divided by k converges to the spectral counting measure of one ball. A fourth-moment estimate for finite-rank projections provides the disjoint sets used in the rigidity argument.",
+  abstract: "For every bounded open set of area A in the plane, the kth Dirichlet eigenvalue satisfies Aλₖ ≥ 3πk. A finite system of Fourier moment and transport inequalities, evaluated in rational arithmetic, gives the coefficient 0.75007 relative to the Weyl term. In dimension d ≥ 2, if the first k eigenvalues have mean close to λₖ, the rescaled volume per eigenvalue admits a sharper lower bound whose limiting constant is attained by k congruent balls. Near equality the domain approaches a disjoint union of congruent balls in relative measure, and its spectral counting measure divided by k converges to that of one ball. The estimates are uniform in k.",
   date: "2026-12-07",
 )
 #set heading(numbering: none)
@@ -46,31 +46,23 @@ For arbitrary bounded planar open sets, Speciel \[6\] obtained
 $ c_k gt.eq frac(2 m_k, 4 m_k - 1) gt.eq 2 / 3 . $
 ]
 
-The first inequality is more informative than the universal constant alone; it becomes
-asymptotically sharp when $m_k arrow.r 1 \/ 2$. Wang and Xie \[7\] developed a coupled
+For a fixed domain, Weyl's law gives $m_k arrow.r 1 \/ 2$ and $c_k arrow.r 1$ as $k arrow.r infinity$, so the first inequality is asymptotically sharp along its spectrum. Wang and Xie \[7\] developed a coupled
 scalar--vector Fourier relaxation, reporting a numerical planar trial value of $0.681188$ in the
 second version of their preprint. Their variational coefficient is defined rigorously, but that
 particular numerical evaluation is not certified in \[7\].
 
-Our first result strengthens this Fourier relaxation. Its proof preserves additional
-matrix-valued Plancherel information instead of replacing all projected momenta by their
-magnitudes.
+The following bound holds uniformly in the index and in the domain.
 
 #strong[Theorem 1 (planar individual bound).] For every nonempty bounded open set
-$Omega subset bb(R)^2$ and $k gt.eq 1$,
-
+$Omega subset bb(R)^2$ of area $A$ and every $k gt.eq 1$,
 #numbered("1.3")[
-$ lambda_k \( Omega \) gt.eq 0.71899 thin frac(4 pi k, A) . $
+$ A lambda_k (Omega) gt.eq 3 pi k . $
 ]
-
-The proof gives the rational coefficient
-
+More precisely, the rational estimate in §4 gives
 #numbered("1.4")[
-$ c_(\*) := 119360000000000000 / 166008527980489870 = 0.71899920716138 dots.h . $
+$ c_k gt.eq 0.75007 . $
 ]
-
-Section 3 gives an integer-arithmetic proof of (1.4). Section 4 retains the first two moments of
-the eigenvalues on the lower side of the spectral cutoff.
+We combine matrix-valued Fourier moments with differential identities for the density and current of filtered spectral projections. The latter identities couple frequencies through transitions across the spectral cutoff. Section 4 reduces the resulting inequalities to a finite calculation in rational arithmetic.
 
 For the second question, suppose the mean of the first $k$ eigenvalues is close to $lambda_k$. A
 disjoint union of $k$ congruent balls gives equality of these eigenvalues. We ask how little
@@ -248,460 +240,116 @@ The difference quotient is $sum_(r = 0)^(p - 1) lambda_i^r lambda_j^(p - 1 - r)$
 terms may be included because $b_(i j) = 0$ there. The resulting sum is exactly the second term
 on the left of (2.4). $square.stroked.tiny$
 
-== 2.2. Matrix-valued Plancherel identities
-<matrix-valued-plancherel-identities>
-Let $A = \| Omega \|$, $e_xi = A^(- 1 \/ 2) e^(i xi dot.op x)$ on $Omega$, and $q_xi = P e_xi$.
-Put $u = parallel q_xi parallel^2 in \[ 0 \, 1 \]$ and, where $u > 0$, let
-$v = q_xi \/ sqrt(u)$. We identify $q_xi$ with its coordinate column vector. With
-$B_0 = 4 pi^2 \/ A$ and the unitary Fourier convention
-$hat(f) \( xi \) = \( 2 pi \)^(- 1) integral e^(- i xi dot.op x) f \( x \) thin d x$, Plancherel
-gives
+== 2.2. The distribution of crossing transitions
+Let $Q=I-P$, let $D_Q$ be the restriction of $D_Omega$ to $"Ran" Q$, and set $W=I-D$, $R_a=Q T_a P$. For a pair of operators write $[A,B]=A B-B A$.
+In particular $D_Q succ.curly.eq I$ and $sum_a R_a^* R_a=D-K$. On pairs $i lt.eq k<j$ of unequal energy put
+$ p_(i j)=2 b_(i j)/(k (lambda_j-lambda_i)), quad X=lambda_i, quad Y=lambda_j, quad w=1-X, quad t=1/Y. $
+Assign zero weight to pairs of equal energy. Internal terms cancel on summing (2.3), so the weights define a probability measure $nu$. Write $M=4 pi k \/ A$ for the normalized Fourier mass. Set
+$ gamma_(p,l)=M bb(E)_nu[w^p t^l], quad 0 lt.eq p lt.eq 5, quad -1 lt.eq l lt.eq 2. $
+Weighting (2.3) by $lambda_i$ and $lambda_i^2$ gives $bb(E)X=alpha="Tr"(D+K) \/ k$ and $bb(E)X^2=chi="Tr"(D^2+2D K) \/ k$ by the divided-difference calculation in Lemma 2.1. Also $bb(E)(Y-X)=2 "Tr"(D-K) \/ k$, so $bb(E)Y=4m_k-alpha lt.eq 3$. By (1.1), $M lt.eq 2$. All stored moments therefore lie in $[0,6]$, including those with $l=-1$.
 
-#numbered("2.5")[
-$ integral q_xi q_xi^(\*) thin d xi = B_0 I \, #h(2em) integral xi_alpha q_xi q_xi^(\*) thin d xi = B_0 M_alpha \, #h(2em) integral \| xi \|^2 q_xi q_xi^(\*) thin d xi = B_0 D . $
-]
+== 2.3. A trace estimate
+The operators $(T_1 plus.minus i T_2) D_Omega^(-1 \/ 2)$ are isometries: the mixed terms cancel by integration by parts on compactly supported smooth functions and then by density in $H_0^1$. Subtracting the average of their two range projections from the identity gives the positive contraction
+$ B=I-sum_a (T_a D_Omega^(-1/2))(T_a D_Omega^(-1/2))^*. $
+In the real eigenbasis let $a_i=⟨u_i,B u_i⟩ \/ lambda_i$. The trace estimate of Speciel \[6\] takes the form $sum_i a_i lt.eq A \/ (4 pi)$. Indeed, off equal energies put
+$ h_(i j)=(1/lambda_i+1/lambda_j)b_(i j)/(lambda_j-lambda_i) $
+and put it equal to zero otherwise. Equation (2.3) yields $sum_j h_(i j)=1 \/ lambda_i-sum_j b_(i j) \/ (lambda_i lambda_j)=a_i$. Since $sum_j b_(i j)=lambda_i$, it follows that $sum_j (lambda_j-Lambda)h_(i j)=2-Lambda a_i$. Multiply by $(Lambda-lambda_i)_+$ and sum over $i$. Antisymmetry cancels the internal terms and the crossing terms are nonnegative. Hence
+$ sum_i (1-lambda_i/Lambda)_+ a_i lt.eq 2 Lambda^(-2) sum_i (Lambda-lambda_i)_+ lt.eq A/(4 pi), $
+by the planar Berezin bound \[2\]. Monotone convergence gives the estimate. Summing $h_(i j)$ over $i lt.eq k$ in the same way gives $M bb(E)(1 \/ X+1 \/ Y) lt.eq 2$. In particular $sum_(p=0)^5 gamma_(p,0)+gamma_(0,1) lt.eq 2$. A useful mean-dependent consequence is
+$ c_k gt.eq 1/2 (1/alpha+1/(4m_k-alpha))+(chi-alpha^2)/(2 alpha^2). $
+Indeed expand $1 \/ X$ around $alpha$ with remainder $(X-alpha)^2 \/ (X alpha^2)$, use $X lt.eq 1$, and apply Jensen's inequality to $1 \/ Y$.
 
-For example, the $\( i \, j \)$ entry of the middle identity is
-
-$ B_0 integral xi_alpha overline(hat(u)_i \( xi \)) hat(u)_j \( xi \) thin d xi = B_0 ⟨ u_i \, T_alpha u_j ⟩ . $
-
-The last identity is the Plancherel representation of the Dirichlet form. Only the zero-extended
-$H^1$ regularity of the eigenfunctions is used, not $H^2$ regularity across the boundary.
-
-Write $s = \| xi \|^2$, $theta = xi \/ \| xi \|$ and $M_theta = theta_1 M_1 + theta_2 M_2$ (any
-direction is permissible at zero). Define
-
-$ w = ⟨ v \, M_theta v ⟩ \, #h(2em) mu = ⟨ v \, K v ⟩ \, #h(2em) ell = ⟨ v \, D v ⟩ \, $
-
-$ d_2 = ⟨ v \, D^2 v ⟩ \, #h(2em) R = "Re" ⟨ D v \, M_theta v ⟩ . $
-
-All these observables occur multiplied by $u$, and their values where $u = 0$ are immaterial. We
-have
-
-#numbered("2.6")[
-$ w^2 lt.eq mu lt.eq ell lt.eq 1 \, #h(2em) ell^2 lt.eq d_2 lt.eq ell . $
-]
-
-The first inequality follows from Cauchy--Schwarz and
-$parallel M_theta v parallel^2 lt.eq sum_alpha parallel M_alpha v parallel^2$. The remaining
-inequalities follow from (2.1).
-
-Set
-
-#numbered("2.7")[
-$ alpha = frac("Tr" \( D + K \), k) \, #h(2em) chi = frac("Tr" \( D^2 + 2 D K \), k) . $
-]
-
-By (2.4), $alpha \, chi lt.eq 1$. Tracing (2.5) gives the following identities, with all
-integrals over $bb(R)^2$:
-
-#numbered("2.8")[
-$ integral u & = B_0 k \,\
-integral u \( s + mu \) & = B_0 k alpha \,\
-integral u \( sqrt(s) w - mu \) & = 0 \,\
-integral u s \( ell + 2 mu \) & = B_0 k chi \,\
-integral u \( ell - s \) & = 0 \,\
-integral u \( d_2 - s ell \) & = 0 \,\
-integral u \( sqrt(s) R - s mu \) & = 0 . $
-]
-
-Here the signed momentum identity follows by integrating
-$sum_alpha xi_alpha q_xi^(\*) M_alpha q_xi$, obtaining $B_0 "Tr" K$. For the final identity, the
-integrand before subtraction is
-
-$ u sqrt(s) R = sum_alpha xi_alpha "Re" \( q_xi^(\*) D M_alpha q_xi \) . $
-
-Its integral equals $B_0 sum_alpha "Tr" \( D M_alpha^2 \) = B_0 "Tr" \( D K \)$, which also
-equals $integral u s mu$. The identities involving $D^2$ follow by testing (2.5) with $D$. All
-integrals are absolutely convergent: the observables are bounded and the Fourier second moment
-is finite.
-
-The signed momentum and covariance equalities in (2.8), and their use together with the
-quadratic trace inequality, are the additional constraints retained below.
-
-== 2.3. Pointwise compatibility and variances
-<pointwise-compatibility-and-variances>
-#strong[Lemma 2.2.] For $0 < u < 1$,
-
-#numbered("2.9")[
-$ ell gt.eq mu + frac(u, 1 - u) \( sqrt(s) - w \)^2 . $
-]
-
-Also,
-
-#numbered("2.10")[
-$ \| R - ell w \|^2 lt.eq \( d_2 - ell^2 \) \( mu - w^2 \) . $
-]
-
-#emph[Proof.] Integration by parts against the plane wave gives
-$⟨ e_xi \, T_theta q_xi ⟩ = sqrt(s) u$. Subtracting
-$⟨ q_xi \, T_theta q_xi ⟩ = u w$ and using orthogonality,
-
-$ u \( sqrt(s) - w \) = ⟨ e_xi - q_xi \, \( I - P \) T_theta q_xi ⟩ . $
-
-The squared norm of the first vector is $1 - u$, whereas the squared norm of the second is at
-most
-
-$ sum_alpha parallel \( I - P \) T_alpha q_xi parallel^2 = u \( ell - mu \) . $
-
-Cauchy--Schwarz proves (2.9). For (2.10), subtract the components parallel to $v$ from $D v$ and
-$M_theta v$. Their squared norms are respectively $d_2 - ell^2$ and
-$parallel M_theta v parallel^2 - w^2 lt.eq mu - w^2$. Apply Cauchy--Schwarz to their inner
-product. $square.stroked.tiny$
-
-Define the nonnegative variances
-
-$ p = mu - w^2 \, #h(2em) v_2 = d_2 - ell^2 . $
-
-They satisfy
-
-#numbered("2.11")[
-$ - 1 lt.eq w lt.eq 1 \, quad w^2 lt.eq ell lt.eq 1 \, quad 0 lt.eq p lt.eq ell - w^2 \, quad 0 lt.eq v_2 lt.eq ell \( 1 - ell \) . $
-]
-
-Let $x = ell - w^2 - p gt.eq 0$, $y = \( sqrt(s) - w \)^2$. Equation (2.9) yields
-$u lt.eq x \/ \( x + y \)$ whenever $x + y > 0$. If $x = y = 0$ we use the valid upper bound
-$u lt.eq 1$. For $u = 1$ the original orthogonality identity forces $w = sqrt(s)$, so this
-convention covers the endpoint as well.
-
-= 3. A variational lower bound in the plane
-<a-variational-lower-bound-in-the-plane>
-== 3.1. Dual combination of the moments
-<dual-combination-of-the-moments>
-Fix the following rational parameters; the decimals in this display are exact terminating
-decimals:
-
+= 3. Fourier moments and transport
+== 3.1. Gram matrices
+Let $e=A^(-1 \/ 2) exp(i xi dot x)$ on $Omega$, $q=P e$, $e_Q=Q e$, $r=|xi|$ and $theta=xi \/ r$ for $r>0$. Use $cal(I)(f)=pi^(-1) integral f(xi) dif xi$ and take real parts in all Gram matrices. For the zero extensions of the low eigenfunctions, Plancherel gives
 #numbered("3.1")[
-$ \( tau \, z \, h \, beta \, eta \, gamma \) = \( 3.238 \, thin 0.105 \, thin 0.373 \, thin - 0.180 \, thin 0.791 \, thin 0.054 \) . $
+$ cal(I)(q q^*)=(M/k) I_P, quad cal(I)(xi_a q q^*)=(M/k) M_a, quad cal(I)(r^2 q q^*)=(M/k) D. $
 ]
+Indeed the coordinates of $q$ are $2 pi overline(hat(u)_j) \/ sqrt(A)$ in the unitary convention. The second and third identities are the Fourier representations of momentum and of the Dirichlet form. In particular $cal(I)(|q|^2)=M$.
 
-The identities (2.8) imply
+Here are the fields used in the finite calculation, with $i,j$ starting at zero. Put $v_i=W^i q$, $U_i=⟨q,v_i⟩$, $H_(i j)="Re"⟨v_i,M_theta v_j⟩$, where a directional subscript denotes contraction with $theta$ (thus $M_theta=sum_a theta_a M_a$ and $R_theta=sum_a theta_a R_a$), and $K^p_(i j)=sum_a "Re"⟨M_a v_i,W^p M_a v_j⟩$. The matrices $L,G_0,G_1,G_2$ are specified by their Gram vectors; the final index is denoted by $ast$.
+- $L$: the vectors $(D^(-1 \/ 2) M_a v_i)_a$ and $(r theta_a D^(-1 \/ 2)q)_a$.
+- $G_n$: the vectors $(D_Q^(-n \/ 2) R_a v_i)_a$ and $(theta_a D_Q^(-n \/ 2)e_Q)_a$, for $n=0,1,2$.
 
+Integration by parts against $e$ gives $G_(0,i ast)=r U_i-H_(i 0)$; its other entries are $G_(0,i j)=U_(i+j)-U_(i+j+1)-K^0_(i j)$ and $G_(0,ast ast)=1-U_0$. Here and below $G_(n,i j)$ denotes entry $(i,j)$ of $G_n$.
+
+Equation (3.1) permits the following reductions. Integration of $K^p_(i j)$ gives $(M \/ k) sum_a "Tr"(W^(i+j) M_a W^p M_a)$, symmetric in $i+j$ and $p$. Integration of $r H_(i j)$ gives the same trace with powers $i,j$. An $r^2$ factor on a leading-block entry inserts $D=I-W$ on the Fourier vector, hence subtracts the entry with one low index incremented. The mixed first-moment formula gives $cal(I)(r G_(n,i ast))=cal(I)(G_(n,i 0))$ for $n=1,2$: apply Plancherel to the cross element between a low eigenfunction and $D_Q^(-n)R_a W^i u_j$, which belongs to the form domain. Likewise $cal(I)(L_(i ast))=cal(I)(L_(i 0))$ and $cal(I)(L_(ast ast))=M$.
+
+Two identities couple these Fourier integrals to the transitions. For $p=i+j$, expanding the trace of the high Gram block gives
+$ 2 cal(I)(G_(n,i j))=gamma_(p,n-1)-gamma_(p,n)+gamma_(p+1,n), $
+since $Y-X=Y-1+w$. Weighting (2.3) by $w^p$ instead gives $gamma_(p,0)=cal(I)(U_p)-(M \/ k) sum_(h=0)^(p-1) sum_a "Tr"(W^h M_a W^(p-1-h) M_a)$, with an empty sum for $p=0$. Each trace here is one of the integrated $K$ entries. Finally $cal(I)(U_p-L_(i j)-G_(1,i j))=(M \/ k)"Tr"(W^p P B P)$; partial sums over $p$ are at most one by §2.3 and $sum_p W^p=D^(-1)$.
+
+== 3.2. Filtered derivatives in frequency
+Write $X_a=P x_a P$, $Z_a=Q x_a P$. On crossing pairs let $(S_a)_(j i)=(R_a)_(j i) \/ (Y-X)$, zero on equal energies. The coordinate commutator gives $[W,X_a]=2i M_a$ and $D_Q Z_a-Z_a D=-2i R_a$. Every equal-energy crossing has $X=Y=1$. Consequently
+$ Z_a W^p=-2i S_a W^p quad (p gt.eq 1), $
+even when the cutoff splits an eigenspace. The unfiltered position matrix may have a nonzero equal-energy block.
+
+Differentiate $q$ to obtain $partial_(xi_a) q=i X_a q+i Z_a^*e_Q$. Put $J_a=⟨v_p,M_a v_p⟩$ for $p gt.eq 1$. The density and current equations are
 #numbered("3.2")[
-$ B_0 k \( tau - alpha - h chi \) = integral u G thin d xi \, $
+$ partial_(xi_a) U_p = -2 sum_(h=0)^(p-1) "Re"⟨v_h,M_a v_(p-1-h)⟩ -4 "Re"⟨e_Q,S_a v_p⟩. $
 ]
-
-where
-
-$ G =  & tau - s - \( 1 - z \) mu - z sqrt(s) w - h s \( ell + 2 mu \)\
- & - beta \( ell - s \) - gamma \( d_2 - s ell \) - eta \( sqrt(s) R - s mu \) . $
-
-The last three terms integrate to zero, as does the difference between the signed momentum term
-and $- z mu$. In particular, the left side of (3.2) is at least $B_0 k \( tau - 1 - h \)$, with
-$tau - 1 - h = 373 \/ 200$.
-
-Use the notation
-
 #numbered("3.3")[
-$ a \( s \) & = 1 - z + \( 2 h - eta \) s = 0.895 - 0.045 s \,\
-cal(A) \( s \, w \) & = tau - \( 1 - beta \) s - z sqrt(s) w - a \( s \) w^2 \,\
-cal(B) \( s \, w \) & = \( gamma - h \) s - beta - eta sqrt(s) w . $
+$ "div" J = 2 U_(2p)-4 sum_(h=0)^(p-1) K^(p-1-h)_(h p)
+ -4 sum_a "Re"⟨R_a v_p,S_a v_p⟩ -4 "Re"⟨e_Q,sum_a S_a W^p M_a v_p⟩. $
 ]
+For (3.2), expand $[W^p,X_a]$ by the product rule. For (3.3), apply the rule to $[W^p M_a W^p,X_a]$. The two end terms give the sum of $K$ entries. In the middle use $[M_a,X_a]=-i I-R_a^*Z_a+Z_a^*R_a$, obtained by compressing $[T_a,x_a]=-i I$. Substitution of the filtered position identity gives the third term, and differentiating the external Fourier vector gives the last. Boundedness of $Omega$ justifies differentiating the plane wave in $L^2$.
 
-By (2.10) and $eta > 0$,
-
+Expand $S_a W^p$ as $sum_(h=0)^(N-1) D_Q^(-h-1) R_a D^h W^p+S_(a,p,N)$. Here $N=0,1,2$ and empty sums are zero. Entrywise this is the finite geometric series for $1 \/ (Y-X)$ with remainder multiplier $w^p X^N t^N \/ (Y-X)$ on $R_a$. Put $F_(p,N)=(D_Q^(1 \/ 2) S_(a,p,N)q)_a$, with squared norm integrated by $cal(I)$. Plancherel and the definition of the crossing measure give
 #numbered("3.4")[
-$ G lt.eq cal(A) + cal(B) ell - gamma ell^2 - a p + eta sqrt(s p v_2) - gamma v_2 . $
+$ 16 ⟨F_(p,N),F_(j,L')⟩ = 8M bb(E)_nu frac(w^(p+j) X^(N+L') t^(N+L'),1-X t). $
 ]
-
-For $0 lt.eq s lt.eq 4$, define $L \( s \)$ as the supremum of
-
-#numbered("3.5")[
-$ frac(x, x + y) [cal(A) + cal(B) ell - gamma ell^2 - a p + eta sqrt(s p v_2) - gamma v_2]_(+) $
-]
-
-over (2.11), with $x \, y$ defined there and the exceptional convention already stated. It
-follows that $u G lt.eq L \( s \)$.
-
-No frequency contribution above $s = 4$ is required. To check this using the original expression
-for $G$, note that $\| R \| lt.eq sqrt(d_2 mu) lt.eq ell$, $\| w \| lt.eq 1$, and
-$mu lt.eq ell$. Hence for $s gt.eq 4$,
-
-$ G & lt.eq 3.238 - 1.180 s + 0.105 sqrt(s) + #scale(x: 120%, y: 120%)[\[] 0.180 - 0.274 s + 0.791 sqrt(s) #scale(x: 120%, y: 120%)[\]]_(+) . $
-
-Indeed, the term $- 0.895 mu$ and $- gamma d_2$ can be discarded, and the term $0.045 s mu$ can
-be bounded by $0.045 s ell$. The first expression on the right is decreasing for $s gt.eq 4$,
-and so is the expression inside the positive part. At $s = 4$ the displayed bound is $- 0.606$
-(or smaller). Thus $G < 0$ throughout the tail.
-
-Polar integration in (3.2) now yields, with $J = integral_0^4 L \( s \) thin d s$,
-
-#numbered("3.6")[
-$ B_0 k \( tau - alpha - h chi \) lt.eq pi J \, #h(2em) c_k gt.eq frac(tau - alpha - h chi, J) gt.eq frac(373, 200 J) . $
-]
-
-The integral is finite: the admissible variables are bounded on $\[ 0 \, 4 \]$, and the
-occupation factor is in $\[ 0 \, 1 \]$. Its integrand is measurable; for instance it is a
-supremum of the continuous expressions away from the zero-denominator locus, with the endpoint
-value assigned separately.
-
-== 3.2. Upper bound on each rectangle
-<upper-bound-on-each-rectangle>
-Put $r = sqrt(s)$, so $J = integral_0^2 2 r L \( r^2 \) thin d r$. For a positive integer $N$,
-partition $\[ 0 \, 2 \] times \[ - 1 \, 1 \]$ into rectangles
-
-$ \[ i \/ N \, \( i + 1 \) \/ N \] times \[ j \/ N \, \( j + 1 \) \/ N \] \, quad 0 lt.eq i < 2 N \, quad - N lt.eq j < N . $
-
-For each cell define
-
-$ m = min \( \| j \| \, \| j + 1 \| \) \, quad d = max \( 0 \, i - j - 1 \, j - i - 1 \) \, quad c = j cases(delim: "{", i + 1 & j < 0 \,, i & j gt.eq 0 .) $
-
-Write
-
-$ s_(-) = i^2 \/ N^2 \, quad s_(+) = \( i + 1 \)^2 \/ N^2 \, quad m_0 = m^2 \/ N^2 \, quad y_0 = d^2 \/ N^2 . $
-
-On the cell, $s_(-) lt.eq s lt.eq s_(+)$, $w^2 gt.eq m_0$, $r w gt.eq c \/ N^2$ and
-$\( r - w \)^2 gt.eq y_0$. Since $a \( s \) > 0$ on the entire integration interval, we have the
-following valid bounds:
-
-#numbered("3.7")[
-$ a \( s \) & gt.eq a_(-) := 0.895 - 0.045 s_(+) \,\
-cal(A) \( s \, w \) & lt.eq A_(+) := 3.238 - 1.180 s_(-) - 0.105 c \/ N^2 - a_(-) m_0 \,\
-cal(B) \( s \, w \) & lt.eq B_(+) := 0.180 - 0.319 s_(-) - 0.791 c \/ N^2 . $
-]
-
-For any $t gt.eq a_(-) > 0$, Young\'s inequality gives
-
-$ eta sqrt(s p v_2) lt.eq t p + frac(eta^2 s_(+), 4 t) v_2 . $
-
-Define $C = \[ eta^2 s_(+) \/ \( 4 t \) - gamma \]_(+)$ and $b = t - a_(-) gt.eq 0$. The bracket
-in (3.5) is bounded above by
-
-$ A_(+) + \( B_(+) + C \) ell - \( gamma + C \) ell^2 + b p . $
-
-For the actual value $x = ell - w^2 - p$, one has $p lt.eq ell - m_0 - x$,
-$0 lt.eq x lt.eq 1 - m_0$, and $ell gt.eq m_0 + x$. Thus the preceding bound is at most
-
-#numbered("3.8")[
-$ A_(+) - b m_0 - b x + \( B_(+) + C + b \) ell - \( gamma + C \) ell^2 . $
-]
-
-We have also $u lt.eq x \/ \( x + y_0 \)$, using $1$ as an upper bound if both vanish. The term
-$- b x$ retains a cost for the momentum variance in the occupation bound. Simply maximizing that
-variance out first gives a weaker certificate.
-
-For any rational tangent point $ell_0 in \[ 0 \, 1 \]$, the quadratic in (3.8) is bounded above
-by its tangent. Put $g = gamma + C$ and $q = B_(+) + C + b - 2 g ell_0$. Its upper bound is
-
-$ A_(+) - b m_0 + g ell_0^2 - b x + q ell . $
-
-If $q gt.eq 0$ use $ell lt.eq 1$; if $q < 0$ use $ell gt.eq m_0 + x$. In both cases the result
-is $g_0 + g_1 x$, with
-
-$ q gt.eq 0 : & g_0 = A_(+) - b m_0 + g ell_0^2 + q \, & g_1 = - b \,\
-q < 0 : & g_0 = A_(+) - b m_0 + g ell_0^2 + q m_0 \, & g_1 = - b + q . $
-
-In particular $g_1 lt.eq 0$. We have reduced the cell maximum to the explicit one-dimensional
-bound
-
-#numbered("3.9")[
-$ sup_(0 lt.eq x lt.eq 1 - m_0) frac(x, x + y_0) \[ g_0 + g_1 x \]_(+) . $
-]
-
-If $y_0 = 0$, a valid bound is $\[ g_0 \]_(+)$. If $y_0 > 0$, substitute
-$u' = x \/ \( x + y_0 \)$ and $x = y_0 u' \/ \( 1 - u' \)$. Then (3.9) equals
-
-$ Psi \( g_0 \, b_0 \, U \) := max_(0 lt.eq u' lt.eq U) [g_0 u' - b_0 frac(u'^2, 1 - u')] \, $
-
-where $b_0 = - g_1 y_0 gt.eq 0$ and $U = \( 1 - m_0 \) \/ \( 1 - m_0 + y_0 \) < 1$. Taking
-$u' = 0$ ensures that the maximum is nonnegative, so the positive-part convention gives the same
-supremum. If $g_0 lt.eq 0$ it is zero; if $b_0 = 0$ and $g_0 > 0$ it is $g_0 U$. Otherwise the
-concave objective has the unconstrained maximizer
-
-$ u_(\*) = 1 - sqrt(frac(b_0, g_0 + b_0)) . $
-
-Consequently,
-
-#numbered("3.10")[
-$ Psi \( g_0 \, b_0 \, U \) = cases(delim: "{", g_0 U - b_0 U^2 \/ \( 1 - U \) \, & U lt.eq u_(\*) \,, g_0 + 2 b_0 - 2 sqrt(b_0 \( g_0 + b_0 \)) \, & U > u_(\*) .) $
-]
-
-The function is nondecreasing in $g_0 \, U$ and nonincreasing in $b_0$. These monotonicities
-will be used to round coefficients conservatively.
-
-== 3.3. Evaluation of the integral bound
-<evaluation-of-the-integral-bound>
-The companion program implements (3.7)--(3.10) with a fixed-point scale $F = 10^9$ and a tangent
-scale $10^6$. The quantities $A_(+) \, B_(+)$ are rounded upward and $a_(-)$ downward to
-multiples of $1 \/ F$. In computing $A_(+)$, the product $a_(-) m_0$ uses the exact rational
-$a_(-)$ before $A_(+)$ is rounded upward. In the coefficient of $p$ the program uses the
-rounded-down $a_(-)$. The proof of (3.8) remains valid when $a_(-)$ is replaced by any smaller
-positive lower bound and $A_(+) \, B_(+)$ by larger upper bounds. For a fixed integer $t F$ at
-least as large as the rounded $a_(-) F$, the coefficient $C$ is rounded upward; this can only
-increase the bound because it multiplies $ell \( 1 - ell \) gt.eq 0$. The slope of the tangent
-is rounded upward, which is valid because $ell gt.eq 0$. Its constant and the final constant
-$g_0$ are also rounded upward. If the rounded slope is negative, it is multiplied by the lower
-bound $m_0 + x$ as above. The coefficient $b_0$ in (3.10) is rounded downward, and the
-subtracted square root is replaced by its integer floor. All resulting cell bounds are upper
-bounds regardless of how the tangent point or the positive parameter $t$ was selected.
-
-One additional pruning step in the code uses $t = a_(-)$ after rounding. Then $b = 0$, and the
-bracket is bounded by the unrestricted maximum of the concave quadratic
-$A_(+) + \( B_(+) + C \) ell - \( gamma + C \) ell^2$ on $\[ 0 \, 1 \]$. Multiplication by the
-maximal allowed occupation $U$ is valid when this maximum is positive; otherwise the cell
-contributes zero. If this bound does not exceed an already computed upper bound for the row
-maximum, the cell may be discarded. The refinement subsequently takes the minimum of several
-valid cell upper bounds. Neither pruning nor refinement changes the validity of the row maximum.
-
-Let $V_i$ be the maximal integer upper bound in row $i$, expressed in units of $1 \/ F$. For
-every $r in \[ i \/ N \, \( i + 1 \) \/ N \]$, $L \( r^2 \) lt.eq V_i \/ F$. Therefore
-
-#numbered("3.11")[
-$ J lt.eq frac(1, F N^2) sum_(i = 0)^(2 N - 1) \( 2 i + 1 \) V_i . $
-]
-
-The row bounds hold throughout each radial interval, including its endpoints.
-
-For $N = 8000$, the program evaluates $256000000$ cells and returns
-
-#numbered("3.12")[
-$ J lt.eq J_(\*) := 166008527980489870 / 64000000000000000 . $
-]
-
-Substituting (3.12) into (3.6) proves (1.4) and hence Theorem 1, since the normalized Weyl ratio
-is invariant under dilation. It also proves the refined estimate
-
-#numbered("3.13")[
-$ c_k gt.eq frac(3.238 - alpha - 0.373 chi, J_(\*)) . $
-]
-
-The #link(if sys.inputs.at("format", default: "pdf") == "html" { "/ai-math/checks/dirichlet.cpp" } else { "https://lucablanchi.it/ai-math/checks/dirichlet.cpp" })[C++17 program] evaluates
-(3.11). Compile with GCC or Clang using `-O3 -std=c++17` and pass `8000` as its argument.
-Products in the upper bounds use signed 128-bit integers. For this grid the Young-inequality
-numerator, $F^2 thin 791^2 \( 2 N \)^2$, is below $2 dot.op 10^32$; the remaining products are
-below $10^34$. Floating point selects a rational tangent point and the visit order. The integer
-square root used in (3.10) is corrected by exact comparisons. Each discarded cell is bounded by
-the current row maximum.
-
-== 3.4. Comparison with the earlier Fourier relaxation
-<comparison-with-the-earlier-fourier-relaxation>
-Wang and Xie \[7, Remark 4.3\] identify an upper bound inherent in their relaxation.
-The admissible pair below places its optimized planar coefficient below $0.7$.
-
-In dimension two their scalar relaxation uses radial functions
-$f \, g$ satisfying
-
-$ 0 lt.eq f lt.eq min \( 1 \, 1 \/ s \) \, quad 0 lt.eq g lt.eq f \, quad sqrt(s) f lt.eq sqrt(f g) + sqrt(\( 1 - f \) \( f - g \)) \, quad integral_0^oo \[ \( s - 1 \) f + g \] thin d s lt.eq 0 . $
-
-An admissible pair is
-
-$ \( f \, g \) = cases(delim: "{", \( 1 - s \/ 4 \, thin s f \/ 4 \) \, & 0 lt.eq s lt.eq 1 \,, \( \( 25 - s \) \/ \( 25 + 15 s \) \, thin s f \/ 25 \) \, & 1 < s lt.eq 43 \/ 20 \,, \( 0 \, 0 \) \, & s > 43 \/ 20 .) $
-
-The pointwise constraints are checked directly. On each nonzero interval the compatibility
-inequality is an equality: after division by $f > 0$, its right side equals $sqrt(s)$, using
-respectively $sqrt(g \/ f) = sqrt(s) \/ 2$ and $sqrt(s) \/ 5$. The bound $s f lt.eq 1$ is
-immediate on the first interval and is equivalent to $\( s - 5 \)^2 gt.eq 0$ on the second.
-
-Let $l = log \( 229 \/ 160 \)$. Direct integration gives
-
-$ integral f = 7 / 8 - 23 / 300 + 16 / 9 l \, $
-
-$ integral \[ \( s - 1 \) f + g \] = - 17 / 48 - 13 / 375 1449 / 400 + 431 / 225 23 / 20 - 656 / 135 l . $
-
-For $a = 69 \/ 389$, the convergent expansion of $log \( \( 1 + a \) \/ \( 1 - a \) \)$ implies
-$l > 2 \( a + a^3 \/ 3 \)$. Substituting this rational lower bound gives $integral f > 10 \/ 7$
-and $integral \[ \( s - 1 \) f + g \] < 0$ by rational comparison. For any outer dual parameter
-$b > 1$ in the planar variational quotient of \[7, Section 4\], its integral denominator is at
-least
-
-$ integral \[ \( b - s \) f - g \] gt.eq \( b - 1 \) integral f . $
-
-Every trial quotient is therefore at most $1\/integral f<0.7$, giving a strict comparison even after optimization.
-
-= 4. Refinements through spectral transitions
-<refinements-through-spectral-transitions>
-
-== 4.1. A weighted transition distribution
-<a-weighted-transition-distribution>
-Retain $lambda_k = 1$, and put $m = m_k$, $kappa = k^(- 1) "Tr" K$, so $alpha = m + kappa$. For
-pairs $i lt.eq k < j$ with $lambda_j > lambda_i$, define
-
-$ pi_(i j) = frac(2 b_(i j), k \( lambda_j - lambda_i \)) . $
-
-All other pairs have zero weight, including equal energies on opposite sides of the index
-cutoff. Summing (2.3) over $i lt.eq k$ and cancelling internal terms shows that
-$sum pi_(i j) = 1$. Regard $X = lambda_i$ and $Y = lambda_j$ as random variables on this
-probability space. Multiplying (2.3) by $lambda_i$ and by $lambda_i^2$ before summation yields
-
+For the unweighted vectors obtained by omitting $D_Q^(1 \/ 2)$ there is an extra factor $t$ on the right. The denominator is positive on the support of the crossing measure. Writing $f_(p,N)=w^(p-1 \/ 2) X^N t^N$, the right side is a Gram matrix with weight $w \/ (1-X t)$. This weight is at most one and, by convexity in $t$, at most $w+X t$. Replacing the weight in the integral of $f f^T$ gives an upper bound in positive semidefinite order for every signed combination of filters.
+
+== 3.3. Weak transport inequalities
+Test (3.2) with the compactly supported radial field $g(r)theta$ and (3.3) with the radial scalar $phi(r)$. Integrate by parts and move the explicit low terms and the first $N$ geometric-series terms to the left. Denote the resulting left sides by $L_d (g)$ and $L_c (phi)$, choosing the sign so the remaining pairings have coefficient $+4$. For example the density left side is
+$ cal(I)(U_p (g'+g/r)-2g sum_(h=0)^(p-1) H_(h,p-1-h)-4g sum_(h=0)^(N-1) "Re"⟨e_Q,D_Q^(-h-1)R_theta D^h v_p⟩). $
+In the current equation the test derivative contributes $phi' H_(p p)$. Its full left side is
+$ cal(I) (2phi U_(2p)+phi' H_(p p)-4phi sum_(h=0)^(p-1) K^(p-1-h)_(h p)-4phi sum_(h=0)^(N-1) sum_a "Re"⟨R_a v_p,D_Q^(-h-1) R_a D^h v_p⟩). $
+The extracted terms are entries of $G_1,G_2$ because $D=I-W$.
+
+Write $B_g=(g theta_a D_Q^(-1 \/ 2)e_Q)_a$ and $C_phi=(phi D_Q^(-1 \/ 2)R_a v_p)_a$. The density residual equals $4⟨F_(p,N),B_g⟩$; the first current residual equals $4⟨F_(p,N),C_phi⟩$. For the last term of (3.3), the column operator $(M_a W^p)_a$ has squared norm at most $c_p=max_(0 lt.eq x lt.eq 1)x(1-x)^(2p)=(2p)^(2p) \/ (2p+1)^(2p+1)$ since $K prec.curly.eq D$. Composition with the row $(D_Q^(1 \/ 2)S_a W^p)_a$ therefore costs at most $sqrt(c_p)$ times its Hilbert--Schmidt norm. Plancherel converts this estimate to the integrated squared norm.
+
+Let $E_N$ be an upper bound for $2 parallel F_(p,N) parallel^2$ from (3.4). One may take $M bb(E)[w^(2p-1)X^(2N)t^2]$ for $N=1,2$, using $t^(2N) lt.eq t^2$, and $M bb(E)[w^(2p-1) (w+X t)]$ for $N=0$. Dropping the chord factor in the latter gives a coarser bound. For an unweighted unexpanded remainder use $M bb(E)[w^(2p-1)t]$. Powers of $w$ above five may be lowered to five in this last bound. For $a,b>0$, Cauchy--Schwarz and Young's inequality now give
+$ |L_d (g)+L_c (phi)| lt.eq a E_N+b E_0+2/a parallel B_g+C_phi parallel^2
+ + (2c_p)/b cal(I)(phi^2 G_(1,ast ast)). $
+The mixed term in the squared norm is $2 cal(I)(g phi G_(1,p ast))$. Testing the two equations separately gives the corresponding individual bounds (omit the second remainder for density). For unweighted tests replace the squared test norms by the corresponding $G_0$ entries. For several density filters one may instead form the joint Gram matrix of $4F_(p,N)$ and the test vectors $B_g$, enlarging its first diagonal block by (3.4). These formulas produce the fixed and variable test inequalities used below.
+
+= 4. A finite rational bound
+== 4.1. Pointwise matrix constraints
+The finite problem uses $U_0,...,U_5$, the $H_(i j)$ with $0 lt.eq i lt.eq 2$, $i lt.eq j lt.eq 4$ (using symmetry), $K^p_(i j)$ with $0 lt.eq p lt.eq 4$ and $0 lt.eq i,j lt.eq 2$, and the three symmetric matrices $L,G_1,G_2$ with indices $0,1,2,ast$. This gives 78 real fields. The following construction specifies the positive matrices used in addition to the linear relations of §3.1.
+- The moment matrices in $U$ are Grams of $v_i$ with weights $W$ and $I-W$. Joint Grams of $(W^h M_a v_i)_a$ and $(theta_a v_j)_a$ give the blocks in $K,H,U$; inserting $W(I-W)$ in the first block gives the localizing inequality. All powers are restricted to the index ranges above.
+- For $p=0,...,4$, compress $I-sum_a T_a P (sum_(h=0)^p W^h)P T_a^*$ to the vectors $v_i,e$. This operator dominates $B$ by $sum_(h=0)^p W^h prec.curly.eq D^(-1)$. For the full $B$ the resulting Gram has entries $U_(i+j)-L_(i j)-G_(1,i j)$, $U_i-L_(i ast)-r G_(1,i ast)$ and $1-L_(ast ast)-r^2 G_(1,ast ast)$. In particular $r^2 sum_(h=0)^4 U_h lt.eq 1$.
+- In the high space take the joint Gram of the defining vectors of $G_0$ and their images by $D_Q^(-1)$. Its blocks are $G_0,G_1,G_2$; also $G_0 succ.curly.eq G_1 succ.curly.eq G_2$. In the low space take the joint Gram of the defining vectors of $L$ and the vectors $(D^(1 \/ 2)M_a v_i)_a$, $(theta_a D^(1 \/ 2)q)_a$. The inequality $D^(-1) succ.curly.eq sum_(h=0)^4 W^h$ gives the corresponding lower bound on $L$, retaining the factor $r$ on its final vector. The low-space Gram weighted by $W-W^2$ is positive as well.
+- The transition moments are integrals against the positive measure $M Y dif nu$ on $(w,t) in [0,1]^2$. Integrating squares of polynomials, with weights made of nonnegative powers of $w,t,1-w,1-t$, gives the scalar finite differences and the moment matrices in the model.
+
+== 4.2. Radial cells and the infinite tail
+Angular averaging preserves the affine and positive semidefinite constraints. With radial measure $2r dif r$, use endpoints $13j \/ 50$ for $0 lt.eq j lt.eq 10$, followed by $3,4,6,10$. On a cell $[a,b]$ write $z=(r-a) \/ (b-a)$ and store the integrals of every field against $B_i (z)=binom(2,i) z^i (1-z)^(2-i)$, $i=0,1,2$. The integral of $B_i$ alone is $2(b-a)(a \/ 3+(b-a)(i+1) \/ 12)$. Thus polynomial coefficients of degree at most two integrate exactly. For a pointwise positive matrix, integrate against nonnegative Bernstein weights or test with vectors of affine polynomials whenever every resulting entry has degree at most two.
+
+Use continuous piecewise affine nodal tests vanishing at and beyond $13 \/ 5$. Integration by parts holds by approximation, including at the origin for the density field $g=r psi$. For fixed nonnegative affine $psi$ on a cell, $r psi$ is bounded above by its chord plus $max(0,-psi')(b-a)^2 \/ 4$, by the quadratic interpolation identity. Both sides are nonnegative and may be squared. For signed nodal tests replace $r^2$ by $b^2$ in the whole positive quadratic form of §3.3. This preserves its mixed term. If $|L(v)| lt.eq C+Q(v)$ for every coefficient vector $v$, homogeneity gives $C z^2+z L(v)+Q(v) gt.eq 0$ for every real $z$. This is precisely the block matrix with off-diagonal $L \/ 2$ used for variable tests.
+
+For the tail $r>R=10$, retain degrees $d=0,1,2$ for the leading-block fields and for $U,H,K$. Their absolute values are at most $u=U_0$ by Gram Cauchy--Schwarz and the contractions above. Thus their tail moments are bounded by $M \/ R^(2-d)$ since $cal(I)(r^2 u) lt.eq M$. For the final column of $L$ retain its zeroth moment, including the diagonal: $cal(I)(L_(ast ast))=M$ and the absolute cross integral is at most $sqrt(M cal(I)_(r>R) (u))$. For $G_n$, $n=1,2$, retain the first tail moment of the off-diagonal final column. Indeed the vectors $f_(a,j)=D_Q^(-n)R_a W^i u_j$ satisfy $sum_(a,j) parallel D_Omega^(1 \/ 2) f_(a,j) parallel^2 lt.eq k$. Pointwise $|G_(n,i ast)| lt.eq sqrt(u)(sum_(a,j)|⟨e,f_(a,j)⟩|^2)^(1 \/ 2)$, so weighted Plancherel gives
+$ cal(I)_(r>R) (r |G_(n,i ast)|) lt.eq sqrt(M cal(I)_(r>R) (u)) lt.eq M/R. $
+Young's inequality gives the affine bounds on both types of cross terms. Applying the same estimates with the left endpoint of each cell in place of $R$ gives its coordinate bounds, together with $L_(ast ast) lt.eq 1$ and $G_(n,ast ast) lt.eq min(1,r^(-2))$ from the full Gram matrix. Unused tail coordinates may be assigned zero. In particular the tail energy of $u$ is retained.
+
+== 4.3. Rational verification
+The objective is $cal(I)(U_0)=M$, the sum of the three cell moments of $U_0$ over all cells plus its zeroth tail moment. The preceding construction maps the spectral data of every admissible domain to a feasible point. The downloadable model specifies every index range, test function, Young parameter and coordinate interval. The trace and transition identities of §§2–3 are assembled by calls to `glob` and `grow`. The pointwise matrices of §4.1 are constructed in `build`. In §4.2, `integ_cell` converts integrands to Bernstein coordinates, while `glob` accumulates their tail coefficients using `tid`. Fixed transport tests use `test`. The nodal forms of §3.3 are assembled by `adaptive_form` for one equation, `coupled_transport` for several density filters and `coupled_current` for density and current together.
+
+Write the scalar inequalities as $A z lt.eq b$, the equalities as $E z=d$, and the coordinate bounds as $l_j lt.eq z_j lt.eq h_j$. Let $c$ be the objective vector. For an affine positive matrix $G(z)=G_0+sum_j z_j G_j$, each rational test $v$ contributes the scalar row $-sum_j (v^T G_j v)z_j lt.eq v^T G_0 v$. For any $y gt.eq 0$ and unrestricted $s$, set $e=c-A^T y-E^T s$. Then
 #numbered("4.1")[
-$ bb(E) X = alpha \, #h(2em) bb(E) X^2 = chi . $
+$ c^T z lt.eq b^T y+d^T s+sum_j max(e_j l_j,e_j h_j). $
 ]
+This follows by applying the inequalities and maximizing each residual term on its interval.
 
-the internal contribution for the first weight is
-$- 1 / 2 sum_(i \, j lt.eq k) b_(i j) = - 1 / 2 "Tr" K$, and that for the second is
-$- 1 / 2 sum_(i \, j lt.eq k) \( lambda_i + lambda_j \) b_(i j) = - "Tr" \( D K \)$. This proves
-both formulas. Also
+#let asset(file, label) = {
+  let path = "/ai-math/checks/dirichlet/" + file
+  if sys.inputs.at("format", default: "pdf") == "html" {
+    html.elem("a", attrs: (href: path, download: file), label)
+  } else {
+    link("https://lucablanchi.it" + path, label)
+  }
+}
+Download the #asset("model.py")[model], #asset("verify.py")[verifier] and #asset("witness.json.gz")[rational witness] into one directory and run `python3 verify.py` with assertions enabled. Only the Python standard library is required. A #asset("SHA256SUMS")[SHA-256 manifest] identifies the supplementary files. The model has 3,534 coordinates. The witness uses 283 scalar inequality multipliers, 89 equality multipliers and 2,512 quadratic tests. The verifier evaluates (4.1) with rational arithmetic and compares the reciprocal with $75007 \/ 100000$ by integer multiplication. The resulting upper bound for $M$ has decimal expansion $1.333204312369 dots.h$. Its exact reciprocal begins $0.750072581315 dots.h$. Dilation now gives Theorem 1. $square.stroked.tiny$
 
-$ bb(E) \( Y - X \) = 2 / k sum_(i lt.eq k < j) b_(i j) = 2 \( m - kappa \) \, $
-
-since $sum_j b_(i j) = lambda_i$. Therefore $bb(E) Y = 4 m - alpha$. Since
-$0 < X lt.eq 1 lt.eq Y$, we have
-
-#numbered("4.2")[
-$ alpha^2 lt.eq chi lt.eq alpha lt.eq 1 \, #h(2em) 4 m - alpha gt.eq 1 . $
-]
-
-== 4.2. Trace inequality and variance refinement
-<trace-inequality-and-variance-refinement>
-The trace identity of Speciel \[6, Proposition 2 and Lemma 5\] implies
-
-#numbered("4.3")[
-$ c_k gt.eq 1 / 2 bb(E) (1 / X + 1 / Y) . $
-]
-
-We include a derivation of the inequality needed here, avoiding any dependence on the detailed
-operator theory behind the trace formula. Let
-$U = \( partial_1 + i partial_2 \) D_Omega^(- 1 \/ 2)$. The equality
-$parallel \( partial_1 + i partial_2 \) f parallel^2 = parallel nabla f parallel^2$ on
-$H_0^1 \( Omega \)$, obtained by integration by parts and density, makes $U$ an isometry. Set
-$B = I - U U^(\*)$, a positive projection. In the real eigenbasis,
-
-$ a_i := lambda_i^(- 1) ⟨ u_i \, B u_i ⟩ = 1 / lambda_i - sum_j frac(b_(i j), lambda_i lambda_j) gt.eq 0 . $
-
-By (2.3), this equals $sum_(j : lambda_j eq.not lambda_i) h_(i j)$, where
-
-$ h_(i j) = (1 / lambda_i + 1 / lambda_j) frac(b_(i j), lambda_j - lambda_i) \, #h(2em) h_(j i) = - h_(i j) . $
-
-Here the equality follows from the identity
-$\( 1 \/ x + 1 \/ y \) \/ \( y - x \) = 2 \/ \[ x \( y - x \) \] - 1 \/ \( x y \)$. Furthermore,
-using $sum_j b_(i j) = lambda_i$,
-
-$ sum_j \( lambda_j - Lambda \) h_(i j) = 2 - Lambda a_i . $
-
-Indeed, summing $\( lambda_j - lambda_i \) h_(i j)$ gives $1 + sum_j b_(i j) \/ lambda_j$, and
-adding $\( lambda_i - Lambda \) a_i$ gives the formula. Multiply it by
-$\( Lambda - lambda_i \)_(+)$ and sum. Internal terms with both energies below $Lambda$ cancel
-by antisymmetry, whereas the terms crossing the threshold are nonnegative. It follows that
-
-$ sum_i \( 1 - lambda_i \/ Lambda \)_(+) a_i lt.eq 2 / Lambda^2 sum_i \( Lambda - lambda_i \)_(+) lt.eq frac(A, 4 pi) . $
-
-The last inequality is the planar Berezin bound; it also follows directly by integrating the
-Fourier Bessel bound against $\( Lambda - \| xi \|^2 \)_(+)$. For each finite $Lambda$ the outer
-sum is finite and the inner sums converge by (2.3) and the row-energy identity. Letting
-$Lambda arrow.r oo$ and using monotone convergence gives $sum_i a_i lt.eq A \/ \( 4 pi \)$.
-Cancelling internal terms in $sum_(i lt.eq k) a_i$ now yields (4.3). This is the partial trace
-mechanism of \[6\], expressed in terms of the derivative weights.
-
-For any positive random variable $X$ of mean $alpha$,
-
-$ bb(E) \( 1 \/ X \) = 1 / alpha + 1 / alpha^2 bb(E) frac(\( X - alpha \)^2, X) . $
-
-Using $X lt.eq 1$ and Jensen on $Y$ proves
-
-#numbered("4.4")[
-$ c_k gt.eq 1 / 2 (1 / alpha + frac(1, 4 m - alpha)) + frac(chi - alpha^2, 2 alpha^2) . $
-]
-
-The first term alone implies (1.2), because $\( 1 - alpha \) \( 4 m - alpha - 1 \) gt.eq 0$ and
-thus $alpha \( 4 m - alpha \) lt.eq 4 m - 1$. Combining (4.4) with (3.13) gives the explicit
-joint estimate
-
-#numbered("4.5")[
-$ c_k gt.eq max {frac(3.238 - alpha - 0.373 chi, J_(\*)) \, 1 / 2 (1 / alpha + frac(1, 4 m - alpha)) + frac(chi - alpha^2, 2 alpha^2)} . $
-]
-
-The constant $c_(\*)$ improves on (1.2) for $m > c_(\*) \/ \( 4 c_(\*) - 2 \)$. At smaller $m$,
-(4.5) retains the stronger dependence on the mean.
 
 = 5. Quantitative decomposition of orthogonal projections
 <quantitative-decomposition-of-orthogonal-projections>
@@ -1319,7 +967,7 @@ corresponding closed cap of radius $R lt.eq 4 r$.
 
 Let $N_v(t)$ count centers within distance $t$ of $v$. Conditional on $R$, the first center within $R+s$ is uniform among them. If it lies within $R-s$, its cutoff equals one and all others vanish. If there are no centers within $R+s$, every cutoff vanishes. Radius ties have probability zero.
 
-When $N_v \( R - s \) > 0$, the conditional probability of this event is at most
+When $N_v \( R - s \) > 0$, the conditional probability that some cutoff takes a value strictly between zero and one is at most
 
 $ 1 - frac(N_v \( R - s \), N_v \( R + s \)) lt.eq log N_v \( R + s \) - log N_v \( R - s \) . $
 
@@ -1922,6 +1570,53 @@ unions $U$ of $M$ equal balls of radius $r$. Its infimum tends to zero by the sa
 criterion. Choosing a union within $1 \/ n$ of the infimum proves the assertion.
 $square.stroked.tiny$
 
+= Appendix. Scalar Fourier constraints
+<comparison-with-the-earlier-fourier-relaxation>
+Wang and Xie \[7, Remark 4.3\] identify an upper bound inherent in their relaxation.
+The admissible pair below places its optimized planar coefficient below $0.7$.
+
+In dimension two their scalar relaxation uses radial functions
+$f \, g$ satisfying
+
+$ 0 lt.eq f lt.eq min \( 1 \, 1 \/ s \) \, quad 0 lt.eq g lt.eq f \, quad sqrt(s) f lt.eq sqrt(f g) + sqrt(\( 1 - f \) \( f - g \)) \, quad integral_0^oo \[ \( s - 1 \) f + g \] thin d s lt.eq 0 . $
+
+An admissible pair is
+
+$ \( f \, g \) = cases(delim: "{", \( 1 - s \/ 4 \, thin s f \/ 4 \) \, & 0 lt.eq s lt.eq 1 \,, \( \( 25 - s \) \/ \( 25 + 15 s \) \, thin s f \/ 25 \) \, & 1 < s lt.eq 43 \/ 20 \,, \( 0 \, 0 \) \, & s > 43 \/ 20 .) $
+
+The pointwise constraints are checked directly. On each nonzero interval the compatibility
+inequality is an equality: after division by $f > 0$, its right side equals $sqrt(s)$, using
+respectively $sqrt(g \/ f) = sqrt(s) \/ 2$ and $sqrt(s) \/ 5$. The bound $s f lt.eq 1$ is
+immediate on the first interval and is equivalent to $\( s - 5 \)^2 gt.eq 0$ on the second.
+
+Let $l = log \( 229 \/ 160 \)$. Direct integration gives
+
+$ integral f = 7 / 8 - 23 / 300 + 16 / 9 l \, $
+
+$ integral \[ \( s - 1 \) f + g \] = - 17 / 48 - 13 / 375 1449 / 400 + 431 / 225 23 / 20 - 656 / 135 l . $
+
+For $a = 69 \/ 389$, the convergent expansion of $log \( \( 1 + a \) \/ \( 1 - a \) \)$ implies
+$l > 2 \( a + a^3 \/ 3 \)$. Substituting this rational lower bound gives $integral f > 10 \/ 7$
+and $integral \[ \( s - 1 \) f + g \] < 0$ by rational comparison. For any outer dual parameter
+$b > 1$ in the planar variational quotient of \[7, Section 4\], its integral denominator is at
+least
+
+$ integral \[ \( b - s \) f - g \] gt.eq \( b - 1 \) integral f . $
+
+Every trial quotient is therefore at most $1\/integral f<0.7$, giving a strict comparison even after optimization.
+
+
+For comparison, one can retain the scalar observables of a normalized Fourier column $v=q/sqrt(u)$, $u=U_0$: the signed momentum $w=⟨v,M_theta v⟩$, the energies $ell=⟨v,D v⟩$, $mu=⟨v,K v⟩$, the second moment $d_2=⟨v,D^2 v⟩$, and $R="Re"⟨D v,M_theta v⟩$. The pointwise constraints are
+$ w^2 lt.eq mu lt.eq ell lt.eq 1, quad ell^2 lt.eq d_2 lt.eq ell, $
+$ u(r-w)^2 lt.eq (1-u)(ell-mu), quad (R-ell w)^2 lt.eq (d_2-ell^2)(mu-w^2). $
+The first compatibility estimate follows by pairing $Q e$ with $Q T_theta q$, the second by Cauchy--Schwarz after removing the components parallel to $v$. With averaging against $u/M$ under $cal(I)$, equation (3.1) gives the means of
+$ r^2+mu, quad r^2(ell+2mu), quad mu-r w, quad r^2-ell, quad r^2 ell-d_2, quad r^2 mu-r R $
+as $alpha,chi,0,0,0,0$, respectively. These scalar constraints, even with the trace bound of §2.3, cannot give (1.3). The #asset("barrier.py")[rational example] takes $alpha=chi=1$ and has reciprocal mass $0.73207429478 dots.h$. It specifies constant states on 40 annuli, realizes their mixtures by angular sectors and checks the pointwise constraints at the worst endpoint for $(r-w)^2$. Integrating each state against $2r dif r$ and solving six linear equations gives nonnegative rational mixture weights. Outside these annuli take zero occupation. The script checks the six means and the trace bound exactly.
+
+A filter already separates this example from spectral data. For $delta>0$ put $S=W+delta I$ and solve $S L_a+L_a S=2 M_a$. The divided difference of $f(x)=log(1+x/delta)$ is at least $2/(x+y+2delta)$ by Jensen's inequality for the reciprocal. Weighting (2.3) by $f(1-lambda_i)$, as in Lemma 2.1, gives $sum_a "Tr"(L_a S L_a) lt.eq "Tr" f(W)$ by the entrywise formula for $L_a$. Since $w="Re"⟨S v,L_theta v⟩$, weighted Cauchy--Schwarz, (3.1) and concavity of $f$ give
+$ cal(I)(u w^2/(1-ell+delta)) lt.eq cal(I)(u log(1+(1-ell)/delta)). $
+At $delta=1/1000$ the example puts more than $0.027$ of its normalized $w^2$ mass on $ell=1$. The normalized left side exceeds 27, while the right side is at most $log(1001)<7$.
+
 = References
 <references>
 #link("https://doi.org/10.1112/plms/s3-11.1.419")[\[1\]] G. Pólya, On the eigenvalues of vibrating membranes, #emph[Proc. London Math. Soc.] (3)
@@ -1964,10 +1659,10 @@ estimates for eigenvalues, #emph[J. Funct. Anal.] #strong[192] (2002), 425--445.
 for some partial differential operators, #emph[Trans. Amer. Math. Soc.] #strong[349] (1997),
 1797--1809.
 
-\[14\] E. B. Davies, #emph[Heat Kernels and Spectral Theory];, Cambridge Tracts in Mathematics
+\[14\] E. B. Davies, #emph[Heat Kernels and Spectral Theory], Cambridge Tracts in Mathematics
 92, Cambridge University Press, 1989.
 
-\[15\] E. H. Lieb and M. Loss, #emph[Analysis];, 2nd ed., Graduate Studies in Mathematics 14,
+\[15\] E. H. Lieb and M. Loss, #emph[Analysis], 2nd ed., Graduate Studies in Mathematics 14,
 American Mathematical Society, 2001.
 
 #link("https://arxiv.org/abs/2506.05870v3")[\[16\]] A. de Villeroché, Quantitative stability control of the full spectrum of the Dirichlet
