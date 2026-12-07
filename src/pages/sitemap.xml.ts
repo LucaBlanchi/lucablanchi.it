@@ -1,8 +1,12 @@
 import { drafts } from "../data/drafts";
 import { absoluteUrl, site } from "../data/site";
 
+import { papers } from "../data/papers";
+
 const entries = [
   ["/", "1.0"],
+  ["/ai-math.html", "0.8"],
+  ...papers.map((paper) => [paper.href, "0.75"]),
   ["/drafts.html", "0.8"],
   ["/life-simulation.html", "0.7"],
   ...drafts.map((draft) => [draft.href, "0.75"]),

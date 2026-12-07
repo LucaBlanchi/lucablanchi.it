@@ -1,9 +1,9 @@
 export const site = {
   origin: "https://lucablanchi.it",
   name: "lucablanchi.it",
-  title: "Luca Blanchi - Draft concepts and Life simulation",
+  title: "Luca Blanchi - Draft concepts, AI Math and Life simulation",
   description:
-    "Bilingual draft concepts, working notes, and an interactive life simulation by Luca Blanchi.",
+    "Bilingual draft concepts, AI-assisted mathematical research, and an interactive life simulation by Luca Blanchi.",
   language: "en",
   alternateLanguages: ["en", "it"],
   llmsPath: "/llms.txt",
@@ -16,6 +16,11 @@ export const sections = [
     href: "/drafts.html",
     title: "Draft concepts",
     description: "Draft concepts and working notes.",
+  },
+  {
+    href: "/ai-math.html",
+    title: "AI Math",
+    description: "Mathematical research articles written with AI.",
   },
   {
     href: "/life-simulation.html",

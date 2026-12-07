@@ -4,7 +4,7 @@ export function GET() {
   const lines = [
     "# lucablanchi.it",
     "",
-    "> Bilingual draft concepts, working notes, and an interactive life simulation by Luca Blanchi.",
+    `> ${site.description}`,
     "",
     "## Canonical Site Information",
     "",
@@ -19,6 +19,7 @@ export function GET() {
     "## Sections",
     "",
     `- Draft concepts index: ${absoluteUrl("/drafts.html")}`,
+    `- AI Math: ${absoluteUrl("/ai-math.html")}`,
     `- Life simulation: ${absoluteUrl("/life-simulation.html")}`,
     "",
   ];

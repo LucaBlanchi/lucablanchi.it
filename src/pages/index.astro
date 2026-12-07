@@ -1,11 +1,11 @@
 ---
-import { sections } from "../data/site";
+import { sections, site } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
   title="Home"
-  description="Personal site by Luca Blanchi with bilingual draft concepts and an interactive life simulation."
+  description={site.description}
   currentPath="/"
 >
   <main class="shell index-shell">

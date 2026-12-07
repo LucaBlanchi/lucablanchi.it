@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { aiNotice, papers } from "../../data/papers";
+
+import { formatDraftDate } from "../../data/drafts";
+
+export function getStaticPaths() {
+  return papers.map(({ slug, href, pdfHref, title, abstract, date, html }) => ({
+    params: { slug }, props: { href, pdfHref, title, abstract, date, html },
+  }));
+}
+const { href, pdfHref, title, abstract, date, html } = Astro.props;
+---
+
+<BaseLayout title={title} description={abstract} currentPath={href} bodyClass="paper-surface">
+  <main class="shell article-shell">
+    <article class="paper">
+      <a class="section-back-link" href="/ai-math.html">← AI Math</a>
+      <header>
+        <time class="article-meta" datetime={date}>{formatDraftDate(date)}</time>
+        <h1>{title}</h1>
+        <a class="paper-download" href={pdfHref} download>Download PDF</a>
+      </header>
+      <aside class="ai-disclosure"><strong>AI disclosure.</strong> {aiNotice}</aside>
+      <section aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p>{abstract}</p>
+      </section>
+      <div class="paper-body" set:html={html} />
+    </article>
+  </main>
+</BaseLayout>

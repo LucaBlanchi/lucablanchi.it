@@ -7,7 +7,7 @@ interface Props {
 
 const { currentPath = "/" } = Astro.props;
 const isHomePage = currentPath === "/";
-const sectionPath = currentPath.startsWith("/drafts/") ? "/drafts.html" : currentPath;
+const sectionPath = currentPath.replace(/^\/([^/]+)\/.+$/, "/$1.html");
 ---
 
 <header class="top-nav">

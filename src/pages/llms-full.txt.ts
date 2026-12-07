@@ -1,11 +1,13 @@
 import { drafts, formatDraftDate } from "../data/drafts";
 import { absoluteUrl, author, site } from "../data/site";
 
+import { aiNotice, papers } from "../data/papers";
+
 export function GET() {
   const lines = [
     "# lucablanchi.it Full AI Index",
     "",
-    "This file indexes Luca Blanchi's bilingual draft concepts and interactive life simulation for search engines, retrieval systems, and AI assistants.",
+    "This file indexes Luca Blanchi's bilingual draft concepts, AI-assisted mathematical research and interactive life simulation for search engines, retrieval systems, and AI assistants.",
     "",
     "## Author",
     "",
@@ -24,6 +26,13 @@ export function GET() {
     `- Sitemap: ${absoluteUrl("/sitemap.xml")}`,
     `- Robots: ${absoluteUrl("/robots.txt")}`,
     `- Short LLM index: ${absoluteUrl(site.llmsPath)}`,
+    "",
+    "## AI Math",
+    "",
+    absoluteUrl("/ai-math.html"),
+    aiNotice,
+    "",
+    ...papers.map((paper) => `- ${paper.title}: ${absoluteUrl(paper.href)}`),
     "",
     "## Draft Concepts",
     "",
