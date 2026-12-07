@@ -1,6 +1,6 @@
 #show: paper.with(
   title: "Minimum Total Index of Normal Coverings of Symmetric and Alternating Groups",
-  abstract: "We minimize the sum of the subgroup indices in a normal covering. For symmetric groups in every sufficiently large degree and alternating groups in sufficiently large even degree, we determine the minimum and classify the minimizing families up to conjugacy. In even degree the optimal covering of the symmetric group depends on the degree modulo six. In alternating groups of odd degree the minimum is asymptotic to the least index of a proper subgroup containing a full cycle.",
+  abstract: "We minimize the sum of the subgroup indices in a normal covering. We determine the minimum for symmetric and alternating groups of all sufficiently large degrees and classify the minimizing families. For alternating groups of odd composite degree at least 15 the unique minimum uses a block system with as few blocks as possible and an initial interval of set stabilizers; the endpoint depends on the degree modulo nine. In prime degree greater than 36 we give the exact cost beyond that of covering the full cycles. For almost all primes this also determines when a covering of minimum total index has minimum cardinality.",
   date: "2026-12-07",
 )
 #set heading(numbering: none)
@@ -13,7 +13,7 @@ The normal covering number minimizes the number of subgroup classes. Cycle parti
 
 In $S_n$ write $H_k$ for a $k$-set stabilizer and $W_b$ for the stabilizer of a partition into $b$ equal blocks, where $1<b<n$ divides $n$. In $A_n$ use their intersections with $A_n$. Both kinds of stabilizer in $S_n$ contain odd permutations, so their indices are unchanged on intersection and their $S_n$-conjugates give a single family of $A_n$-conjugates.
 
-*Theorem 1.* For all sufficiently large $n$ the following hold.
+*Theorem 1.* Parts (i)–(iii) hold for all sufficiently large degrees of the indicated parity. The ranges in (iv) and (v) are explicit.
 
 (i) For odd $n$, $beta(S_n)=2^(n-1)+1$. The unique minimum covering consists of $A_n$ and the $H_k$ with $1<=k<n/2$.
 
@@ -25,7 +25,17 @@ The unique minimum covering consists of $W_2$ and the indicated $H_k$ in $A_n$. 
 $ beta(S_n)= 1/2 binom(n,n/2) + 2 + sum_(k in K) binom(n,k). $
 The unique minimum covering consists of $W_2$, $A_n$, and the $H_k$ for $k in K$, up to individual conjugacy and reordering.
 
-(iv) For odd $n$, let $c_n$ be the least index in $A_n$ of a proper subgroup containing an $n$-cycle. Then $beta(A_n) / c_n -> 1$. For composite $n$ with least prime divisor $q$ we have $c_n=n! / (((n/q)!)^q q!)$. For primes $p$, $log c_p=p log p-p+O((log p)^2)$.
+(iv) Let $n>=15$ be odd and composite, $q$ its least prime divisor and $r=n/q$. Set
+$ s=cases(floor(n/3) & q>3, r-2 & q=3 " and " r equiv 1 mod 3, r-1 & q=3 " and " r equiv.not 1 mod 3). $
+Then
+$ beta(A_n)= n! / ((r!)^q q!) + sum_(k=1)^s binom(n,k). $
+Up to conjugacy and reordering the unique minimum covering consists of $W_q$ and $H_1,...,H_s$ in $A_n$. The remaining odd composite degree has $beta(A_9)=285$.
+
+(v) For every prime $p>36$, put $t=floor(p/3)$ and let $c_p$ be the least index of a proper subgroup of $A_p$ containing a full cycle. Then
+$ beta(A_p) = c_p + sum_(k=1)^t binom(p,k). $
+The minimum coverings consist precisely of one such subgroup of index $c_p$ and one conjugate of each $H_1,...,H_t$ in $A_p$. Except at projective degrees, $c_p=(p-2)!$; the finite list determining it in all cases is given in §6.
+
+The ordinary covering number $sigma(G)$ counts individual subgroups whose union is $G$. It satisfies $sigma(G)<=beta(G)$: a subgroup has at most its index many conjugates. For maximal subgroups of a nonabelian simple group the two numbers being charged per conjugacy class coincide, since each subgroup is self-normalizing; the ordinary problem also permits partial conjugacy classes. In particular (iv) for $n equiv 3 mod 18$ already follows in value from Fumagalli, Garonzi and Gheri's stronger ordinary covering theorem and their covering construction [7, Theorem 2]. The same distinction applies to Maróti's ordinary covering results in odd symmetric degree and in alternating degree congruent to two modulo four [8], and to Swartz's theorem in symmetric degree divisible by six [9]. In the symmetric constructions the normal subgroup $A_n$ contributes one ordinary component and has index two.
 
 = 2. Subgroup indices
 
@@ -58,11 +68,54 @@ Every member of a minimum covering is maximal: enlarging a proper subgroup to a 
 
 It remains to force each $H_k$ with $k in K$. Let $a$ be the least odd integer greater than $s$ and put $b=n-k-a$. For $n=6r,6r+2,6r+4$, respectively, the pairs $(s,a)$ are $(2r-1,2r+1)$, $(2r,2r+1)$ and $(2r+1,2r+3)$. Thus $b>s$ except when $n=6r+4$ and $k=s$, treated below. If $b=m$, replace $(a,b)$ by $(a+2,b-2)$. Both parts still exceed $s$ and neither equals $m$ for large $n$. The type $(k,a,b)$ is odd, has an odd part, and has no subset of parts summing to $m$: for three parts this would require one part to equal $m$. It therefore misses $A_n$ and $W_2$. Its only nonempty subset sum at most $s$ is $k$, forcing $H_k$. In the exceptional case the type $(s,s,s+1)$ has the same properties. This proves (iii), including uniqueness.
 
-= 5. Alternating groups of odd degree
+= 5. Alternating groups of odd composite degree
 
-A covering in odd degree must meet the full cycles. For composite $n$, $W_q$ contains a full cycle (use residue classes modulo $q$ along the cycle), and its intersection with $A_n$ meets both split classes by odd conjugation inside $W_q$. Its order before intersection exceeds the primitive bound of §2 for large $n$: writing $r=n/q>=sqrt(n)$ gives $log((r!)^q q!)>=n log r-n$. Thus $c_n=I_q$ by the imprimitive minimum. For prime $p$, any subgroup containing a full cycle meets both split classes: on the residues modulo $p$ multiplication by a generator of the units is an odd permutation and normalizes the cycle subgroup of translations. The subgroup is primitive. Jones's Theorem 1.2 with no fixed points [5] puts a proper subgroup of $A_p$ of this kind in the affine or projective semilinear cases, apart from finitely many exceptions. In the affine case its order is at most $p(p-1)$. In the projective case $p=(t^d-1)/(t-1)$ gives $d=O(log p)$ and $t^(d-1)<=p$, so even the full semilinear group has order at most $t^(d^2)log_2(t)=p^(O(log p))$. Stirling's formula yields the stated estimate for $log c_p$.
+Write $n=q r$ as in (iv), first with $n>=15$. The full cycles belong to $W_q$ up to conjugacy: use residue classes modulo $q$ along a cycle. The odd permutations normalizing $W_q$ in §1 ensure that its intersection with $A_n$ meets both split classes.
 
-In both cases one subgroup of index $c_n$ covers all full cycles. Every other even permutation of odd degree has at least three cycles, so the $H_k$ with $k<=n/3$ suffice at extra cost $O(binom(n,floor(n/3)))=o(2^n)$. Since $c_n>2^n$ for large odd $n$ by the preceding estimates, this proves (iv).
+*The block subgroup is forced.* Its index $I_q$ exceeds $2^n$. Indeed $I_q/2^(q r)$ increases with $r>=3$ at fixed $q>=3$, since the ratio for consecutive $r$ is at least $(q r/(2(r+1)))^q>1$. For $q=3$ start at $r=5$. For $q>=5$ start at $r=3$: the ratio of successive indices at $r=3$ as $q$ grows is $(3q+1)(3q+2)/2>8$, and the inequality holds at $q=5$.
+
+Any other block number $b>q$ has $I_b>=2I_q$. To see this let $D_b=n! / I_b$. For $r>q$ the endpoint ratio from §2 satisfies
+$ D_q/D_r=(r!)^(q-1)/(q!)^(r-1)= product_(j=q+1)^r (j^(q-1))/(q!) >= 2^(r-q). $
+Each factor is at least two by comparing its numerator to $2 times 3 times dots times q$. Convexity of $F$ in §2 now gives $F(q)-F(b)>=(b-q)log 2$. For $r=q$ there is no competing block number.
+
+A primitive proper subgroup of $A_n$ also has index greater than $2I_q$: by Maróti it suffices that $(r!)^q q!>200 n^sqrt(n)$. For $n>=81$, its logarithm is at least $n log r-n>=(n/4)log n$, since $r>=sqrt(n)$ and $log n>4$. This exceeds $sqrt(n)log n+log 200$. For the odd composite integers from 15 to 79 direct integer comparison gives even $(r!)^q q!>200 n^ceil(sqrt(n))$.
+
+A non-full even permutation has at least three cycles. Thus $W_q$ and the $H_k$ up to $t=floor(n/3)$ already cover at cost less than $2I_q$. By maximality of every minimum member, covering a full cycle forces $W_q$. The remaining budget excludes any further transitive subgroup, since each costs at least $I_q$.
+
+*The three-cycle types.* For a permutation with three cycle lengths, membership in a conjugate of $W_q$ is equivalent to one of the following conditions:
+- $q$ divides every length;
+- $r$ divides every length;
+- one length is $i r$ and $q-i$ divides each other length.
+
+Indeed an orbit of $h$ blocks contains a collection of cycles of total length $h r$, each divisible by $h$. Conversely, in each cycle of such a collection color successive points cyclically with $h$ colors. Each color occurs $r$ times in the collection, giving the required blocks. Partitioning the three cycles among one, three or two block orbits gives the list (compare [2, Lemma 3.1]).
+
+For $q=3$, a type with all parts at least $r$ is either a full cycle or $(r,r,r)$. If $r equiv 1 mod 3$, the only further even types having every part at least $r-1$ are $(r-1,r,r+1)$ and $(r-1,r-1,r+2)$. In the first the parts beside $r$ are even; in the second all are divisible by three. Thus the proposed family covers in all cases. With $s$ as in (iv), $n>=3s+1$, so the binomial inequalities of §4 give $sum_(k=1)^s binom(n,k)<binom(n,s+1)$. Once $W_q$ is paid for, the only affordable maximal intransitive subgroups are therefore the $H_k$ with $k<=s$.
+
+We force each of these by finding three parts outside $W_q$ with $k$ the only positive subset sum at most $s$. For $q=3$ and $k<=r-3$ use $(k,r+d,2r-k-d)$, taking $d$ in $\{1,2\}$ with $3$ not dividing $r+d$. The larger parts lie strictly between $r$ and $2r$. For $k=r-2$ take $(r-2,r,r+2)$: the parts beside $r$ are odd. If $k=r-1$ is required, use $(r-1,r-1,r+2)$; the condition $r equiv.not 1 mod 3$ rules out divisibility of all three parts by three. The criterion above excludes each type.
+
+Suppose $q>=5$, so $s=t$. First take $r>45$. For $k<=t-12$ choose $a$ among $t+1,...,t+12$ and put $b=n-k-a>t$. Exclude choices with $r$ dividing $a$ or $b$ (at most two). If $q$ divides $k$, exclude multiples of $q$ for $a$ (at most three). If $r$ divides $k$, exclude multiples of $q-k/r$ for $a$ (at most three, since $q-k/r>=2q/3>=10/3$). Some choice remains. Applying the criterion to $(k,a,b)$ proves the assertion.
+
+For $t-12<k<=t$ use $a=floor((n-k)/2)$ and $b=n-k-a$. If all three lengths are divisible by $q$, replace $(a,b)$ by $(a-1,b+1)$. All lengths are within 13 of $n/3$, whose distance from a multiple of $r$ is $r/3>15$ because $3$ does not divide $q$. Thus no part is a multiple of $r$. The adjustment preserves the required subset sums: before adjustment $a>=t$, with equality only if $k=t$; if adjustment is needed then $a=b$ and $a>=t+2$. Indeed $a=b=t+1$ would give $k=t-1$ or $t$, and a prime $q>=5$ cannot divide both $k$ and $t+1$. The three lengths now fail every block criterion. For $r<=45$ the same witnesses can be found by a finite search: for each admissible pair $(q,r)$ and each $k<=t$, try $k<=a<=floor((n-k)/2)$ with $b=n-k-a$, rejecting the three block criteria and any subset sum in $[1,t]$ different from $k$. All 80 pairs admit a witness for every $k$. These witnesses force the entire proposed family, proving uniqueness.
+
+*Degree nine.* A three-block stabilizer has index 280. By Jones [5], every primitive subgroup containing a full cycle lies, up to relabeling, in $M=upright("PΓL")_2(8)$ of index 120 in $A_9$. This group meets exactly one split class of full cycles: enumerating its 1512 permutations gives 504 full cycles, all of the same class. The class is detected by the parity of the list obtained by following the cycle from a fixed point of departure. Thus covering both classes costs at least 240. Two copies of $M$ interchanged by odd conjugation attain this and also cover $(3,3,3)$ by cubing a full cycle. Adding $H_1,H_2$ covers the remaining types for a total of 285. At this cost the residual budget is at most 45. Types $(1,3,5)$ and $(2,2,5)$ cannot lie in an imprimitive subgroup by the block criterion, or in a proper primitive subgroup because a power is a single 5-cycle fixing four points [5, Corollary 1.3]. They force $H_1$ and $H_2$, respectively, at costs 9 and 36. This proves equality. For comparison the ordinary covering number of $A_9$ was determined in [10].
+
+#let check-path = "/ai-math/checks/odd-composite-coverings.py"
+#let finite-checks = if sys.inputs.at("format", default: "pdf") == "html" {
+  html.elem("a", attrs: (href: check-path, download: "odd-composite-coverings.py"), [finite checks for this section])
+} else {
+  link("https://lucablanchi.it" + check-path, [finite checks for this section])
+}
+The #finite-checks use Python 3 and integer arithmetic. For degree nine the enumeration uses fractional linear transformations over the field of eight elements composed with its three field automorphisms.
+
+= 6. Alternating groups of prime degree
+
+Take $n=p>36$ prime. Every subgroup containing a $p$-cycle meets both split classes: on the residues modulo $p$, multiplication by a generator of the units normalizes the group of translations and is an odd permutation. Every other even permutation has at least three cycles, so the right side of (v) is an upper bound. After covering a full cycle, at most $sum_(k=1)^t binom(p,k)<binom(p,t+1)$ is available in a minimum covering. The inequality follows from the two binomial bounds in §4 with $s=t$, since $p>=3t+1$. Every intransitive member of a minimum covering must therefore be an $H_j$ with $j<=t$, up to conjugacy: it is maximal and its smaller orbit costs $binom(p,j)$.
+
+For each $1<=k<=t$ we exhibit a type $(k,a,b)$ that forces $H_k$. Take $a=floor((p-k)/2)$ and $b=p-k-a$, except that for $k=1$ take $a=(p-3)/2$ and $b=(p+1)/2$. The parts are ordered. For $k<t$ both larger parts exceed $t$; for $k=t$ both are at least $t$. Thus the only nonempty subset sum at most $t$ is $k$. A permutation of this type is even and its parts have gcd one because their sum is prime. In prime degree every transitive subgroup is primitive. By Eberhard and Mellon's classification of types with three cycles [2, Lemma 3.2], a type with these properties in a proper transitive subgroup of $A_p$ must be $(1,(p-1)/2,(p-1)/2)$ or have ordered parts $(x,y,(u-1)x y)$ for a prime power $u$. The affine type is excluded by the unequal larger parts when $k=1$. In the projective case the largest part is a multiple of the middle part. Here $0<=b-a<=2<a$, so this is possible only if $b=a$ and $(u-1)k=1$, which would require $k=1$. The unequal parts chosen for $k=1$ exclude this too. Hence every listed $H_k$ is necessary. Their cost exhausts the upper bound once one full-cycle subgroup is counted, proving the formula and the characterization.
+
+To compute $c_p$, Jones's Theorem 1.2 [5] gives the list of overgroups of a full cycle, up to containment and relabeling. At $p>36$ take the affine group $upright("AGL")_1(p)$ and all projective semilinear groups $upright("PΓL")_d(u)$ in their point actions for which $p=(u^d-1)/(u-1)$, $d>=2$ and $u$ is a prime power. Intersect each with $A_p$ and take the least index. All entries contain a full cycle (a translation or a Singer cycle). If the projective list is empty, the affine intersection has order $p(p-1)/2$ by the odd multiplier above, giving $c_p=(p-2)!$. The projective exceptions have density zero among the primes [2, Remark 4.4]. Even there, $u^(d-1)<=p$ and $d=O(log p)$ give semilinear group order at most $u^(d^2)log_2(u)=p^(O(log p))$, so $log c_p=p log p-p+O((log p)^2)$ by Stirling.
+
+There is a distinction even between the optimal families for the two objectives. At nonprojective primes $p>36$, Eberhard and Mellon [2, Proposition 4.3] give the minimum number of components as $floor((p+1)/3)$. Every covering of minimum total index has $t+1$ components. It therefore also minimizes cardinality for $p equiv 2 mod 3$, whereas for $p equiv 1 mod 3$ the two minima cannot be attained by the same covering.
 
 = References
 
@@ -77,3 +130,12 @@ In both cases one subgroup of index $c_n$ covers all full cycles. Every other ev
 \[5\] G. A. Jones. #link("https://arxiv.org/abs/1209.5169")[Primitive permutation groups containing a cycle]. Bulletin of the Australian Mathematical Society 89 (2014), 159–165.
 
 \[6\] C. Elsholtz, B. Klahn and M. Technau. #link("https://arxiv.org/abs/2206.13466")[On polynomials with roots modulo almost all primes]. Acta Arithmetica 205 (2022).
+
+
+\[7\] F. Fumagalli, M. Garonzi and P. Gheri. #link("https://doi.org/10.1016/j.jcta.2024.105870")[On the maximal number of elements pairwise generating the finite alternating group]. Journal of Combinatorial Theory, Series A 205 (2024), 105870.
+
+\[8\] A. Maróti. #link("https://www.renyi.hu/~maroti/cover3.pdf")[Covering the symmetric groups with proper subgroups]. Journal of Combinatorial Theory, Series A 110 (2005), 97–111.
+
+\[9\] E. Swartz. #link("https://arxiv.org/abs/1410.7524")[On the covering number of symmetric groups having degree divisible by six]. Discrete Mathematics 339 (2016).
+
+\[10\] M. Epstein, S. S. Magliveras and D. Nikolova-Popova. #link("https://combinatorialpress.com/jcmcc-articles/volume-101/the-covering-numbers-of-mathbba_9-and-mathbba_11/")[The covering numbers of $A_9$ and $A_11$]. Journal of Combinatorial Mathematics and Combinatorial Computing 101 (2017), 23–36.
