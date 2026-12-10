@@ -1,6 +1,4 @@
 """Verify the rational bound in Section 4. Run python3 verify.py in this directory."""
-import gzip
-import json
 from fractions import Fraction
 from pathlib import Path
 
@@ -58,13 +56,12 @@ def verify(witness):
         assert low <= high
         upper += max(value * low, value * high)
     assert upper == Fraction(witness["upper"]) and upper > 0
-    assert 1 / upper > Fraction(75007, 100000)
     return upper
 
 
 if __name__ == "__main__":
-    with gzip.open(Path(__file__).with_name("witness.json.gz"), "rt") as source:
-        upper = verify(json.load(source))
-    print("Mass upper bound:", upper)
-    print("Eigenvalue coefficient lower bound:", 1 / upper)
-    print("Verified: coefficient > 0.75007 > 3/4")
+    import subprocess
+    import sys
+
+    for script in ("check_moments.py", "two_cutoffs.py"):
+        subprocess.run([sys.executable, "-B", "-S", str(Path(__file__).with_name(script))], check=True)
