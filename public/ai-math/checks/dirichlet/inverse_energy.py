@@ -1,10 +1,5 @@
-"""Reproduce the universal planar bound from the rational witness in this directory."""
-import gzip
-import json
-from pathlib import Path
-
+"""Inverse-energy Gram matrices for the two-cutoff program (§4.3)."""
 import model
-from verify import verify
 
 
 def labels_for(affine):
@@ -44,16 +39,3 @@ def extra_forms():
             for offset in range(3):
                 yield [[gram_entry(cell, offset, left, right) for right in labels]
                        for left in labels]
-
-
-if __name__ == "__main__":
-    from fractions import Fraction
-    model.forms.extend(extra_forms())
-    with gzip.open(Path(__file__).with_name("moment-witness.json.gz"), "rt") as source:
-        witness = json.load(source)
-    upper = verify(witness)
-    coefficient = 1 / upper
-    assert coefficient > Fraction(75034755, 100000000)
-    print("Mass upper bound:", upper)
-    print("Coefficient lower bound (exact):", coefficient)
-    print("Verified auxiliary coefficient > 0.75034755")

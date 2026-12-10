@@ -9,7 +9,7 @@ if not __debug__:
     raise SystemExit("Run without -O so that all verification assertions are enabled.")
 
 import model as reference
-from check_moments import extra_forms
+from inverse_energy import extra_forms
 
 
 def add(*terms):
@@ -134,7 +134,7 @@ def model(cut, steps, use_weak, local=False, signed=False):
     for b in (0,1):
         p.equation(band_int(b,0,lambda c:reference.s[c],2),energy[b])
         if b==0:
-            p.row(mass[b],cut/F("0.75034755"))
+            p.row(mass[b],2*cut)
             p.row(add((cut,mass[b]),(-1,energy[b])),cut**2/2)
             p.row(add((cut**2,mass[b]),(-2*cut,energy[b]),(1,second[b])),cut**3/3)
             p.row(add((cut**2,mass[b]),(-4*cut,energy[b]),(3,second[b])))
@@ -474,10 +474,14 @@ def certified_program(package):
     return model(F(9, 10), 16, True, local=True, signed=True)
 
 
-if __name__ == "__main__":
+def main():
     with gzip.open(Path(__file__).with_name("two-cutoffs.json.gz"), "rt") as source:
         package = json.load(source)
     upper = verify(certified_program(package), package["dual"])
     assert upper == F(package["upper"])
     assert 1 / upper > F(76451947, 100000000)
     print("Verified: planar coefficient > 0.76451947")
+
+
+if __name__ == "__main__":
+    main()

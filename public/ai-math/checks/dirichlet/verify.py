@@ -1,6 +1,5 @@
 """Verify the rational bound in Section 4. Run python3 verify.py in this directory."""
 from fractions import Fraction
-from pathlib import Path
 
 if not __debug__:
     raise SystemExit("Run without -O so that all model assertions are enabled.")
@@ -60,8 +59,6 @@ def verify(witness):
 
 
 if __name__ == "__main__":
-    import subprocess
-    import sys
+    from two_cutoffs import main
 
-    for script in ("check_moments.py", "two_cutoffs.py"):
-        subprocess.run([sys.executable, "-B", "-S", str(Path(__file__).with_name(script))], check=True)
+    main()
