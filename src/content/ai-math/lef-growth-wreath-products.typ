@@ -1,23 +1,30 @@
 #show: paper.with(
-  title: "LEF Growth of Wreath Products over Lattices and Nilpotent Groups",
-  abstract: "For a finitely generated centreless LEF group Δ, the logarithm of the LEF growth of Δ ≀ ℤᵈ is equivalent, up to rescaling the radius, to nᵈ log LΔ(n), where LΔ is the LEF growth of the lamp. The lower bound comes from a local embedding of the central quotient of the lamp at each site. We also compute the growth for all finitely generated linear lamps over ℤᵈ and extend the centreless formula to nilpotent bases with Carnot Malcev completion.",
+  title: "LEF Growth and Residual Girth of Wreath Products",
+  abstract: "Let W be the restricted wreath product of a nontrivial finite group A with a nonabelian free group of finite rank. If A is nonabelian, the LEF growth of W is doubly exponential. If A is abelian, the ball of radius n in W embeds in a finite quotient of W of order at most exp(O(n log n)). For a centreless LEF lamp over a free abelian base of rank d, we determine the logarithm of the LEF growth up to rescaling: it is nᵈ times the logarithm of the LEF growth of the lamp. We extend this formula to nilpotent bases of Carnot type and compute the growth for finitely generated linear lamps over free abelian bases. For the finite abelian lamp bound over a free group, we use upper triangular block matrices whose first block row determines the remaining rows by powers of Frobenius.",
   date: "2026-12-11",
 )
 #set heading(numbering: none)
 #set math.equation(numbering: none)
 
-= 1. Statement
+= 1. Main results
 
-For a fixed finite symmetric generating set let $B_G(n)$ be the word ball and $gamma_G(n)=|B_G(n)|$. Its LEF growth $L_G(n)$ is the least order of a finite group admitting an injection of the ball that preserves $a b$ whenever $a,b,a b$ belong to the ball; the minimum is infinity if no such group exists. Bradford obtained bounds for wreath products with finite centreless lamps and asked for computations with infinite lamps or lamps with nontrivial centre \[1, Problem 7.1\].
+Fix a finite symmetric generating set for each group $G$. Write $B_G(n)$ for its word ball and $gamma_G(n)$ for the cardinality of that ball. The LEF growth $L_G(n)$ is the least order of a finite group admitting an injection of the ball that preserves $a b$ whenever $a,b,a b$ belong to the ball; the minimum is infinity if no such group exists. Bradford obtained bounds for wreath products with finite centreless lamps and asked for computations with infinite lamps or lamps with nontrivial centre \[1, Problem 7.1\].
 
-Write $f prec g$ if $f(n) lt.eq C g(ceil.l C n ceil.r)$ for some $C gt.eq 1$ and all large $n$, and $f approx g$ if both comparisons hold.
+Write $R_G(n)$ for the least order of a finite quotient separating $B_G(n)$ (the residual girth), so $L_G(n) lt.eq R_G(n)$. We use the restricted wreath product with base generators and lamp generators at the identity.
 
-*Theorem 1.* For every nontrivial finitely generated centreless LEF group $Delta$ and $d gt.eq 1$,
+*Theorem A (free base).* Fix $k gt.eq 2$, a nontrivial finite group $A$, and $W=A ≀ F_k$. If $A$ is nonabelian, then $L_W(n)=exp(exp(Theta(n)))$. If $A$ is abelian, there are constants $c,C>0$ depending on $A,k$ such that, for $n gt.eq 2$,
+$ exp(c n) lt.eq L_W(n) lt.eq R_W(n) lt.eq exp(C n log n). $
+
+For a nonabelian lamp, each site in a ball of radius proportional to $n$ contributes a factor of at least two to the order of every finite model (§2). Bradford's estimate already gives the stated order for finite centreless lamps \[1, Theorem 1.9\]. For abelian lamps we represent the configurations in a finite ring (§5). The exponential lower bound already follows from the free subgroup; the upper bound leaves a factor of $log n$ in the exponent.
+
+For the lattice estimates below, write $f prec g$ if $f(n) lt.eq C g(ceil.l C n ceil.r)$ for some $C gt.eq 1$ and all large $n$, and $f approx g$ if both comparisons hold.
+
+*Theorem B (centreless lamps).* For every nontrivial finitely generated centreless LEF group $Delta$ and $d gt.eq 1$,
 $ log L_(Delta ≀ ZZ^d)(n) approx n^d log L_Delta(n). $
 
 For example, take $Delta$ to be the group of permutations of $ZZ$ that agree with a translation outside a finite set. Its centre is trivial: commuting with all transpositions forces a permutation to preserve every unordered pair. Bradford's estimate for the symmetric enrichment of $ZZ$ gives $log L_Delta(n) asymp n log n$ \[2, Theorem 1.3(i)\]. Thus $log L_(Delta ≀ ZZ^d)(n) asymp n^(d+1) log n$. Counting distinct lamp values in a word ball could supply at most order $n^(d+1)$ in this argument.
 
-*Theorem 2.* Let $Delta$ be a nontrivial finitely generated linear group over a field. For the restricted wreath product $G=Delta ≀ ZZ^d$, $d gt.eq 1$,
+*Theorem C (linear lamps).* Let $Delta$ be a nontrivial finitely generated linear group over a field. For the restricted wreath product $G=Delta ≀ ZZ^d$, $d gt.eq 1$,
 $ log L_G(n) asymp cases(n & Delta " abelian", n^d & Delta " nonabelian with finite-index centre", n^d log n & Delta " virtually nilpotent with infinite-index centre", n^(d+1) & Delta " not virtually nilpotent"). $
 Here $asymp$ denotes bounds in both directions by constant multiples for large $n$. With the same base, an infinite cyclic lamp gives order $n$, an infinite dihedral or integral Heisenberg lamp gives $n^d log n$, and a nonabelian free lamp gives $n^(d+1)$.
 
@@ -32,20 +39,22 @@ since each $D_x$ meets the product of its predecessors inside its centre.
 
 Choose a lift $a(u) in B_Delta(r)$ of each element of the quotient ball. Send $u$ to the coset of $phi(a(u)_x)$ in $D_x/Z(D_x)$. For distinct $u,v$, the element $a(u)^(-1)a(v)$ fails to commute with some $s in S$. Its commutator with $s$ remains nontrivial at $x$ by injectivity. Conversely, if $u v=w$ in the ball, then $a(u)a(v)a(w)^(-1)$ commutes with every $s in S$. The corresponding commutators remain trivial at $x$, so the three image cosets satisfy the same product relation. Indeed all these commutator words have at most $6r+2$ lamp letters, and each partial product at $x$ has length at most $2|x|+6r+2$. Taking $c=1/16$ puts them and the two-site relations inside the original ball for large $n$. Hence $[D_x:Z(D_x)] gt.eq L_(Delta/Z(Delta))(r)$. The product bound proves the proposition. $square.stroked.tiny$
 
+*The nonabelian case of Theorem A.* For a finite nonabelian lamp the central quotient has at least two elements. The proposition of §2 and the exponential word growth of $F_k$ give the doubly exponential lower bound. Since $F_k$ is linear, it has a finite quotient of order $exp(O_k(n))$ separating its $2n$-ball \[3\]. Applying the local model of §3 to its regular action gives the matching upper bound.
+
 = 3. Finite models over the lattice
 
 *Local model.* In a word of length $n$, the base coordinate and every site visited lie in $B_Gamma(n)$, and every lamp value lies in $B_Delta(n)$. Suppose $Gamma$ acts on a finite set $Y$ with orbit map $x mapsto x y_0$ injective on $B_Gamma(2n)$, and $eta: B_Delta(n) -> F$ is a local embedding. Write $P$ for the permutation image of $Gamma$. Place the reduced lamp at $x y_0$ for each occupied site $x$ and send the base coordinate to its permutation in $P$. This locally embeds the ball in $F^Y ⋊ P$: in multiplying two elements the second support is translated by the first base coordinate, so both supports still lie in the $2n$-ball, where their coincidences are preserved exactly. At each collision the two lamp values and their product belong to the lamp ball whenever the two words and their product belong to the wreath-product ball. Thus $eta$ preserves the required products. Injectivity follows from the orbit map and injectivity of $eta$. This is the finite-action construction for wreath products; compare \[2\].
 
 For the standard generators of $ZZ^d$ use the regular action of the torus of side $4n+1$. Minimizing over lamp models gives
 $ log L_G(n) lt.eq (4n+1)^d log L_Delta(n) + d log(4n+1). $
-Together with §2 this proves Theorem 1.
+Together with §2 this proves Theorem B.
 
 *Corollary.* For every nontrivial finitely generated LEF group $Delta$ and $d gt.eq 1$,
 $ log L_((Delta ≀ C_2) ≀ ZZ^d)(n) approx n^d log L_Delta(n). $
 
 *Proof.* Write $V=Delta ≀ C_2$. A central element cannot interchange the two copies of $Delta$; commuting with both copies and with the swap gives $Z(V)=\{(z,z):z in Z(Delta)\}$. Thus $a mapsto (a,1)Z(V)$ embeds $Delta$ in $V/Z(V)$ with generators of length at most one. Applying §2 with lamp $V$ gives the lower bound. For the upper bound, a local model $F$ of the lamp ball gives the model $F ≀ C_2$ of the same radius for $V$ by the construction above. Hence $L_V(n) lt.eq 2 L_Delta(n)^2$, and the torus estimate applies. For a Carnot base of growth degree $D$ as in §4, the same proof uses the coset action there and gives the factor $n^D$. $square.stroked.tiny$
 
-*Infinite-index centre.* Write $R_Delta(n)$ for the least order of a finite quotient separating the lamp ball, so $L_Delta(n) lt.eq R_Delta(n)$. Suppose first that $Delta$ is virtually nilpotent. Its residual girth $R_Delta(n)$ is polynomially bounded: this holds for finitely generated nilpotent groups \[4\] and passes to finite extensions. Indeed, take a normal nilpotent subgroup $N$ of fixed index $h$. Schreier rewriting puts $N ∩ B_Delta(2n)$ inside $B_N(C n)$. A quotient kernel in $N$ separating that ball has at most $h$ conjugates in $Delta$; their intersection is normal in $Delta$ and still has polynomial index. The torus bound gives $O(n^d log n)$, while the proposition gives the reverse inequality since an infinite finitely generated group has at least $r+1$ elements in its $r$-ball.
+*Proof of Theorem C.* Suppose first that $Z(Delta)$ has infinite index. If $Delta$ is virtually nilpotent, its residual girth $R_Delta(n)$ is polynomially bounded: this holds for finitely generated nilpotent groups \[4\] and passes to finite extensions. Indeed, take a normal nilpotent subgroup $N$ of fixed index $h$. Schreier rewriting puts $N ∩ B_Delta(2n)$ inside $B_N(C n)$. A quotient kernel in $N$ separating that ball has at most $h$ conjugates in $Delta$; their intersection is normal in $Delta$ and still has polynomial index. The torus bound gives $O(n^d log n)$, while the proposition gives the reverse inequality since an infinite finitely generated group has at least $r+1$ elements in its $r$-ball.
 
 If $Delta$ is linear and not virtually nilpotent, Bou-Rabee and Cornulier's theorem gives $R_Delta(n) lt.eq exp(O(n))$ \[3\]. Its central quotient is linear: conjugation on the vector space spanned by the matrices of a faithful representation has kernel $Z(Delta)$. Nor can the quotient be virtually nilpotent, since the inverse image of a nilpotent subgroup under a central extension is nilpotent. By the Tits–Rosenblatt alternative the quotient has exponential word growth \[3, proof of Theorem 1.1\]. The proposition and the torus bound now give $log L_G(n) asymp n^(d+1)$.
 
@@ -55,7 +64,7 @@ For the infinite cyclic lamp the faithful affine action on $QQ(X_1,...,X_d)$ use
 $ sum_(v:e_v != 0) (e_v/p^j) X^(p^j v) != 0 quad "in" K, $
 since the monomials are distinct and at least one coefficient survives modulo $p$. A base substitution fixes $1$, so it can equal a multiplication operator only if that operator is the identity; its action on $u$ then forces $v=0$.
 
-*Finite-index centre.* If $Z(Delta)$ has finite index, take $A$ free abelian of finite index inside the centre. There is an embedding $Delta -> A times (Delta/A)$. Indeed, let $r_i$ represent the cosets and write $g r_i=r_(sigma_g(i)) a_i(g)$. Then $g mapsto product_i a_i(g)$ is a homomorphism to $A$ by permutation of the factors. On $A$ it is raising to the power $[Delta:A]$, hence injective. Pair it with the quotient map. For a finite lamp the torus bound gives log order $O(n^d)$. Project to the two factors as above to obtain $O(n+n^d)$; for a nonabelian lamp the proposition supplies a positive constant per site. This completes the proof of Theorem 2.
+*Finite-index centre.* If $Z(Delta)$ has finite index, take $A$ free abelian of finite index inside the centre. There is an embedding $Delta -> A times (Delta/A)$. Indeed, let $r_i$ represent the cosets and write $g r_i=r_(sigma_g(i)) a_i(g)$. Then $g mapsto product_i a_i(g)$ is a homomorphism to $A$ by permutation of the factors. On $A$ it is raising to the power $[Delta:A]$, hence injective. Pair it with the quotient map. For a finite lamp the torus bound gives log order $O(n^d)$. Project to the two factors as above to obtain $O(n+n^d)$; for a nonabelian lamp the proposition supplies a positive constant per site. This completes the proof of Theorem C.
 
 = 4. Nilpotent bases
 
@@ -64,6 +73,48 @@ $ log L_(Delta ≀ Gamma)(n) approx n^D log L_Delta(n). $
 For every finite nonabelian lamp the logarithm has order $n^D$, including when the lamp has nontrivial centre. In particular the integral Heisenberg base gives order $n^4$ in this case.
 
 By Cornulier's systolic growth theorem \[5\], there is a subgroup of index $m=O(n^D)$ meeting $B_Gamma(4n)$ only at the identity. Its coset action separates the $2n$-ball at the identity coset. The permutation image $P$ has order polynomial in $m$: each Sylow subgroup is normal, so its orbits all have the same size $p^a$ dividing $m$. Every cycle of any of its elements has length dividing $p^a$. Thus the exponent of $P$ divides $m$. The lower central factors of $P$ are abelian of exponent dividing $m$, each generated by a bounded number of simple commutators since the number of generators and the nilpotency class are bounded by those of $Gamma$. This gives $|P| lt.eq m^C$ with $C$ depending only on the base. The model of §3 now has order at most $L_Delta(n)^m m^C$. The two lower bounds follow from §2 and $gamma_Gamma(n) asymp n^D$, since a finite nonabelian lamp has nontrivial central quotient. $square.stroked.tiny$
+
+= 5. Finite abelian lamps over a free group
+
+We prove the abelian case of Theorem A. A word of length $2n$ changes at most $2n$ lamps. For a lamp of order $p$, the resulting configuration is an element of $bb(F)_p[F_k]$ with at most $2n$ terms. Arvind, Chatterjee, Datta and Mukhopadhyay detect sparse elements of a free group algebra with matrices of dimension logarithmic in the sparsity \[6, §3\]. We use their isolating positions and keep track of the block structure of the detecting matrices.
+
+*Lemma.* Let $K$ be an algebraically closed field of any characteristic. If $0 != f in K[F_k]$ has $s$ terms, there is an evaluation on invertible upper block triangular matrices at which $f$ is nonzero, with at most $1+floor.l log_2 s floor.r$ diagonal blocks of size two.
+
+*Proof.* Among the support words of maximum reduced length $D$, isolate one word $w$ by specifying its letters at $r lt.eq floor.l log_2 s floor.r$ positions. At each step choose a position where the remaining words differ and keep a smallest nonempty class. Its size is at most half the previous size. Read these positions in increasing order.
+
+Put $h=r+1$. For each signed letter $a$ let $B_a$ be the upper bidiagonal matrix with diagonal $z_1,...,z_h$ and superdiagonal $y_(a,1),...,y_(a,r)$, all variables independent except for the common diagonal. In entry $(1,h)$ of the product along a word, each path advances at exactly $r$ positions. Its monomial records the letters there through the $y$ variables and the intervening gap lengths through the exponents of the $z$ variables, including both end gaps. Hence the path for the chosen positions of $w$ contributes a monomial unique among all paths of the maximum-length support words.
+
+Choose distinct lines $ℓ_a subset K^2$ for the $2k$ signed letters. Let $P_a$ project onto $ℓ_a$ along $ℓ_(a^(-1))$. For each positive generator $x$, over the rational function field in the variables above and an indeterminate $t$, substitute
+$ X_x=t P_x ⊗ B_x + t^(-1) P_(x^(-1)) ⊗ B_(x^(-1))^(-1). $
+The complementary projections show that the coefficient of $t$ in $X_x^(-1)$ is $P_(x^(-1)) ⊗ B_(x^(-1))$. In the coefficient of $t^D$ in $f(X)$ only maximum-length words occur. For $w=a_1 dots a_D$ the first tensor factor $P_(a_1) dots P_(a_D)$ is nonzero: the image line of each projection differs from the kernel of its predecessor because the word is reduced. Thus the unique monomial above has a nonzero matrix coefficient, including in characteristic two. The constant-word case is immediate. Ordering the basis by the bidiagonal coordinate gives the claimed two-dimensional blocks. Specialization over the infinite field $K$ preserves a nonzero entry and all denominators. $square.stroked.tiny$
+
+*Separating the ball modulo $p$.*
+
+For a cyclic lamp of order $p^a$, write $S=ZZ/p^a ZZ$ and $W=S[F_k] ⋊ F_k$, using the additive group of the group ring and the left multiplication action. A configuration $f$ in $B_W(2n)$ has at most $2n$ terms, all of length at most $2n$. For each nonzero $f$ write $f=p^v f_0$, where $v<a$ is the minimum valuation of its nonzero coefficients. The reduction of $f_0$ modulo $p$ is nonzero and independent of the choices in division. List all these reductions and all $g-1$ with $g != 1$ arising from $(f,g) in B_W(2n)$. There are at most $exp(O_k(n))$ entries, by counting words with one cyclic lamp generator and its inverse.
+
+Take $h=1+ceil.l log_2(2n+2) ceil.r$ and let each free generator act by a generic upper triangular array of $h times h$ blocks of size two, over $bb(F)_p$. The entries on and above the block diagonal are independent indeterminates. By the lemma, applied over the algebraic closure, each listed expression has a nonzero rational entry. Smaller witnesses extend to $h$ blocks by adjoining identity blocks to each generator.
+
+Multiplying by the product of the $k$ generic determinants each to power $2n$ clears all denominators. By the adjugate formula each resulting numerator has total degree $O_k(n h)$: each inverse uses one determinant and an adjugate of degree $2h-1$. Select one nonzero numerator for each expression and include the $k$ determinants themselves. Write $b=O_k(n h)$ for a common positive integer degree bound.
+
+An upper triangular array with $h$ block rows has $h(h+1)/2$ independent blocks. To bound the order of the finite quotient, we prescribe the array from the $h$ blocks in its first row. The substitution must preserve a nonzero entry for every expression on the list.
+
+Let $Q$ be the least power of $p$ exceeding $b$, and index block rows from zero. For each generator independently replace its block in position $(i,i+j)$ by $U_j^([Q^i])$, where brackets denote entrywise powers and the $U_j$ are distinct generic two-by-two matrices. In a monomial, the exponent of each new variable becomes $sum_i e_i Q^i$, with $e_i$ the exponents of its preimages. Each $e_i lt.eq b<Q$, so the digits recover the original monomial. Every selected polynomial therefore remains nonzero, of degree at most $b Q^(h-1)$.
+
+Take $q$ to be the least power of $p$ exceeding the number of selected polynomials times $b Q^(h-1)$. Then $log q=O_(p,k)(n)$, since $h log Q=O_(p,k)(log^2 n)$. The product of the substituted polynomials is nonzero of total degree less than $q$, so it has a nonzero value over $bb(F)_q$. Fix such a specialization. All generators are invertible and all listed expressions survive.
+
+*Lifting the finite quotient.* Write $q=p^m$. Take a monic lift $H$ over $S$ of a degree-$m$ irreducible polynomial defining $bb(F)_q$, and put $T=S[u]/(H)$. This ring is free of rank $m$ over $S$, has residue field $T/p T=bb(F)_q$, and has order $q^a$.
+
+The field automorphism $sigma:x mapsto x^Q$ lifts to an $S$-algebra automorphism $tau$ of $T$. Indeed $sigma(u_0)$ is a simple root of the reduction of $H$, where $u_0$ denotes the residue of $u$. Lift this root successively modulo $p^j$: if $H(y)=0$ modulo $p^j$, then $H(y+p^j z)=H(y)+p^j z H'(y)$ modulo $p^(j+1)$, and $H'(y)$ is a unit. Sending $u$ to the lifted root defines an endomorphism. Its matrix on the free $S$-module has determinant nonzero modulo $p$, hence is invertible.
+
+Form upper block triangular arrays $A(U)_(i,i+j)=tau^i(U_j)$ over $T$, applying $tau$ entrywise. They form a unital $S$-algebra $cal(A)$: the product $A(U)A(V)$ has first row
+$ T_j'=sum_(l=0)^j U_l tau^l(V_(j-l)) $
+and block $(i,i+j)$ equal to $tau^i(T_j')$. Each array is determined by the $h$ arbitrary two-by-two blocks in its first row. Thus $|cal(A)|=|T|^(4h)=q^(4a h)$. Lift only the first row of each specialized generator and use $tau$ for the remaining rows. Reduction recovers the chosen field matrices. Their determinants are units modulo $p$, so the lifts are invertible over $T$, and their inverses are positive powers in the finite general linear group. Freeness of $F_k$ now gives $rho:F_k -> cal(A)^times$; extend it linearly over $S$.
+
+If $f=p^v f_0$ is on the original list of nonzero configurations, some entry of $rho(f_0)$ is nonzero modulo $p$ by the choice of specialization. That entry is a unit of $T$, so multiplying it by $p^v$ leaves a nonzero entry because $v<a$. Likewise $rho(g) != 1$ for every listed $g != 1$. Thus the homomorphism
+$ (f,g) mapsto (rho(f),rho(g)) in cal(A)^+ ⋊ cal(A)^times $
+has no nonidentity kernel element in $B_W(2n)$. Its image separates $B_W(n)$ and has order at most $q^(8a h)=exp(O_(p,a,k)(n log n))$.
+
+For a finite abelian lamp, decompose it into cyclic prime-power factors and project to the corresponding wreath products, keeping the base coordinate in each. These maps jointly separate elements and send the ball into the corresponding balls for the union of the cyclic generators. The product of the finitely many quotient orders still has the asserted bound. The free subgroup gives the exponential lower bound. $square.stroked.tiny$
 
 = References
 
@@ -76,3 +127,5 @@ By Cornulier's systolic growth theorem \[5\], there is a subgroup of index $m=O(
 \[4\] K. Bou-Rabee and D. Studenmund. #link("https://arxiv.org/abs/1406.3763")[Full residual finiteness growths of nilpotent groups].
 
 \[5\] Y. Cornulier. #link("https://arxiv.org/abs/1403.5295")[Gradings on Lie algebras, systolic growth, and cohopfian properties of nilpotent groups].
+
+\[6\] V. Arvind, A. Chatterjee, R. Datta and P. Mukhopadhyay. #link("https://arxiv.org/abs/1904.12337")[Efficient black-box identity testing over free group algebra]. arXiv:1904.12337.
