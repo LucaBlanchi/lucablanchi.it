@@ -1,7 +1,7 @@
 #show: paper.with(
   title: "Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error",
-  abstract: "For each fixed error strictly between zero and 1/10, some total n-bit Boolean function requires n/2 + Ω(√n) quantum queries. This matches the excess in van Dam’s interrogation algorithm. The lower bound comes from restricting low-degree Fourier amplitudes to a subset of the even-parity inputs. At smaller errors the binomial tail controls three different quantities: unrestricted error lies between a constant times its square and the tail itself, parallel error has the order of the tail on even input lengths, and the sum-of-squares relaxation has the order of its square. At n − 1 queries we determine the unrestricted worst-case error and the parallel error of every bent function.",
-  date: "2026-12-10",
+  abstract: "For each fixed error between zero and 1/10, the worst-case quantum query complexity of a total n-bit Boolean function is n/2 + Θ(√n). For parallel queries we determine the leading constant in the small-error regime. If γ is the probability that a fair binomial variable with n trials exceeds the query budget, the optimal worst-case parallel error is asymptotic to γ/2 as γ tends to zero through positive values. Almost every Boolean function attains this asymptotic even under uniform inputs. The upper bound uses a binary measurement on van Dam’s interrogation state. For unrestricted queries the error lies between a constant times γ² and the parallel bound, while the sum-of-squares relaxation has error of order γ².",
+  date: "2026-12-11",
 )
 #set heading(numbering: none)
 
@@ -32,13 +32,46 @@ For $q lt.eq 5n/8$ and large $n$, $p lt.eq 3/4$. Taylor expansion at $1/2$ bound
 
 = 2. Parallel queries
 
-Write $e_q^("par")(f)$ and $E^("par")(n,q)$ for the corresponding parallel errors. The final states of a parallel algorithm have the form $psi_x=sum_(|S| lt.eq q)chi_S(x)v_S$, with orthogonal $v_S$ and $sum_S parallel v_S parallel^2=1$. Group the query-register basis states by the set of indices appearing an odd number of times in active registers. These groups remain orthogonal after a common final unitary \[Mon10\].
+Let $B=\{S:|S| lt.eq q\}$, let $C$ be its complement, and write $F=(-1)^f$. Denote the optimal parallel errors on the worst input and on a uniform input by $e_q^("par")(f)$ and $overline(e)_q^("par")(f)$, respectively. Their distinction matters because a parallel algorithm may choose both its initial state and its final measurement to suit $f$.
 
-*Bent functions.* Suppose $F=(-1)^f$ has normalized Fourier coefficients of modulus $1/sqrt(N)$ \[Rot76\]. Then
-$ gamma/4 lt.eq (1-sqrt(alpha))/2 lt.eq e_q^("par")(f) lt.eq gamma . $
-Indeed for $K=N^(-1)sum_x F(x)psi_x psi_x^*$, a measurement effect $G$ for output zero gives uniform-input success $(1+"Tr"((2G-I)K))/2 lt.eq (1+parallel K parallel_1)/2$. In the normalized basis of nonzero $v_S$, the entries of $K$ are $parallel v_S parallel parallel v_T parallel hat(F)(S triangle.stroked.t T)$. Thus $parallel K parallel_F^2=1/N$ and $"rank" K lt.eq N alpha$, giving $parallel K parallel_1 lt.eq sqrt(alpha)$. Interrogation supplies the upper bound. An explicit example on $n=2m$ bits is $f(x,y)=x dot y mod 2$: summing over $x$ first gives $hat(F)(s,t)=2^(-m)(-1)^(s dot t)$.
+*Theorem 2.* Put $E^("par")(n,q)=max_f e_q^("par")(f)$. For every $0 lt.eq q lt.eq n$,
+$ E^("par")(n,q) lt.eq min(1/2, gamma/(2alpha)). $
+For any sequence $q<n$ with $gamma arrow.r 0$, a uniformly random Boolean function satisfies, with probability tending to one,
+$ overline(e)_q^("par")(f) = (1+o(1)) gamma/2, quad e_q^("par")(f) = (1+o(1)) gamma/2 . $
+In particular $E^("par")(n,q)=(1+o(1))gamma/2$ for either parity of $n$.
 
-*Theorem 2 (one missing character).* With $n-1$ queries,
+*The measurement.* After the Hadamard transform, van Dam's interrogation state on input $x$ is $psi_x=P e_x/sqrt(alpha)$. Regard $F$ as a diagonal sign matrix on inputs and set $A=P F P$ on $V$. Measure the two effects
+$ G_± = (I ± A)^2 (2(I+A^2))^(-1). $
+They are positive and sum to the identity. For $s=F(x)$ we have $(I-s A)P e_x=s P F R e_x$, where $R=I-P$. Thus the probability of reporting the wrong sign is at most $norm(P F R e_x)^2/(2alpha) lt.eq gamma/(2alpha)$. A fair coin gives the other bound.
+
+*Optimal measurement for a fixed state.* Write $hat(F)(S)=N^(-1)sum_x F(x)chi_S(x)$. In the Fourier basis multiplication by $F$ is the real symmetric involution $U_(S T)=hat(F)(S triangle.stroked.t T)$. Set $K_(S T)=U_(S T)^2$ (entrywise square) and $r=lambda_"max"(K[B])$. For every $f$ and $q$,
+$ (1-sqrt(r))/2 lt.eq overline(e)_q^("par")(f) lt.eq (1-r)/2 . $
+
+Indeed, before the final measurement a parallel algorithm has states $sum_(S in B) chi_S(x)v_S$ with orthogonal $v_S$: group phase-query basis vectors by the indices queried an odd number of times \[Mon10\]. Conversely any weights $u_S=norm(v_S) gt.eq 0$ of squared sum one on $B$ are realized by querying the corresponding superposition of subsets. Extend $u$ by zero and put $D=op("diag")(u)$. The difference of the two prior-weighted density matrices under uniform inputs is $D U D$. Measuring its sign minimizes the error, giving $(1-norm(D U D)_1)/2$, where the subscript denotes trace norm.
+
+For these weights,
+$ u^T K u lt.eq norm(D U D)_1 lt.eq sqrt(u^T K u). $
+The lower bound follows by testing the trace norm against $U$. For the upper bound test against the real orthogonal sign matrix $W$ of $D U D$, completed on its kernel. Weighted Cauchy–Schwarz bounds the trace by the product of $sqrt(u^T K u)$ and $(sum_(S,T)u_S u_T W_(S T)^2)^(1/2)$. The latter is at most one by $2u_S u_T lt.eq u_S^2+u_T^2$ and orthogonality. Since $K[B]$ has nonnegative entries, a nonnegative unit vector attains its largest eigenvalue. Optimizing over $u$ gives the assertion.
+
+*Proof of the lower bound in Theorem 2.* The spectral estimate controls how far optimal weights can depart from the uniform vector $u_0=bold(1)_B/sqrt(|B|)$. The characters diagonalize the convolution matrix $K$. Its eigenvalue at $z$ is the autocorrelation $a_z=N^(-1)sum_x F(x)F(x ⊕ z)$, by Fourier inversion. Put $rho=max_(z != 0)|a_z|$ and $kappa=N sum_S hat(F)(S)^4$. We prove the lower bound whenever $rho=o(1)$ and $kappa=O(1)$.
+
+Take weights minimizing the uniform-input error. The measurement above gives $norm(D U D)_1 gt.eq 1-O(gamma)$, hence $u^T K u gt.eq 1-O(gamma)$. The constant unit vector has eigenvalue one and inner product $sqrt(alpha)u^T u_0$ with $u$. Resolving along it and its orthogonal complement gives
+$ 1-u^T K u gt.eq (1-rho)(1-alpha(u^T u_0)^2). $
+In particular $norm(u-u_0)=O(sqrt(gamma))$.
+
+To recover the leading constant, set $J=U[B]$, $H=U[C]$ and let $X$ be the off-diagonal block between them. Since $U^2=I$, we have $I-J^2=X X^*$ and $I-H^2=X^* X$. The two products have the same nonzero eigenvalues. Applying $t mapsto 1-sqrt(1-t)$ and taking traces gives
+$ "Tr"(I-|J|)=|C|-"Tr"|H|. $
+Here $|J|$ denotes the operator absolute value. Also $norm(H)_F^2=bold(1)_C^T K bold(1)_C lt.eq |C|(gamma+rho)$ by the same spectral decomposition, so $"Tr"|H| lt.eq |C|sqrt(gamma+rho)$.
+
+Let $b_S=(I-|J|)_(S S)$ on $B$. The positive and negative parts of $J$ give $norm(D U D)_1 lt.eq sum_(S in B)u_S^2 |J|_(S S)$, so twice the error is at least $sum_(S in B)b_S u_S^2$. The uniform weights give exactly $"Tr"(I-|J|)/|B|$ in this sum. To control the loss from changing weights, use $0 prec.curly.eq I-|J| prec.curly.eq X X^*$, whence $0 lt.eq b_S lt.eq sum_(T in C)K_(S T)$. Cauchy–Schwarz in the sum over $T$, followed by summation over $S$, gives $norm(b)^2 lt.eq |C|^2 sum_T hat(F)(T)^4=N gamma^2 kappa$. Expanding $u=u_0+(u-u_0)$ and retaining the constant and linear terms therefore yields
+$ 2 overline(e)_q^("par")(f) gt.eq frac(|C|,|B|)(1-sqrt(gamma+rho))
+- frac(2 norm(b) norm(u-u_0),sqrt(|B|)) = gamma(1-o(1)). $
+
+For independent random signs $F(x)$, each $a_z$ with $z != 0$ is an average of $N/2$ independent signs indexed by the pairs $\{x,x ⊕ z\}$. A union bound and Hoeffding's inequality give $rho=O(sqrt((log N)/N))$ with high probability. Expanding $kappa$ gives $N^(-2)$ times the sum of products of four signs over ordered quadruples with XOR zero. The $3N^2-2N$ quadruples with a repeated index contribute one each. Of the rest there are $N(N-1)(N-2)$; each unordered quadruple occurs $24$ times, and distinct unordered quadruples give orthogonal sign products. Thus $bb(E)kappa=3-2/N$ and $op("Var")(kappa)=24N(N-1)(N-2)/N^4$. These two estimates hold independently of the budget and prove the theorem. $square.stroked.tiny$
+
+*An explicit separation.* For even $n$ take $f(x)=binom(|x|,2) mod 2$. Its polar form has matrix $I+bold(1)bold(1)^T$ over $bb(F)_2$, which is invertible since $n$ is even. Each nonzero derivative is therefore balanced, so $a_z=0$ for $z != 0$. Fourier inversion gives $hat(F)(S)^2=1/N$ for every $S$: the function is bent \[Rot76\]. Here $rho=0$ and $kappa=1$, so the same function attains the small-tail asymptotic in Theorem 2. At every budget $r=alpha$ and its parallel error is at least $(1-sqrt(alpha))/2$. At $q=floor.l n/2+n^(5/12) floor.r$ this lower bound tends to $(1-1/sqrt(2))/2$. Yet its unrestricted error tends to zero: the function depends only on Hamming weight, which Deng et al. recover at each fixed sufficiently small error $epsilon>0$ with $n/2+O_epsilon(n^(1/3))$ queries \[DHLLMSW26, Theorem 1.4\].
+
+*Proposition (one missing character).* With $n-1$ queries,
 $ E(n,n-1)=frac(1,1+(N-1)^2), quad e_(n-1)^("par")(f)=frac(1,2(N+1)) quad "for bent" f . $
 
 *Proof.* The parallel interrogation states, multiplied by the unobservable full-parity phase, form a regular simplex: distinct states $phi_x,phi_y$ have inner product $-1/(N-1)$ by character orthogonality. Let $A,B$ be the two nonempty level sets of sizes $a,b$. The within-class difference spaces are orthogonal. Their common complement in the simplex span is the line through $s=sum_(x in A)phi_x=-sum_(y in B)phi_y$. Each state is its class mean ($s/a$ or $-s/b$) plus a within-class difference vector. Since $parallel s parallel^2=a b/(N-1)$, the squared masses on the common line are $c_A=b/(a(N-1))$ and $c_B=a/(b(N-1))$. Output the class on each difference space, and on the line output $A$ with probability $c_A/(c_A+c_B)$. Both errors equal
@@ -48,7 +81,7 @@ For a singleton $A=\{x_0\}$ the accepting amplitude vector $g(x)$ has vanishing 
 
 For a bent function $|a-b|=sqrt(N)$. For any parallel algorithm let
 $ w=sum_(x in A)chi_([n])(x)psi_x=-sum_(y in B)chi_([n])(y)psi_y . $
-For each proper $S$ the coefficient of $v_S$ in $w$ is $N hat(F)(S triangle.stroked.t [n])/2$, since $bold(1)_A=(1+F)/2$. Hence $parallel w parallel^2=N/4$. If effect $G$ detects $A$ with error at most $e$, the two expressions for $w$ give $parallel G^(1/2)w parallel lt.eq b sqrt(e)$ and $parallel (I-G)^(1/2)w parallel lt.eq a sqrt(e)$. Adding squares gives $e gt.eq N/(4(a^2+b^2))=1/(2(N+1))$. The simplex attains equality since $a b=N(N-1)/4$. $square.stroked.tiny$
+Take $A$ to be the positive sign class. For each proper $S$ the coefficient of $v_S$ in $w$ is $N hat(F)(S triangle.stroked.t [n])/2$, since $bold(1)_A=(1+F)/2$. Hence $parallel w parallel^2=N/4$. If effect $G$ detects $A$ with error at most $e$, the two expressions for $w$ give $parallel G^(1/2)w parallel lt.eq b sqrt(e)$ and $parallel (I-G)^(1/2)w parallel lt.eq a sqrt(e)$. Adding squares gives $e gt.eq N/(4(a^2+b^2))=1/(2(N+1))$. The simplex attains equality since $a b=N(N-1)/4$. $square.stroked.tiny$
 
 In particular the worst parallel error at this budget lies between $1/(2(N+1))$ and $1/(2(N-1))$ for even $n$. The unrestricted maximum has order $N^(-2)$.
 
@@ -64,7 +97,7 @@ gamma^2/32 lt.eq E_("SOS") lt.eq min(1/2,frac(gamma^2,gamma^2+alpha^2)). $
 
 For $gamma>0$, let $A$ be the negative set of any normalized dual vector and $L$ its negative mass. Apply the Gram--Schmidt Walk to the unit vectors $R e_x/sqrt(gamma)$, $x in A$. Its mean-zero signing has covariance bounded by the projection onto their span \[HSSZ24, supplement, Theorem 6.3\*, (S29)\]. Extending the signs $z$ by zero off $A$ therefore gives $bb(E)[R z z^T R] prec.curly.eq gamma R$, so $bb(E)|(R z)_x|^2 lt.eq gamma^2$ everywhere. Off $A$ this bounds $bb(E)|(P z)_x|^2$ from above. On $A$, $|z_x|=1$ and the reverse triangle inequality in $L^2$ bounds it from below by $(1-gamma)^2$. Testing on $P z$ and averaging yields $0 lt.eq gamma^2(1-L)-alpha^2 L$. For $q=n$ every nonnegative function is a square. $square.stroked.tiny$
 
-At $q=n-1$ the relaxation is tight in the worst case. Take $lambda(x_0)=-1/(N-1)$ and one elsewhere. Vanishing of the full-parity coefficient gives $|g(x_0)|^2 lt.eq (N-1)sum_(x eq.not x_0)|g(x)|^2$ for every $g in V$. This dual vector attains the unrestricted value in Theorem 2 after normalization.
+At $q=n-1$ the relaxation is tight in the worst case. Take $lambda(x_0)=-1/(N-1)$ and one elsewhere. Vanishing of the full-parity coefficient gives $|g(x_0)|^2 lt.eq (N-1)sum_(x eq.not x_0)|g(x)|^2$ for every $g in V$. This dual vector attains the unrestricted value in §2 after normalization.
 
 = 4. Thresholds at vanishing error
 
@@ -77,7 +110,7 @@ Let $L=ln(1/epsilon_n) arrow.r infinity$ and let $r$ be the inverse of $I$ on $[
  [Sum of squares], [$1/2$], [$r(a/2)$],
 )
 
-Intervals enclose all subsequential limits. To see this, at $q=n/2+b sqrt(n L)+O(1)$ for fixed $b>0$, the two binomial estimates of §1 give $ln gamma=-(2b^2+o(1))L$. At $q=s n+O(1)$ for $1/2<s<1$ they give $ln gamma=-n I(s)+o(n)$. Bracket the threshold by testing slopes just above and below each endpoint, using exact recovery at $n$ for saturation. The powers of $gamma$ in the lower and upper error bounds are respectively $(2,1)$, $(1,1)$ and $(2,2)$. In the parallel lower bound at odd input lengths one uses the inner product on the first $n-1$ bits: fixing the last bit to zero simulates queries to it for free. The shift of the center by $1/2$ leaves both limits unchanged. At fixed error this same family requires $n/2+Theta(sqrt(n))$ parallel queries for $0<epsilon<(1-1/sqrt(2))/2$ by the central limit theorem. Whether an unrestricted lower bound of this order holds at error $1/3$ remains open.
+Intervals enclose all subsequential limits. To see this, at $q=n/2+b sqrt(n L)+O(1)$ for fixed $b>0$, the two binomial estimates of §1 give $ln gamma=-(2b^2+o(1))L$. At $q=s n+O(1)$ for $1/2<s<1$ they give $ln gamma=-n I(s)+o(n)$. Bracket the threshold by testing slopes just above and below each endpoint, using exact recovery at $n$ for saturation. The powers of $gamma$ in the lower and upper error bounds are respectively $(2,1)$, $(1,1)$ and $(2,2)$. Whether an unrestricted lower bound of this order holds at error $1/3$ remains open.
 
 = References
 <references>
