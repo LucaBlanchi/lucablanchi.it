@@ -1,10 +1,10 @@
 import { modulo } from "./instructions.js";
-const founderHueBands = [4, 28, 155, 205, 258, 305, 334];
+const founderHueBands = [4, 28, 230, 205, 258, 305, 334];
 const ancestorHueBands = [4, 24, 42, 205, 226, 252, 278, 306, 334, 352];
 export function founderHueForCode(code, seedIndex = 0) {
     const hash = hashCode(code);
     const baseHue = founderHueBands[(hash + seedIndex) % founderHueBands.length];
-    return modulo(baseHue + seedIndex * 53 + (Math.floor(hash / founderHueBands.length) % 18) - 9, 360);
+    return modulo(baseHue + (Math.floor(hash / founderHueBands.length) % 18) - 9, 360);
 }
 export function nextLineageHue(parentHue, didCodeMutate, config) {
     if (!didCodeMutate || Math.random() >= config.lineageColorDriftRate) {
