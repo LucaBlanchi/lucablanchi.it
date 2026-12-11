@@ -1,6 +1,6 @@
 #show: paper.with(
   title: "Logarithmic Lower Bounds for Permutation Stability of Solvable Baumslag–Solitar Groups",
-  abstract: "The groups BS(1, q) are stable in permutations. For every integer q with |q| ≥ 2, we construct permutations for which the defining relation fails on at most a fraction δ of the points, yet every correction to an exact solution costs at least (log |q|/4 − o(1))/log(1/δ) in normalized Hamming distance. This answers a question of Becker, Lubotzky and Mosheiff on the existence of stable finite systems of relations with no polynomial stability rate. The constant is sharp for lower bounds obtained by evaluating a single null word and dividing its defect by its length.",
+  abstract: "The solvable Baumslag–Solitar groups BS(1, q) are stable in permutations. For every integer q with |q| ≥ 2, we prove that the stability rate of the standard presentation is at least (log |q|/4 − o(1))/log(1/δ) as the defect δ tends to zero. In particular, these groups are not polynomially stable, answering a question of Becker, Lubotzky and Mosheiff. We construct permutations for which the defect of the defining relation decays exponentially in n, yet a commutator of length 4n + 4 moves a proportion of points bounded away from zero. Among pairs with defining-relation defect at most δ and nonempty reduced null words, the supremum of the word defect divided by word length is asymptotic to log |q|/(4 log(1/δ)).",
   date: "2026-12-11",
 )
 #set heading(numbering: none)
