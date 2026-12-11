@@ -1,13 +1,17 @@
 #show: paper.with(
   title: "Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error",
-  abstract: "For each fixed error between zero and 1/10, the worst-case quantum query complexity of a total n-bit Boolean function is n/2 + Θ(√n). For parallel queries we determine the leading constant in the small-error regime. If γ is the probability that a fair binomial variable with n trials exceeds the query budget, the optimal worst-case parallel error is asymptotic to γ/2 as γ tends to zero through positive values. Almost every Boolean function attains this asymptotic even under uniform inputs. The upper bound uses a binary measurement on van Dam’s interrogation state. For unrestricted queries the error lies between a constant times γ² and the parallel bound, while the sum-of-squares relaxation has error of order γ².",
+  abstract: "How many quantum queries does it take to compute one Boolean output bit? Among total n-bit Boolean functions, the largest query complexity at error ε is n/2 + Θ(min{n, √(n log(1/ε))}), uniformly for 0 < ε ≤ ε₀ with any fixed ε₀ < 1/10. For q parallel queries, write γ = Pr[Bin(n, 1/2) > q]. As γ → 0 with q < n, the maximum over functions of the least worst-input error is asymptotic to γ/2. Almost every function attains the same asymptotic even on uniformly random inputs. For an explicit symmetric function, adaptive queries achieve vanishing error at a budget where parallel queries have error bounded away from zero.",
   date: "2026-12-11",
 )
 #set heading(numbering: none)
 
 = 1. Unrestricted queries
 
-For a total Boolean function $f$ on $n$ bits, let $e_q(f)$ be its least worst-input error with at most $q$ bit-oracle queries. Write $E(n,q)=max_f e_q(f)$ and $M(n,epsilon)=min\{q:E(n,q) lt.eq epsilon\}$. Van Dam recovered the whole input with $n\/2+O(sqrt(n))$ queries at fixed error \[vD98\]. For one output bit parity requires $ceil.l n/2 ceil.r$ queries \[FGGS98\]. Deng et al. obtained an excess of order $n^(1/3)$ for symmetric functions and asked whether a general function can require order $sqrt(n)$ extra queries \[DHLLMSW26, §1.1; Aar14\].
+Van Dam recovered the whole input with $n\/2+O(sqrt(n))$ queries at fixed error \[vD98\]. For one output bit parity requires $ceil.l n/2 ceil.r$ queries \[FGGS98\]. Deng et al. obtained an excess of order $n^(1/3)$ for symmetric functions and asked whether a general function can require order $sqrt(n)$ extra queries \[DHLLMSW26, §1.1; Aar14\].
+
+At a fixed query budget, parallel algorithms must issue all their queries in one batch. Unrestricted algorithms may interleave queries with quantum operations. Both have output probabilities that are sums of squared moduli of low-degree Fourier amplitudes. Requiring only this last property for the two output probabilities gives a relaxation. The optimal error can therefore only decrease as we pass from parallel queries to unrestricted queries and then to sums of squares. We compare these errors near the interrogation threshold.
+
+For a total Boolean function $f$ on $n$ bits, let $e_q(f)$ be its least worst-input error with at most $q$ bit-oracle queries. Write $E(n,q)=max_f e_q(f)$ and $M(n,epsilon)=min\{q:E(n,q) lt.eq epsilon\}$.
 
 *Theorem 1.* Fix $0<epsilon_0<1\/10$. For all sufficiently large $n$, uniformly in $0<epsilon lt.eq epsilon_0$,
 $ M(n,epsilon)=n/2+Theta_(epsilon_0)(min\{n,sqrt(n ln(1/epsilon))\}). $
@@ -87,7 +91,7 @@ In particular the worst parallel error at this budget lies between $1/(2(N+1))$ 
 
 = 3. Sums of squares
 
-Let $C$ be the cone of sums of squared moduli from $V$. Write $E_("SOS")$ for the worst uniform approximation error over Boolean functions when $p,1-p in C$. The cone consists of diagonals of positive matrices $K=P K P$. It is closed since bounded diagonals bound the trace. Testing individual squares gives $C^*=\{lambda in bb(R)^N:P op("diag")(lambda) P succ.curly.eq 0\}$.
+Let $C$ be the cone of sums of squared moduli from $V$. Write $E_("SOS")$ for the maximum over Boolean $f$ of the least possible value of $max_x |p(x)-f(x)|$ subject to $p,1-p in C$. The cone consists of diagonals of positive matrices $K=P K P$. It is closed since bounded diagonals bound the trace. Testing individual squares gives $C^*=\{lambda in bb(R)^N:P op("diag")(lambda) P succ.curly.eq 0\}$.
 
 *Theorem 3.* With $lambda_-(x)=max(0,-lambda(x))$,
 $ E_("SOS")=max_(lambda in C^*,parallel lambda parallel_1=1)parallel lambda_- parallel_1, quad
