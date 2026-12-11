@@ -58,7 +58,7 @@ $ bb(P) \( exists Q in bb(Z) \[ x \] upright(" monic of degree ") n : Q Q^* = P_
 
 Here the coefficients of $Q$ are arbitrary integers, not necessarily signs. In terms of autocorrelations, Theorem 1.3 says that the aperiodic autocorrelations of a uniformly random sign sequence of length $n + 1$ determine it among all integral sequences of the same length, up to reversal and an overall sign, outside an event of exponentially small probability. Indeed, equality of autocorrelations implies equality of reciprocal products, and the autocorrelation at lag $n$ forces both endpoint coefficients of any integral competitor to have absolute value one. In particular this answers Open Problem 1.8 of Katz, Rahman and Ward \[KRW\], who ask whether the fraction of sign sequences with a nontrivial sign competitor tends to zero.
 
-The passage from factorization to equality of reciprocal products goes back to Ljunggren \[Lju60\] and Filaseta \[Fil99\]. We follow Kogler's use of this observation to study random polynomials. The new estimate is Theorem 1.3 for sign coefficients. The deduction of Theorem 1.1 then uses an adaptation of the reciprocal-factor estimate in \[Kog26, Proposition 3.2\].
+The passage from factorization to equality of reciprocal products goes back to Ljunggren \[Lju60\] and Filaseta \[Fil99\]. In §§2.4–2.5 we adapt Kogler's argument of revealing coefficients from opposite ends of a factor \[Kog26, proof of Proposition 2.1\], using congruences modulo eight to account for integer competitors whose coefficients need not be signs. The new estimate is Theorem 1.3 for sign coefficients. The deduction of Theorem 1.1 then uses an adaptation of the reciprocal-factor estimate in \[Kog26, Proposition 3.2\].
 
 = 2. Equality of reciprocal products
 Throughout this section, $P$ is uniform on $cal(L)_n$. For a polynomial $F = sum f_j x^j$, write $parallel F parallel_2^2 = sum_j \| f_j \|^2$, and write $overline(F)$ for its reduction modulo two. Constants implicit in $O$ and $lt.double$ in this section are absolute.
@@ -307,6 +307,6 @@ Finally suppose $N$ is odd with least prime divisor $ell$. The polynomial $overl
 
 \[KRW\] D. J. Katz, A. Rahman and M. J. Ward, #link("https://arxiv.org/abs/2308.07467")[Sequences with identical autocorrelation functions], arXiv:2308.07467.
 
-\[Kog26\] C. Kogler, #emph[The Odlyzko--Poonen conjecture on irreducibility of random polynomials], preprint, #link("https://arxiv.org/abs/2609.26771v2")[arXiv:2609.26771v2], 14 October 2026.
+\[Kog26\] C. Kogler, #emph[The Odlyzko--Poonen conjecture on irreducibility of random polynomials], preprint, #link("https://arxiv.org/abs/2609.26771v2")[arXiv:2609.26771v2], first posted 22 September 2026, revised 14 October 2026 (v2).
 
 \[Lju60\] W. Ljunggren, #emph[On the irreducibility of certain trinomials and quadrinomials], Mathematica Scandinavica 8 (1960), 65--70.
