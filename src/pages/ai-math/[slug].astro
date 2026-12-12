@@ -1,21 +1,20 @@
 ---
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
+import LeanBadge from "../../components/LeanBadge.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { aiNotice, papers } from "../../data/papers";
+import { articleNotice, papers } from "../../data/papers";
 
 import { formatDraftDate } from "../../data/drafts";
 
 export function getStaticPaths() {
-  return papers.map(({ slug, href, pdfHref, title, abstract, date, html }) => ({
-    params: { slug }, props: { href, pdfHref, title, abstract, date, html },
+  return papers.map(({ slug, href, pdfHref, leanHref, title, abstract, date, html }) => ({
+    params: { slug }, props: { href, pdfHref, leanHref, title, abstract, date, html },
   }));
 }
-const { href, pdfHref, title, abstract, date, html } = Astro.props;
+const { href, pdfHref, leanHref, title, abstract, date, html } = Astro.props;
 const proofHref = `/ai-math/checks/${Astro.params.slug}-proof.zip`;
 const hasProof = existsSync(resolve("public", proofHref.slice(1)));
-const leanHref = `/ai-math/checks/${Astro.params.slug}-lean.zip`;
-const hasLean = existsSync(resolve("public", leanHref.slice(1)));
 ---
 
 <BaseLayout title={title} description={abstract} currentPath={href} bodyClass="paper-surface">
@@ -23,15 +22,18 @@ const hasLean = existsSync(resolve("public", leanHref.slice(1)));
     <article class="paper">
       <a class="section-back-link" href="/ai-math.html">← AI Math</a>
       <header>
-        <time class="article-meta" datetime={date}>{formatDraftDate(date)}</time>
+        <div class="article-meta">
+          <time datetime={date}>{formatDraftDate(date)}</time>
+          {leanHref && <LeanBadge />}
+        </div>
         <h1>{title}</h1>
         <div class="paper-downloads">
           <a class="paper-download" href={pdfHref} download>Download PDF</a>
-          {hasLean && <a class="paper-download" href={leanHref} download>Download Lean supplement (.zip)</a>}
+          {leanHref && <a class="paper-download" href={leanHref} download>Download Lean supplement (.zip)</a>}
           {hasProof && <a class="paper-download" href={proofHref} download>Download proof files (.zip)</a>}
         </div>
       </header>
-      <aside class="ai-disclosure"><strong>AI disclosure.</strong> {aiNotice}</aside>
+      <aside class="ai-disclosure"><strong>AI disclosure.</strong> {articleNotice}</aside>
       <section aria-labelledby="abstract">
         <h2 id="abstract">Abstract</h2>
         <p>{abstract}</p>

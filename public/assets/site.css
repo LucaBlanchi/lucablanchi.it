@@ -603,6 +603,19 @@ textarea:focus {
   text-wrap: balance;
 }
 
+.paper-list-meta .lean-badge { margin-inline-start: auto; }
+
+.lean-badge {
+  padding: .2rem .65rem;
+  border: 1px solid #b8dfcb;
+  border-radius: 999px;
+  background: #edf9f2;
+  color: var(--green);
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .paper-downloads {
   display: flex;
   flex-wrap: wrap;
@@ -647,6 +660,7 @@ textarea:focus {
 
 .paper-list { display: grid; max-width: 47.5rem; gap: .75rem; }
 .paper-list-item {
+  scroll-margin-top: 6rem;
   display: grid;
   gap: .5rem;
   padding: 1.25rem;
@@ -656,6 +670,7 @@ textarea:focus {
   text-decoration: none;
 }
 .paper-list-item:is(:hover, :focus-visible) { border-color: var(--blue); }
+.paper-list-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
 .paper-list-item h2 { font-size: 1.15rem; margin: 0; }
 .paper-list-item time { color: var(--green); font-size: .9rem; }
 .paper-list-item p { color: var(--muted); font-size: .98rem; margin: 0; }

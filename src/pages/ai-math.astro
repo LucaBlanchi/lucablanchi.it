@@ -1,4 +1,5 @@
 ---
+import LeanBadge from "../components/LeanBadge.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { aiNotice, papers } from "../data/papers";
 import { formatDraftDate } from "../data/drafts";
@@ -14,10 +15,13 @@ import { formatDraftDate } from "../data/drafts";
     {papers.length ? (
       <section class="paper-list" aria-label="Research articles">
         {papers.map((paper) => (
-          <a class="paper-list-item" href={paper.href}>
+          <a class="paper-list-item" href={paper.href} id={paper.slug}>
+            <div class="paper-list-meta">
               <time datetime={paper.date}>{formatDraftDate(paper.date)}</time>
-              <h2>{paper.title}</h2>
-              <p>{paper.abstract}</p>
+              {paper.leanHref && <LeanBadge />}
+            </div>
+            <h2>{paper.title}</h2>
+            <p>{paper.abstract}</p>
           </a>
         ))}
       </section>

@@ -23,6 +23,8 @@
   if sys.inputs.at("format", default: "pdf") == "html" {
     return paper-html(body)
   }
+  let author = "Luca Blanchi"
+  set document(author: author)
   set page(paper: "a4", margin: (x: 25mm, y: 23mm), numbering: "1")
   set text(lang: "en", size: 11pt)
   set par(justify: true, leading: 0.7em)
@@ -30,12 +32,15 @@
   set math.equation(numbering: "(1)")
 
   [#metadata((title: title, abstract: abstract, date: date)) <paper-info>]
+  v(-10pt, weak: false)
   align(center)[
+    #set par(justify: false)
+    #set text(hyphenate: false)
     #text(size: 19pt, weight: "bold", title) \
-    #v(3pt)
+    #text(size: 13pt, author) \
     #date
   ]
-  v(8pt)
+  v(4pt)
   block(inset: (x: 8pt, y: 6pt), stroke: (left: 1pt + gray))[
     *AI disclosure.* #sys.inputs.at("notice")
   ]
