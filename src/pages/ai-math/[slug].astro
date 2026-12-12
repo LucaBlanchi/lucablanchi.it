@@ -8,13 +8,15 @@ import { articleNotice, papers } from "../../data/papers";
 import { formatDraftDate } from "../../data/drafts";
 
 export function getStaticPaths() {
-  return papers.map(({ slug, href, pdfHref, leanHref, title, abstract, date, html }) => ({
-    params: { slug }, props: { href, pdfHref, leanHref, title, abstract, date, html },
+  return papers.map(({ slug, href, pdfHref, leanHref, leanScope, title, abstract, date, html }) => ({
+    params: { slug }, props: { href, pdfHref, leanHref, leanScope, title, abstract, date, html },
   }));
 }
-const { href, pdfHref, leanHref, title, abstract, date, html } = Astro.props;
+const { href, pdfHref, leanHref, leanScope, title, abstract, date, html } = Astro.props;
 const proofHref = `/ai-math/checks/${Astro.params.slug}-proof.zip`;
 const hasProof = existsSync(resolve("public", proofHref.slice(1)));
+const leanChecksumHref = leanHref && existsSync(resolve("public", `${leanHref.slice(1)}.sha256`))
+  ? `${leanHref}.sha256` : null;
 ---
 
 <BaseLayout title={title} description={abstract} currentPath={href} bodyClass="paper-surface">
@@ -24,14 +26,16 @@ const hasProof = existsSync(resolve("public", proofHref.slice(1)));
       <header>
         <div class="article-meta">
           <time datetime={date}>{formatDraftDate(date)}</time>
-          {leanHref && <LeanBadge />}
+          {leanHref && <LeanBadge scope={leanScope} />}
         </div>
         <h1>{title}</h1>
         <div class="paper-downloads">
           <a class="paper-download" href={pdfHref} download>Download PDF</a>
           {leanHref && <a class="paper-download" href={leanHref} download>Download Lean supplement (.zip)</a>}
+          {leanChecksumHref && <a class="paper-download" href={leanChecksumHref} download>SHA-256</a>}
           {hasProof && <a class="paper-download" href={proofHref} download>Download proof files (.zip)</a>}
         </div>
+        {leanHref && <p class="formalization-scope"><strong>Coverage.</strong> {leanScope} See the supplement for the statement correspondence and reproduction instructions.</p>}
       </header>
       <aside class="ai-disclosure"><strong>AI disclosure.</strong> {articleNotice}</aside>
       <section aria-labelledby="abstract">

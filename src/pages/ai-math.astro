@@ -18,7 +18,7 @@ import { formatDraftDate } from "../data/drafts";
           <a class="paper-list-item" href={paper.href} id={paper.slug}>
             <div class="paper-list-meta">
               <time datetime={paper.date}>{formatDraftDate(paper.date)}</time>
-              {paper.leanHref && <LeanBadge />}
+              {paper.leanHref && <LeanBadge scope={paper.leanScope} />}
             </div>
             <h2>{paper.title}</h2>
             <p>{paper.abstract}</p>

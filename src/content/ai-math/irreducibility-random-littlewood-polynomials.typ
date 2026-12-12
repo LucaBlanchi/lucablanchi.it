@@ -2,6 +2,8 @@
   title: "Irreducibility of Random Littlewood Polynomials",
   abstract: "We prove unconditionally that a random Littlewood polynomial of degree n is irreducible over the rationals with probability tending to one. Except with probability O(exp(−cn/(log n)⁴)), it has exactly one noncyclotomic irreducible factor, counted with multiplicity. We determine how divisibility of n + 1 by 2 and 3 enters the first two terms of the reducibility probability, and give the leading term when n + 1 is odd with a fixed least prime divisor. Answering a question of Katz, Rahman and Ward, we show that the aperiodic autocorrelations of a random sign sequence determine it up to reversal and overall sign except with exponentially small probability, even among integer sequences of the same length.",
   date: "2026-12-11",
+  formalization: "full",
+  formalization-scope: "Theorems 1.1 and 1.3, Corollary 1.2, and their intermediate estimates, including autocorrelation uniqueness for integer sequences.",
 )
 #set heading(numbering: none)
 #set math.equation(numbering: none)

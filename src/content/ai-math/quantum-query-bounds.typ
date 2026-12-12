@@ -2,6 +2,8 @@
   title: "Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error",
   abstract: "How many quantum queries does it take to compute one Boolean output bit? Among total n-bit Boolean functions, the largest query complexity at error ε is n/2 + Θ(min{n, √(n log(1/ε))}), uniformly for 0 < ε ≤ ε₀ with any fixed ε₀ < 1/10. For q parallel queries, write γ = Pr[Bin(n, 1/2) > q]. As γ → 0 with q < n, the maximum over functions of the least worst-input error is asymptotic to γ/2. Almost every function attains the same asymptotic even on uniformly random inputs. For an explicit symmetric function, adaptive queries achieve vanishing error at a budget where parallel queries have error bounded away from zero.",
   date: "2026-12-11",
+  formalization: "full",
+  formalization-scope: "Theorems 1–3, the threshold table, the one-missing-character proposition, and both halves of the explicit separation, including the adaptive Hamming-weight upper bound.",
 )
 #set heading(numbering: none)
 
@@ -10,6 +12,8 @@
 Van Dam recovered the whole input with $n\/2+O(sqrt(n))$ queries at fixed error \[vD98\]. For one output bit parity requires $ceil.l n/2 ceil.r$ queries \[FGGS98\]. Deng et al. obtained an excess of order $n^(1/3)$ for symmetric functions and asked whether a general function can require order $sqrt(n)$ extra queries \[DHLLMSW26, §1.1; Aar14\].
 
 At a fixed query budget, parallel algorithms must issue all their queries in one batch. Unrestricted algorithms may interleave queries with quantum operations. Both have output probabilities that are sums of squared moduli of low-degree Fourier amplitudes. Requiring only this last property for the two output probabilities gives a relaxation. The optimal error can therefore only decrease as we pass from parallel queries to unrestricted queries and then to sums of squares. We compare these errors near the interrogation threshold.
+
+*Formal verification.* Theorems 1--3, the threshold table, the one-missing-character proposition, and both halves of the explicit separation have been formalized in Lean 4. The supplement includes a construction of the adaptive Hamming-weight algorithm used below, together with source code and a statement correspondence.
 
 For a total Boolean function $f$ on $n$ bits, let $e_q(f)$ be its least worst-input error with at most $q$ bit-oracle queries. Write $E(n,q)=max_f e_q(f)$ and $M(n,epsilon)=min\{q:E(n,q) lt.eq epsilon\}$.
 
@@ -115,6 +119,14 @@ Let $L=ln(1/epsilon_n) arrow.r infinity$ and let $r$ be the inverse of $I$ on $[
 )
 
 Intervals enclose all subsequential limits. To see this, at $q=n/2+b sqrt(n L)+O(1)$ for fixed $b>0$, the two binomial estimates of §1 give $ln gamma=-(2b^2+o(1))L$. At $q=s n+O(1)$ for $1/2<s<1$ they give $ln gamma=-n I(s)+o(n)$. Bracket the threshold by testing slopes just above and below each endpoint, using exact recovery at $n$ for saturation. The powers of $gamma$ in the lower and upper error bounds are respectively $(2,1)$, $(1,1)$ and $(2,2)$. Our argument leaves open whether some functions require $n/2+Omega(sqrt(n))$ unrestricted queries at error $1/3$.
+
+= 5. Formal verification
+
+The #link("https://lucablanchi.it/ai-math/checks/quantum-query-bounds-lean.zip")[Lean supplement] contains the proof sources, a statement correspondence, and instructions for reproducing the verification. The Lean version and all dependency revisions are fixed in the archive.
+
+After installing Elan, Git and Python 3, run `./setup.sh` followed by `./verify.sh` in the extracted directory. The latter builds the proofs and audits their axiom dependencies; only Lean's standard logical axioms are permitted. Expected output is provided in `verification.txt`.
+
+The formalization covers Theorems 1--3, the threshold table, the one-missing-character proposition, and both halves of the explicit separation. For the adaptive half it constructs a Hamming-weight algorithm with the cited fixed-error query bound, including state preparation, packet transport and capped recovery. Some formal proofs differ from those presented here; the archive records their correspondence.
 
 = References
 <references>

@@ -11,6 +11,8 @@ interface PaperInfo {
   title: string;
   abstract: string;
   date: string;
+  formalization: string | null;
+  leanScope: string | null;
 }
 
 const sources = import.meta.glob<string>("../content/ai-math/*.typ", {
@@ -50,9 +52,13 @@ function compilePaper(path: string, source: string) {
     throw new Error(`Could not render HTML for ${path}`);
   }
   const leanHref = `/ai-math/checks/${slug}-lean.zip`;
+  const hasLean = existsSync(resolve("public", leanHref.slice(1)));
+  if (hasLean !== Boolean(info.formalization) || (hasLean && !info.leanScope)) {
+    throw new Error(`Lean verification requires both a supplement and explicit coverage in ${path}`);
+  }
   return {
     ...info,
-    leanHref: existsSync(resolve("public", leanHref.slice(1))) ? leanHref : null,
+    leanHref: hasLean ? leanHref : null,
     slug,
     href: `/ai-math/${slug}.html`,
     pdfHref: `/ai-math/${slug}.pdf`,

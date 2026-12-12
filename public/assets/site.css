@@ -623,6 +623,8 @@ textarea:focus {
   margin-block: .6rem 1.25rem;
 }
 
+.formalization-scope { font-size: .9rem; max-width: 80ch; margin-block: -.35rem 1.25rem; }
+
 .paper-download {
   border: 1px solid rgba(45, 101, 216, .28);
   border-radius: .5rem;
