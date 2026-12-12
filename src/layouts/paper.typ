@@ -44,7 +44,7 @@
     #date
   ]
   if lean-scope != none {
-    align(center)[#box(fill: rgb("#edf9f2"), stroke: 0.5pt + rgb("#b8dfcb"), radius: 5pt, inset: (x: 7pt, y: 3pt))[#text(size: 9pt, fill: rgb("#246146"), weight: "bold")[Formally verified in Lean 4]]]
+    align(center)[#box(fill: rgb("#edf9f2"), stroke: 0.5pt + rgb("#b8dfcb"), radius: 5pt, inset: (x: 7pt, y: 3pt))[#text(size: 9pt, fill: rgb("#246146"), weight: "bold")[Verified in Lean 4]]]
     block(inset: (x: 8pt, y: 4pt))[#text(size: 9pt)[*Coverage.* #lean-scope See the formal-verification section and supplement for the statement correspondence and reproduction instructions.]]
   }
   v(4pt)
