@@ -14,6 +14,8 @@ export function getStaticPaths() {
 const { href, pdfHref, title, abstract, date, html } = Astro.props;
 const proofHref = `/ai-math/checks/${Astro.params.slug}-proof.zip`;
 const hasProof = existsSync(resolve("public", proofHref.slice(1)));
+const leanHref = `/ai-math/checks/${Astro.params.slug}-lean.zip`;
+const hasLean = existsSync(resolve("public", leanHref.slice(1)));
 ---
 
 <BaseLayout title={title} description={abstract} currentPath={href} bodyClass="paper-surface">
@@ -25,6 +27,7 @@ const hasProof = existsSync(resolve("public", proofHref.slice(1)));
         <h1>{title}</h1>
         <div class="paper-downloads">
           <a class="paper-download" href={pdfHref} download>Download PDF</a>
+          {hasLean && <a class="paper-download" href={leanHref} download>Download Lean supplement (.zip)</a>}
           {hasProof && <a class="paper-download" href={proofHref} download>Download proof files (.zip)</a>}
         </div>
       </header>

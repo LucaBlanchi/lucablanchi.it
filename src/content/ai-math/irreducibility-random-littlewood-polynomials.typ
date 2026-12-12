@@ -60,6 +60,8 @@ Here the coefficients of $Q$ are arbitrary integers, not necessarily signs. In t
 
 The passage from factorization to equality of reciprocal products goes back to Ljunggren \[Lju60\] and Filaseta \[Fil99\]. In §§2.4–2.5 we adapt Kogler's argument of revealing coefficients from opposite ends of a factor \[Kog26, proof of Proposition 2.1\], using congruences modulo eight to account for integer competitors whose coefficients need not be signs. The new estimate is Theorem 1.3 for sign coefficients. The deduction of Theorem 1.1 then uses an adaptation of the reciprocal-factor estimate in \[Kog26, Proposition 3.2\].
 
+*Formal verification.* Theorems 1.1 and 1.3, Corollary 1.2, and the quantitative estimates used in their proofs have been formalized in Lean 4. The formalization also includes the autocorrelation uniqueness statement for integer sequences. Source code and a correspondence between the mathematical statements and their formal counterparts are provided in the supplementary material.
+
 = 2. Equality of reciprocal products
 Throughout this section, $P$ is uniform on $cal(L)_n$. For a polynomial $F = sum f_j x^j$, write $parallel F parallel_2^2 = sum_j \| f_j \|^2$, and write $overline(F)$ for its reduction modulo two. Constants implicit in $O$ and $lt.double$ in this section are absolute.
 
@@ -294,6 +296,12 @@ Taking $ell = 3$ in (4.3) gives $2 sqrt(3) \/ \( pi N \) + O \( N^(- 2) \)$ for 
 
 Finally suppose $N$ is odd with least prime divisor $ell$. The polynomial $overline(P)$ is squarefree and not divisible by $x - 1$. If $k = 2^a u$ with $u$ odd, the reduction of $Phi_k$ modulo two is $overline(Phi_u)$ for $a = 0 \, 1$ and $overline(Phi_u)^(thin 2^(a - 1))$ for $a gt.eq 2$. For $Phi_k$ to divide $P$ we must therefore have $a lt.eq 1$ and $u > 1$ dividing $N$. The least possible degree is $ell - 1$, attained only by $k = ell \, 2 ell$; every other possible degree is at least $ell + 1$. By (4.1), all other cyclotomic factors have total probability $O_ell \( N^(- \( ell + 1 \) \/ 2) \)$. The intersection of the events for $Phi_ell$ and $Phi_(2 ell)$ has probability $O_ell \( N^(- \( ell - 1 \)) \)$ by the intersection bound. Formula (4.3) now yields the claimed asymptotic equivalent. $square.stroked.tiny$
 
+= 5. Formal verification
+
+The #link("https://lucablanchi.it/ai-math/checks/irreducibility-random-littlewood-polynomials-lean.zip")[Lean supplement] contains the proof sources, a statement correspondence, and instructions for reproducing the verification. It uses Mathlib and reuses the Odlyzko--Poonen library maintained by Kogler \[KogLean\]. The Lean version and all dependency revisions are fixed in the archive.
+
+After installing Elan, Git and Python 3, run `./setup.sh` followed by `./verify.sh` in the extracted directory. The latter builds the proofs and audits their axiom dependencies; only Lean's standard logical axioms are permitted. Some formal proofs use arguments different from those presented here.
+
 = References
 \[BHKP25\] L. Bary-Soroker, D. Hokken, G. Kozma and B. Poonen, #emph[Irreducibility of Littlewood polynomials of special degrees], International Mathematics Research Notices 2025 (2025), no. 21, rnaf326. #link("https://doi.org/10.1093/imrn/rnaf326")[doi:10.1093/imrn/rnaf326].
 
@@ -308,5 +316,7 @@ Finally suppose $N$ is odd with least prime divisor $ell$. The polynomial $overl
 \[KRW\] D. J. Katz, A. Rahman and M. J. Ward, #link("https://arxiv.org/abs/2308.07467")[Sequences with identical autocorrelation functions], arXiv:2308.07467.
 
 \[Kog26\] C. Kogler, #emph[The Odlyzko--Poonen conjecture on irreducibility of random polynomials], preprint, #link("https://arxiv.org/abs/2609.26771v2")[arXiv:2609.26771v2], first posted 22 September 2026, revised 14 October 2026 (v2).
+
+\[KogLean\] C. Kogler (maintainer), #emph[Odlyzko--Poonen Lean formalization], #link("https://github.com/ckkogler/odlyzko-poonen-lean/tree/e79540e23d591907eed55268f1ada10340d1de69")[source code], revision e79540e23d591907eed55268f1ada10340d1de69.
 
 \[Lju60\] W. Ljunggren, #emph[On the irreducibility of certain trinomials and quadrinomials], Mathematica Scandinavica 8 (1960), 65--70.
