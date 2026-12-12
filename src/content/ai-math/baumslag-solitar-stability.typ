@@ -28,7 +28,7 @@ Write $W_(q) (delta)$ for the supremum of $d(w(A,T),1)/abs(w)$ over nonempty red
 *Theorem 2.* As $delta arrow.b 0$,
 $ W_(q) (delta) ∼ (log Q)/(4 log(1/delta)). $
 
-The lower bound comes from the commutator $w_n=[t^n a t^(-n),a]$, where $[u,v]=u v u^(-1)v^(-1)$. It is trivial in $G_q$ since $t^n a t^(-n)=a^(q^n)$. We make its defect nearly one at length $4n+4$. An area estimate gives the matching upper bound for $W_q$. The corresponding upper bound for $sr_q$ remains open here.
+The lower bound comes from the commutator $w_n=[t^n a t^(-n),a]$, where $[u,v]=u v u^(-1)v^(-1)$. It is trivial in $G_q$ since $t^n a t^(-n)=a^(q^n)$. We make its defect nearly one at length $4n+4$. An area estimate gives the matching upper bound for $W_q$. The argument does not give the corresponding upper bound for $sr_q$.
 
 = 2. Permutations with small local defect
 

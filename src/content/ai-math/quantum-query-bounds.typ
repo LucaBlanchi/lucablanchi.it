@@ -114,7 +114,7 @@ Let $L=ln(1/epsilon_n) arrow.r infinity$ and let $r$ be the inverse of $I$ on $[
  [Sum of squares], [$1/2$], [$r(a/2)$],
 )
 
-Intervals enclose all subsequential limits. To see this, at $q=n/2+b sqrt(n L)+O(1)$ for fixed $b>0$, the two binomial estimates of §1 give $ln gamma=-(2b^2+o(1))L$. At $q=s n+O(1)$ for $1/2<s<1$ they give $ln gamma=-n I(s)+o(n)$. Bracket the threshold by testing slopes just above and below each endpoint, using exact recovery at $n$ for saturation. The powers of $gamma$ in the lower and upper error bounds are respectively $(2,1)$, $(1,1)$ and $(2,2)$. Whether an unrestricted lower bound of this order holds at error $1/3$ remains open.
+Intervals enclose all subsequential limits. To see this, at $q=n/2+b sqrt(n L)+O(1)$ for fixed $b>0$, the two binomial estimates of §1 give $ln gamma=-(2b^2+o(1))L$. At $q=s n+O(1)$ for $1/2<s<1$ they give $ln gamma=-n I(s)+o(n)$. Bracket the threshold by testing slopes just above and below each endpoint, using exact recovery at $n$ for saturation. The powers of $gamma$ in the lower and upper error bounds are respectively $(2,1)$, $(1,1)$ and $(2,2)$. Our argument leaves open whether some functions require $n/2+Omega(sqrt(n))$ unrestricted queries at error $1/3$.
 
 = References
 <references>
