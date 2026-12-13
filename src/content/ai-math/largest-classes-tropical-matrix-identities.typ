@@ -38,7 +38,7 @@ As $K=O(log m)$, Stirling’s formula gives $log(4^m slash M(m))=O((log m)^2)$.
 
 *The full path hull.* All words in a class have the same hull $conv(A(w) union B(w) union \{(m,m)\})$. Under $(x,y) arrow.r.bar (x+y,x-y)$ the steps become $(1,plus.minus 1)$. Each word has probability $4^(-m)$ in the unconditioned walk of length $2m$. Thus $M(m) slash 4^m$ is bounded above by the largest probability in the following lemma with $n=2m$.
 
-*Lemma.* Let $(S_j)_(j=0)^n$ be a simple symmetric random walk starting at zero. Put $Q_n=conv\{(j,S_j): 0 lt.eq j lt.eq n\}$. For every fixed convex polygon $Q$, possibly degenerate, and all sufficiently large $n$,
+*Lemma.* Let $(S_j)_(j=0)^n$ be a simple symmetric random walk starting at zero. Put $Q_n=conv\{(j,S_j): 0 lt.eq j lt.eq n\}$. For all sufficiently large $n$, uniformly over convex polygons $Q$, possibly degenerate,
 $ pr (Q_n = Q)
   lt.eq exp(-c frac((log n)^2,log log n)) $
 with an absolute constant $c>0$.
