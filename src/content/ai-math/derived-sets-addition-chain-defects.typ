@@ -5,6 +5,11 @@
 )
 #set heading(numbering: none)
 #set math.equation(numbering: none)
+#let closure(body) = if sys.inputs.at("format", default: "pdf") == "html" {
+  $op("cl")(#body)$
+} else {
+  math.overline(body)
+}
 #let st = math.upright("st")
 
 = 1. Defects and their limits
@@ -16,10 +21,12 @@ Call $n$ stable if $ell(2^h n)=ell(n)+h$ for every integer $h gt.eq 0$. Let $D_(
 Altman [1] proved that $D$ and $D_(st)$ are well ordered of order type $omega^omega$. For integer complexity, Altman and Arias de Reyna [2] showed that the accumulation points of the defect set form a translate of its closure. They asked whether addition chains have the same property. Write $S'$ for the set of accumulation points of $S subset.eq RR$.
 
 *Theorem 1.* For ordinary addition chains and for star chains,
-$ overline(D) = overline(D_(st)) = D_(st) + ZZ_(gt.eq 0), \
-  D' = D'_(st) = overline(D) + 1. $
+$ closure(D) = closure(D_(st)) = D_(st) + ZZ_(gt.eq 0), \
+  D' = D'_(st) = closure(D) + 1. $
 
-We use a bound on the number of steps other than doublings, familiar from the enumerations of Flammenkamp and Clift [3, §2]. Masierak [3] shortens gaps between endpoints of doubling runs to bound the shift at which minimum lengths stabilize. We keep the indices fixed within each chain and remove summands whose normalized contributions tend to zero.
+Arias de Reyna [3, p. 2 and Remark 1] observed that addition chains yield a compact set $K$ satisfying $2K'=K$. Theorem 1 proves this identity for $K=\{0\} union \{2^(-x): x in closure(D)\}$.
+
+We use a bound on the number of steps other than doublings, familiar from the enumerations of Flammenkamp and Clift [4, §2]. Masierak [4] shortens gaps between endpoints of doubling runs to bound the shift at which minimum lengths stabilize. We keep the indices fixed within each chain and remove summands whose normalized contributions tend to zero.
 
 = 2. Deleting summands
 
@@ -55,7 +62,7 @@ This proves the lemma. $square.stroked.tiny$
 
 _Proof._ Take $d=delta(n)$ in the construction of $c_k$. The stable defect of $n(2^k+1)$ is $c_k-t_k$ for a nonnegative integer $t_k$. If infinitely many $t_k$ were positive, some fixed $t gt.eq 1$ would recur infinitely often since $t_k lt.eq c_k$. Then $d+1-t in E'=E+1$, contradicting the minimality of $d$ in its class modulo one. Thus eventually $t_k=0$. The minimum defect lies between the stable defect and $c_k$, so both equal $c_k$. $square.stroked.tiny$
 
-_Proof of Theorem 1._ The lemma makes $E$ closed. By Corollary 2, $D_(st)+1 subset.eq overline(D_(st))$. Taking closures and iterating gives $E subset.eq overline(D_(st))$. Now $D_(st) subset.eq D subset.eq E$, and taking the closure does not change the accumulation points. $square.stroked.tiny$
+_Proof of Theorem 1._ The lemma makes $E$ closed. By Corollary 2, $D_(st)+1 subset.eq closure(D_(st))$. Taking closures and iterating gives $E subset.eq closure(D_(st))$. Now $D_(st) subset.eq D subset.eq E$, and taking the closure does not change the accumulation points. $square.stroked.tiny$
 
 = 3. Initial segments
 
@@ -69,7 +76,7 @@ A bounded well-ordered set of order type at least $omega^k$ has the supremum of 
 
 This proves Altman’s Conjecture 8.1 and answers his Question 8.2. Indeed the supremum of the first $omega^k$ defects is exactly $k$ in both cases.
 
-For ordinary or star chains, put $F=overline(D)$. It has order type $omega^omega$, since it contains $D$ and each bounded part is a finite union of translates of bounded parts of $D_(st)$. With the one-based indexing of [2], the formula $F^((j))=F+j$ reads
+For ordinary or star chains, put $F=closure(D)$. It has order type $omega^omega$, since it contains $D$ and each bounded part is a finite union of translates of bounded parts of $D_(st)$. With the one-based indexing of [2], the formula $F^((j))=F+j$ reads
 $ F(omega^j alpha)=F(alpha)+j quad (1 lt.eq alpha < omega^omega, j gt.eq 0). $
 Indeed, in a closed well-ordered set the limit points occur at the nonzero limit ordinals, and iteration gives the nonzero multiples of $omega^j$. This proves the closure form of [2, Conjecture A.4]. The right side in the arXiv version uses $D(alpha)$, but already $j=0$ requires the closure there as well.
 
@@ -79,4 +86,6 @@ Indeed, in a closed well-ordered set the limit points occur at the nonzero limit
 
 \[2\] H. Altman and J. Arias de Reyna. #link("https://doi.org/10.1142/S1793042126500697")[Integer complexity: Stability and self-similarity]. _Int. J. Number Theory_ *22* (2026). #link("https://arxiv.org/pdf/2111.00671#page=38")[Appendix A].
 
-\[3\] P. Masierak. #link("https://arxiv.org/abs/2611.37265")[Effective stabilization of shortest addition chains under repeated doubling]. arXiv:2611.37265 (2026).
+\[3\] J. Arias de Reyna. #link("https://math.colgate.edu/~integers/y21/y21.pdf#page=2")[Arithmetical self-similar compact sets]. _Integers_ *24* (2024), A21.
+
+\[4\] P. Masierak. #link("https://arxiv.org/abs/2611.37265")[Effective stabilization of shortest addition chains under repeated doubling]. arXiv:2611.37265 (2026).
