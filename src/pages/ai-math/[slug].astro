@@ -15,6 +15,7 @@ export function getStaticPaths() {
 const { href, pdfHref, leanHref, formalization, leanScope, title, abstract, date, html } = Astro.props;
 const verifiers: Record<string, string> = {
   "alexander-quandle-colorings": "/ai-math/checks/verify_alexander_colorings.py",
+  "p-adic-betti-numbers": "/ai-math/checks/verify_p_adic_betti.py",
   "joint-word-distributions": "/ai-math/checks/verify_word_pairs.py",
 };
 const verifierHref = verifiers[Astro.params.slug];
