@@ -23,6 +23,8 @@ Then
 $ bb(P)_p (P " is reducible") = 1/sqrt(2 pi v) + frac(1+sqrt(3),pi v) + O(v^(-3\/2)). $
 The two terms come respectively from the root $-1$ and the three quadratic cyclotomic polynomials. Fixing the number of ones introduces congruence conditions on both terms (§5).
 
+For irreducibility alone, $v arrow.r oo$ suffices. In fact, under $bb(P)_p$ this is the exact threshold for the Galois group to be $S_n$ with high probability \[G, Theorem 1\].
+
 For $F(0) != 0$ put $F^* = X^(deg F) F(X^(-1))$. The coefficient of $X^(n-k)$ in $P P^*$ is $sum_(i=0)^(n-k) P_i P_(i+k)$. Thus recovering the support from its multiset of differences amounts to excluding the event
 $ cal(E)_n = {P in cal(B)_n : exists Q in cal(B)_n without {P,P^*}, quad Q Q^* = P P^*}. $
 
@@ -237,6 +239,8 @@ The endpoints are in thousandths. Divide the entries from $U$ through $tau$ by $
 \[D\] E. Dobrowolski, On a question of Lehmer and the number of irreducible factors of a polynomial, _Acta Arith._ *34* (1979), 391–401.
 
 \[FK\] M. Filaseta and A. Kalogirou, #link("https://arxiv.org/abs/2508.12242")[On the irreducibility of the non-cyclotomic part of most 0,1-polynomials with few terms], _Integers_ *26A* (2026), A10.
+
+\[G\] L. Blanchi, #link("https://lucablanchi.it/ai-math/galois-groups-random-binary-polynomials.html")[Galois groups of random binary polynomials at the sparsity threshold], preprint (2026).
 
 \[K\] C. Kogler, #link("https://arxiv.org/abs/2609.26771v2")[The Odlyzko–Poonen conjecture on irreducibility of random polynomials], arXiv:2609.26771v2 (2026).
 

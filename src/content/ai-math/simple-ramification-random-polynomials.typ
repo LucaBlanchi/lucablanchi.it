@@ -34,6 +34,8 @@ The implied constants may depend on $epsilon,kappa,u,v,a_0$. In particular this 
 $ prob(gal(F slash QQ)=S_n)=1-O(1 slash log n). $
 Here and below the event includes separability. We give the proof and extensions to biased coefficients in §5.
 
+For $a_0=1$ and Bernoulli$(p_n)$ coefficients, [7, Theorem 1] combines a refinement of the sieve below with a count of Galois orbits on pairs of roots to obtain $prob(gal(F slash QQ)=S_n) arrow.r 1$ if and only if $n p_n(1-p_n) arrow.r infinity$.
+
 A double root modulo $q$ is useful only if we can rule out other repeated factors. We use Bazlov’s conditioning on the derivative [2, §3, Lemmas 3.2 and 3.5], an instance of the characteristic-$q$ method of Poonen [3, Lemma 2.6]. Once the derivative is fixed there are at most $n$ candidates. Keeping the dependence on the number of independent blocks in the Fourier estimate lets us discard degrees above $C log n$ even under (3). For the remaining factors we sieve simultaneously at several primes. If a double root fails to give simple ramification because of another multiplicity, we sieve above the largest prime where such a degeneracy occurs.
 
 = 2. Local estimates
@@ -146,3 +148,5 @@ For prime $n$ the conclusion holds for every fixed $0<p<1$. A transitive group o
 \[5\] C. Kogler. #link("https://arxiv.org/abs/2609.26771v2")[The Odlyzko–Poonen conjecture on irreducibility of random polynomials]. arXiv:2609.26771 (2026).
 
 \[6\] L. Blanchi. #link("https://lucablanchi.it/ai-math/biased-random-binary-polynomials.html")[Irreducibility and autocorrelation of biased random binary polynomials]. Preprint (2026).
+
+\[7\] L. Blanchi. #link("https://lucablanchi.it/ai-math/galois-groups-random-binary-polynomials.html")[Galois groups of random binary polynomials at the sparsity threshold]. Preprint (2026).
