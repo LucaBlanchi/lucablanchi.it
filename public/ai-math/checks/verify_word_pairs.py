@@ -1,4 +1,4 @@
-"""Finite checks for the two groups of order 3^10 in Section 5.
+"""Finite checks for the two groups of order 3^10 in Section 7.
 
 Run with Python 3, without dependencies: python3 verify_word_pairs.py
 The pencil and distribution arguments are proved in the paper.

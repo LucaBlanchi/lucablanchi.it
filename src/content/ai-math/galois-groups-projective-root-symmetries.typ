@@ -47,7 +47,7 @@ Consequently every characteristic subgroup of $H$ has orbits of equal size when 
 
 *Proof of Theorem 1.* Suppose first that $H$ has a characteristic subgroup of prime order $q$. This covers cyclic groups and dihedral groups with rotation subgroup of order greater than two, by taking a prime-order subgroup of the rotations. All its orbits have size $q$ by transitivity of $G$ and faithfulness. Label each orbit so that a fixed generator acts by $x mapsto x+1$. Its normaliser consists precisely of the permutations in Theorem 1 with $q$ in place of $p$ and $j=n slash q$ blocks, since conjugation must send the generator to the same power on every orbit. Its order is
 $ M_j=(n slash j-1)(n slash j)^j j!. $
-For $1<=j<floor(n/2)$,
+For $1<=j<k$,
 $ frac(M_(j+1),M_j)=n frac(n-j-1,n-j) (frac(j,j+1))^(j+1)>1. $
 Indeed the last factor is at least $1 slash 4$ by monotonicity of $(1-1 slash x)^x$ for $x>=2$, and $n-j>=4$, $n>=6$ whenever such a $j$ exists. Thus $j<=k$ gives the bound, with equality only at $j=k$ and for the full normaliser.
 
