@@ -50,6 +50,8 @@ Reduce bases in $g Lambda_W$ and in the orthogonal projection of $g ZZ^n$ modulo
 
 In orthonormal coordinates each reduced basis $R,S$ is upper triangular, of the form $op("diag")(a_i) u$ with $u$ upper unitriangular and bounded, $0<a_i lt.double a_(i+1)$ within each block. Indeed, take a shortest vector, reduce recursively in its orthogonal projection and lift with coefficients of absolute value at most $1/2$ along the first vector. The next projected length is at least $sqrt(3)/2$ times the first by minimality.
 
+The successive minima satisfy $lambda_i asymp a_i$ within each block. The first $i$ vectors have lengths $O(a_i)$, and any vector outside the span of the first $i-1$ has length at least $a_j$ for some $j>=i$, by its last nonzero coordinate. Thus $product_i lambda_i asymp det Lambda$ for any lattice $Lambda$ of bounded rank.
+
 Number the diagonal entries consecutively and put $t_i=log a_i$. Then $|t_i| lt.double log T$. In fact the two covolumes are comparable to $H(W)$ and $1/H(W)$. The shortest length in the first lattice is bounded below. That in the second is $gt.double 1/H(W)$, since wedging a lift with a basis of $g Lambda_W$ gives the image under $g$ of a nonzero integral exterior vector. The bounds on the products and adjacent ratios now suffice.
 
 Let $cal(D)$ impose the bounds on the triangular coordinates, the full cube for $X$, and $|det h| asymp 1$. Put $L=c T$ with $c$ large enough that $norm(g A g^(-1))_F lt.eq L$, and set
@@ -119,9 +121,9 @@ Indeed, conjugate all integral block upper triangular matrices by a unimodular a
 We recall the counting estimates used here and below. A rank-$d$ lattice $Delta$ with last minimum $M$ has a cell of diameter $O(M)$, since $d$ independent vectors of length at most $M$ bound its covering radius. For $q M lt.double T$ a union of classes modulo $q Delta$ of proportion $theta$ contributes
 $ theta (T^d op("vol")_d (K ∩ op("span") Delta))/(det Delta)
 + O((T^(d-1) q M)/(det Delta)) $
-points in $T K$. Apply the cell estimate to each class. Only cells meeting a boundary layer of thickness $O(q M)$ matter, and each section contains a unit ball and has bounded diameter. We also use the ball bound $\#(Delta ∩ B_T) lt.double product_i max(1,T/lambda_i)$, obtained by applying the cell estimate in the span of the points in the ball and using Minkowski’s second theorem there.
+points in $T K$. Apply the cell estimate to each class. Only cells meeting a boundary layer of thickness $O(q M)$ matter, and each section contains a unit ball and has bounded diameter. We also use the ball bound $\#(Delta ∩ B_T) lt.double product_i max(1,T/lambda_i)$, since in a reduced basis one can choose the integral coordinates from last to first, with $O(1+T slash a_i)$ choices at step $i$.
 
-*Lower bound.* By Minkowski’s second theorem the last minimum of $cal(L)$ is $O(D)$ since every nonzero vector has length at least one. Restrict to $D lt.eq sqrt(T)$. Modulo a fixed sufficiently large prime prescribe distinct monic irreducible characteristic polynomials of the required degrees on the diagonal blocks. This selects a fixed positive proportion of classes, since the blocks range freely in the adapted basis. The cell estimate gives $gt.double T^d/D$ matrices per flag. Each has at most $r!$ such flags, as its rational module is a sum of $r$ pairwise nonisomorphic simple modules.
+*Lower bound.* By §2 the last minimum of $cal(L)$ is $O(D)$ since every nonzero vector has length at least one. Restrict to $D lt.eq sqrt(T)$. Modulo a fixed sufficiently large prime prescribe distinct monic irreducible characteristic polynomials of the required degrees on the diagonal blocks. This selects a fixed positive proportion of classes, since the blocks range freely in the adapted basis. The cell estimate gives $gt.double T^d/D$ matrices per flag. Each has at most $r!$ such flags, as its rational module is a sum of $r$ pairwise nonisomorphic simple modules.
 
 The covolume $D$ is the anticanonical height of the flag. By Horesh and Karasik \[11, Theorem 1.2\] the number of these rational flags with $D lt.eq Y$ is of order $Y (log Y)^(r-2)$ as $Y arrow.r oo$. Partial summation gives $sum_(D lt.eq sqrt(T)) 1/D asymp (log T)^(r-1)$ over flags, proving the lower bound.
 
@@ -156,7 +158,7 @@ Fixing $B$ determines $chi_C$ and saves a factor $T^l$ in the count of $C$. This
 
 We bound the remaining sum in Lemma 3. The kernel of $F$ over $QQ$ consists of module maps from the second block to the first, freely specified by the image of the generator. Hence $dim(V\/P)=k$. Left multiplication by $B$ preserves $Gamma$ and $P$ since $B F(X)=F(B X)$. It makes the rational quotient an $E$-line and has operator norm at most $L$ on the real quotient by the bound on $R B R^(-1)$.
 
-For any $Z$ giving a cyclic matrix, $y=pi(Z)$ is nonzero. Otherwise $Z=F(X)$ for a rational $X$, and the graph of $X$ splits off the second block, contradicting the minimal polynomial $f^m$. Unless some such $y$ has $|y|<=L$, Lemma 3 gives zero. For one such $y$, $y,B y,dots,B^(k-1)y$ are independent lattice vectors of lengths at most $L,L^2,dots,L^k$. For the successive minima $lambda_i$ of $Lambda$, §3 and Minkowski’s second theorem give
+For any $Z$ giving a cyclic matrix, $y=pi(Z)$ is nonzero. Otherwise $Z=F(X)$ for a rational $X$, and the graph of $X$ splits off the second block, contradicting the minimal polynomial $f^m$. Unless some such $y$ has $|y|<=L$, Lemma 3 gives zero. For one such $y$, $y,B y,dots,B^(k-1)y$ are independent lattice vectors of lengths at most $L,L^2,dots,L^k$. For the successive minima $lambda_i$ of $Lambda$, §§2–3 give
 $ det Lambda dot \#(Lambda ∩ B_L) lt.double product_(i=1)^k max(L,lambda_i) lt.double L^(k+tau), quad tau=k(k-1)/2. $
 Thus Lemma 3, with $r_F=k l-k$, costs $O(T^(k l+tau) slash J_X)$ after summing. The diagonal block estimates of §2 retain all their gap factors, since the saving for $C$ concerns only diagonal entries. Integration gives
 $ O(T^(n^2-k l-l+tau) log T). $
@@ -187,17 +189,15 @@ We can therefore bound these incidences by imposing only the order condition $op
 $ integral_([0,1)^m) sum_(Z in z+F(Gamma)) bold(1)_(|Z+F(X)| lt.eq L) dif X
 = integral_V bold(1)_(|z+F(X)| lt.eq L) dif X
 = frac(v_m L^m,J_X D_F). $
-Thus the classes have equal weight in the enlarged integral.
+Truncate the internal gaps at a fixed level. Then $B,C$ and the representatives $Z in F([0,1)^m) ∩ Gamma$ have entries $O(T)$. Write $C=C_0+t I$ with $(C_0)_(1 1)=0$, so $P(t)=det F$ is monic of degree $m$. For $D_F<eta T^m$, $t$ lies within $eta^(1 slash m) T$ of a root of $P$. Each pair costs $O(T^m)$ after summing all classes and cancelling $J_X$, so these pairs contribute $O((eta^(1 slash m)+T^(-1)) T^d log T)$.
 
-*Small determinants.* Truncate the internal gaps at a fixed level as above. Then $B,C$ have entries $O(T)$, with constants depending on the truncation. Put $a=k^2+l^2$. The pairs with $D_F < eta T^m$ contribute an arbitrarily small proportion as $eta$ tends to zero. Indeed $det F$ is a nonzero homogeneous polynomial of degree $m$, so the proportion in a fixed box dilated by $T$ satisfying this bound tends to zero by rescaling and Riemann sums. Each pair costs $O(T^m)$ after cancellation of $J_X$, before the logarithmic integration.
+*Large common divisors.* For the remaining pairs a class of order at most $T^(m-epsilon)$ satisfies
+$ gcd(P(t), G(t)) gt.eq eta T^epsilon, quad G(t)=sum_i (op("adj")(F) Z)_i, $
+since the gcd of $P(t)$ and all coordinates of $op("adj")(F) Z$ is $D_F slash op("ord")([Z])$. The resultant $R$ of $P,G$ in $t$ is not identically zero. For diagonal $B,C_0$ with distinct cross differences and $Z$ the all-ones vector, $G=P'$ and $P$ is squarefree.
 
-*Large common divisors.* For the other pairs choose the unique representative $Z in F([0,1)^m) ∩ Gamma$ of each class, identifying matrices with their entry vectors. Its entries are $O(T)$. A class of order at most $T^(m-epsilon)$ satisfies
-$ gcd(det F, G) gt.eq eta T^epsilon, quad G=sum_i (op("adj")(F) Z)_i, $
-since the gcd of $det F$ and all the coordinates of $op("adj")(F) Z$ is $D_F slash op("ord")([Z])$.
+Here is a direct sieve (compare [8, Lemma 5.1]). Fix all variables except $t$, discarding the negligible zero set of $R$. The gcd divides $|R| lt.double T^(O(1))$, which has $T^(o(1))$ divisors. For each divisor $q>=eta T^epsilon$, any $m+1$ distinct solutions of $q divides P(t)$ satisfy $q divides product_(i<j) (t_j-t_i)$ by replacing the last column of the Vandermonde matrix by the values of $P$. Thus any interval shorter than $q^(1 slash binom(m+1,2))$ contains at most $m$ solutions. Summing gives $o(T)$ choices for $t$ uniformly for fixed $eta,epsilon$.
 
-The polynomials $det F$ and $G$ are coprime. Write $C=C_0+t I$ with $(C_0)_(1 1)=0$. The determinant is monic in $t$. Specialize $B,C_0$ to diagonal matrices with all $m$ cross differences distinct and $Z$ to the all-ones vector. Then $G$ becomes the derivative of this squarefree determinant. Hence the resultant in $t$ is not identically zero, and monicity excludes a common factor independent of $t$.
-
-By the Ekedahl sieve [8, Lemma 5.1], the fraction of triples $(B,C,Z)$ in the full box for which $det F$ and $G$ share a prime divisor above $M$ tends to zero as $M arrow.r oo$ after $T arrow.r oo$. For each fixed prime $p$, uniform reduction modulo $p^j$ gives the limiting fraction with $p^j divides det F$. This tends to zero as $j arrow.r oo$ since for fixed remaining variables the monic polynomial in $t$ has only finitely many roots in $ZZ_p$. In the absence of these two exceptions the gcd is bounded by $product_(p lt.eq M) p^j$. Thus only $o(T^(a+m))$ triples satisfy the gcd bound. Each class costs $O(T^m slash D_F)=O(1 slash eta)$ after cancellation. Integration contributes at most $O(log T)$ for fixed truncation. Letting $eta$ decrease to zero and then removing the truncation proves the lemma. $square.stroked.tiny$
+Only $o(T^d)$ triples remain, each costing $O(T^m slash D_F)=O(1 slash eta)$ after cancellation. Integration costs $O(log T)$. Let $eta$ tend to zero and then remove the truncation. $square.stroked.tiny$
 
 = 6. A quadratic factor and its irreducible complement
 
@@ -211,15 +211,17 @@ For the ball $overline(V)=v_d$. By §4 the same asymptotic holds for $R_n (T)-E_
 _Proof._ Count incidences with $H(W) lt.eq C T^l$ for any fixed $C>0$. We first show that their number is asymptotic to
 $ n l b_n overline(V) T^d log T. $
 
-*Counting on a plane.* Restrict both $Lambda_W$ and $Lambda_(W^perp)$ to be balanced at a fixed level $U$, and take $H lt.eq T^(l-delta)$ with $0<delta<l$. The key gain over §3 is that the last minimum of $cal(L)_W$ is $O_U (H^(1 slash l))$. Indeed the kernel of restriction to $Lambda_W$ consists of matrices with rows in $Lambda_(W^perp)$, so has a basis of this size by balance and Minkowski’s second theorem. In a reduced basis of $Lambda_W$ the elementary endomorphisms have bounded operator norm by balance. Each extends integrally by primitivity and also extends over the reals by zero on $W^perp$. Reduce the difference of these lifts modulo the kernel lattice, whose covering radius is $O_U (H^(1 slash l))$. The resulting integral lifts together with the kernel basis give the claim.
+*Counting on a plane.* Restrict both $Lambda_W$ and $Lambda_(W^perp)$ to be balanced at a fixed level $U$, and take $H lt.eq T^(l-delta)$ with $0<delta<l$. The key gain over §3 is that the last minimum of $cal(L)_W$ is $O_U (H^(1 slash l))$. Indeed the kernel of restriction to $Lambda_W$ consists of matrices with rows in $Lambda_(W^perp)$, so has a basis of this size by balance and §2. In a reduced basis of $Lambda_W$ the elementary endomorphisms have bounded operator norm by balance. Each extends integrally by primitivity and also extends over the reals by zero on $W^perp$. Reduce the difference of these lifts modulo the kernel lattice, whose covering radius is $O_U (H^(1 slash l))$. The resulting integral lifts together with the kernel basis give the claim.
 
 The cell estimate therefore gives, uniformly in this range,
 $ (V(W)+o(1)) T^d slash H^n $
 matrices with the required block polynomials. Fix $s$ distinct primes above a fixed threshold and write $q$ for their product. By §3 and the Chinese remainder theorem, a proportion $O((1-c)^s)$ of residue classes fail to give distinct irreducible reductions at any of the primes, for some $c>0$. The relative boundary error is $O_U (q T^(-delta slash l))$. Let the number of primes tend to infinity after taking the limit in $T$.
 
-*Summing over planes.* By Schmidt’s count [7] and joint equidistribution of directions and lattice shapes [9, Theorem 1.1 and Remark 3.3], the sum of $V(W)$ for $H lt.eq X$ on this balanced set is
-$ (b_n overline(V) p_U+o(1)) X^n, $
-where $p_U$ is the limiting probability of both balance conditions and tends to one. Here planes are unoriented. The weight is continuous by rotation as in §7, and we take continuity levels $U$ of the minimum ratios, approximating the sets by regular coordinate patches. Partial summation supplies the coefficient $n(l-delta)b_n overline(V) p_U$. The omitted height range costs $O((1+delta log T)T^d)$ and the unbalanced tail was bounded in §5. Let $delta$ tend to zero and $U$ to infinity.
+*Summing over planes.* Schmidt’s count [7] and equidistribution of directions [9, Theorem 1.1] give, by partial summation over all unoriented rational planes,
+$ sum_(H lt.eq X) frac(V(W),H^n) = (n b_n overline(V)+o(1)) log X. $
+The weight is continuous by rotation as in §7. Unbalanced planes contribute $o_U (1) log X$. Indeed at scale $S=X^(2n)$ each plane gives $gt.double S^d slash H^n$ incidences by §3 since $H^n lt.eq sqrt(S)$. Apply §5 at scale $S$ and use boundedness of $V$.
+
+Taking $X=T^(l-delta)$ gives the coefficient $n(l-delta)b_n overline(V)$ up to $o_U (1)$. At scale $T$ the omitted height range costs $O((1+delta log T)T^d)$ and §5 again bounds the unbalanced tail. Let $delta$ tend to zero and $U$ to infinity.
 
 *Removing the overlap.* By §5, $H(W) H(W') lt.double T^(2l)$, so a sufficiently large $C$ includes at least one summand below the cutoff. The overlap is negligible. If both heights are below the cutoff, either their product is at most $T^(2l-delta)$ or $H(W) gt.eq T^(l-delta) slash C$. Lemma 5 and the height interval estimate bound these contributions by $o(T^d log T)$ and $O((1+delta log T) T^d)$ respectively, and $delta$ is arbitrary.
 
@@ -237,7 +239,7 @@ For a primitive vector $v$ taken up to sign put $H=norm(v)$ and $M(v)=lambda_(n-
 $ \#\{[v]: M(v)>s rho\} lt.double R^n s^(-a), quad
 sum_([v]) M(v) lt.double R^n rho. $
 
-_Proof._ If $M(v)>s rho$, Minkowski’s second theorem supplies a primitive $w$ orthogonal to $v$ of length at most $r=c rho s^(-1/(n-2))$. For $r<1$ there are none. Otherwise the orthogonal lattice of each such $w$ has determinant $norm(w)$ and last minimum $O(norm(w))=O(R)$. It contains $O(R^(n-1)/norm(w))$ candidates for $v$. Summing gives $O(R^(n-1) r^(n-1))$, and integration gives the second bound since $a>1$. $square.stroked.tiny$
+_Proof._ If $M(v)>s rho$, the product bound in §2 supplies a primitive $w$ orthogonal to $v$ of length at most $r=c rho s^(-1/(n-2))$. For $r<1$ there are none. Otherwise the orthogonal lattice of each such $w$ has determinant $norm(w)$ and last minimum $O(norm(w))=O(R)$. It contains $O(R^(n-1)/norm(w))$ candidates for $v$. Summing gives $O(R^(n-1) r^(n-1))$, and integration gives the second bound since $a>1$. $square.stroked.tiny$
 
 *Counting lines.* For any integer eigenvalue $lambda$, choose a basis of the row space of $A-lambda I$ from its rows. Adjoin coordinate vectors until there are $n-1$ independent vectors. Their common perpendicular is an eigenline $RR v$. Since $|lambda|<=n T$, the vectors have length $O(T)$ and their exterior product bounds $H$. Thus every matrix counted by $E_n (T)$ occurs among the incidences $(A,[v])$ subject to
 $ M(v) lt.eq c T, quad H lt.eq Y=c T^(n-1) $
