@@ -1,9 +1,9 @@
 #show: paper.with(
   title: "Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error",
-  abstract: "How many quantum queries does it take to compute one Boolean output bit? Among total n-bit Boolean functions, the largest query complexity at error ε is n/2 + Θ(min{n, √(n log(1/ε))}), uniformly for 0 < ε ≤ ε₀ with any fixed ε₀ < 1/10. For q parallel queries, write γ = Pr[Bin(n, 1/2) > q]. As γ → 0 with q < n, the maximum over functions of the least worst-input error is asymptotic to γ/2. Almost every function attains the same asymptotic even on uniformly random inputs. For an explicit symmetric function, adaptive queries achieve vanishing error at a budget where parallel queries have error bounded away from zero.",
-  date: "2026-12-11",
-  formalization: "full",
-  formalization-scope: "Theorems 1–3, the threshold table, the one-missing-character proposition, and both halves of the explicit separation, including the adaptive Hamming-weight upper bound.",
+  abstract: "How many quantum queries does it take to compute one Boolean output bit? Among total n-bit Boolean functions, the largest query complexity at error ε is n/2 + Θ(min{n, √(n log(1/ε))}), uniformly for 0 < ε ≤ ε₀ with any fixed ε₀ < 1/10. For q parallel queries, write γ = Pr[Bin(n, 1/2) > q]. As γ → 0 with q < n, the maximum over functions of the least worst-input error is asymptotic to γ/2. Almost every function attains the same asymptotic even on uniformly random inputs. For each such budget there are also functions attaining this error that admit exact adaptive algorithms using o(n) queries. Almost every Boolean function and its complement are sums of squares of polynomials of degree at most n/2 + O(√(n log n)).",
+  date: "2026-12-14",
+  formalization: "main-theorems",
+  formalization-scope: "Theorems 1–3, the threshold table, the spectral criterion, universal algorithms, the symmetric example, the one-missing-character proposition and the exact parallel lower bound for random functions. The addressed-parity construction and the probabilistic step for exact sums of squares remain unformalized.",
 )
 #set heading(numbering: none)
 
@@ -13,22 +13,20 @@ Van Dam recovered the whole input with $n\/2+O(sqrt(n))$ queries at fixed error 
 
 At a fixed query budget, parallel algorithms must issue all their queries in one batch. Unrestricted algorithms may interleave queries with quantum operations. Both have output probabilities that are sums of squared moduli of low-degree Fourier amplitudes. Requiring only this last property for the two output probabilities gives a relaxation. The optimal error can therefore only decrease as we pass from parallel queries to unrestricted queries and then to sums of squares. We compare these errors near the interrogation threshold.
 
-*Formal verification.* Theorems 1--3, the threshold table, the one-missing-character proposition, and both halves of the explicit separation have been formalized in Lean 4. The supplement includes a construction of the adaptive Hamming-weight algorithm used below, together with source code and a statement correspondence.
-
-For a total Boolean function $f$ on $n$ bits, let $e_q(f)$ be its least worst-input error with at most $q$ bit-oracle queries. Write $E(n,q)=max_f e_q(f)$ and $M(n,epsilon)=min\{q:E(n,q) lt.eq epsilon\}$.
+For a total Boolean function $f$ on $n$ bits, let $e_q (f)$ be its least worst-input error with at most $q$ bit-oracle queries. Write $E(n,q)=max_f e_q (f)$ and $M(n,epsilon)=min\{q:E(n,q) lt.eq epsilon\}$.
 
 *Theorem 1.* Fix $0<epsilon_0<1\/10$. For all sufficiently large $n$, uniformly in $0<epsilon lt.eq epsilon_0$,
 $ M(n,epsilon)=n/2+Theta_(epsilon_0)(min\{n,sqrt(n ln(1/epsilon))\}). $
 
-Let $N=2^n$, $Z tilde.op "Bin"(n,1/2)$ and $gamma=Pr[Z>q]$. The span $V$ of the characters $chi_S(x)=(-1)^(sum_(i in S)x_i)$ of degree at most $q$ has dimension $N alpha$, where $alpha=1-gamma$. In counting measure its orthogonal projection $P$ has diagonal $alpha$. Both output probabilities of a $q$-query algorithm are sums of squared moduli of functions in $V$: in the phase basis each query multiplies an amplitude by one or a coordinate character, and the square root of a measurement effect takes linear combinations of the final amplitudes \[BBCMW01, ABSW13\].
+Let $N=2^n$, $Z tilde.op "Bin"(n,1/2)$ and $gamma=Pr[Z>q]$. The span $V$ of the characters $chi_S (x)=(-1)^(sum_(i in S)x_i)$ of degree at most $q$ has dimension $N alpha$, where $alpha=1-gamma$. In counting measure its orthogonal projection $P$ has diagonal $alpha$. Both output probabilities of a $q$-query algorithm are sums of squared moduli of functions in $V$: in the phase basis each query multiplies an amplitude by one or a coordinate character, and the square root of a measurement effect takes linear combinations of the final amplitudes \[BBCMW01, ABSW13\].
 
 *Lemma (compression).* If the principal submatrix $P[A]$ has norm at most $beta<1$ on a set of density $t>0$, then
-$ e_q(bold(1)_A) gt.eq frac((1-beta)t,(1-beta)t+beta(1-t)). $
+$ e_q (bold(1)_A) gt.eq frac((1-beta)t,(1-beta)t+beta(1-t)). $
 Indeed restriction from $V$ to $A$ has squared norm $parallel P[A] parallel$. Summing over the accepting amplitudes bounds $sum_A p$ by $beta sum_x p(x)$ for their acceptance probability $p$. At error $e$, $sum_A p gt.eq N t(1-e)$ and $sum_(A^c)p lt.eq N(1-t)e$. Rearrangement gives the claim.
 
 *Tail bounds.* For every $0 lt.eq q lt.eq n$,
 $ gamma^2/32 lt.eq E(n,q) lt.eq gamma. $
-Apply restricted invertibility \[SS12, Theorem 2\] to the columns of $R=I-P$, with selection parameter $1/2$. Its stable rank is $N gamma$, its mean squared column norm is $gamma$, and its column Gram is $R$. When $N gamma gt.eq 4$ this gives $|A| gt.eq floor.l N gamma/4 floor.r gt.eq N gamma/8$ and $R[A] succ.curly.eq (gamma/4)I$. The compression bound is at least $(1-beta)t gt.eq gamma^2/32$. For $1 lt.eq N gamma<4$, a singleton gives $(1-beta)t=gamma/N gt.eq gamma^2/3$. For the upper bound, query in parallel the uniform superposition over subsets of size at most $q$, padding each list with inactive queries. After the phases $chi_S(x)$ are applied, a Hadamard transform gives the correct input $x$ with probability $alpha$ \[vD98\]. This includes exact recovery when $gamma=0$.
+Apply restricted invertibility \[SS12, Theorem 2\] to the columns of $R=I-P$, with selection parameter $1/2$. Its stable rank is $N gamma$, its mean squared column norm is $gamma$, and its column Gram is $R$. When $N gamma gt.eq 4$ this gives $|A| gt.eq floor.l N gamma/4 floor.r gt.eq N gamma/8$ and $R[A] succ.curly.eq (gamma/4)I$. The compression bound is at least $(1-beta)t gt.eq gamma^2/32$. For $1 lt.eq N gamma<4$, a singleton gives $(1-beta)t=gamma/N gt.eq gamma^2/3$. For the upper bound, query in parallel the uniform superposition over subsets of size at most $q$, padding each list with inactive queries. After the phases $chi_S (x)$ are applied, a Hadamard transform gives the correct input $x$ with probability $alpha$ \[vD98\]. This includes exact recovery when $gamma=0$.
 
 *The parity restriction.* On the even-parity inputs $H$, complementary characters agree. One normalized restriction per complement pair forms an orthonormal basis. For $q gt.eq floor.l n/2 floor.r$ each pair is represented, and
 $ P[H]=(I+B)/2, quad B_(x x)=theta=2alpha-1, $
@@ -52,32 +50,52 @@ In particular $E^("par")(n,q)=(1+o(1))gamma/2$ for either parity of $n$.
 $ G_± = (I ± A)^2 (2(I+A^2))^(-1). $
 They are positive and sum to the identity. For $s=F(x)$ we have $(I-s A)P e_x=s P F R e_x$, where $R=I-P$. Thus the probability of reporting the wrong sign is at most $norm(P F R e_x)^2/(2alpha) lt.eq gamma/(2alpha)$. A fair coin gives the other bound.
 
-*Optimal measurement for a fixed state.* Write $hat(F)(S)=N^(-1)sum_x F(x)chi_S(x)$. In the Fourier basis multiplication by $F$ is the real symmetric involution $U_(S T)=hat(F)(S triangle.stroked.t T)$. Set $K_(S T)=U_(S T)^2$ (entrywise square) and $r=lambda_"max"(K[B])$. For every $f$ and $q$,
+*Optimal measurement for a fixed state.* Write $hat(F)(S)=N^(-1)sum_x F(x)chi_S (x)$. In the Fourier basis multiplication by $F$ is the real symmetric involution $U_(S T)=hat(F)(S triangle.stroked.t T)$. Set $K_(S T)=U_(S T)^2$ (entrywise square) and $r=lambda_"max" (K[B])$. For every $f$ and $q$,
 $ (1-sqrt(r))/2 lt.eq overline(e)_q^("par")(f) lt.eq (1-r)/2 . $
 
-Indeed, before the final measurement a parallel algorithm has states $sum_(S in B) chi_S(x)v_S$ with orthogonal $v_S$: group phase-query basis vectors by the indices queried an odd number of times \[Mon10\]. Conversely any weights $u_S=norm(v_S) gt.eq 0$ of squared sum one on $B$ are realized by querying the corresponding superposition of subsets. Extend $u$ by zero and put $D=op("diag")(u)$. The difference of the two prior-weighted density matrices under uniform inputs is $D U D$. Measuring its sign minimizes the error, giving $(1-norm(D U D)_1)/2$, where the subscript denotes trace norm.
+Indeed, before the final measurement a parallel algorithm has states $sum_(S in B) chi_S (x)v_S$ with orthogonal $v_S$: group phase-query basis vectors by the indices queried an odd number of times \[Mon10\]. Conversely any weights $u_S=norm(v_S) gt.eq 0$ of squared sum one on $B$ are realized by querying the corresponding superposition of subsets. Extend $u$ by zero and put $D=op("diag")(u)$. The difference of the two prior-weighted density matrices under uniform inputs is $D U D$. Measuring its sign minimizes the error, giving $(1-norm(D U D)_1)/2$, where the subscript denotes trace norm.
 
 For these weights,
 $ u^T K u lt.eq norm(D U D)_1 lt.eq sqrt(u^T K u). $
 The lower bound follows by testing the trace norm against $U$. For the upper bound test against the real orthogonal sign matrix $W$ of $D U D$, completed on its kernel. Weighted Cauchy–Schwarz bounds the trace by the product of $sqrt(u^T K u)$ and $(sum_(S,T)u_S u_T W_(S T)^2)^(1/2)$. The latter is at most one by $2u_S u_T lt.eq u_S^2+u_T^2$ and orthogonality. Since $K[B]$ has nonnegative entries, a nonnegative unit vector attains its largest eigenvalue. Optimizing over $u$ gives the assertion.
 
-*Proof of the lower bound in Theorem 2.* The spectral estimate controls how far optimal weights can depart from the uniform vector $u_0=bold(1)_B/sqrt(|B|)$. The characters diagonalize the convolution matrix $K$. Its eigenvalue at $z$ is the autocorrelation $a_z=N^(-1)sum_x F(x)F(x ⊕ z)$, by Fourier inversion. Put $rho=max_(z != 0)|a_z|$ and $kappa=N sum_S hat(F)(S)^4$. We prove the lower bound whenever $rho=o(1)$ and $kappa=O(1)$.
+*Proof of the lower bound in Theorem 2.* The spectral estimate controls how far optimal weights can depart from the uniform vector $u_0=bold(1)_B/sqrt(|B|)$. The characters diagonalize the convolution matrix $K$. Its eigenvalue at $z$ is the autocorrelation $a_z=N^(-1)sum_x F(x)F(x ⊕ z)$, by Fourier inversion. Put $rho=max_(z != 0)|a_z|$ and define
+$ delta=1-rho, quad tau=frac(norm(K bold(1)_C)_2,sqrt(|C|)). $
+We show that $delta>0$ and $tau=o(sqrt(delta))$ suffice for the asymptotic in Theorem 2. In particular $rho=o(1)$ suffices, since decomposing $bold(1)_C$ along the constant vector and its orthogonal complement gives $tau^2 lt.eq gamma+(1-gamma)rho^2$.
 
 Take weights minimizing the uniform-input error. The measurement above gives $norm(D U D)_1 gt.eq 1-O(gamma)$, hence $u^T K u gt.eq 1-O(gamma)$. The constant unit vector has eigenvalue one and inner product $sqrt(alpha)u^T u_0$ with $u$. Resolving along it and its orthogonal complement gives
 $ 1-u^T K u gt.eq (1-rho)(1-alpha(u^T u_0)^2). $
-In particular $norm(u-u_0)=O(sqrt(gamma))$.
+In particular $norm(u-u_0)=O(sqrt(gamma/delta))$.
 
 To recover the leading constant, set $J=U[B]$, $H=U[C]$ and let $X$ be the off-diagonal block between them. Since $U^2=I$, we have $I-J^2=X X^*$ and $I-H^2=X^* X$. The two products have the same nonzero eigenvalues. Applying $t mapsto 1-sqrt(1-t)$ and taking traces gives
 $ "Tr"(I-|J|)=|C|-"Tr"|H|. $
-Here $|J|$ denotes the operator absolute value. Also $norm(H)_F^2=bold(1)_C^T K bold(1)_C lt.eq |C|(gamma+rho)$ by the same spectral decomposition, so $"Tr"|H| lt.eq |C|sqrt(gamma+rho)$.
+Here $|J|$ denotes the operator absolute value. Also $norm(H)_F^2=bold(1)_C^T K bold(1)_C lt.eq |C| tau$ by Cauchy–Schwarz, so $"Tr"|H| lt.eq |C|sqrt(tau)$.
 
-Let $b_S=(I-|J|)_(S S)$ on $B$. The positive and negative parts of $J$ give $norm(D U D)_1 lt.eq sum_(S in B)u_S^2 |J|_(S S)$, so twice the error is at least $sum_(S in B)b_S u_S^2$. The uniform weights give exactly $"Tr"(I-|J|)/|B|$ in this sum. To control the loss from changing weights, use $0 prec.curly.eq I-|J| prec.curly.eq X X^*$, whence $0 lt.eq b_S lt.eq sum_(T in C)K_(S T)$. Cauchy–Schwarz in the sum over $T$, followed by summation over $S$, gives $norm(b)^2 lt.eq |C|^2 sum_T hat(F)(T)^4=N gamma^2 kappa$. Expanding $u=u_0+(u-u_0)$ and retaining the constant and linear terms therefore yields
-$ 2 overline(e)_q^("par")(f) gt.eq frac(|C|,|B|)(1-sqrt(gamma+rho))
+Let $b_S=(I-|J|)_(S S)$ on $B$. The positive and negative parts of $J$ give $norm(D U D)_1 lt.eq sum_(S in B)u_S^2 |J|_(S S)$, so twice the error is at least $sum_(S in B)b_S u_S^2$. The uniform weights give exactly $"Tr"(I-|J|)\/|B|$ in this sum. To control the loss from changing weights, use $0 prec.curly.eq I-|J| prec.curly.eq X X^*$, whence $0 lt.eq b_S lt.eq sum_(T in C)K_(S T)$. Thus $norm(b)_2 lt.eq sqrt(|C|) tau$. Expanding $u=u_0+(u-u_0)$ and retaining the constant and linear terms therefore yields
+$ 2 overline(e)_q^("par")(f) gt.eq frac(|C|,|B|)(1-sqrt(tau))
 - frac(2 norm(b) norm(u-u_0),sqrt(|B|)) = gamma(1-o(1)). $
 
-For independent random signs $F(x)$, each $a_z$ with $z != 0$ is an average of $N/2$ independent signs indexed by the pairs $\{x,x ⊕ z\}$. A union bound and Hoeffding's inequality give $rho=O(sqrt((log N)/N))$ with high probability. Expanding $kappa$ gives $N^(-2)$ times the sum of products of four signs over ordered quadruples with XOR zero. The $3N^2-2N$ quadruples with a repeated index contribute one each. Of the rest there are $N(N-1)(N-2)$; each unordered quadruple occurs $24$ times, and distinct unordered quadruples give orthogonal sign products. Thus $bb(E)kappa=3-2/N$ and $op("Var")(kappa)=24N(N-1)(N-2)/N^4$. These two estimates hold independently of the budget and prove the theorem. $square.stroked.tiny$
+For independent random signs $F(x)$, each $a_z$ with $z != 0$ is an average of $N/2$ independent signs indexed by the pairs $\{x,x ⊕ z\}$. A union bound and Hoeffding's inequality give $rho=O(sqrt((log N)/N))$ with high probability. The spectral criterion now proves Theorem 2. $square.stroked.tiny$
 
-*An explicit separation.* For even $n$ take $f(x)=binom(|x|,2) mod 2$. Its polar form has matrix $I+bold(1)bold(1)^T$ over $bb(F)_2$, which is invertible since $n$ is even. Each nonzero derivative is therefore balanced, so $a_z=0$ for $z != 0$. Fourier inversion gives $hat(F)(S)^2=1/N$ for every $S$: the function is bent \[Rot76\]. Here $rho=0$ and $kappa=1$, so the same function attains the small-tail asymptotic in Theorem 2. At every budget $r=alpha$ and its parallel error is at least $(1-sqrt(alpha))/2$. At $q=floor.l n/2+n^(5/12) floor.r$ this lower bound tends to $(1-1/sqrt(2))/2$. Yet its unrestricted error tends to zero: the function depends only on Hamming weight, which Deng et al. recover at each fixed sufficiently small error $epsilon>0$ with $n/2+O_epsilon(n^(1/3))$ queries \[DHLLMSW26, Theorem 1.4\].
+*Universal algorithms.* Suppose the algorithm may depend on $f$ only through its final measurement. Its optimal worst-case error over all functions and inputs is $(1+o(1))gamma\/2$ when $q<n$ and $gamma arrow.r 0$, even with adaptive queries. Indeed, the upper bound uses a common interrogation state. Conversely, purify any common algorithm with states $psi_x$ and prepare
+$ phi_x=N^(-1/2) sum_a |a⟩ ⊗ psi_(x ⊕ a). $
+The translation is implemented by known flips at each query. Conditional on $a$, use the original measurement for $z mapsto f(z ⊕ a)$. This preserves the error guarantee. Writing $psi_x=sum_(S in B) chi_S (x) w_S$, the new coefficient vectors are the ⊗ products of the orthonormal Fourier basis on the translation register with $w_S$. They are mutually orthogonal, so the entire family is realizable in parallel. The lower bound follows from Theorem 2.
+
+*Addressed parities.* For each sequence of budgets in Theorem 2 let $L=ln(1/gamma)$. There are functions with polynomial-size descriptions attaining both error asymptotics of that theorem and computable exactly with
+$ O(n (ln L)/L + log n)=o(n) $
+adaptive queries. In particular $O(log n)$ suffice when $L$ has order $n$.
+
+*Proof.* Take $m=ceil.l 9 log_2 n ceil.r$ address bits and $k=n-m$ data bits. Independently for each address $a$, form $S_a subset.eq [k]$ by including each index with probability $p=100 (ln L)\/L$, eventually below $1/4$. The function returns the parity on $S_a$. Reading the address and the selected bits suffices. With high probability all sizes are $O(n p+log n)$ by Chernoff and a union bound. Moreover the probability of any collision is at most
+$ 2^(2m)(1-2p(1-p))^k=o(1), $
+since $L lt.eq n ln 2$ implies $k p gt.eq 90 ln n$ eventually.
+
+For distinct sets, averaging first over data bits gives $hat(F)(T,S_a)=2^(-m)chi_T (a)$ for every address frequency $T$, with all other coefficients zero. Thus $K$ averages the address frequencies and convolves the data frequencies with the empirical law of the sets. Replacing that law by its expectation gives the Boolean noise operator of correlation $s=1-2p$ on the data, preceded by address averaging. The operator norm of the difference is at most $n^(-3)$ with high probability. Indeed, each of the $2^k$ data characters has empirical mean within $n^(-3)$ of its expectation except with probability at most $2 exp(-2^m n^(-6)/2)$ by Hoeffding. Fix a table satisfying all three conditions.
+
+The nonconstant eigenvalues of the expected operator are zero or powers $s^j$ with $j gt.eq 1$, so $delta gt.eq p$. In uniform probability norms address averaging is contractive, and the Bonami–Beckner inequality \[OD14, Ch. 9\] bounds the noise operator from $L^(1+s^2)$ to $L^2$ by one. Applying this to the indicator of $C$ gives
+$ tau lt.eq gamma^(1/(1+s^2)-1/2)+n^(-3) lt.eq exp(-p L/2)+n^(-3)=o(sqrt(delta)). $
+Here $(1-s^2)\/(2(1+s^2)) gt.eq p\/2$. The spectral criterion applies. $square.stroked.tiny$
+
+*A symmetric example.* For even $n$ take $f(x)=binom(|x|,2) mod 2$. Its polar form has matrix $I+bold(1)bold(1)^T$ over $bb(F)_2$, which is invertible since $n$ is even. Each nonzero derivative is therefore balanced, so $a_z=0$ for $z != 0$. Fourier inversion gives $hat(F)(S)^2=1/N$ for every $S$: the function is bent \[Rot76\]. Here $rho=0$, so the same function attains the small-tail asymptotic in Theorem 2. At every budget $r=alpha$ and its parallel error is at least $(1-sqrt(alpha))/2$. At $q=floor.l n/2+n^(5/12) floor.r$ this lower bound tends to $(1-1/sqrt(2))/2$. Yet its unrestricted error tends to zero: the function depends only on Hamming weight, which Deng et al. recover at each fixed sufficiently small error $epsilon>0$ with $n/2+O_epsilon (n^(1/3))$ queries \[DHLLMSW26, Theorem 1.4\].
 
 *Proposition (one missing character).* With $n-1$ queries,
 $ E(n,n-1)=frac(1,1+(N-1)^2), quad e_(n-1)^("par")(f)=frac(1,2(N+1)) quad "for bent" f . $
@@ -89,7 +107,7 @@ For a singleton $A=\{x_0\}$ the accepting amplitude vector $g(x)$ has vanishing 
 
 For a bent function $|a-b|=sqrt(N)$. For any parallel algorithm let
 $ w=sum_(x in A)chi_([n])(x)psi_x=-sum_(y in B)chi_([n])(y)psi_y . $
-Take $A$ to be the positive sign class. For each proper $S$ the coefficient of $v_S$ in $w$ is $N hat(F)(S triangle.stroked.t [n])/2$, since $bold(1)_A=(1+F)/2$. Hence $parallel w parallel^2=N/4$. If effect $G$ detects $A$ with error at most $e$, the two expressions for $w$ give $parallel G^(1/2)w parallel lt.eq b sqrt(e)$ and $parallel (I-G)^(1/2)w parallel lt.eq a sqrt(e)$. Adding squares gives $e gt.eq N/(4(a^2+b^2))=1/(2(N+1))$. The simplex attains equality since $a b=N(N-1)/4$. $square.stroked.tiny$
+Take $A$ to be the positive sign class. For each proper $S$ the coefficient of $v_S$ in $w$ is $N hat(F)(S triangle.stroked.t [n])\/2$, since $bold(1)_A=(1+F)/2$. Hence $parallel w parallel^2=N/4$. If effect $G$ detects $A$ with error at most $e$, the two expressions for $w$ give $parallel G^(1/2)w parallel lt.eq b sqrt(e)$ and $parallel (I-G)^(1/2)w parallel lt.eq a sqrt(e)$. Adding squares gives $e gt.eq N/(4(a^2+b^2))=1/(2(N+1))$. The simplex attains equality since $a b=N(N-1)/4$. $square.stroked.tiny$
 
 In particular the worst parallel error at this budget lies between $1/(2(N+1))$ and $1/(2(N-1))$ for even $n$. The unrestricted maximum has order $N^(-2)$.
 
@@ -106,6 +124,16 @@ gamma^2/32 lt.eq E_("SOS") lt.eq min(1/2,frac(gamma^2,gamma^2+alpha^2)). $
 For $gamma>0$, let $A$ be the negative set of any normalized dual vector and $L$ its negative mass. Apply the Gram--Schmidt Walk to the unit vectors $R e_x/sqrt(gamma)$, $x in A$. Its mean-zero signing has covariance bounded by the projection onto their span \[HSSZ24, supplement, Theorem 6.3\*, (S29)\]. Extending the signs $z$ by zero off $A$ therefore gives $bb(E)[R z z^T R] prec.curly.eq gamma R$, so $bb(E)|(R z)_x|^2 lt.eq gamma^2$ everywhere. Off $A$ this bounds $bb(E)|(P z)_x|^2$ from above. On $A$, $|z_x|=1$ and the reverse triangle inequality in $L^2$ bounds it from below by $(1-gamma)^2$. Testing on $P z$ and averaging yields $0 lt.eq gamma^2(1-L)-alpha^2 L$. For $q=n$ every nonnegative function is a square. $square.stroked.tiny$
 
 At $q=n-1$ the relaxation is tight in the worst case. Take $lambda(x_0)=-1/(N-1)$ and one elsewhere. Vanishing of the full-parity coefficient gives $|g(x_0)|^2 lt.eq (N-1)sum_(x eq.not x_0)|g(x)|^2$ for every $g in V$. This dual vector attains the unrestricted value in §2 after normalization.
+
+*Exact representations of random functions.* With probability tending to one, a uniformly random Boolean function and its complement belong to $C$ already at $q=ceil.l n/2+sqrt(n ln(100n)/2) ceil.r$. In contrast, exact parallel computation requires $n$ queries with high probability. Indeed, a fixed nonzero translation preserves the function with probability $2^(-N/2)$. In the absence of such symmetries every nonzero difference occurs between opposite outputs. Parallel state inner products depend only on this difference, so all $N$ states must be orthogonal, forcing $dim V=N$.
+
+To prove the first assertion, put $A=f^(-1)(1)$ and $v_x=R e_x$ on the range of $R$. These vectors have squared norm $gamma lt.eq 1\/(100n)$ and their outer products sum to the identity. For $gamma>0$, matrix Chernoff \[Tro15, Theorem 5.1.1\] gives
+$ Pr[lambda_"min" (sum_(x in A) v_x v_x^*) < 1/4] lt.eq N exp(-1/(16 gamma)). $
+Indeed each independent summand has norm at most $gamma$, the expected sum is $I\/2$ and the relative deviation is $1\/2$. A union bound gives the lower eigenvalue estimate for both level sets with high probability.
+
+For either set let $W$ have columns $v_x$ indexed by that set. On its coordinates the projection onto vectors whose zero extension belongs to $V$ is $T=I-W^*(W W^*)^(-1) W$. Its diagonal entries $t_x$ are at least $1-4gamma$. Set $J_(x y)=T_(x y)^2$. Since $T$ is a real orthogonal projection, the absolute row sum of $I-J$ is
+$ 1-t_x^2+t_x-t_x^2=(1-t_x)(1+2t_x) lt.eq 12gamma. $
+The Neumann series gives $norm(J^(-1)bold(1)-bold(1))_infinity lt.eq 12gamma\/(1-12gamma)<1$. Hence $w=J^(-1)bold(1)$ is positive and $T op("diag")(w)T$ has unit diagonal. Extending by zero gives the required positive matrix for each indicator. If $gamma=0$ the assertion is immediate. $square.stroked.tiny$
 
 = 4. Thresholds at vanishing error
 
@@ -126,7 +154,7 @@ The #link("https://lucablanchi.it/ai-math/checks/quantum-query-bounds-lean.zip")
 
 After installing Elan, Git and Python 3, run `./setup.sh` followed by `./verify.sh` in the extracted directory. The latter builds the proofs and audits their axiom dependencies; only Lean's standard logical axioms are permitted. Expected output is provided in `verification.txt`.
 
-The formalization covers Theorems 1--3, the threshold table, the one-missing-character proposition, and both halves of the explicit separation. For the adaptive half it constructs a Hamming-weight algorithm with the cited fixed-error query bound, including state preparation, packet transport and capped recovery. Some formal proofs differ from those presented here; the archive records their correspondence.
+The formalization covers Theorems 1--3, the threshold table, the spectral criterion, universal algorithms, both halves of the symmetric separation and the one-missing-character proposition. For random functions it proves the exact parallel lower bound and derives the sum-of-squares representation from a lower frame bound on each level set. The probabilistic proof of that frame bound and the addressed-parity construction remain outside its scope. The archive describes where the formal arguments differ from the proofs above.
 
 = References
 <references>
@@ -162,11 +190,15 @@ Letters], 110(24):1110--1113, 2010.
 Mixed characteristic polynomials and the Kadison--Singer problem. #emph[Annals of Mathematics],
 182(1):327--350, 2015.
 
+#link("https://doi.org/10.1017/CBO9781139814782")[\[OD14\]] Ryan O’Donnell. _Analysis of Boolean Functions_. Cambridge University Press, 2014.
+
 #link("https://doi.org/10.1016/0097-3165%2876%2990024-8")[\[Rot76\]]  Oscar S. Rothaus. On \"bent\" functions. #emph[Journal of Combinatorial Theory, Series
 A], 20(3):300--305, 1976.
 
 #link("https://doi.org/10.1007/s11856-011-0194-2")[\[SS12\]]  Daniel A. Spielman and Nikhil Srivastava. An elementary proof of the restricted
 invertibility theorem. #emph[Israel Journal of Mathematics], 190:83--91, 2012.
+
+#link("https://doi.org/10.1561/2200000048")[\[Tro15\]] Joel A. Tropp. An introduction to matrix concentration inequalities. _Foundations and Trends in Machine Learning_ 8 (2015), 1–230.
 
 #link("https://doi.org/10.1109/SFCS.1998.743486")[\[vD98\]]  Wim van Dam. Quantum oracle interrogation: Getting all information for almost half the
 price. In #emph[39th Annual Symposium on Foundations of Computer Science (FOCS 1998)], pp.
