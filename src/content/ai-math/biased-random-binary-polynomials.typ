@@ -183,7 +183,7 @@ We show that the probability of a cyclotomic factor of degree at least four is $
 $ bb(P)_p (Phi_j divides P) lt.eq (integral_0^1 abs(1-p+p e^(2 pi i t))^B dif t)^d lt.eq (C sqrt(d/m))^d, $
 using $abs(1-p+p e^(2 pi i t))^B lt.eq exp(-B s sin^2 (pi t))$. Choose $c_1$ so the base is at most $1/2$. Extract four powers and sum the remaining geometric bound with multiplicity at most $2d^2$.
 
-For $c_1 m<d lt.eq n$ condition on the weight. Both counts are at least eight except with probability $O(exp(-c m))$. As in \[G, proof of Proposition 4\], reserve eight random minority sites. Their powers of a primitive $j$th root must have a prescribed sum. Subtract a fixed solution and partition the sixteen signed terms into minimal vanishing sums. By Mann’s theorem \[M\], within each part all ratios have order dividing the product of primes up to sixteen. Parts meeting the fixed solution thus give boundedly many residues per variable. Each other part has at least two variables and needs one free site. This leaves at most four free sites, each remaining site having $O(1+n/j)$ choices. Dividing by the number of ordered samples gives $O(min(j,n)^(-4))$. Summing over $c_1 m < j lt.eq 2n^2$ costs $O(m^(-3)+n^(-2))$.
+For $c_1 m<d lt.eq n$ condition on the weight. Both counts are at least eight except with probability $O(exp(-c m))$. As in \[G, proof of Proposition 7\], reserve eight random minority sites. Their powers of a primitive $j$th root must have a prescribed sum. Subtract a fixed solution and partition the sixteen signed terms into minimal vanishing sums. By Mann’s theorem \[M\], within each part all ratios have order dividing the product of primes up to sixteen. Parts meeting the fixed solution thus give boundedly many residues per variable. Each other part has at least two variables and needs one free site. This leaves at most four free sites, each remaining site having $O(1+n/j)$ choices. Dividing by the number of ordered samples gives $O(min(j,n)^(-4))$. Summing over $c_1 m < j lt.eq 2n^2$ costs $O(m^(-3)+n^(-2))$.
 
 More generally the same argument gives $O_a (v^(-a\/2))$ for degrees at least any fixed integer $a gt.eq 1$. Extract $a$ powers in the first range and reserve $2a+4$ sites in the second, giving $O_a (min(j,n)^(-a-2))$ per order on the good count event.
 
@@ -234,7 +234,7 @@ The endpoints are in thousandths. Divide the entries from $U$ through $tau$ by $
 
 \[FK\] M. Filaseta and A. Kalogirou, #link("https://arxiv.org/abs/2508.12242")[On the irreducibility of the non-cyclotomic part of most 0,1-polynomials with few terms], _Integers_ *26A* (2026), A10.
 
-\[G\] L. Blanchi, #link("https://lucablanchi.it/ai-math/galois-groups-random-binary-polynomials.html")[Galois groups of random binary polynomials at the sparsity threshold], preprint (2026).
+\[G\] L. Blanchi, #link("https://lucablanchi.it/ai-math/simple-ramification-random-polynomials.html")[Simple ramification and Galois groups of random polynomials], preprint (2026).
 
 \[K\] C. Kogler, #link("https://arxiv.org/abs/2609.26771v2")[The Odlyzko–Poonen conjecture on irreducibility of random polynomials], arXiv:2609.26771v2 (2026).
 

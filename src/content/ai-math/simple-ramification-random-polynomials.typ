@@ -1,148 +1,242 @@
 #show: paper.with(
   title: "Simple Ramification and Galois Groups of Random Polynomials",
-  abstract: "Let F be a monic polynomial of degree n with fixed nonzero integer constant term and independent interior coefficients of common law μ on the integers. Let m be the smaller of the expected counts of two fixed distinct values among the interior coefficients. As m tends to infinity, some prime divides the discriminant exactly once with probability 1 − O(1/log m). The number of such primes up to a sufficiently small fixed power of m is asymptotically normal. The probability that the discriminant lies in any prescribed rational square class is O(1/log m). For Bernoulli coefficients and constant term one, the condition on m is necessary as well as sufficient for simple ramification with high probability.",
+  abstract: "A monic polynomial of degree n with constant term one and independent Bernoulli(p) interior coefficients has Galois group Sₙ with probability tending to one if and only if v = np(1 − p) tends to infinity. The failure probability is O(1/log v), also for a uniformly chosen set of k interior ones with p = k/(n − 1). We obtain a transposition by sieving for primes dividing the discriminant exactly once. More generally, suppose the interior coefficients are independent with a common law on the integers that may vary with n. If the expected counts of two fixed distinct values both tend to infinity, we prove a central limit theorem for the number of such primes up to a growing cutoff and bound the probability of any prescribed discriminant square class. The proof of double transitivity uses the extended Riemann hypothesis for Dedekind zeta functions.",
   date: "2026-12-14",
 )
 #set heading(numbering: none)
 #set math.equation(numbering: none)
-#let ff = $bb(F)_q$
-#let ord = math.op("ord")
-#let disc = math.op("disc")
+#let Prb = $bb(P)$
+#let Ex = $bb(E)$
 #let gal = math.op("Gal")
-#let prob = $bb(P)$
-#let E = $bb(E)$
+#let disc = math.op("disc")
+#let ord = math.op("ord")
+#let li = math.op("Li")
+#let ff = $bb(F)_q$
+#let ind = $bold(1)$
 
 = 1. Introduction
 
-Consider
-$ F(X)=X^n+sum_(j=1)^(n-1) xi_j X^j+a_0, quad Delta=disc(F), $
-where $a_0$ is a fixed nonzero integer and the $xi_j$ are independent with common law $mu$ on $ZZ$. When $F$ is separable, its Galois group over $QQ$ is contained in $A_n$ exactly when $Delta$ is a square. Thus even when one knows that the group contains $A_n$, it remains to exclude square discriminants.
+How sparse can a random binary polynomial be and still have the full symmetric group as its Galois group? Write $N=n-1$ and consider
+$ P(X)=X^n+sum_(j=1)^N xi_j X^j+a_0, quad G=gal(P slash QQ), quad Delta=disc(P). $
+The event $G=S_n$ includes separability.
 
-Blachar, Breuillard and Kozma [1, Theorem 1.1] bounded the probability of a square by $O(1 slash log n)$ for bounded coefficients under the Rényi entropy condition $-log sum_a mu(a)^2>12$. Their proof finds a prime dividing the discriminant exactly once. We obtain such a prime for every fixed nondegenerate law, including the uniform law on ${0,1}$.
+*Theorem 1.* Suppose $a_0=1$ and the $xi_j$ are independent Bernoulli$(p)$ variables, where $p=p_n$. Then
+$ Prb(G=S_n) -> 1 quad arrow.l.r.double quad v=n p(1-p) -> infinity. $
+As $v -> infinity$ we have $Prb(G != S_n) lt.double 1 slash log v$ with an absolute implied constant. The same bound holds for a uniform binary word of weight $k$ on the $N$ interior positions, with $p=k slash N$.
 
-*Theorem 1.* Fix distinct integers $u,v$ and allow $mu=mu_n$ to vary. Put $s=min(mu(u),mu(v))$ and suppose $m=(n-1)s arrow.r infinity$.
-For any $z arrow.r infinity$ with $z<=m^(1 slash 90)$ put
-$ T_n=sum_(q<=z) bold(1)_(v_q (Delta)=1), $
-where $q$ runs over primes and $v_q (0)=infinity$. Then
-$ prob(T_n=0) + sup_(b in QQ^times) prob(Delta in b QQ^2) lt.double_(u,v,a_0) 1/(log z), quad "(1)" $
-$ frac(T_n-log log z,sqrt(log log z)) arrow.r^d cal(N)(0,1). quad "(2)" $
-Here $QQ^2$ includes zero. Except with probability $O_(u,v,a_0)(1 slash log z)$, $F$ is separable and inertia at some odd prime $q<=z$ acts on its roots by a single transposition.
+A doubly transitive group containing a transposition contains every transposition. We obtain one by finding a prime that divides the discriminant exactly once.
 
-Taking $z=m^(1 slash 100)$ gives an error of order $1 slash log m$ in (1). For a fixed nondegenerate law one may take $z=n^(1 slash 1000)$ and replace $log log z$ by $log log n$ in (2). For Bernoulli$(p_n)$ coefficients, $m arrow.r infinity$ is equivalent to $n p_n (1-p_n) arrow.r infinity$. When $a_0=1$ this condition is necessary for $prob(T_n>0) arrow.r 1$. If $m$ stays bounded along a subsequence, all interior bits agree with probability bounded away from zero. The absolute discriminants in the two cases are $n^n$ and $(n+1)^(n-1)$.
+*Theorem 2.* Let $a_0$ be a fixed nonzero integer. Let the $xi_j$ be independent with common law $mu=mu_n$ on $ZZ$. For fixed distinct integers $u,w$ suppose $h=N min(mu(u),mu(w)) -> infinity$. For $z -> infinity$, $z<=h^(1 slash 90)$, put $T_z=sum_(q<=z) ind_(v_q (Delta)=1)$, summing over primes with $v_q (0)=infinity$. Then
+$ Prb(T_z=0)+sup_(b in QQ^times) Prb(Delta in b QQ^2) lt.double 1 slash log z, quad "(1)" $
+$ frac(T_z-log log z,sqrt(log log z)) arrow.r^d cal(N)(0,1). quad "(2)" $
+Here $QQ^2$ includes zero and constants may depend on $u,w,a_0$. With probability $1-O(1 slash log z)$ some odd $q<=z$ has $v_q (Delta)=1$ and inertia acts by a transposition. This last assertion holds also at fixed weight with $h=min(k,N-k) -> infinity$.
 
-*Corollary 2.* If $a_0=1$ and the $xi_j$ are uniform on ${0,1}$, then
-$ prob(gal(F slash QQ)=S_n)=1-O(1 slash log n). $
-Here and below the event includes separability. We give the proof and extensions to biased coefficients in §5.
+*Reduction to fixed weight.* If $v$ stays bounded along a subsequence, all interior bits equal the more likely symbol with probability bounded away from zero. Both $1+X^n$ and $1+X+...+X^n$ have abelian splitting fields, with absolute polynomial discriminants $n^n$ and $(n+1)^(n-1)$ respectively. Thus $v -> infinity$ is necessary both for the conclusion of Theorem 1 and for simple ramification with high probability.
 
-For $a_0=1$ and Bernoulli$(p_n)$ coefficients, [7, Theorem 1] combines a fixed-weight version of this sieve with a count of Galois orbits on pairs of roots to obtain $prob(gal(F slash QQ)=S_n) arrow.r 1$ if and only if $n p_n (1-p_n) arrow.r infinity$.
+Conversely, given the number $k$ of interior ones the word is uniform. At fixed weight $v asymp h$ with $p=k slash N$. In the independent model both symbol counts exceed half their expectations except with probability $O(exp(-c v))$. Hence the bound at fixed weight implies the independent bound in Theorem 1.
 
-To isolate a double root we must exclude large repeated factors. Conditioning on the derivative as in Bazlov [2, §3] and Poonen [3, Lemma 2.6] leaves up to $n$ candidates. When $m$ grows slowly, we instead reserve two random positions as in [7, Lemma 6]. The multiplicative order of a root controls how many positions can produce a repeated factor.
+== Previous work
+
+Kogler [K] proved the Odlyzko–Poonen conjecture on irreducibility for $p=1 slash 2$. For varying $p$, the first two terms of the reducibility probability are given in [B]. For a fixed number of terms, Schinzel’s theorem as presented by Filaseta and Kalogirou [FK] gives irreducibility of the noncyclotomic part for almost all choices of the exponents, including the leading exponent. Here the degree is prescribed and the number of occurrences of the rarer symbol may tend to infinity arbitrarily slowly.
+
+Breuillard and Varjú [BV, Theorem 2] obtained the alternating group as a subgroup on the irreducible noncyclotomic part under the extended Riemann hypothesis (ERH). For Bernoulli coefficients one may take their parameter $tau=p(1-p)$, giving the range $v>=C n^(3 slash 4)$ for sufficiently large $C$. Blachar, Breuillard and Kozma [BBK, Theorem 1.1] used simple ramification to bound the probability of a square discriminant by $O(1 slash log n)$ for bounded coefficients of Rényi entropy $-log sum_a mu(a)^2>12$.
+
+We prove Theorem 2 in §§2–3. The main difficulty at fixed weight is that $P(1)=k+2$ is deterministic. We look for a double root away from 1 and test the derivative at 1 separately. In §§4–5 we count Galois orbits on pairs of roots. Only Lemma 6 uses ERH, proved in [OAI], and only for fields generated by at most two roots of $P$. The ramification estimates of Theorem 2 are independent of ERH.
 
 = 2. Local estimates
 
-In the proof use only primes $q<=z$ not dividing $2a_0 (u-v)$, called admissible. For an $N$th root of unity $omega != 1$ with $gcd(N,u-v)=1$,
-$ abs(E omega^(xi_j)) <= exp(-c s slash N^2). quad "(3)" $
-Indeed, reserving mass $s$ at each of $u,v$ gives the bound $1-2s+s abs(1+omega^(u-v))$. Throughout, $c$ denotes a positive absolute constant which may decrease.
+Use primes $5<=q<=z$ not dividing $a_0(u-w)$, called admissible. At fixed weight take $(u,w)=(0,1)$. In both models $h>=z^90$.
 
 == Large repeated factors
 
-*Lemma 3.* Put $D=floor(z^6)$. At each admissible prime $q$, the probability of a repeated irreducible factor of degree greater than $D$ modulo $q$ is $O(z^(-3))$.
+*Lemma 3.* Put $D=floor(z^6)$. At each admissible prime $q$, the probability that $P$ modulo $q$ has a repeated irreducible factor of degree greater than $D$ is $O(z^(-3))$.
 
-_Proof._ Work modulo $q$. Choose a most frequent residue $a$ under $mu$, of mass at least $1 slash q$, and a different residue $b$ of mass at least $s$ from $u,v$. Reveal all coefficients except those congruent to $a$ or $b$ at interior exponents congruent to 0 or 1 modulo $q$. Reveal the counts of $a,b$ separately in each of these two classes. Except with probability $O(exp(-c n slash q^2)+exp(-c m slash q))$, each class contains $gt.double n slash q^2$ copies of $a$ and at least one $b$, by binomial concentration.
+_Proof._ We leave two positions random, one in each of the exponent classes 0 and 1 modulo $q$. The derivative depends on the second position alone once the other coefficients are fixed.
 
-Within each class the remaining arrangements are uniform and independent across classes. Reveal all but the last occurrence of $b$ in a random ordering of its positions in each class. Conditionally,
-$ F=A+(b-a)(X^i+X^j), quad i equiv 0, quad j equiv 1 mod q, $
-where $A$ is fixed and $i,j$ are independent, each uniform on $gt.double n slash q^2$ sites. If $alpha$ is a repeated root of multiplicative order $t$, the equations $F(alpha)=alpha F'(alpha)=0$ determine both $alpha^j$ and $alpha^i$, since $(b-a)alpha^j=-alpha A'(alpha)$.
+For independent coefficients choose a most frequent residue $a$ modulo $q$, of mass at least $1 slash q$, and a different residue $b$ among $u,w$, of mass at least $h slash N$. In the two classes reveal the positions occupied by either $a$ or $b$ and their separate counts. Reveal all other coefficients. Except with probability $O(exp(-c n slash q^2)+exp(-c h slash q))$, each class contains $gt.double n slash q^2$ copies of $a$ and at least one $b$, by binomial concentration.
+
+At fixed weight take $b$ to be the rarer symbol and $a$ the other, breaking ties arbitrarily. Reveal the counts in each class and all coefficients outside them. Hypergeometric concentration gives the same conclusion, with $gt.double n slash q$ copies of $a$ in each class, except with probability $O(exp(-c h slash q))$.
+
+In both cases the remaining arrangements are uniform and independent across classes. Reveal all but the last occurrence of $b$ in a random ordering of its positions in each class. Conditionally,
+$ P=A+(b-a)(X^i+X^j), quad i equiv 0, quad j equiv 1 mod q, $
+where $A$ is fixed and $i,j$ are independent, each uniform on $gt.double n slash q^2$ sites. For a repeated root $alpha$ of order $t$, the equations $P(alpha)=alpha P'(alpha)=0$ determine both $alpha^j$ and $alpha^i$, since $(b-a)alpha^j=-alpha A'(alpha)$.
 
 For $t<=n slash q$ each site has at most $1+n slash (q t)$ possible positions since $gcd(q,t)=1$. Thus a specified factor costs $O(q^2 slash t^2)$. There are $phi(t) slash ord_t (q)$ irreducibles of order $t>1$ coprime to $q$, of degree $ord_t (q)$. In a degree interval $(x,2x]$ all these orders divide $B=product_(l<=2x)(q^l-1)$. Their contribution is
-$ lt.double q^2/x sum_(t divides B) 1/t lt.double (q^2 log(2x log q))/x, quad "(4)" $
+$ lt.double q^2/x sum_(t divides B) 1/t lt.double (q^2 log(2x log q))/x,  $
 by $sigma(B) slash B lt.double log log(3B)$ for the sum of divisors. Summing over $x=D,2D,4D,...$ costs $O(q^2 log(2D log q) slash D)$.
 
-For $t>n slash q$ fix $j$. The derivative is independent of $i$ and nonzero since the class 1 contains both residues. It has at most $n slash D$ distinct irreducible factors of degree greater than $D$. For each, the spacing $q t>n$ leaves at most one possible $i$. This costs $O(q^2 slash D)$ in all. The claim follows from $q<=z$ and $m>=z^90$. $square.stroked.tiny$
+For $t>n slash q$ fix $j$. As in [Ba, §3] and [Po, Lemma 2.6], the derivative is independent of $i$ and nonzero since exponent class 1 contains both residues. It has at most $n slash D$ distinct irreducible factors of degree greater than $D$. For each, the spacing $q t>n$ leaves at most one possible $i$. This costs $O(q^2 slash D)$ in all. The claim follows from $q<=z$ and $h>=z^90$. $square.stroked.tiny$
 
-== Simultaneous reduction
+== Joint residues
 
-*Lemma 4.* Let $R$ be a product, over distinct admissible primes, of rings
-$ (ZZ slash q^(e_q) ZZ)[X] slash (M_q), $
-where $e_q in {1,2}$ and $M_q$ is monic with unit constant term. Suppose $N=product_q q^(e_q)<=z^18$ and $L=max_q deg M_q<=2z^6$, with all degrees positive. For every subset $C subset.eq R$,
-$ prob(F mod R in C)=(1+O_A (m^(-A))) abs(C) slash abs(R) $
-for any fixed $A>0$, uniformly in the rings and the subset.
+*Lemma 4.* For distinct admissible primes choose monic $M_q$ over $ZZ slash q^2 ZZ$ of positive degree at most $L<=2z^6$ with $M_q(0)$ a unit. Suppose $U=product_q q^2<=z^18$. Then
+$ (P mod M_q)_q $
+has pointwise relative error $O_A (h^(-A))$ from uniformity for every fixed $A>0$. At fixed weight require also that $M_q(1)$ be a unit and include $P'(1) mod q$ in each component.
 
-_Proof._ Each block of $L$ consecutive powers of $X$ generates the additive group of $R$. This holds in each component since $X$ is a unit, and the Chinese remainder theorem combines the coefficients. Every nontrivial character is therefore nontrivial on at least one power per block. By (3), independence and Fourier inversion, the relative error is at most
-$ abs(R) exp(-c s floor((n-1) slash L) slash N^2). $
-Indeed each nonconstant Fourier term has at most this exponential factor in modulus. Now $log abs(R)<=L log N lt.double z^6 log z$, while $m slash (L N^2) gt.double m^(1-42 slash 90)$. This proves the claim. $square.stroked.tiny$
+_Proof._ Write $w_j$ for the contribution of $X^j$ to the additive target. In the independent model any $L$ consecutive $w_j$ generate the target, since $X$ is a unit in each component and the Chinese remainder theorem combines the coefficients. For a nontrivial character $chi$ put $chi(w_j)=e^(2 pi i x_j)$, and let $norm(x)$ denote distance to the nearest integer. In each block some $norm(x_j)>=1 slash U$. Reserving mass $h slash N$ at each of $u,w$ gives
+$ abs(Ex chi(xi_j w_j)) <= 1-h/N (2-abs(1+e^(2 pi i (u-w)x_j))). $
+Since $u-w$ is coprime to $U$, each block contributes a factor at most $exp(-c h slash (N U^2))$.
 
-= 3. Sieving for simple ramification
+At fixed weight any $L+1$ consecutive differences $w_(j+1)-w_j$ generate the target. Starting at $j=s$ a linear combination gives
+$ ((X-1) X^s B mod M_q, B(1) mod q)_q, quad deg B<=L. $
+Prescribe $B$ modulo $M_q$ and at 1 by the Chinese remainder theorem and combine across primes. Hence for every real $theta$,
+$ sum_(j=1)^N norm(x_j+theta)^2 >= 1/4 sum_(j=1)^(N-1) norm(x_(j+1)-x_j)^2 gt.double N/((L+1)U^2). $
+Sample independent bits of mean $p=k slash N$ and condition on their sum. Fourier inversion in this sum introduces the twist $theta$. Using $abs(1-p+p e^(2 pi i x))<=exp(-c p(1-p)norm(x)^2)$ and dividing by the binomial mass at its mean bounds the coefficient by $O(sqrt(h) exp(-c h slash ((L+1)U^2)))$.
 
-For each admissible $q$ let $B_q$ be the event that modulo $q$ there is a repeated nonlinear irreducible factor, a triple root, or two distinct repeated roots in $ff$. Apart from the exceptional event of Lemma 3, this is a union of divisibility conditions with moduli
-$ h^2, quad (X-a)^3, quad (X-a)^2 (X-b)^2, $
-where $h$ is monic irreducible of degree $2<=d<=D$ and $a,b in ff^times$ are distinct. All degrees are at most $2z^6$ for large $z$. The sum of the probabilities under uniform reduction is at most
-$ sum_(d=2)^D q^d q^(-2d)+q q^(-3)+q^2 q^(-4) lt.double q^(-2). quad "(5)" $
-By Lemma 4 this also bounds $prob(B_q)$ up to a constant.
+In either case Fourier inversion costs at most $U^(L+1)$ for relative error. Its logarithm is $O(z^6 log z)$ whereas $h slash ((L+1)U^2) gt.double h^(1-42 slash 90)$. $square.stroked.tiny$
 
-Consider two events determined by reduction in
-$ R_q = (ZZ slash q^2 ZZ)[X] slash (product_(a=1)^(q-1) (X-a)^2). $
-Let $A_q$ mean that some $1<=a<q$ satisfies
-$ F(a) equiv F'(a) equiv 0 mod q, quad F(a) equiv.not 0 mod q^2. $
-Let $A'_q$ mean that $F(1) equiv 0 mod q$ and there is no repeated linear factor modulo $q$. Under uniform reduction the pairs $(F(a),F'(a))$ are independent and uniform modulo $q^2$ by the Chinese remainder theorem. The respective probabilities are
-$ 1-(1-frac(q-1,q^3))^(q-1), quad 1/q (1-1/q) (1-1/q^2)^(q-2). $
-Both are $1 slash q+O(q^(-2))$ and at most $1 slash 2$.
+= 3. Simple ramification
 
-Outside $B_q$, $A'_q$ implies $v_q (Delta)=0$, and $A_q$ is equivalent to $v_q (Delta)=1$. Indeed, unless the reduction is squarefree, its unique double root $a$ lifts by Hensel factorization to a monic quadratic factor $G$ over $ZZ_q$ with
-$ G(a+Y)=Y^2+b Y+c, quad q divides b, quad q divides c. $
-The other factor has unit discriminant and unit resultant with $G$. Thus $v_q (Delta)=v_q (b^2-4c)$ and $v_q (c)=v_q (F(a))$. Since $q$ is odd, the first valuation is one exactly when the second is one. In that case the quadratic splits over a ramified quadratic extension and the remaining roots lie in an unramified extension. Inertia therefore acts by a single transposition.
+For independent coefficients put $J_q=ff^times$ and at fixed weight put $J_q=ff^times without {1}$. Let $B_q$ be the event of a repeated nonlinear irreducible factor, a triple root in $J_q$, or two distinct repeated roots in $J_q$. Outside the exceptional event of Lemma 3, $B_q$ is the union of divisibility conditions modulo $q$ with moduli
+$ f^2, quad (X-a)^3, quad (X-a)^2 (X-b)^2, $
+where $f$ is monic irreducible of degree $2<=d<=D$ and $a,b in J_q$ are distinct. Lift the moduli to monic polynomials modulo $q^2$. The sum of the uniform probabilities is at most
+$ sum_(d=2)^D q^d q^(-2d)+q q^(-3)+q^2 q^(-4) lt.double q^(-2). quad "(3)" $
+
+Let $A_q$ require some $a in J_q$ with
+$ P(a) equiv P'(a) equiv 0 mod q, quad P(a) equiv.not 0 mod q^2. $
+The test is independent of the lift of $a$. At fixed weight require in addition $P'(1) equiv.not 0 mod q$. For independent coefficients only, let $A'_q$ require $P(1) equiv 0 mod q$ and no repeated linear factor modulo $q$.
+
+Take $M_q=product_(a in J_q)(X-a)^2$ in Lemma 4. Under uniform reduction the pairs of values and derivatives are independent and uniform modulo $q^2$ by the Chinese remainder theorem. Thus $A_q$ has model probability
+$ 1-(1-frac(q-1,q^3))^(q-1) quad "or" quad (1-1/q) lr([1-(1-frac(q-1,q^3))^(q-2)]) $
+in the independent and fixed-weight models respectively. For $A'_q$ it is $q^(-1)(1-q^(-1))(1-q^(-2))^(q-2)$. All three are $1 slash q+O(q^(-2))$ and at most $1 slash 2$.
+
+Outside $B_q$, $A'_q$ implies $v_q (Delta)=0$, while $A_q$ gives exactly one double root $a$ and otherwise simple roots. Indeed at fixed weight the extra derivative test excludes a repeated root at 1. Hensel factorization separates a monic quadratic $H$ over $ZZ_q$ with
+$ H(a+Y)=Y^2+b Y+c, quad q divides b, quad q divides c. $
+The remaining factor has unit discriminant and unit resultant with $H$. Thus $v_q (Delta)=v_q (b^2-4c)$ and $v_q (c)=v_q (P(a))$. The discriminant has valuation one, and inertia acts by a transposition since the quadratic is ramified and the other roots lie in an unramified extension. Conversely, in the independent model outside $B_q$, valuation one forces a double root and the same calculation gives $A_q$.
 
 == A sieve bound with one local condition
 
-Choose $E_q$ from $A_q,A'_q$ separately at each prime, and write $g(q)$ for its uniform probability. Fix $1<=t<=z$. Let $C$ be one of the individual divisibility conditions in (5) at an admissible prime at most $t$, or the sure event, and let $w$ be its uniform probability. We claim that
-$ prob(C " and no " E_q " for " t<q<=z) lt.double w frac(log(2t),log z). quad "(6)" $
+Take $E_q=A_q$, allowing also $E_q=A'_q$ at any prime in the independent model, and write $g(q)$ for its uniform probability. Fix $1<=t<=z$. Let $C$ be one of the individual divisibility conditions in (3) at an admissible prime at most $t$, or the sure event, and let $w$ be its uniform probability. We claim that
+$ Prb(C " and no " E_q " for " t<q<=z) lt.double w frac(log(2t),log z). quad "(4)" $
 Only admissible primes enter this sieve.
 
 Put $R=z^4$. For squarefree $d<=R$ supported on the sieving primes define
-$ X_q=bold(1)_(E_q), quad Y_d=product_(q divides d) frac(g(q)-X_q,1-g(q)), quad h(d)=product_(q divides d) frac(g(q),1-g(q)), quad H=sum_d h(d). $
-In the independent uniform model the $Y_d$ are orthogonal with squared norms $h(d)$, including $Y_1=1$. On the event of no success, $sum_d Y_d=H$. Since $abs(Y_d)<=1$, Lemma 4 gives
-$ E[bold(1)_C Y_d Y_e]=w bold(1)_(d=e) h(d)+O_A (w m^(-A)). $
-Indeed the combined modulus is at most $z^2 (d e)^2<=z^18$, and summing the pointwise errors over outcomes in $C$ gives the factor $w$. Squaring the sum bounds the left side of (6) by
-$ w (H+O_A (R^2 m^(-A))) slash H^2. $
+$ X_q=bold(1)_(E_q), quad Y_d=product_(q divides d) frac(g(q)-X_q,1-g(q)), quad b_d=product_(q divides d) frac(g(q),1-g(q)), quad H=sum_d b_d. $
+Under independent uniform residues the $Y_d$ are orthogonal with squared norms $b_d$, including $Y_1=1$. On the event of no success, $sum_d Y_d=H$. Since $abs(Y_d)<=1$, Lemma 4 gives
+$ Ex[bold(1)_C Y_d Y_e]=w bold(1)_(d=e) b_d+O_A (w h^(-A)). $
+Indeed the combined modulus is at most $z^2 (d e)^2<=z^18$, and summing the pointwise errors over outcomes in $C$ gives the factor $w$. Squaring the sum bounds the left side of (4) by
+$ w (H+O_A (R^2 h^(-A))) slash H^2. $
 
 To estimate $H$, select each sieving prime independently with probability $g(q)$ and let $V$ be their product. Then
-$ H=prob(V<=R) product_(t<q<=z) (1-g(q))^(-1). $
-By Mertens’ estimates, $E log V<=log z+O(1)$ and the product is bounded below by a positive constant times $log z slash log(2t)$. Markov’s inequality gives $prob(V<=R)>=1 slash 2$ for large $z$, proving (6).
+$ H=Prb(V<=R) product_(t<q<=z) (1-g(q))^(-1). $
+By Mertens’ estimates, $Ex log V<=log z+O(1)$ and the product is bounded below by a positive constant times $log z slash log(2t)$. Markov’s inequality gives $Prb(V<=R)>=1 slash 2$ for large $z$, proving (4).
 
-Call $q$ bad if $B_q$ occurs. If no $E_q$ occurs at a good prime, either there is no bad prime or there is a largest $q$ with $B_q$ and no success above it. Apply (6) first with $t=1$, then with $t=q$ to each condition in (5). By Lemma 3 the total probability is
+Call $q$ bad if $B_q$ occurs. If no $E_q$ occurs at a good prime, either there is no bad prime or there is a largest $q$ with $B_q$ and no success above it. Apply (4) first with $t=1$, then with $t=q$ to each condition in (3). By Lemma 3 the total probability is
 $ lt.double 1/(log z)+sum_(q<=z) (frac(log(2q),q^2 log z)+z^(-3)) lt.double 1/(log z). $
-Taking $E_q=A_q$ proves the assertion about inertia and bounds $prob(T_n=0)$. For a given $b in QQ^times$, take $A_q$ when $v_q (b)$ is even and $A'_q$ when it is odd. Either success outside $B_q$ rules out $Delta in b QQ^2$, proving (1).
+Taking $E_q=A_q$ proves the assertion about inertia and bounds $Prb(T_z=0)$. For independent coefficients and a given $b in QQ^times$, take $A_q$ when $v_q (b)$ is even and $A'_q$ when it is odd. Either success outside $B_q$ rules out $Delta in b QQ^2$, proving (1).
 
-= 4. The number of primes
+== The number of primes
 
-Put $y=z^(1 slash log log z)$ and sum $bold(1)_(A_q)$ over admissible $q<=y$ to obtain $S$. For each fixed $k$, any $k$ terms involve a modulus at most $y^(2k)<=z^18$ eventually. By Lemma 4 the first $k$ raw moments of $S$ differ from those of the independent uniform model by $O_k (y^k m^(-2))$.
+Return to independent coefficients. Put $y=z^(1 slash log log z)$ and sum $bold(1)_(A_q)$ over admissible $q<=y$ to obtain $S$. For each fixed $k$, any $k$ terms involve a modulus at most $y^(2k)<=z^18$ eventually. By Lemma 4 the first $k$ raw moments of $S$ differ from those under independent uniform residues by $O_k (y^k h^(-2))$.
 
 In that model the mean and variance are both $log log y+O(1)$ by Mertens’ theorem. Each cumulant of fixed order $j>=3$ is $O_j (log log y)$, since the cumulant of a Bernoulli variable is a polynomial in its mean with zero constant term. Thus after centering and scaling as in (2) all moments converge to the standard normal moments, since $log log y=log log z-log log log z$. The comparison transfers this convergence to $S$.
 
-The expected number of $B_q$ is bounded by (5) and Lemma 3. The expected number of $A_q$ with $y<q<=z$ is $O(log log log z)$ by Lemma 4. Including the finitely many omitted primes gives $E abs(T_n-S)=O(log log log z)$. The method of moments and Markov’s inequality now give (2).
+The expected number of $B_q$ is bounded by (3) and Lemma 3. The expected number of $A_q$ with $y<q<=z$ is $O(log log log z)$ by Lemma 4. Including the finitely many omitted primes gives $Ex abs(T_z-S)=O(log log log z)$. The method of moments and Markov’s inequality now give (2).
 
-= 5. Binary coefficients
+= 4. Orbits of roots
 
-Take $a_0=1$ and fix $prob(xi_j=1)=p=1-prob(xi_j=0)$. For $p=1 slash 2$, Kogler [5, Theorem 1.1] gives irreducibility with probability $1-O(n^(-1 slash 2))$. For other fixed $0<p<1$ we use [6, Theorem 1] for the same estimate with a constant depending on $p$.
+We now work at fixed weight, with $p=k slash N$, $h=min(k,N-k)$ and $a_0=1$. Call the less frequent symbol rare, breaking ties arbitrarily. To prove double transitivity we estimate the number of orbits by counting roots modulo primes much larger than those used in §3.
 
-Suppose first that $1-1 slash sqrt(2)<p<1 slash sqrt(2)$. In the notation of Bary-Soroker, Koukoulopoulos and Kozma [4, Proposition 2.3], take $P=2$, $s=1$ and choose $gamma>1 slash 2$ so close to $1 slash 2$ that
+For $a=1,2$ let $R_a$ count the $G$-orbits on ordered $a$-tuples of distinct roots for which neither an entry nor a quotient of two distinct entries is a root of unity. We will show that
+$ Ex R_a <= 1+O(n^(-2)) quad (a=1,2). quad "(5)" $
+These exclusions allow us to apply Bourgain’s estimate. Section 5 rules out roots of unity by irreducibility and a separate cyclotomic estimate, then uses a transposition to rule out quotients of finite order.
+
+Put $Y=n^20$. For a prime $q in [Y,2Y]$ call a tuple $u in (ff^times)^a$ admissible if all its entries and all $u_i slash u_j$ for $i != j$ have multiplicative order greater than $n$. Let $Z_a (q)$ count admissible tuples of zeros of $P$ modulo $q$. Lemma 5 bounds its expectation for each prime. Lemma 6 reverses the order of averaging. For a fixed polynomial, each orbit counted by $R_a$ contributes at least $1-O(n^(-2))$ on average over the primes.
+
+*Lemma 5.* For each admissible tuple, uniformly for $h$ sufficiently large,
+$ Prb(P(u_i)=0 " for all " i)=q^(-a)+O(n^(-60)). $
+
+_Proof._ The random part of $P$ is, up to sign, a sum of monomials at a uniform $h$-subset of the interior positions. Absorb the sign into a nonzero frequency $b in ff^a$ and set
+$ z_j=e_q (sum_(i=1)^a b_i u_i^j), quad e_q (x)=exp(2 pi i x slash q). $
+Omitting zero coordinates of $b$, Bourgain’s incomplete sum estimate [Bo, Theorem 3.2] gives
+$ abs(sum_(j=1)^N z_j)<= N n^(-eta) $
+for some absolute $0<eta<1 slash 2$. Indeed $N$ and the orders in conditions (17) and (18) of [Bo] exceed $q^(1 slash 50)$.
+
+For $h<=sqrt(N)$ fix an integer $r>61 slash eta$ and take $h>=r$. Expose the first $h-r$ positions in a random ordering of the subset. Removing at most $sqrt(N)$ terms changes the mean by $O(N^(-1 slash 2))$. On the remaining $M$ sites it is therefore still $O(n^(-eta))$. Let $s_i$ be the sum of $z_j^i$ on these sites and $A_l$ the mean product over $l$ distinct sites, with $A_0=1$. Newton’s identities give
+$ l binom(M,l) A_l=sum_(i=1)^l (-1)^(i-1) s_i binom(M,l-i) A_(l-i). $
+After division by $l binom(M,l)$ the coefficient of $A_(l-1)$ is $s_1 slash M$. For $i>=2$, $abs(s_i)<=M$ bounds the coefficient of $A_(l-i)$ by $O_r (M^(1-i))$. Since $i-1>=i eta$ for $i>=2$, induction gives $A_l=O_r (n^(-l eta))$ up to $l=r$. This bounds the conditional Fourier coefficient in modulus by $O(n^(-61))$.
+
+For $h>sqrt(N)$ choose sites independently with probability $t=h slash N$ and condition on their count. For every real $theta$,
+$ product_(j=1)^N abs(1-t+t e^(i theta) z_j)
+ <= exp(-t(1-t)(N-Re(e^(i theta) sum_(j=1)^N z_j))) <= e^(-c h). $
+Fourier inversion in the count and division by the binomial mass at its mean cost a factor $O(sqrt(h))$. Thus every nontrivial Fourier coefficient is $O(n^(-60))$. Normalized inversion on $ff^a$ proves the lemma. $square.stroked.tiny$
+
+*Lemma 6.* For each fixed polynomial $P$, the average of $Z_a (q)$ over primes in $[Y,2Y]$ is at least $(1-O(n^(-2)))R_a$.
+
+_Proof._ We follow [BV, §4, Propositions 16 and 19], excluding primes at which an order becomes small. For a representative $alpha$ of an orbit counted by $R_a$, put $K=QQ(alpha_1,...,alpha_a)$ and $d=[K:QQ]<=n^2$. Every conjugate of each entry has modulus at most 2. For pairs, $alpha_1+j alpha_2$ generates $K$ for some integer $0<=j<=d^2$, since each pair of distinct embeddings excludes at most one $j$. Its polynomial discriminant gives $log abs(D_K) lt.double d^2 log n$ for the field discriminant. The same bound holds for singles.
+
+Using ERH for $zeta_K$ [OAI] and applying Lagarias and Odlyzko [LO, Theorem 1.1] to the trivial extension $K slash K$, we count prime ideals of residue degree one over this interval with main term $li(2Y)-li(Y)$ and error
+$ O(sqrt(Y) log Y (log abs(D_K)+d log Y)). $
+Indeed ideals of higher residue degree cost at most $d sqrt(2Y)$. Taking $K=QQ$ gives the corresponding count of rational primes.
+
+Discard primes dividing the discriminant of the monic squarefree part of $P$ or the absolute norm from $K$ of any of
+$ alpha_i^m-1, quad alpha_1^m-alpha_2^m " (for pairs)", quad 1<=m<=n. $
+These integers are nonzero. The logarithm of their absolute product, including the discriminant, is $O(n^2+d n^2)$ by the root bound. Each discarded prime costs at most $d$ ideals. The discarded ideals thus cost $O(n^6)$ per orbit. The prime ideal estimate costs $O(n^14 log^2 n)$. There are $asymp n^20 slash log n$ primes, so the relative error is $O(n^(-6) log^3 n)$.
+
+Fix one prime of the splitting field above each rational prime, common to all orbits. Extend each degree-one ideal of $K$ above a retained prime to a prime of the splitting field. An automorphism carrying the latter to the chosen prime restricts to an embedding of $K$ inducing the given ideal under reduction. Its tuple reduces into $ff^a$ and is admissible by the norm exclusions. Distinct ideals require distinct embeddings, and distinct conjugate tuples, even from different orbits, remain distinct by the discriminant exclusion. Summing proves the claim. $square.stroked.tiny$
+
+By Lemma 5, $Ex Z_a (q)<=1+O(q^a n^(-60))<=1+O(n^(-20))$. Averaging and applying Lemma 6 proves (5).
+
+= 5. The symmetric group
+
+== Irreducibility at fixed weight
+
+*Proposition 7.* Except with probability $O(h^(-1 slash 2))$, $P$ is irreducible and noncyclotomic.
+
+_Proof._ The variable $R_1$ counts distinct noncyclotomic irreducible factors. If $R_1=0$ then $P$ is reciprocal, since $P(1)>0$. Matching disjoint pairs of mirror positions under independent sampling and conditioning on the weight gives
+$ Prb(R_1=0) lt.double sqrt(h) (1-2p(1-p))^floor(N slash 2) lt.double e^(-c h). $
+By (5), $Prb(R_1>=2)<=Ex R_1-1+Prb(R_1=0) lt.double n^(-2)+e^(-c h)$. A proper power in $ZZ[X]$ is impossible, since the exponent would divide the first nonzero coefficient after the constant term. It remains to bound the probability of a cyclotomic factor.
+
+Write $d=phi(m)<=n$ for $m>1$. We have $m<=2d^2$ by the product formula for $phi$. First suppose $d<=c_0 h$, with $c_0$ a sufficiently small constant. Before conditioning, the requirements $P(1)=k+2$ and $Phi_m divides P$ prescribe at most one integral remainder modulo $(X-1)Phi_m$, by the Chinese remainder theorem over $QQ$. Put $D=d+1$. Any $D$ consecutive powers of $X$ form an integral basis in this quotient since $X$ is a unit. In Fourier inversion on the $D$-torus, discard the incomplete block and apply Hölder’s inequality to the $b=floor(N slash D)$ blocks with exponent $b$. Changing coordinates in each block bounds the probability by
+$ (integral_0^1 abs(1-p+p e^(2 pi i x))^b dif x)^D <= (C sqrt(D slash h))^D, $
+using $abs(1-p+p e^(2 pi i x))^b<=exp(-c b p(1-p) x^2)$ for $abs(x)<=1 slash 2$ and periodicity. Conditioning costs $O(sqrt(h))$. Choose $c_0$ so the base is at most $1 slash 2$. Keeping two powers of the base gives $O(D 2^(-D) slash sqrt(h))$ per order, summable since at most $2d^2$ orders have totient $d$.
+
+For $d>c_0 h$ expose all but eight rare positions as in Lemma 5. At least $N slash 2$ sites remain. For a primitive $m$th root $zeta$, the eight powers of $zeta$ must have a prescribed sum. Subtract a fixed solution if one exists and partition the sixteen signed terms into minimal vanishing sums. By Mann’s theorem [M], within each part the order of every quotient divides the product of the primes up to sixteen. In a part meeting the fixed solution each variable therefore has boundedly many possible residues modulo $m$. In any other part choose one site freely. There are at most four such parts, each containing at least two variables.
+
+Each constrained site has $O(1+n slash m)$ choices. There are only boundedly many partitions, so division by the number of ordered samples gives $O(min(m,n)^(-4))$. Summing over $c_0 h<m<=2n^2$ costs $O(h^(-3)+n^(-2))$. $square.stroked.tiny$
+
+== Proof of Theorem 1
+
+Take $z=h^(1 slash 100)$. By Theorem 2 and Proposition 7, except with probability $O(1 slash log h)$, $P$ is irreducible and noncyclotomic and $G$ contains a transposition. We may also exclude even polynomials at cost at most $2^(-k)$, since at most half the interior positions are even. Call the resulting event $A$.
+
+Partition the roots by declaring $alpha tilde.op beta$ if $alpha slash beta$ is a root of unity. The classes have equal size by transitivity. A single class would put every root on the unit circle, by the constant term, contradicting Kronecker’s theorem.
+
+If the classes have size at least two, a transposition $tau in G$ must interchange two roots in the same class, since otherwise it fixes another member of the first class. Some conjugate of $tau$ acts within a different class. It fixes the quotient of the two interchanged roots. All conjugates act alike on the roots of unity of the splitting field, whose automorphism group is abelian. Thus $tau$ fixes this quotient and also inverts it. The quotient is $-1$. Transitivity now gives the opposite of every root, forcing $P$ to be even.
+
+Thus on $A$ we have $R_2>=1$, with $R_2>=2$ if $G != S_n$. Hence
+$ Ex R_2 >= Prb(A)+Prb(A ∩ {G != S_n}). $
+By (5), $Prb(G != S_n)<=2 Prb(A^c)+O(n^(-2))$, as required. $square.stroked.tiny$
+
+== Two cases independent of ERH
+
+For fixed $0<p<1$ in the independent model, [B, Theorem 1] gives irreducibility with probability $1-O_p (n^(-1 slash 2))$ without ERH. If $n$ is prime, transitivity implies primitivity. Join the two letters interchanged by each conjugate of a transposition. The components form a block system, so the graph is connected and its edge transpositions generate $S_n$. Theorem 2 therefore gives the bound in Theorem 1 along prime degrees.
+
+For arbitrary degrees suppose $1-1 slash sqrt(2)<p<1 slash sqrt(2)$. In the notation of Bary-Soroker, Koukoulopoulos and Kozma [BKK, Proposition 2.3], take $P=2$, $s=1$ and choose $gamma>1 slash 2$ so close to $1 slash 2$ that
 $ 1+abs(1-2p)<2^(1-gamma). $
-The left side is the sum of the absolute Fourier coefficients modulo two for each interior coefficient. The strict inequality absorbs the factor $1-n^(-1 slash 10)$ in the hypothesis for large $n$. The proposition gives $Delta_2 (n; gamma n+n^0.88) lt.double exp(-n^0.1)$ for their discrepancy. This controls the discrepancy up to $n slash 2+n^(lambda_0+delta)$ in [4, Proposition 2.4] by taking $0<delta<1-lambda_0$ sufficiently small. The even mass $1-p$ is eventually below $1-1 slash (log n)^2$. Hence the probability of irreducibility with Galois group other than $A_n$ or $S_n$ is $O_p (n^(-c))$ for some $c>0$. Theorem 1 excludes $A_n$ except with probability $O_p (1 slash log n)$, proving Corollary 2 throughout this interval.
-
-For prime $n$ the conclusion holds for every fixed $0<p<1$. A transitive group of prime degree is primitive. Given a transposition, join the two letters interchanged by each of its conjugates. The connected components form a block system, so the graph is connected and its edge transpositions generate $S_n$.
+The left side is the sum of the absolute Fourier coefficients modulo two for each interior coefficient. The strict inequality absorbs the factor $1-n^(-1 slash 10)$ in the hypothesis for large $n$. The proposition gives $Delta_2 (n; gamma n+n^0.88) lt.double exp(-n^0.1)$ for their discrepancy. This controls the discrepancy up to $n slash 2+n^(lambda_0+delta)$ in [BKK, Proposition 2.4] by taking $0<delta<1-lambda_0$ sufficiently small. The even mass $1-p$ is eventually below $1-1 slash (log n)^2$. Hence the probability of irreducibility with Galois group other than $A_n$ or $S_n$ is $O_p (n^(-c))$ for some $c>0$. Theorem 2 excludes $A_n$ except with probability $O_p (1 slash log n)$, giving the same bound throughout this interval.
 
 = References
 
-\[1\] G. Blachar, E. Breuillard and G. Kozma. #link("https://arxiv.org/abs/2609.40123")[Galois groups of random polynomials of large degree]. arXiv:2609.40123 (2026).
+\[B\] L. Blanchi. #link("https://lucablanchi.it/ai-math/biased-random-binary-polynomials.html")[Irreducibility and autocorrelation of biased random binary polynomials]. Preprint (2026).
 
-\[2\] N. Bazlov. #link("https://arxiv.org/abs/2608.17892")[Squarefree polynomials with missing digits]. arXiv:2608.17892 (2026).
+\[BBK\] G. Blachar, E. Breuillard and G. Kozma. #link("https://arxiv.org/abs/2609.40123")[Galois groups of random polynomials of large degree]. arXiv:2609.40123 (2026).
 
-\[3\] B. Poonen. #link("https://doi.org/10.4007/annals.2004.160.1099")[Bertini theorems over finite fields]. _Ann. of Math._ (2) *160* (2004), 1099–1127.
+\[BKK\] L. Bary-Soroker, D. Koukoulopoulos and G. Kozma. #link("https://arxiv.org/abs/2007.14567")[Irreducibility of random polynomials: general measures]. _Invent. Math._ *233* (2023), 1041–1120.
 
-\[4\] L. Bary-Soroker, D. Koukoulopoulos and G. Kozma. #link("https://arxiv.org/abs/2007.14567")[Irreducibility of random polynomials: general measures]. _Invent. Math._ *233* (2023), 1041–1120.
+\[BV\] E. Breuillard and P. P. Varjú. #link("https://arxiv.org/abs/1810.13360")[Irreducibility of random polynomials of large degree]. _Acta Math._ *223* (2019), 195–249.
 
-\[5\] C. Kogler. #link("https://arxiv.org/abs/2609.26771v2")[The Odlyzko–Poonen conjecture on irreducibility of random polynomials]. arXiv:2609.26771 (2026).
+\[Ba\] N. Bazlov. #link("https://arxiv.org/abs/2608.17892")[Squarefree polynomials with missing digits]. arXiv:2608.17892 (2026).
 
-\[6\] L. Blanchi. #link("https://lucablanchi.it/ai-math/biased-random-binary-polynomials.html")[Irreducibility and autocorrelation of biased random binary polynomials]. Preprint (2026).
+\[Bo\] J. Bourgain. #link("https://doi.org/10.1016/j.crma.2004.06.013")[Mordell type exponential sum estimates in fields of prime order]. _C. R. Math. Acad. Sci. Paris_ *339* (2004), 321–325.
 
-\[7\] L. Blanchi. #link("https://lucablanchi.it/ai-math/galois-groups-random-binary-polynomials.html")[Galois groups of random binary polynomials at the sparsity threshold]. Preprint (2026).
+\[FK\] M. Filaseta and A. Kalogirou. #link("https://arxiv.org/abs/2508.12242")[On the irreducibility of the non-cyclotomic part of most 0,1-polynomials with few terms]. _Integers_ *26A* (2026), A10.
+
+\[K\] C. Kogler. #link("https://arxiv.org/abs/2609.26771v2")[The Odlyzko–Poonen conjecture on irreducibility of random polynomials]. arXiv:2609.26771v2 (2026).
+
+\[LO\] J. C. Lagarias and A. M. Odlyzko. Effective versions of the Chebotarev density theorem. In _Algebraic Number Fields_ (A. Fröhlich, ed.), Academic Press, 1977, 409–464.
+
+\[M\] H. B. Mann. #link("https://doi.org/10.1112/S0025579300005210")[On linear relations between roots of unity]. _Mathematika_ *12* (1965), 107–117.
+
+\[OAI\] OpenAI. #link("https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf")[The extended Riemann hypothesis for Dedekind zeta functions]. Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean")[Lean 4 formalization], 12 December 2026, revision #raw("0a7d702ba75d"), theorem #raw("dedekindZeta_criticalLine").
+
+\[Po\] B. Poonen. #link("https://doi.org/10.4007/annals.2004.160.1099")[Bertini theorems over finite fields]. _Ann. of Math._ (2) *160* (2004), 1099–1127.
