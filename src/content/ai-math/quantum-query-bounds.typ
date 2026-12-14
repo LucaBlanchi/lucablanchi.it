@@ -2,8 +2,8 @@
   title: "Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error",
   abstract: "How many quantum queries does it take to compute one Boolean output bit? Among total n-bit Boolean functions, the largest query complexity at error ε is n/2 + Θ(min{n, √(n log(1/ε))}), uniformly for 0 < ε ≤ ε₀ with any fixed ε₀ < 1/10. For q parallel queries, write γ = Pr[Bin(n, 1/2) > q]. As γ → 0 with q < n, the maximum over functions of the least worst-input error is asymptotic to γ/2. Almost every function attains the same asymptotic even on uniformly random inputs. For each such budget there are also functions attaining this error that admit exact adaptive algorithms using o(n) queries. Almost every Boolean function and its complement are sums of squares of polynomials of degree at most n/2 + O(√(n log n)).",
   date: "2026-12-14",
-  formalization: "main-theorems",
-  formalization-scope: "Theorems 1–3, the threshold table, the spectral criterion, universal algorithms, the symmetric example, the one-missing-character proposition and the exact parallel lower bound for random functions. The addressed-parity construction and the probabilistic step for exact sums of squares remain unformalized.",
+  formalization: "full",
+  formalization-scope: "Theorems 1–3, the threshold table, the spectral criterion, universal algorithms, addressed parities with exact adaptive readouts and polynomial-size descriptions, the symmetric example, the one-missing-character proposition, and both random-function results on exact parallel queries and exact sums of squares.",
 )
 #set heading(numbering: none)
 
@@ -85,11 +85,13 @@ The translation is implemented by known flips at each query. Conditional on $a$,
 $ O(n (ln L)/L + log n)=o(n) $
 adaptive queries. In particular $O(log n)$ suffice when $L$ has order $n$.
 
-*Proof.* Take $m=ceil.l 9 log_2 n ceil.r$ address bits and $k=n-m$ data bits. Independently for each address $a$, form $S_a subset.eq [k]$ by including each index with probability $p=100 (ln L)\/L$, eventually below $1/4$. The function returns the parity on $S_a$. Reading the address and the selected bits suffices. With high probability all sizes are $O(n p+log n)$ by Chernoff and a union bound. Moreover the probability of any collision is at most
-$ 2^(2m)(1-2p(1-p))^k=o(1), $
-since $L lt.eq n ln 2$ implies $k p gt.eq 90 ln n$ eventually.
+*Proof.* Take $m=ceil.l 9 log_2 n ceil.r$ address bits and $k=n-m$ data bits. Independently for each address $a$, form $S_a subset.eq [k]$ by including each index with probability $p=100 (ln L)\/L$, eventually below $1/4$. The function returns the parity on $S_a$. Reading the address and the selected bits suffices. Put $M=2^m$. The probability of a collision is at most
+$ M^2(1-2p(1-p))^k. $
+The probability that some set has size at least $3k p+20 ln n$ is at most $M n^(-20)$. Hoeffding's inequality and a union bound over all data characters bound the probability of an empirical character mean differing from its expectation by at least $n^(-3)$ by
+$ 2^(k+1)exp(-M n^(-6)/8). $
+Here $n^9 lt.eq M lt.eq 2n^9$ and $k p gt.eq 20 ln n$ eventually, since $L lt.eq n ln 2$ and $ln L\/L$ decreases for large $L$. The three failure bounds have sum less than one for all sufficiently large $n$. Fix a table with none of these failures.
 
-For distinct sets, averaging first over data bits gives $hat(F)(T,S_a)=2^(-m)chi_T (a)$ for every address frequency $T$, with all other coefficients zero. Thus $K$ averages the address frequencies and convolves the data frequencies with the empirical law of the sets. Replacing that law by its expectation gives the Boolean noise operator of correlation $s=1-2p$ on the data, preceded by address averaging. The operator norm of the difference is at most $n^(-3)$ with high probability. Indeed, each of the $2^k$ data characters has empirical mean within $n^(-3)$ of its expectation except with probability at most $2 exp(-2^m n^(-6)/2)$ by Hoeffding. Fix a table satisfying all three conditions.
+For distinct sets, averaging first over data bits gives $hat(F)(T,S_a)=2^(-m)chi_T (a)$ for every address frequency $T$, with all other coefficients zero. Thus $K$ averages the address frequencies and convolves the data frequencies with the empirical law of the sets. Replacing that law by its expectation gives the Boolean noise operator of correlation $s=1-2p$ on the data, preceded by address averaging. The character means of the expected law are $s^j$, where $j$ is the character's degree. Thus the empirical bound makes the operator norm of the difference at most $n^(-3)$.
 
 The nonconstant eigenvalues of the expected operator are zero or powers $s^j$ with $j gt.eq 1$, so $delta gt.eq p$. In uniform probability norms address averaging is contractive, and the Bonami–Beckner inequality \[OD14, Ch. 9\] bounds the noise operator from $L^(1+s^2)$ to $L^2$ by one. Applying this to the indicator of $C$ gives
 $ tau lt.eq gamma^(1/(1+s^2)-1/2)+n^(-3) lt.eq exp(-p L/2)+n^(-3)=o(sqrt(delta)). $
@@ -127,11 +129,18 @@ At $q=n-1$ the relaxation is tight in the worst case. Take $lambda(x_0)=-1/(N-1)
 
 *Exact representations of random functions.* With probability tending to one, a uniformly random Boolean function and its complement belong to $C$ already at $q=ceil.l n/2+sqrt(n ln(100n)/2) ceil.r$. In contrast, exact parallel computation requires $n$ queries with high probability. Indeed, a fixed nonzero translation preserves the function with probability $2^(-N/2)$. In the absence of such symmetries every nonzero difference occurs between opposite outputs. Parallel state inner products depend only on this difference, so all $N$ states must be orthogonal, forcing $dim V=N$.
 
-To prove the first assertion, put $A=f^(-1)(1)$ and $v_x=R e_x$ on the range of $R$. These vectors have squared norm $gamma lt.eq 1\/(100n)$ and their outer products sum to the identity. For $gamma>0$, matrix Chernoff \[Tro15, Theorem 5.1.1\] gives
-$ Pr[lambda_"min" (sum_(x in A) v_x v_x^*) < 1/4] lt.eq N exp(-1/(16 gamma)). $
-Indeed each independent summand has norm at most $gamma$, the expected sum is $I\/2$ and the relative deviation is $1\/2$. A union bound gives the lower eigenvalue estimate for both level sets with high probability.
+To prove the first assertion, put $A_x=R e_x e_x^T R$. These rank-one positive matrices satisfy $sum_x A_x^2=gamma R prec.curly.eq gamma I$. For independent uniform signs $epsilon_x$, set $X=sum_x epsilon_x A_x$. On the range of $R$, the frame sums over the two level sets are $(I+X)/2$ and $(I-X)/2$. It suffices to bound both $X$ and $-X$ above by $I/2$.
 
-For either set let $W$ have columns $v_x$ indexed by that set. On its coordinates the projection onto vectors whose zero extension belongs to $V$ is $T=I-W^*(W W^*)^(-1) W$. Its diagonal entries $t_x$ are at least $1-4gamma$. Set $J_(x y)=T_(x y)^2$. Since $T$ is a real orthogonal projection, the absolute row sum of $I-J$ is
+For real symmetric matrices $H,J$ and integers $r gt.eq 0$,
+$ "Tr"((H-J)(H^(2r+1)-J^(2r+1))) lt.eq
+frac(2r+1,2) "Tr"((H-J)^2(H^(2r)+J^(2r))). $
+To verify this, diagonalize $H$ and $J$ separately, expand the trace using the squared overlaps of their eigenvectors, and apply the corresponding scalar inequality. Averaging over the maps that flip one sign, then using $sum_x A_x^2 prec.curly.eq gamma I$, gives
+$ bb(E)"Tr" X^(2r+2) lt.eq (2r+1)gamma bb(E)"Tr" X^(2r). $
+Induction yields $bb(E)"Tr" X^(2r) lt.eq N(2r gamma)^r$. Every eigenvalue exceeding $1/2$ contributes at least $2^(-2r)$ to the even trace. Markov's inequality with $r=n$ and a union bound for $X$ and $-X$ therefore bound the failure probability by
+$ 2N(8n gamma)^n lt.eq 2(4/25)^n arrow.r 0, $
+since Hoeffding's inequality gives $gamma lt.eq 1/(100n)$ at the stated budget.
+
+For either level set let $W$ have columns $v_x=R e_x$, regarded as vectors in the range of $R$, on which the frame bound makes $W W^*$ invertible. On the coordinates of the level set the projection onto vectors whose zero extension belongs to $V$ is $T=I-W^*(W W^*)^(-1) W$. Its diagonal entries $t_x$ are at least $1-4gamma$. Set $J_(x y)=T_(x y)^2$. Since $T$ is a real orthogonal projection, the absolute row sum of $I-J$ is
 $ 1-t_x^2+t_x-t_x^2=(1-t_x)(1+2t_x) lt.eq 12gamma. $
 The Neumann series gives $norm(J^(-1)bold(1)-bold(1))_infinity lt.eq 12gamma\/(1-12gamma)<1$. Hence $w=J^(-1)bold(1)$ is positive and $T op("diag")(w)T$ has unit diagonal. Extending by zero gives the required positive matrix for each indicator. If $gamma=0$ the assertion is immediate. $square.stroked.tiny$
 
@@ -154,7 +163,7 @@ The #link("https://lucablanchi.it/ai-math/checks/quantum-query-bounds-lean.zip")
 
 After installing Elan, Git and Python 3, run `./setup.sh` followed by `./verify.sh` in the extracted directory. The latter builds the proofs and audits their axiom dependencies; only Lean's standard logical axioms are permitted. Expected output is provided in `verification.txt`.
 
-The formalization covers Theorems 1--3, the threshold table, the spectral criterion, universal algorithms, both halves of the symmetric separation and the one-missing-character proposition. For random functions it proves the exact parallel lower bound and derives the sum-of-squares representation from a lower frame bound on each level set. The probabilistic proof of that frame bound and the addressed-parity construction remain outside its scope. The archive describes where the formal arguments differ from the proofs above.
+The formalization covers Theorems 1--3, the threshold table, the spectral criterion, universal algorithms, the addressed-parity construction, both halves of the symmetric separation, the one-missing-character proposition and both exact random-function results. The adaptive algorithms include exact readout constructions. The random sum-of-squares result includes the probability estimate at the stated degree budget. Some formal proofs use different arguments; the archive records their correspondence.
 
 = References
 <references>
@@ -198,7 +207,6 @@ A], 20(3):300--305, 1976.
 #link("https://doi.org/10.1007/s11856-011-0194-2")[\[SS12\]]  Daniel A. Spielman and Nikhil Srivastava. An elementary proof of the restricted
 invertibility theorem. #emph[Israel Journal of Mathematics], 190:83--91, 2012.
 
-#link("https://doi.org/10.1561/2200000048")[\[Tro15\]] Joel A. Tropp. An introduction to matrix concentration inequalities. _Foundations and Trends in Machine Learning_ 8 (2015), 1–230.
 
 #link("https://doi.org/10.1109/SFCS.1998.743486")[\[vD98\]]  Wim van Dam. Quantum oracle interrogation: Getting all information for almost half the
 price. In #emph[39th Annual Symposium on Foundations of Computer Science (FOCS 1998)], pp.
