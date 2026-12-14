@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "A paradox of computability",
+    "it": "Paradosso sulla calcolabilità"
+  },
+  "description": {
+    "en": "If we can list all computable numbers, why can’t we use Cantor’s diagonal argument to compute a number missing from the list?",
+    "it": "Se possiamo elencare tutti i numeri calcolabili, perché non possiamo usare l’argomento diagonale di Cantor per calcolare un numero che manca dalla lista?"
+  },
+  "dateTime": "2026-12-14",
+  "aiAssisted": true
+}

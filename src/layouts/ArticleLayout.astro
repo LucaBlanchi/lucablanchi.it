@@ -41,6 +41,19 @@ const { draft } = Astro.props;
             </time>
           </div>
 
+          {draft.aiAssisted && (
+            <p
+              class="draft-ai-notice"
+              data-l10n-text
+              data-l10n-en="This article may have been partly written, reviewed, or translated with AI assistance."
+              data-l10n-it="Questo articolo potrebbe essere stato in parte scritto, revisionato o tradotto con ausilio di IA."
+            >
+              This article may have been partly written, reviewed, or translated with AI assistance.
+            </p>
+          )}
+
+          <LanguageTabs />
+
           <h1
             data-l10n-text
             data-l10n-en={draft.title.en}
@@ -48,26 +61,6 @@ const { draft } = Astro.props;
           >
             {draft.title.en}
           </h1>
-          <p
-            data-l10n-text
-            data-l10n-en={draft.description.en}
-            data-l10n-it={draft.description.it}
-          >
-            {draft.description.en}
-          </p>
-
-          {draft.aiAssisted && (
-            <p
-              class="draft-ai-notice"
-              data-l10n-text
-              data-l10n-en="This article may have been partly written or reviewed by AI."
-              data-l10n-it="Questo articolo potrebbe essere stato in parte scritto o revisionato da IA."
-            >
-              This article may have been partly written or reviewed by AI.
-            </p>
-          )}
-
-          <LanguageTabs />
         </div>
       </header>
 
