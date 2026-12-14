@@ -1,7 +1,7 @@
 #show: paper.with(
   title: "Irreducibility and Autocorrelation of Biased Random Binary Polynomials",
-  abstract: "Let P be a monic polynomial of degree n with constant term one and independent Bernoulli(p) coefficients at the interior positions. For every fixed 0 < p < 1, its probability of reducibility over the rationals is 1/√(2πv) + (1 + √3)/(πv) + O(1/(v√v)), where v = np(1 − p). The expansion also holds when v/(log n)³ tends to infinity. We prove that the aperiodic autocorrelation determines the coefficients up to reversal except with probability at most C exp(−cv), uniformly in p. For p tending to zero with np/log n tending to infinity, the exceptional probability is exp(−(1 + o(1))np).",
-  date: "2026-12-12",
+  abstract: "Let P be a monic polynomial of degree n with constant term one and independent Bernoulli(p) coefficients at the interior positions. As v = np(1 − p) tends to infinity, the probability of reducibility over the rationals is 1/√(2πv) + (1 + √3)/(πv) + O(1/(v√v)). We give the corresponding expansion conditional on the number of ones when both symbol counts tend to infinity. We prove that the aperiodic autocorrelation determines the coefficients up to reversal except with probability at most C exp(−cv), uniformly in p. For p tending to zero with np/log n tending to infinity, the exceptional probability is exp(−(1 + o(1))np).",
+  date: "2026-12-14",
 )
 #set heading(numbering: none)
 #set math.equation(numbering: none)
@@ -17,13 +17,11 @@ All logarithms are natural. We consider factorization over $bb(Q)$.
 
 Kogler \[K, Theorem 1.1\] proved the conjecture of Odlyzko and Poonen \[OP\] that almost every member of $cal(B)_n$ is irreducible, with reducibility probability $sqrt(2/(pi n))+O(1/n)$. For more general fixed coefficient laws, Breuillard and Varjú \[BV\] obtained conditional irreducibility results under hypotheses on Dedekind zeta functions. Bary-Soroker, Koukoulopoulos and Kozma \[BKK, Theorem 2\] excluded factors of degree up to a positive proportion of $n$ with high probability for nondegenerate laws of finite support, conditional on a nonzero constant term.
 
-*Theorem 1.* Suppose $0<p=p_n<1$ and
-$ frac(m (log log n)^2, (log n)^3 log log log n) arrow.r oo. quad (1) $
-Then
-$ bb(P)_p (P " is reducible") = 1/sqrt(2 pi v) + frac(1+sqrt(3),pi v) + O(v^(-3\/2)). $
+*Theorem 1.* As $v arrow.r oo$, uniformly in $p=p_n$,
+$ bb(P)_p (P " is reducible") = 1/sqrt(2 pi v) + frac(1+sqrt(3),pi v) + O(v^(-3\/2)). quad (1) $
 The two terms come respectively from the root $-1$ and the three quadratic cyclotomic polynomials. Fixing the number of ones introduces congruence conditions on both terms (§5).
 
-For irreducibility alone, $v arrow.r oo$ suffices. In fact, under $bb(P)_p$ this is the exact threshold for the Galois group to be $S_n$ with high probability \[G, Theorem 1\].
+The condition $v arrow.r oo$ is also the exact threshold for the Galois group to be $S_n$ with high probability \[G, Theorem 1\]. The proof of (1) below uses no hypothesis on zeta functions.
 
 For $F(0) != 0$ put $F^* = X^(deg F) F(X^(-1))$. The coefficient of $X^(n-k)$ in $P P^*$ is $sum_(i=0)^(n-k) P_i P_(i+k)$. Thus recovering the support from its multiset of differences amounts to excluding the event
 $ cal(E)_n = {P in cal(B)_n : exists Q in cal(B)_n without {P,P^*}, quad Q Q^* = P P^*}. $
@@ -98,6 +96,8 @@ since $9u(1+u^2)/2 lt.eq 2/3$. For $p arrow.r 0$ the correction $n u^3$ is $o(n 
 $ A=1+X+X^3, quad B=1+X^4+X^(n-3). $
 For $n gt.eq 12$ the three translates in each of $A B,A^* B$ are disjoint and neither factor is reciprocal. Thus $A B in cal(E)_n$ and its probability is $p^7 (1-p)^(n-8)$. If $frac(n p,log n) arrow.r oo$, then $abs(log p) lt.eq log n=o(n p)$ eventually. This proves the logarithmic equivalent in Theorem 2.
 
+The assumption $n p arrow.r oo$ alone would not suffice here. If all three-term sums in the support $S$ of $P$ are distinct up to permutation, including repetitions, any interior point $x$ of a companion satisfies $x=b-a$ and $n-x=d-c$ for $a,b,c,d in S$. Then $b+d+0=n+a+c$ forces $x$ or $n-x$ to lie in $S$. The two orientations cannot mix, since for interior $x,y in S$ a difference $x-(n-y)=a-b$ would give $x+y+b=n+a+0$. Equal cardinalities now give only the two trivial companions. After cancelling common terms, a nontrivial equality of triple sums must involve interior sites. With $j$ distinct such sites it has $O(n^(j-1))$ choices, since one site is determined. Hence $bb(P)_p (cal(E)_n) lt.eq (1+n p)^6 slash n$, ruling out the equivalent for $n p=log log n$.
+
 
 = 3. Densities bounded away from zero
 
@@ -160,40 +160,34 @@ Choose $alpha$ small, then $gamma$ small enough for both estimates, then $epsilo
 
 = 4. Common factors
 
-*Lemma 6.* Under (1), the probability that $P$ and $P^*$ have a common noncyclotomic irreducible factor is $O_B (m^(-B))$ for every fixed $B>0$.
+*Lemma 6.* As $v arrow.r oo$, the probability that $P$ and $P^*$ share a noncyclotomic irreducible factor is $O_B (m^(-B))$ for every fixed $B>0$.
 
-_Proof._ We follow Kogler \[K, Proposition 3.2\], conditioning on $S=P+P^*$. We leave only $L$ pairs free so that the norm bound below depends on $L$ rather than $n$. With $A_n$ as in §3 put
-$ R=m/A_n, quad T=C_0 A_n log(2+R), quad L=floor(m/(100T)). $
-Here $C_0$ is a sufficiently large absolute constant. By (1), $R/((log log n) log log log n) arrow.r oo$. Hence $frac(R,log(2+R))$ dominates both $log A_n$ and $log R$ by factors tending to infinity. In particular $frac(L,log m) arrow.r oo$ and $log T=O(log m)$.
+_Proof._ Suppose first that $m lt.eq (log n)^6$. Condition on the weight and expose all but one of the minority positions in random order. With no minority positions $P$ is a product of cyclotomic polynomials. Otherwise $P=A+epsilon X^j$ with $epsilon in {plus.minus 1}$ and $j$ uniform on at least $(n-1)/2$ sites. Any common factor divides
+$ A A^* - X^n, $
+since $A equiv -epsilon X^j$ and $A^* equiv -epsilon X^(n-j)$ modulo that factor. This fixed monic polynomial of degree $2n$ has polynomially bounded Mahler measure by its coefficient norm. By §3 it has $O((log n)^4)$ noncyclotomic irreducible factors. Each can divide $P$ for at most one $j$, since two choices would force a root of unity. Thus the probability is $O((log n)^4 slash n)=O_B (m^(-B))$.
 
-Let $J != X$ be monic, noncyclotomic and irreducible of degree at most $n$. By \[BV, Lemma 26\] there is a prime $T<q lt.eq 2T$ for which the $q$th powers of its roots are distinct, since $T gt.eq 4 log n$ for large $n$. For bounded degree, quotients of roots have bounded degree and hence bounded possible orders if roots of unity.
+For $m>(log n)^6$ follow \[K, Proposition 3.2\]. Put $T=(log n)^4$. For each prime $T<q lt.eq 2T$ at least $n/(5T)$ interior pairs $i,n-i$ with $i<n/2$ satisfy $2i equiv n mod q$. Each is mixed independently with probability $2p(1-p) gt.eq s$. Except with probability $O(T exp(-c m/T))$, each prime has at least $m/(10T)$ such mixed pairs.
 
-No nonzero ternary multiple of $J$ with at most $2L$ terms can have all exponents congruent modulo $q$. Indeed such a multiple is $X^a V(X^q)$. The minimal polynomial of the $q$th power of a root divides $V$ and has Mahler measure $M(J)^q$ by distinctness. Thus
-$ exp(c T/A_n) lt.eq M(J)^q lt.eq M(V) lt.eq sqrt(2L), $
-impossible for large $C_0$ since $L lt.eq R$.
-
-For each prime in this interval at least $n/(5T)$ interior pairs $i,n-i$ with $i<n/2$ satisfy $2i equiv n mod q$ for large $n$. Each is mixed independently with probability $2p(1-p) gt.eq s$. Except with probability $O(T exp(-c m/T))$, every such prime has at least $L$ mixed pairs by a binomial tail bound. This event is determined by $S$. Conditional on $S$, the orientations of mixed pairs are independent fair bits.
-
-There are $O(A_n log n)$ candidate factors $J$ dividing $S$ since $M(S) lt.eq 2sqrt(n+1)$. For each, use $S$ alone to choose its prime and $L$ of the indicated pairs. Fix all other orientations. Two different choices giving $J divides P$ would by subtraction give the forbidden ternary multiple, since all $2L$ sites belong to one residue class. The total bound
-$ O(T exp(-c m/T)+A_n log n dot 2^(-L)) $
-is smaller than any fixed power of $1/m$ as $log log n=O(log m)$.
+Now condition on $S=P+P^*$, which determines the mixed pairs and is divisible by every common factor. For each monic noncyclotomic irreducible $J$ dividing $S$, choose $q$ by \[K, Lemma 3.3\]. The orientations of the mixed pairs are conditionally independent fair bits. Fix all except those indicated for $q$. At most one assignment can give $J divides P$, since subtraction would yield a nonzero ternary multiple of $J$ supported on one residue class modulo $q$, contrary to that lemma. Summing over at most $n$ factors costs $O(n exp(-c m/T))$, sufficient since $m/T>(log n)^2$. $square.stroked.tiny$
 
 = 5. Cyclotomic factors
 
-*Theorem 7.* Let $bb(P)^((k))$ be the uniform law with exactly $k$ interior ones. Put $p=k/(n-1)$ and $I_b=bold(1)_(b divides k+2)$. Under (1),
+*Theorem 7.* Let $bb(P)^((k))$ be the uniform law with exactly $k$ interior ones. Put $p=k/(n-1)$ and $I_b=bold(1)_(b divides k+2)$. As $v arrow.r oo$,
 $ bb(P)^((k))(P " is reducible") = frac(2 I_2,sqrt(2 pi v)) + frac(2 I_2+(sqrt(3)/2)(3 I_3+1),pi v) + O(v^(-3\/2)). $
 
 _Proof of Theorems 1 and 7._ By §1, Theorem 2 and Lemma 6, we need only count cyclotomic divisors. Conditioning on the number of interior ones costs a factor $O(sqrt(v))$ since the binomial mass at its mean is $(2 pi v)^(-1\/2)(1+O(1/v))$ by Stirling's formula.
 
 == 5.1. Truncation
 
-For a product $F$ of distinct cyclotomic polynomials of degree $d<n$, any $d$ consecutive powers of $X$ form an integral basis modulo $F$ since $X$ is a unit. Partition the interior indices into $B=floor((n-1)/d)$ full blocks of length $d$ and a remainder. Take absolute values in Fourier inversion on the $d$-torus and drop the remainder. Hölder's inequality with $B$ equal exponents yields
-$ bb(P)_p (F divides P) lt.eq (integral_0^1 abs(1-p+p e^(2 pi i t))^B dif t)^d, $
-since a unimodular change of variables separates the coordinates in each block. The integrand is at most $exp(-B s sin^2 (pi t))$. Hence the integral is bounded both by $C/sqrt(B s)$ and by $exp(-c min(1,B s))$, the latter by using the half interval where $sin^2 (pi t) gt.eq 1/2$.
+We show that the probability of a cyclotomic factor of degree at least four is $O(v^(-2))$ under the independent law. This suffices even after conditioning. For $4 lt.eq d=phi.alt(j) lt.eq c_1 m$ partition the interior sites into $B=floor((n-1)/d)$ full blocks of length $d$ and a remainder. Each block gives an integral basis modulo $Phi_j$ since $X$ is a unit. In Fourier inversion on the $d$-torus discard the remainder and apply Hölder with exponent $B$ to the blocks. A unimodular change of variables in each gives
+$ bb(P)_p (Phi_j divides P) lt.eq (integral_0^1 abs(1-p+p e^(2 pi i t))^B dif t)^d lt.eq (C sqrt(d/m))^d, $
+using $abs(1-p+p e^(2 pi i t))^B lt.eq exp(-B s sin^2 (pi t))$. Choose $c_1$ so the base is at most $1/2$. Extract four powers and sum the remaining geometric bound with multiplicity at most $2d^2$.
 
-For $d lt.eq c_1 m$ this gives $(C' sqrt(d/m))^d$ with base at most $1/2$ for small $c_1$. For larger $d$ we get $exp(-c' m)$ since $B d gt.eq (n-1)/2$. For $d=n$, equality $P=F$ has probability at most $(1-s)^(n-1)$. There are at most $2d^2$ indices of totient $d$. For fixed positive integer $a$ we therefore have
-$ bb(P)_p (exists j: phi.alt(j) gt.eq a, quad Phi_j divides P) = O_a (m^(-a\/2)). $
-Indeed extract $a$ powers of the base in the first range and sum the remaining geometric bound. In the second use $frac(m,log n) arrow.r oo$. Taking $a=4$ suffices for both laws. As $P(1)>0$ and no totient equals three, only orders $2,3,4,6$ remain.
+For $c_1 m<d lt.eq n$ condition on the weight. Both counts are at least eight except with probability $O(exp(-c m))$. As in \[G, proof of Proposition 4\], reserve eight random minority sites. Their powers of a primitive $j$th root must have a prescribed sum. Subtract a fixed solution and partition the sixteen signed terms into minimal vanishing sums. By Mann’s theorem \[M\], within each part all ratios have order dividing the product of primes up to sixteen. Parts meeting the fixed solution thus give boundedly many residues per variable. Each other part has at least two variables and needs one free site. This leaves at most four free sites, each remaining site having $O(1+n/j)$ choices. Dividing by the number of ordered samples gives $O(min(j,n)^(-4))$. Summing over $c_1 m < j lt.eq 2n^2$ costs $O(m^(-3)+n^(-2))$.
+
+More generally the same argument gives $O_a (v^(-a\/2))$ for degrees at least any fixed integer $a gt.eq 1$. Extract $a$ powers in the first range and reserve $2a+4$ sites in the second, giving $O_a (min(j,n)^(-a-2))$ per order on the good count event.
+
+Since $P(1)>0$ and no totient equals three, only orders $2,3,4,6$ remain.
 
 == 5.2. The lattice at fixed weight
 
@@ -245,6 +239,8 @@ The endpoints are in thousandths. Divide the entries from $U$ through $tau$ by $
 \[K\] C. Kogler, #link("https://arxiv.org/abs/2609.26771v2")[The Odlyzko–Poonen conjecture on irreducibility of random polynomials], arXiv:2609.26771v2 (2026).
 
 \[L\] L. Blanchi, #link("https://lucablanchi.it/ai-math/irreducibility-random-littlewood-polynomials.html")[Irreducibility of random Littlewood polynomials], preprint (2026).
+
+\[M\] H. B. Mann, #link("https://doi.org/10.1112/S0025579300005210")[On linear relations between roots of unity], _Mathematika_ *12* (1965), 107–117.
 
 \[OP\] A. M. Odlyzko and B. Poonen, Zeros of polynomials with 0, 1 coefficients, _Enseign. Math._ (2) *39* (1993), 317–348.
 
