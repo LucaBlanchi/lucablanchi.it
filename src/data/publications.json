@@ -1,0 +1,29 @@
+{
+  "irreducibility-random-littlewood-polynomials": {
+    "hexagon": "https://hexagonmath.org/abs/2612.02151v1",
+    "lean": {
+      "project": "littlewood",
+      "commit": "6ae8a05265497c20e02f1e38893f5a912b90247b"
+    }
+  },
+  "quantum-query-bounds": {
+    "hexagon": "https://hexagonmath.org/abs/2612.02306v1",
+    "lean": {
+      "project": "quantum-query-bounds",
+      "commit": "6ae8a05265497c20e02f1e38893f5a912b90247b"
+    }
+  },
+  "prescribed-characteristic-polynomial": {
+    "lean": {
+      "project": "prescribed-characteristic-polynomial",
+      "commit": "6ae8a05265497c20e02f1e38893f5a912b90247b"
+    }
+  },
+  "reducible-integer-matrices": {
+    "lean": {
+      "project": "reducible-integer-matrices",
+      "commit": "6ae8a05265497c20e02f1e38893f5a912b90247b",
+      "companion": "prescribed-characteristic-polynomial"
+    }
+  }
+}

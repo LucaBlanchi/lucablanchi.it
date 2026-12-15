@@ -1,6 +1,15 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import records from "./publications.json";
+
+interface Publication {
+  lean?: { project: string; commit: string };
+  hexagon?: string;
+  palomar?: string;
+}
+
+const publications: Record<string, Publication> = records;
 
 const warning = "The arguments may contain serious errors, the exposition may be confusing, and the language and conclusions may be grandiose or overly optimistic.";
 export const aiNotice = `These articles are written partly or entirely by AI. In many cases, AI is the only reviewer. ${warning}`;
@@ -40,12 +49,31 @@ function loadPaper(path: string, source: string) {
     throw new Error("Stale paper outputs. Run npm run paper:build");
   }
   const leanHref = `/ai-math/checks/${slug}-lean.zip`;
-  const hasLean = existsSync(resolve("public", leanHref.slice(1)));
+  const archive = resolve("public", leanHref.slice(1));
+  const hasLean = existsSync(archive);
+  const { lean, hexagon, palomar } = publications[slug] ?? {};
+  if (hasLean !== Boolean(lean)) throw new Error("Missing Lean release or archive for " + slug);
+  if (lean) {
+    const zip = readFileSync(archive);
+    // git archive records its full source commit in the ZIP comment.
+    const expected = hash(zip) + "  " + slug + "-lean.zip";
+    if (zip.subarray(-40).toString() !== lean.commit ||
+        readFileSync(archive + ".sha256", "utf8").trim() !== expected) {
+      throw new Error("Stale Lean supplement for " + slug + ". Run npm run paper:lean");
+    }
+  }
+  if ((hexagon && !hexagon.startsWith("https://hexagonmath.org/abs/")) ||
+      (palomar && !palomar.startsWith("https://palomar-registry.org/"))) {
+    throw new Error("Expected public publication URLs for " + slug);
+  }
   if (hasLean !== Boolean(info.formalization) || (hasLean && !info.leanScope)) {
     throw new Error(`Lean verification requires both a supplement and explicit coverage in ${path}`);
   }
   return {
     ...info,
+    hexagon,
+    palomar,
+    leanSource: lean && `https://github.com/LucaBlanchi/lean-formalizations/tree/${lean.commit}/${lean.project}`,
     leanHref: hasLean ? leanHref : null,
     slug,
     href: `/ai-math/${slug}.html`,
@@ -57,3 +85,7 @@ function loadPaper(path: string, source: string) {
 export const papers = Object.entries(sources)
   .map(([path, source]) => loadPaper(path, source))
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+
+for (const slug of Object.keys(publications)) {
+  if (!papers.some(paper => paper.slug === slug)) throw new Error("Unknown publication " + slug);
+}

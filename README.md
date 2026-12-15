@@ -50,13 +50,32 @@ Use `python3 scripts/papers.py rebuild <slug>` after changing local tools.
 Commit the TeX and both generated files in src/generated/ai-math together.
 These files let Astro deploy with Node alone. Astro checks source, generator
 and PDF hashes. Rebuild before restarting dev after paper edits. Delete both
-outputs when removing a paper. Keep historical supplements pinned to the
-version they verify, including any old source paths.
+outputs when removing a paper.
 
 The local export in .review/hexagon/<slug>/ contains source.zip with main.tex,
 the site PDF and editorial-metadata.json. Only the source ZIP is the upload
 artifact. Check classifications, version, roles and disclosures separately.
 There is no network submission or automatic attestation.
+
+## Lean supplements and public records
+
+Use src/data/publications.json for published Hexagon and Palomar record URLs.
+Omit pending records and never include private submission URLs. The optional
+lean entry names a project and a full commit from LucaBlanchi/lean-formalizations.
+Pin a reviewed commit with the corresponding paper snapshot. If the paper cites
+a sibling manuscript through a relative link, include its project as companion.
+
+    npm run paper:lean
+    npm run paper:lean -- --check
+    npm run build
+
+The first command regenerates the ZIPs and SHA-256 files from Git objects.
+The second compares them without writing. Append a slug to select one release
+or use --repo PATH for an alternate checkout. Neither reads uncommitted proof
+files. Astro checks the embedded Git commit and checksum without needing the
+sibling repository. Commit the manifest, ZIP and checksum together. The
+historical ZIPs remain available through earlier commits. To revise a paper
+with a Lean badge, check statement coverage before updating its snapshot.
 
 ## Changing the design
 

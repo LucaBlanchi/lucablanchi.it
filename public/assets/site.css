@@ -611,6 +611,16 @@ textarea:focus {
   margin-block: .6rem 1.25rem;
 }
 
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  font-size: .92rem;
+  margin-block: -.35rem 1.25rem;
+}
+
+.paper-links a { color: var(--blue); text-underline-offset: .18em; }
+
 .formalization-scope { font-size: .9rem; max-width: 80ch; margin-block: -.35rem 1.25rem; }
 
 .paper-download {

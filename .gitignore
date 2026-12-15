@@ -4,3 +4,5 @@ dist/
 .DS_Store
 .review/
 .tools/
+__pycache__/
+*.pyc
