@@ -34,7 +34,7 @@ The same estimate holds for pairwise coprime monic factors of these degrees. In 
 
 For bounds when one prescribes only a single irreducible factor degree, see \[1, Theorem 1.4\] and \[2, Theorem 1.2\]. The conjecture of Anderson and O’Dorney \[1, Conjecture 1.2\] asks for the order of the larger exceptional set where the Galois group is smaller than $S_n$. In §§8–9 we prove that its count has the same leading term and error as $R_n(T)$ (Theorem 8). For irreducible polynomials we combine a uniform estimate for a single characteristic polynomial \[12\] with a sieve in a weighted coefficient box. In degree four the main irreducible contribution instead comes from a family counted by singular alternating matrices of size six.
 
-*Proof outline.* An invariant flag puts $A$ in block upper triangular form. Long basis vectors can make a lattice point estimate for the off-diagonal blocks inaccurate. We average over lifts of a quotient basis instead. For coprime factors the average is a volume (§§2–3). For powers of one irreducible, changing one diagonal entry reduces the noncyclic case to two coprime factors. In the cyclic case a single orbit gives the short vectors needed to bound the remaining lattice sum (§4).
+*Proof outline.* An invariant flag puts $A$ in block upper triangular form. Long basis vectors can make a lattice point estimate for the off-diagonal blocks inaccurate. We use the averaging over shears of Luo, Song and Zeng \[18, §3.1\]. They fix the characteristic polynomial. Here the diagonal blocks vary, and we must sum over reduced bases without a short-vector hypothesis. For coprime factors the average is a volume (§§2–3). For powers of one irreducible, changing one diagonal entry reduces the noncyclic case to two coprime factors. In the cyclic case a single orbit gives the short vectors needed to bound the remaining lattice sum (§4).
 
 To find the leading constants we count incidences with invariant lines and planes. A matrix with two distinct irreducible quadratic factors has two invariant rational planes. At least one has covolume $O(T^2)$. Counting both planes below this cutoff would overcount some matrices. We show that the excess is negligible. For the Frobenius ball this gives (§§5–6)
 $ R_4 (T)-E_4 (T) tilde.op frac(60 v_12,zeta(3)) T^12 log T. $
@@ -107,7 +107,7 @@ Write $B_i,Z_(i j)$ for the diagonal and upper blocks of $M$. Allow all integral
 $ Z_(i j)+X_(i j) B_j-B_i X_(i j)+P_(i j), $
 where $P_(i j)$ uses only diagonal blocks and blocks of smaller positive separation. This follows by multiplying back by $I+X$ on the right.
 
-Sum over $Z_(i j)$ and integrate over $X_(i j)$ in *decreasing* order of separation. At each step the remaining bounds are independent of these two variables. The integral linear map $X_(i j) mapsto X_(i j) B_j-B_i X_(i j)$ is invertible by Bézout and Cayley–Hamilton. It induces a surjection on the torus and hence preserves Haar probability, as does translation by $P_(i j)$. Thus the average for this block equals
+As in \[18, (3.1)\], sum over $Z_(i j)$ and integrate over $X_(i j)$ in *decreasing* order of separation. At each step the remaining bounds are independent of these two variables. The integral linear map $X_(i j) mapsto X_(i j) B_j-B_i X_(i j)$ is invertible by Bézout and Cayley–Hamilton. It induces a surjection on the torus and hence preserves Haar probability, as does translation by $P_(i j)$. Thus the average for this block equals
 $ frac(v_(k_i k_j) L^(k_i k_j),J_(i j)), quad
 J_(i j)=(det R_i)^(k_j) (det R_j)^(-k_i), $
 since the norm is $Y mapsto norm(R_i Y R_j^(-1))_F$. Each denominator cancels the corresponding cross factor in the volume element of §2. Indeed the change from $X_(i j)$ to the corresponding unitriangular block multiplies it on the left by the unitriangular part of $R_i$.
@@ -386,3 +386,5 @@ Here $b=0$ would force $d=0$. Gaussian factorization gives $T^(o(1))$ choices of
 \[16\] E. Bombieri and J. Pila. The number of integral points on arcs and ovals. _Duke Math. J._ *59* (1989), 337–357.
 
 \[17\] J. Park, B. Poonen, J. Voight and M. M. Wood. #link("https://arxiv.org/abs/1602.01431")[A heuristic for boundedness of ranks of elliptic curves]. _J. Eur. Math. Soc._ *21* (2019), 2859–2903.
+
+\[18\] C. Luo, X. Song and Y. Zeng. #link("https://arxiv.org/abs/2611.23031")[Invariant flags and integral matrices with prescribed characteristic polynomial] (2026).
