@@ -2,8 +2,8 @@
   title: "Counting Integer Matrices with Reducible Characteristic Polynomial",
   abstract: "Let n ≥ 3 be fixed. Among n × n integer matrices with entries bounded in absolute value by T, the number with reducible characteristic polynomial over the rationals is asymptotic to c Tᴰ log T, where D = n² − n + 1. This proves Rivin’s conjecture. Almost all such matrices have an integer eigenvalue. Excluding them lowers the exponent to n² − 2n + 4 for n ≥ 4. Almost all remaining characteristic polynomials have irreducible factors of degrees 2 and n − 2. We give both leading constants for the box and the Frobenius ball. More generally, we determine the order of growth for squarefree characteristic polynomials with prescribed factor degrees. We obtain the same leading term for the number of matrices whose Galois group is smaller than Sₙ, as conjectured in order of magnitude by Anderson and O’Dorney. In dimension four the irreducible exceptions have order of growth T¹³ and almost all have dihedral group of order eight.",
   date: "2026-12-15",
-  formalization: "main-theorems",
-  formalization-scope: "Sections 1–7, including the leading constants and both height distributions. Theorem 8 and its proof in Sections 8–9 are outside the formalization. Some formal proofs use different arguments.",
+  formalization: "full",
+  formalization-scope: "Theorems 1, 2, 6 and 8, including both leading constants, the height distributions and the half-power saving in higher dimensions. Proof differences are documented in the supplement.",
 )
 #set heading(numbering: none)
 #set math.equation(numbering: none)
