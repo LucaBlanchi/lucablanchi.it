@@ -21,7 +21,7 @@ import { formatDraftDate } from "../data/drafts";
               {paper.leanHref && <LeanBadge formalization={paper.formalization} scope={paper.leanScope} />}
             </div>
             <h2>{paper.title}</h2>
-            <p>{paper.abstract}</p>
+            <div set:html={paper.abstractHtml} />
           </a>
         ))}
       </section>

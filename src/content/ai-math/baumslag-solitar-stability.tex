@@ -1,0 +1,141 @@
+% date: 2026-12-11
+% subject: math.GR
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Logarithmic Lower Bounds for Permutation Stability of Solvable Baumslag--Solitar Groups}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title[Permutation stability of Baumslag--Solitar groups]{Logarithmic Lower Bounds for Permutation Stability of Solvable Baumslag--Solitar Groups}
+\author{Luca Blanchi}
+\date{December 11, 2026}
+\subjclass[2020]{Primary 20F65; Secondary 20F05}
+\keywords{Permutation stability, Baumslag--Solitar groups, stability rates}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+The solvable Baumslag--Solitar groups $\mathrm{BS}(1,q)$ are stable in permutations. For every integer $q$ with $|q|\ge 2$, we prove that the stability rate of the standard presentation is at least $(\log |q|/4-o(1))/\log(1/\delta)$ as the defect $\delta$ tends to zero. In particular these groups are not polynomially stable, answering a question of Becker, Lubotzky and Mosheiff. We construct permutations for which the defect decays exponentially in $n$ while a commutator of length $4n+4$ moves a proportion of points bounded away from zero.
+\end{abstract}
+\maketitle
+
+\section{Stability of the defining relation}
+
+Fix an integer \(q\) with \(Q = |q| \geq 2\). The group
+\[
+  G_{q} = \langle a,t \mid tat^{- 1} = a^{q}\rangle
+\]
+is stable in permutations by a theorem of Becker, Lubotzky and Thom \cite{ref1}. Thus if permutations \(A,T\) of a finite nonempty set \(X\) satisfy \(TA = A^{q}T\) at all but a small fraction of points, one can correct the relation by changing the permutations on a small fraction of \(X\). How small can the correction be?
+
+Write \(d(P,R) = |\{ x \in X:Px \neq Rx\}~|~/|X|\) for normalized Hamming distance and \(\delta(A,T) = d\left( TA,A^{q}T \right)\). Measure the cost of a correction \((C,S)\) by \(d(A,C) + d(T,S)\). Let \(\operatorname{SR}_{q}(\delta)\) be the supremum, over all \(X\) and pairs with \(\delta(A,T) \leq \delta\), of the least cost of a correction satisfying \(SC = C^{q}S\). All logarithms are natural.
+
+\noindent\textbf{Theorem 1.} For the standard presentation of \(G_{q}\),
+\[
+  \liminf\limits_{\delta \downarrow 0}\log(1/\delta)\operatorname{SR}_{q}(\delta) \geq \left( \log Q \right)/4.
+\]
+
+In particular, no power of \(\delta\) bounds the stability rate from above. This answers the second part of Problem 1.31 of Becker, Lubotzky and Mosheiff \cite{ref2}. Polynomial stability is invariant under change of finite presentation \cite[Proposition 1.11]{ref3}. The question here concerns testing a fixed system of relations. Bradford's Question 5.1 allows the relations tested to vary with the required accuracy \cite{ref4}.
+
+If a reduced word \(w\) represents the identity in \(G_{q}\), then \(w(C,S) = 1\) for every exact solution. Replacing the letters one at a time and using bi-invariance gives
+\[
+  d\left( w(A,T),1 \right) \leq |w|\left( d(A,C) + d(T,S) \right).
+\]
+Write \(W_{q}(\delta)\) for the supremum of \(d\left( w(A,T),1 \right)/|w|\) over nonempty reduced null words and pairs of local defect at most \(\delta\). Thus \(W_{q} \leq \operatorname{SR}_{q}\).
+
+\noindent\textbf{Theorem 2.} As \(\delta \downarrow 0\),
+\[
+  W_{q}(\delta) \sim \left( \log Q \right)/\left( 4\log(1/\delta) \right).
+\]
+
+The lower bound comes from the commutator \(w_{n} = \left\lbrack t^{n}at^{- n},a \right\rbrack\), where \(\lbrack u,v\rbrack = uvu^{- 1}v^{- 1}\). It is trivial in \(G_{q}\) since \(t^{n}at^{- n} = a^{q^{n}}\). We make its defect nearly one at length \(4n + 4\). An area estimate gives the matching upper bound for \(W_{q}\). The argument does not give the corresponding upper bound for \(\operatorname{SR}_{q}\).
+
+\section{Permutations with small local defect}
+
+Suppose first that \(q \geq 2\). For \(n \geq 4\) put \(N = q^{n}\), \(M = q^{n - 1}\) and identify \(X = {\mathbb{Z}}/N{\mathbb{Z}}\) with the integers from \(0\) to \(N - 1\). Define, modulo \(N\),
+\[
+  A(x) = x + 1,\quad T(x) = qx + (M + 1)\left\lfloor {x/M} \right\rfloor.
+\]
+In base \(q\), with the least significant digit first, \(T\) is the invertible linear map on \(({\mathbb{Z}}/q{\mathbb{Z}})^{n}\) given by
+\[
+  Te_{j} = e_{j + 1}\quad(0 \leq j < n - 1),\quad Te_{n - 1} = e_{0} + e_{n - 1}.
+\]
+Vector addition below is digitwise modulo \(q\), whereas \(A\) increments with carries. Within each block of \(M\) integers, \(T(x + 1) = T(x) + q\). At the last point of each block, including \(N - 1\), the equality fails. Hence \(\delta(A,T) = q^{1 - n}\).
+
+\noindent\textbf{Lemma.} The commutator \(w_{n}\) moves at least a fraction \(q^{- 3}\) of \(X\).
+
+\noindent\emph{Proof.} Set \(U = T^{n}\) and \(B = UAU^{- 1}\). Applying \(T^{j}\) to \(Ue_{0} = e_{0} + e_{n - 1}\) gives
+\[
+  Ue_{j} = e_{0} + \cdots + e_{j} + e_{n - 1}\quad(0 \leq j < n).
+\]
+Consequently \(U^{- 1}e_{0} = e_{0} + e_{n - 2} - e_{n - 1}\). For \(x = Uy\) we have \(x_{0} = \sum_{j}y_{j}\) and \(x_{0} - x_{1} = y_{0}\). Impose
+\[
+  y_{0} = q - 2,\quad y_{1} = 0,\quad x_{0} = 0.
+\]
+The sum condition determines one remaining digit, giving \(q^{n - 3}\) choices. At these points \(Bx = x + Ue_{0}\) since incrementing \(y\) produces no carry. Also \(Ax = x + e_{0}\), so \(U^{- 1}Ax = y + e_{0} + e_{n - 2} - e_{n - 1}\) has first two digits \(q - 1,0\). Incrementing it gives
+\[
+  BAx = x + e_{0} + U\left( e_{0} + e_{1} \right).
+\]
+For \(q \geq 3\), incrementing \(Bx\) produces no carry and \(ABx = x + Ue_{0} + e_{0}\), which differs from \(BAx\) by \(Ue_{1}\) up to sign. For \(q = 2\) we have \(x_{1} = 0\). Incrementing \(Bx\) then carries once, so \(ABx - BAx = e_{1} - Ue_{1} = - e_{0} - e_{n - 1} \neq 0\). Thus \(d\left( \lbrack B,A\rbrack,1 \right) = d(BA,AB) \geq q^{- 3}\). \qed
+
+For \(q = - Q\), take the positive-parameter construction on \(X\) and put
+\[
+  \hat{A}(x,s) = \left( A^{s}x,s \right),\quad\hat{T}(x,s) = (Tx, - s)
+\]
+on \(X \times \{ 1, - 1\}\). On the two copies the defining relation compares \(TA^{s}\) with \(A^{sQ}T\), whose distances agree for \(s = \pm 1\) by bi-invariance. For even \(n\), \({\hat{T}}^{n}\) preserves each copy. The two commutators are \(\lbrack B,A\rbrack\) and \(\left\lbrack B^{- 1},A^{- 1} \right\rbrack\), which are conjugate. We thus have local defect \(Q^{1 - n}\) and commutator defect at least \(Q^{- 3}\) for either sign of \(q\).
+
+\noindent\textbf{Proof of the lower bounds.} Take the diagonal action on the Cartesian power \(X^{k}\) of the resulting set. If a permutation fixes a fraction \(f\) of the original set, it fixes a fraction \(f^{k}\) of the power. The local defect is therefore at most \(kQ^{1 - n}\), while the defect of \(w_{n}\) is at least \(1{- \left( 1 - Q^{- 3} \right)}^{k}\). For fixed \(k\), choose the least even \(n \geq 4\) with \(kQ^{1 - n} \leq \delta\). Then \(n = \log(1/\delta)/\log Q + O_{Q,k}(1)\) and
+\[
+  W_{q}(\delta) \geq \left( 1{- \left( 1 - Q^{- 3} \right)}^{k} \right)/(4n + 4).
+\]
+Multiply by \(\log(1/\delta)\), take the lower limit as \(\delta \downarrow 0\), and then let \(k\) tend to infinity. This gives the lower bound in Theorem 2 and hence Theorem 1. \qed
+
+The same estimate holds if the correcting permutations act on a larger set and disagreements are counted only on \(X\), with denominator \(|X|\). Along a word in the original permutations each prefix permutes \(X\). An inverse letter has as many disagreements on \(X\) as its forward letter, since the original permutation bijects their agreement sets. A union bound along the word thus gives the same correction inequality as in §1, even if adding points costs nothing. For the Sample and Substitute tester of \cite{ref2}, the examples at distance at least \(\varepsilon\) can have local defect at most \(\exp( - c_{q}/\varepsilon)\), by Theorem 1 with \(0 < c_{q} < \left( \log Q \right)/4\). Detecting a violation with fixed positive probability then requires at least order \(\exp(c_{q}/\varepsilon)\) independent samples.
+
+\section{Area of null words}
+
+Write \(\operatorname{Area}_{q}(w)\) for the least number of conjugates of the defining relator or its inverse whose product is \(w\) in the free group. By bi-invariance, a pair with local defect at most \(\delta\) satisfies \(d\left( w(A,T),1 \right) \leq \delta\operatorname{Area}_{q}(w)\).
+
+\noindent\textbf{Lemma.} If \(w\) is a null word of length \(L\) containing \(p\) letters \(t^{\pm 1}\), then \(\operatorname{Area}_{q}(w) \leq L^{2}Q^{p/4}\).
+
+\noindent\emph{Proof.} Read \(w\) as a path in height, with \(t\) an up-step, \(t^{- 1}\) a down-step and horizontal letters \(a^{\pm 1}\). The path closes since the exponent sum of \(t\) vanishes. Start at its minimum by cyclically permuting \(w\), which preserves area. Match vertical steps as balanced parentheses and eliminate matched pairs from the inside out. A pair \(tvt^{- 1}\) starting at height \(h\) has interior \(v\) reducing to \(a^{K}\). Replacing \(ta^{K}t^{- 1}\) by \(a^{qK}\) costs at most \(|K|\) relators.
+
+Let \(H_{i},H_{o}\) be the maximum heights on this arc and its complement in the original path. Under the affine action \(a:x \mapsto x + 1\), \(t:x \mapsto qx\), a horizontal letter \(a^{\varepsilon}\) at height \(j\) contributes \(\varepsilon q^{j}\) to the total translation. The contributions inside the pair sum to \(q^{h + 1}K\), giving \(|K| \leq LQ^{H_{i} - h - 1}\). The total translation vanishes, so the complementary arc gives the same bound with \(H_{o}\). Both arcs start and end at \(h\). Together they use at least \(2\left( H_{i} - h \right) + 2\left( H_{o} - h \right)\) vertical steps, whence \(\min(H_{i},H_{o}) - h \leq p/4\). Each pair costs at most \(LQ^{p/4}\) and there are at most \(L/2\) pairs. The remaining horizontal word has zero translation and cancels freely. \qed
+
+\noindent\textbf{Proof of the upper bound in Theorem 2.} Put \(H = \log(1/\delta)\). For a nonempty reduced null word,
+\[
+  d\left( w(A,T),1 \right)/L \leq \min(LQ^{L/4}\delta,1/L).
+\]
+Fix \(0 < \theta < 1\). For \(L \leq 4(1 - \theta)H/\log Q\) the first term is \(O_{Q}\left( H\exp( - \theta H) \right) = o(1/H)\). For greater lengths the second is at most \(\left( \log Q \right)/\left( 4(1 - \theta)H \right)\). Taking the supremum and then letting \(\theta \downarrow 0\) proves the assertion. \qed
+
+The estimate also gives the exponential rate of the Dehn function \(\Delta_{q}(L)\) of this presentation. Indeed, §2 gives \(\operatorname{Area}_{q}\left( w_{n} \right) \geq Q^{n - 4}\) for even \(n\), by dividing the commutator defect by the local defect. Since these lengths \(4n + 4\) have bounded gaps, monotonicity and the lemma give \(\lim\limits_{L \rightarrow \infty}\log(\Delta_{q}(L))/L = \left( \log Q \right)/4\).
+
+\section{Rank and Schatten metrics}
+
+The same permutations give a lower bound of order \(1/\log(1/\delta)\) for the correction cost in the normalized rank metric on invertible matrices over any field and in each normalized Schatten \(p\)-norm on unitary matrices, \(1 \leq p < \infty\).
+
+Indeed, for permutation matrices \(P,R\) with Hamming distance \(d\), their normalized rank distance lies between \(d/2\) and \(d\): a cycle of length \(\ell\) of the relative permutation contributes rank \(\ell - 1\) over every field. For normalized Schatten norms, \(\left\| {P - R} \right\|_{2}^{2} = 2d\) and \(\left\| {P - R} \right\|_{p}^{p} \leq 2^{p}d\), since each singular value is at most two. If \(p \geq 2\), the normalized \(p\)-norm dominates the normalized \(2\)-norm. For \(p \leq 2\), \(\left\| {P - R} \right\|_{p}^{p} \geq 2^{p - 2}\left\| {P - R} \right\|_{2}^{2}\). Thus the local defect still decays exponentially in \(n\) and the commutator defect stays bounded below. Bi-invariance gives the word inequality of §1 against every exact matrix solution. Choosing the least even \(n\) for which the exponential upper bound is at most \(\delta\) gives the claim. Qualitative Hilbert--Schmidt stability follows from Levit and Vigdorovich \cite[Corollary D(3)]{ref5} and extends to finite \(p\) by uniform equivalence of the normalized Schatten metrics on unitaries.
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+O. Becker, A. Lubotzky and A. Thom. \href{https://doi.org/10.1215/00127094-2019-0024}{Stability and invariant random subgroups}. \emph{Duke Math. J.} 168 (2019), 2207--2234.
+
+\bibitem{ref2}
+O. Becker, A. Lubotzky and J. Mosheiff. \href{https://arxiv.org/abs/2011.05234v1}{Stability and testability: equations in permutations}, arXiv:2011.05234v1 (2020). Revised as \emph{Testability of relations between permutations}, FOCS 2021, 286--297.
+
+\bibitem{ref3}
+O. Becker and J. Mosheiff. \href{https://doi.org/10.1093/imrn/rnaa017}{Abelian groups are polynomially stable}. \emph{Int. Math. Res. Not. IMRN} 2021, 15574--15632.
+
+\bibitem{ref4}
+H. Bradford. \href{https://arxiv.org/abs/2604.14903}{Groups with arbitrarily poor permutation stability}, arXiv:2604.14903 (2026).
+
+\bibitem{ref5}
+A. Levit and I. Vigdorovich. \href{https://doi.org/10.1007/s00208-023-02718-3}{Characters of solvable groups, Hilbert--Schmidt stability and dense periodic measures}. \emph{Math. Ann.} 389 (2024), 3181--3229.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,321 @@
+% date: 2026-12-12
+% subject: math.CO
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Countable Catalysts and Sharp Rates in Approximate Majorization}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title[Countable catalysts]{Countable Catalysts and Sharp Rates in Approximate Majorization}
+\author{Luca Blanchi}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 15A42; Secondary 94A17}
+\keywords{Majorization, catalysts, R\'enyi entropy}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Given finite probability vectors $p$ and $q$, we minimize the total variation distance between $n$-dimensional probability vectors $x$ and $y$ such that $p\otimes x$ majorizes $q\otimes y$. For distinct spectra, an unchanged countable catalyst exists exactly when the R\'enyi entropy of $p$ is strictly smaller at every finite order at least one. When $H(p)<H(q)$, the nearest intersections of the R\'enyi entropy curves on either side of one determine the decay exponent. When $H(p)\ge H(q)$, the cost is asymptotic to $C/(\log n)^k$, where $k$ is the first order at which the moments of the information content differ. We compute $C$ and determine the limiting law of the rescaled information content of asymptotically optimal catalysts in this regime.
+\end{abstract}
+\maketitle
+
+\section{Main results}
+
+Write \(p \succ q\) if the sum of the \(j\) largest entries of \(p\) is at least the corresponding sum for \(q\) for every \(j\), padding with zeros as needed. A catalyst is a probability vector \(x\) for which \(p \otimes x \succ q \otimes x\). Consider
+\[
+  p = (9/10,1/20,1/20),\quad q = (1/2,1/2,0).
+\]
+A catalyst with \(d\) positive entries would require \(3d \leq 2d\). Yet a countable catalyst exists, even with finite entropy. How closely can finite catalysts approximate this transformation?
+
+Let \(\Delta_{n}\) be the probability simplex on \(n\) points. We study
+\[
+  E_{n}(p,q) = \inf\{\operatorname{TV}(x,y):x,y \in \Delta_{n},\quad p \otimes x \succ q \otimes y\},
+\]
+where \(\operatorname{TV}(x,y) = \left\| {x - y} \right\|_{1}/2\) and \(\inf\varnothing = \infty\). The output on the first factor is exactly \(q\) and the output factors are independent. Unless otherwise stated, \(p,q\) have common finite length \(m\) and distinct decreasing rearrangements. We use natural logarithms and omit zero entries from information moments. Put
+\[
+  M_{j}(p) = \sum_{i}p_{i}\left( - \log p_{i} \right)^{j},\quad H = M_{1},\quad V = M_{2} - H^{2}.
+\]
+For \(\alpha > 0\) let \(H_{\alpha}(p) = \log(\sum_{i}p_{i}^{\alpha})/(1 - \alpha)\), with \(H_{1} = H\) by continuity.
+
+Klimesh and Turgut characterized finite catalysis, also called trumping \cite{ref1,ref2}. Aubrun and Nechita \cite{ref3} characterized the closure obtained by varying one of the vectors in the transformation. Klimesh \cite[p. 22]{ref1} also asked about infinite catalysts with summable powers above a prescribed order. For probability vectors we obtain the following answer at order one.
+
+\noindent\textbf{Theorem 1.} A finite or countable catalyst exists if and only if
+\[
+  H_{\alpha}(p) < H_{\alpha}(q)\quad(1 \leq \alpha < \infty).
+\]
+In that case one can choose \(x\) with \(\sum_{i}x_{i}^{1 - \delta} < \infty\) for some \(0 < \delta < 1\).
+
+For the example above, \(H_{\alpha}(p) \leq H(p) < \log 2 = H_{\alpha}(q)\) for \(\alpha \geq 1\). The rate of approximation depends on orders below one as well.
+
+\noindent\textbf{Theorem 2.} Suppose \(H(p) < H(q)\). Let \(\alpha_{-}\) and \(\alpha_{+}\) be the nearest orders below and above one, respectively, in \((0,\infty)\) at which the Rényi entropies agree. Set
+\[
+  b = \alpha_{-}/\left( 1 - \alpha_{-} \right),\quad a = \alpha_{+}/\left( \alpha_{+} - 1 \right),
+\]
+assigning zero to a term whose intersection is absent. Then
+\[
+  \lim\limits_{n \rightarrow \infty}\left( - \log E_{n}(p,q) \right)/\left( \log n \right) = 1/(a + b),
+\]
+with \(- \log 0 = 1/0 = \infty\). A tangency counts as an intersection.
+
+In our example \(\alpha_{-} \approx 0.464823\) is the unique root in \((0,1)\) of \(1.8^{\alpha} + 2(0.1)^{\alpha} = 2\), by strict convexity and the root at one. Thus \(E_{n} = n^{- \beta + o(1)}\) with \(\beta = 1/\alpha_{-} - 1 \approx 1.151356\). Section 5 gives an explicit catalyst at the critical power.
+
+Gour et al. \cite[Theorem 69]{ref4} give a joint error of \(\exp( - \Omega(\sqrt{\log n}))\) in the favourable entropy regime. Section 2 compares the two error criteria. In the reverse direction, for uniform input of length \(m\) and pure output, Ng et al. \cite[Eq. (3)]{ref5} obtained \((m - 1)/\left( 1 + (m - 1)j \right)\) at \(n = m^{j}\). At equal entropy the first nonzero difference of higher moments determines the scale. Related uses of information variance for correlated catalysts and of higher moments as majorization monotones appear in \cite{ref6,ref7}.
+
+\noindent\textbf{Theorem 3.} Suppose \(H(p) \geq H(q)\). Let \(k\) be the least positive integer with \(\Delta = M_{k}(p) - M_{k}(q) \neq 0\). Put \(r = k - 1\), \(s = \operatorname{sgn}\Delta\) and choose \(a,b \in \{ 0,1\}\) with \(( - 1)^{b} = s\) and \(r - a - b = 2d\) for an integer \(d \geq 0\). Then
+\[
+  \lim\limits_{n \rightarrow \infty}\left( \log n \right)^{k}E_{n}(p,q) = C = \frac{|\Delta|}{kB},\quad B = \frac{d!(d + a + b)!(d + a)!(d + b)!}{r!(r + 1)!}.
+\]
+For every feasible sequence of cost \(\left( C + o(1) \right)/\left( \log n \right)^{k}\), the law of \(\frac{- \log x_{i}}{\log n}\) under \(i \sim x\) converges weakly to a common probability law on \(\lbrack 0,1\rbrack\). It is uniform for \(r = 0\) and has the density given in §6 for \(r \geq 1\). The same holds for \(y\).
+
+The information law determines the spectrum: an atom of mass \(w\) at \(t\) accounts for \(w\exp(t)\) entries. Finite support thus ensures that \(k\) exists. The first two cases give \(C = H(p) - H(q)\) and \(C = \left| {V(p) - V(q)} \right|\), respectively. For \(k = 3\) we obtain \(4|\Delta|\) for positive \(\Delta\) and \(2|\Delta|\) for negative \(\Delta\).
+
+Every order occurs for equal support sizes. Use the positive and negative parts of the coefficients of \((1 - z)(1 - 2z)^{k}\) as multiplicities at weights \(2^{- j}\) for the coefficient of \(z^{j}\). The zeros at one and at \(1/2\) give equal lengths and equal masses. After common normalization, the power-sum difference has a zero of order \(k\) at \(\alpha = 1\) by substitution of \(z = 2^{- \alpha}\). Interchange the spectra if necessary.
+
+\section{A convolution formula}
+
+For a finite or countable probability vector \(v\) put
+\[
+  G_{v}(t) = \sum_{i}\left( v_{i} - \exp( - t) \right)_{+},\quad\mu_{v} = \sum_{v_{i} > 0}v_{i}\delta_{- \log v_{i}}.
+\]
+If \(S_{j}(v)\) is the sum of the \(j\) largest entries, then
+\[
+  G_{v}(t) = \sup\limits_{j \geq 0}\{ S_{j}(v) - j\exp( - t)\},\quad S_{j}(v) = \inf\limits_{t}\{ G_{v}(t) + j\exp( - t)\}.
+\]
+A threshold between consecutive entries gives equality, with a limit at zero if needed. Thus majorization is pointwise comparison of the functions \(G\). Factoring out each \(x_{i}\) gives \(G_{v \otimes x} = G_{v} \ast \mu_{x}\). Equivalently, \(G_{v}\) is the distribution function of \(I_{v} + Z\), where \(I_{v}\) has law \(\mu_{v}\) and \(Z\) is an independent standard exponential.
+
+Put \(J = G_{p} - G_{q}\). It vanishes for \(t \leq 0\) and \(\left| {J(t)} \right| \leq m\exp( - t)\) for \(t \geq 0\). Integrating first for \(\text{Re }u > 0\) and continuing analytically gives
+\[
+  \Phi(u) = \int_{\mathbb{R}}\exp( - ut)J(t)dt = \frac{\sum_{i}p_{i}^{1 + u} - \sum_{i}q_{i}^{1 + u}}{u(1 + u)}\quad\left( \text{Re }u > - 1 \right),
+\]
+with \(\Phi(0) = H(q) - H(p)\). Distinct spectra imply \(\Phi\) is not identically zero.
+
+Define \(D_{n} = \min\limits_{x \in \Delta_{n}}\sup\limits_{t}\left( - \left( J \ast \mu_{x} \right)(t) \right)\). By \cite[Proposition 5]{ref8}, the total variation distance from \(w\) to the vectors majorized by \(v\) is \(\max\limits_{j}\left( S_{j}(w) - S_{j}(v) \right)\) for finite vectors of equal length. The two threshold formulas identify this maximum with \(\sup\limits_{t}\left( G_{w}(t) - G_{v}(t) \right)\). Hence
+\[
+  D_{n} \leq E_{n} \leq D_{\left\lfloor {n/m} \right\rfloor}\quad(n \geq m).
+\]
+Indeed, \(q \otimes y\) approximates \(q \otimes x\) at cost \(\operatorname{TV}(x,y)\). Conversely, for \(z\) of length \(\left\lfloor {n/m} \right\rfloor\), let \(w\) be closest to \(q \otimes z\) among vectors majorized by \(p \otimes z\). Take \(x = q \otimes z\) and \(y = w\), padding with zeros. Tensoring preserves majorization, so \(p \otimes q \otimes z \succ q \otimes w\).
+
+\section{Positive convolution multipliers}
+
+Turgut \cite{ref2} constructs positive polynomial multipliers. For a bounded interval of positivity we need a two-sided sequence with prescribed exponential moments. The tail correction uses the geometric convolution series in the proof of the Ruzsa--Székely lemma, also used by Mattner and reproduced in \cite[Lemma 1]{ref9}. Here both exponential weights must survive that correction. For compactly supported noise see Fritz \cite[Theorem 1.1 and Remark 5.7]{ref10}.
+
+\noindent\textbf{Lemma 4.} Suppose \(0 \leq l < 1 \leq U < \infty\), \(f(z) = \sum_{j \geq 0}f_{j}z^{j}\) has real coefficients, \(\sum\left| f_{j} \right|U^{j} < \infty\), and \(f > 0\) on \(\lbrack l,U\rbrack\). There are \(\eta > 0\) and a nonzero sequence \(c_{i} \geq 0\) such that, coefficientwise,
+\[
+  f \ast c \geq \eta|f| \ast c,\quad\sum_{i \geq 0}c_{i}U^{i} + \sum_{i < 0}c_{i}l^{i} < \infty,
+\]
+where \(|f|\) denotes the absolute coefficients. If \(l = 0\), omit negative indices, set \(c_{i} = 0\) there and, for any prescribed \(0 < \rho < 1/U\), require \(c_{i} \geq \rho^{i}\) for \(i \geq 0\).
+
+\noindent\emph{Proof.} Choose \(\eta\) so that \(F = f - \eta|f|\) is positive on the interval. Truncate \(F = P + R\) so that \(\min P > 3\delta\) there and \(\sum\left| R_{j} \right|U^{j} < \delta\) for some \(\delta > 0\). Enlarge the interval to \(\lbrack l',U'\rbrack\) with \(P > 2\delta\), \(U' > U\) and \(0 < l' < l\) if \(l > 0\). For \(l = 0\) take \(l' = 0\) and \(U' < 1/\rho\).
+
+We seek \(P \ast g \geq \delta g\). Set \(g_{0} = 1\) and prescribe \(g_{i - 1}/g_{i} = t_{i}\) with nondecreasing ratios, constant at \(l'\) far to the left and \(U'\) far to the right, with increments at most \(\varepsilon\). For \(l = 0\) set \(g_{i} = 0\) for \(i < 0\), \(t_{i} = 0\) for \(i \leq 0\), and use the recurrence for \(i > 0\) with positive ratios. Both tails are summable with the stated weights since \(l'/l < 1\) on the bilateral left tail and \(U/U' < 1\) on the right.
+
+For \(g_{i} > 0\), replacing the factors of \(t_{i}\cdots t_{i - j + 1}\) one at a time by \(t_{i}\) gives
+\[
+  \left| {\frac{(P \ast g)_{i}}{g_{i}} - P\left( t_{i} \right)} \right| \leq \varepsilon\sum_{j = 2}^{\text{deg }P}\left| P_{j} \right|(U')^{j - 1}\frac{j(j - 1)}{2}.
+\]
+A product crossing the unilateral boundary contains \(t_{0} = 0\). Choose \(\varepsilon\) so the right side is below \(\delta\). This proves the claimed bound, including the zero part of the unilateral sequence.
+
+Set \(c = g \ast \sum_{j \geq 0}\left( |R|/\delta \right)^{\ast j}\), starting with unit mass at zero. The weight \(\max(l^{i},U^{i})\) is submultiplicative in the bilateral case, and the unilateral weight is \(U^{i}\). The weighted norm of \(|R|/\delta\) is less than one. Convolution with the series therefore gives
+\[
+  F \ast c \geq \delta c - |R| \ast c = \delta g.
+\]
+For \(l = 0\) we have \(c_{i} \geq g_{i} \geq \rho^{i}\) on the nonnegative indices. \qed
+
+\noindent\textbf{Lemma 5.} Let \(0 \leq B < 1\). Suppose \(J\) is continuous, vanishes on \(( - \infty,0\rbrack\), and \(\int_{0}^{\infty}\exp(Bt)(\left| {J(t)} \right|dt + \left| {dJ} \right|(t)) < \infty\), with \(\left| {dJ} \right|\) its variation measure. If its Laplace transform is positive on \(\lbrack - B,A\rbrack\) for \(0 < A < \infty\), there exist \(h > 0\) and nonzero nonnegative weights satisfying
+\[
+  \sum_{i \in {\mathbb{Z}}}c_{i}J(t - ih) \geq 0\quad(t \in {\mathbb{R}}),\quad\sum_{i < 0}c_{i}\exp( - Aih) + \sum_{i \geq 0}c_{i}\exp(Bih) < \infty.
+\]
+If positivity holds on \(\lbrack - B,\infty)\) and \(J > 0\) immediately to the right of zero, we can take \(c_{i} = 0\) for \(i < 0\) and \(c_{i} = m_{i}\exp( - ih)\) for positive integers \(m_{i}\) for \(i \geq 0\).
+
+\noindent\emph{Proof.} Take \(b_{j}\) to be the minimum on \(\left\lbrack jh,(j + 1)h \right\rbrack\). The step function of minima approximates \(J\) in weighted \(L^{1}\) with error at most \(h\exp(Bh)\int\exp(Bt)\left| {dJ} \right|(t)\). Its transform is
+\[
+  \left( \int_{0}^{h}\exp( - ut)dt \right)\sum_{j \geq 0}b_{j}\exp( - ujh).
+\]
+Uniform convergence on \(\lbrack - B,A\rbrack\) gives positivity for small \(h\). Apply Lemma 4 with \(l = \exp( - Ah)\) and \(U = \exp(Bh)\). On cell \(j\) the desired convolution is bounded below by \((b \ast c)_{j}\).
+
+For the half-line suppose \(J > 0\) on \((0,d)\). For \(h < d/8\) the step functions are uniformly positive on \(\lbrack d/4,d/2\rbrack\). Their negative parts start beyond \(3d/4\) and have uniformly bounded integrals. The positive contribution thus dominates uniformly for all large \(u\). Use compact convergence for the remaining interval. Since \(b_{0} = 0\) and \(b_{1} > 0\), dividing the series by \(z\) gives strict positivity on \(\lbrack 0,U\rbrack\).
+
+In Lemma 4 take \(e^{-h}<\rho<1/U\). Replace \(c_{i}\) by \(e^{-ih}\lfloor De^{ih}c_i\rfloor/D\). As \(\exp(ih)c_{i} \geq 1\), the relative error is at most \(1/D\). For \(D > \max(1,1/\eta)\) the coefficientwise margin preserves positivity wherever the absolute convolution is positive. Multiplying by \(D\) gives the required weights. \qed
+
+\noindent\textbf{Proof of Theorem 1.} If \(J \ast \mu_{x} \geq 0\), it is integrable and nonzero since its transform is \(\Phi\) times a strictly positive function on the nonnegative axis. Its transform is therefore strictly positive there, including at zero, even if \(H(x)\) is infinite. This gives the stated inequalities.
+
+Conversely, those inequalities give \(\Phi > 0\) on \(\lbrack 0,\infty)\) and hence on \(\lbrack - B,\infty)\) for some small \(B > 0\). Cancel common entries. The largest remaining entry belongs to \(p\), by considering large orders. Translating the start of the support of \(J\) to zero gives the initial positivity of Lemma 5. The derivative is \(O\left( \exp( - t) \right)\) at infinity. Take \(m_{i}\) copies of \(\exp( - ih)\) and normalize by their total mass. Normalization translates and rescales the convolution by a positive factor. The sum of powers of order \(1 - B\) is finite by the weighted bound. \qed
+
+\section{A boundary condition for Dirichlet multipliers}
+
+Pereira and Plosker \cite[Corollary 4.11]{ref11} related positivity of Dirichlet polynomials to complete monotonicity after multiplication. Their Conjecture 1 in \cite{ref12} asks for an extension to series with a simple zero at the boundary of convergence. We distinguish a holomorphic zero from a first-order limit there. Recall that complete monotonicity means \(( - 1)^{j}F^{(j)} \geq 0\) for every \(j \geq 0\).
+
+\noindent\textbf{Theorem 6.} Let \(\zeta(s) = \sum_{j \geq 1}a_{j}\exp( - \lambda_{j}s)\) have real coefficients, \(0 < \lambda_{1} < \lambda_{2} < \cdots \rightarrow \infty\) and \(\sum\left| a_{j} \right|\exp( - \lambda_{j}) < \infty\). Suppose \(\zeta(1) = 0\) and \(\lim\limits_{u \downarrow 0}\zeta(1 + u)/u \in (0,\infty)\). There exists a nonzero generalized Dirichlet series \(\zeta_{2}\) with positive coefficients and positive exponents, absolutely convergent at one, such that
+\[
+  \frac{\zeta(s)\zeta_{2}(s)}{s(s - 1)}
+\]
+is completely monotone on \((1,\infty)\) if and only if \(\zeta(s) > 0\) for \(s > 1\) and
+\[
+  \sum_{j \geq 1}\left( \lambda_{j + 1} - \lambda_{j} \right)\left| {\sum_{i \leq j}a_{i}\exp( - \lambda_{i})} \right| < \infty.
+\]
+The multiplier can have positive integer coefficients and exponents in arithmetic progression. The summability condition is automatic if \(\zeta\) extends holomorphically across one.
+
+\noindent\emph{Proof.} Set \(S(t) = \sum_{\lambda_{j} \leq t}a_{j}\exp( - \lambda_{j})\) and \(J = S \ast k\) with \(k(t) = \exp( - t)\mathbf{1}_{t \geq 0}\). Both functions have bounded variation and \(J\) is continuous. The translation inequality \(\left\| {S - S( \cdot - v)} \right\|_{1} \leq |v|\operatorname{Var}(S)\) follows by integration against the variation measure. Hence
+\[
+  \left\| {S - J} \right\|_{1} \leq \operatorname{Var}(S)\int_{0}^{\infty}vk(v)dv = \operatorname{Var}(S).
+\]
+The condition is precisely \(S \in L^{1}\), equivalently \(J \in L^{1}\). For \(u > 0\) the Laplace transform of \(J\) is \(\zeta(1 + u)/\left( u(1 + u) \right)\).
+
+Write \(\zeta_{2}(1 + u)\) as the transform of a finite positive measure \(\nu\) on \(\lbrack 0,\infty)\). Bernstein's theorem and uniqueness of Laplace transforms imply \(J \ast \nu \geq 0\) (weight both measures by \(\exp( - t)\) first). The limit at zero gives this convolution finite positive mass by monotone convergence, hence \(\zeta(s) > 0\) for \(s > 1\).
+
+Choose \(M\) with \(a = \nu(\lbrack 0,M\rbrack) > b = \nu((M,\infty))\) and put \(I_{T} = \int_{0}^{T}\left| {J(t)} \right|dt\). The part of the convolution from \(\lbrack 0,M\rbrack\) differs from \(aJ\) in \(L^{1}\) by at most \(aM\operatorname{Var}(J)\). The rest has norm at most \(bI_{T}\) on \(\lbrack 0,T\rbrack\), since \(J\) vanishes at negative arguments. Thus \((a - b)I_{T} \leq \left\| {J \ast \nu} \right\|_{1} + aM\operatorname{Var}(J)\) uniformly in \(T\).
+
+Conversely, the two conditions and the assumed limit make the transform of \(J\) positive on \(\lbrack 0,\infty)\). The first nonzero coefficient is positive by dominance at large \(s\). Immediately after its exponent \(\lambda_{j}\), we have \(J(t) = a_{j}\exp( - \lambda_{j})(1 - \exp( - \left( t - \lambda_{j} \right)))\). Translate the start of the support to zero and apply Lemma 5 with \(B = 0\). For any \(\tau > 0\) put
+\[
+  \zeta_{2}(s) = \sum_{i \geq 0}m_{i}\exp( - (\tau + ih)s).
+\]
+This converges at one. The product in the theorem at \(s = 1 + u\) is the Laplace transform of the nonnegative convolution in Lemma 5 with the original \(J\), shifted right by \(\tau\) and scaled by \(\exp( - \tau)\).
+
+Finally, if \(\zeta\) extends across one, the Fourier transform of \(\exp( - \varepsilon t)S(t)\) is \(\zeta(1 + \varepsilon + \text{i }\xi)/\left( \varepsilon + \text{i }\xi \right)\). Near zero it converges locally uniformly to a smooth function as \(\varepsilon \downarrow 0\) by removability. Choose a Schwartz function \(\psi\) of integral one whose smooth Fourier transform is supported in that neighbourhood. Passing to the limit in tempered distributions shows that \(\psi \ast S\) has smooth compactly supported Fourier transform and is integrable. Also \(\left\| {S - \psi \ast S} \right\|_{1} \leq \operatorname{Var}(S)\int_{\mathbb{R}}\left| {v\psi(v)} \right|dv\). \qed
+
+This proves the conjectured implication for a simple analytic zero. The summability condition also follows from \(\sum\lambda_{j}\left| a_{j} \right|\exp( - \lambda_{j}) < \infty\) by writing \(S\) as the negative tail. In particular the existence criterion of Theorem 1 extends to countable vectors of finite entropy. Apply Theorem 6 to \(\sum p_{i}^{s} - \sum q_{i}^{s}\), grouping equal entries and shifting the exponents by a common positive constant if needed. Finite sums may be padded with zero coefficients. The integer multiplicities give the catalyst upon normalization. Necessity follows as in §3 since \(J\) is integrable by the translation estimate and the largest unequal entry excludes identical power sums.
+
+\noindent\textbf{First-order boundary zeros.} For \(2^{j} \leq n < 2^{j + 1}\), \(j \geq 1\), put \(d_{n} = ( - 1)^{j}/\left( j2^{j} \right)\). For \(0 < \varepsilon < 1\) set
+\[
+  A(z) = 1 + \varepsilon\sum_{n \geq 2}d_{n}z^{n},\quad\zeta(1 + u) = \exp( - u)(1 - \exp( - u))A\left( \exp( - u) \right).
+\]
+The coefficients of \((1 - z)A(z)\) are absolutely summable since \(\left( d_{n} \right)\) has bounded variation. The partial sums of \(d_{n}\) lie in \(\lbrack - 1,0\rbrack\), giving \(A(z) \geq 1 - \varepsilon\) on \(\lbrack 0,1)\), and \(A(1) = 1 - \varepsilon\log 2\).
+
+For \(|z| \leq 1\) set \(h = \left| {1 - z} \right|\) and choose \(2^{J} \leq 1/h < 2^{J + 1}\). Through block \(J\) the difference from the sum at one is at most \(2h\sum_{j = 1}^{J}2^{j}/j = o(1)\) by \(\left| {z^{n} - 1} \right| \leq nh\). Later blocks contribute at most \(\sum_{j > J}2/\left( hj2^{j} \right) = O(1/J)\) by geometric summation, and the alternating tail at one tends to zero. Thus \(\zeta(1 + u)/u \rightarrow A(1)\) even within \(\text{Re }u \geq 0\). But \(S\) on successive unit intervals takes the coefficients of \(A\) up to a shift. Their absolute sum diverges, so no such multiplier exists.
+
+\section{The polynomial exponent}
+
+\noindent\textbf{Proof of Theorem 2.} Put \(A_{\ast} = \alpha_{+} - 1\) and \(B_{\ast} = 1 - \alpha_{-}\), using \(\infty\) and \(1\), respectively, for absent intersections. Then \(\Phi > 0\) on \(\left( - B_{\ast},A_{\ast} \right)\).
+
+\noindent\textbf{Necessary dimension.} For \(x \in \Delta_{n}\) set \(F = J \ast \mu_{x}\), \(\varepsilon = \sup( - F)\), \(L = \log n\) and \(h_{x} = H(x)\). If a zero exists, \(\varepsilon > 0\) by strict positivity of the transform of a nonzero nonnegative function. At a real zero \(u > - 1\) of multiplicity \(d\), the integral of \(\exp( - ut)F(t)\) vanishes. Put \(\tau = L^{- 2}\) and \(F_{-} = \max( - F,0)\). Then
+\[
+  2\int_{\mathbb{R}}\exp( - ut)F_{-}(t)dt \geq \left| {\Phi(u + \text{i }\tau)} \right|\left| {\sum_{i}x_{i}^{1 + u + \text{i }\tau}} \right| \geq cL^{- 2d}\sum_{i}x_{i}^{1 + u}.
+\]
+The first inequality uses the absolute integral. The first factor on the right of that inequality is bounded below by a constant times \(\tau^{d}\). For \(- \log x_{i} > KL\) the total modulus of the terms is at most \(n^{1 - K(1 + u)}\). Choose \(K\) so this is \(o\left( \min(1,n^{- u}) \right)\). The full sum of moduli is at least \(\min(1,n^{- u})\), while the remaining phases have absolute value at most \(K/L\).
+
+At \(u = A_{\ast} < \infty\), \(F\) vanishes before \(- \log\max\limits_{i}x_{i}\). The integral without the factor two is at most \(\varepsilon\left( \max\limits_{i}x_{i} \right)^{u}/u\). Put \(Z = \sum_{i}x_{i}^{1 + u}\). Since \(\max\limits_{i}x_{i} \leq Z^{1/(1 + u)}\) and \(Z \geq \exp( - uh_{x})\) by Jensen's inequality, we obtain
+\[
+  h_{x} \geq a\log(1/\varepsilon) - O\left( \log L \right).
+\]
+At \(u = - B_{\ast}\) with \(B_{\ast} < 1\), use \(F_{-}(t) \leq \min(\varepsilon,mn\exp( - t))\) and split at \(\log(\frac{mn}{\varepsilon})\). The integral is \(O\left( (mn)^{B_{\ast}}\varepsilon^{1 - B_{\ast}} \right)\). Since \(\sum_{i}x_{i}^{1 - B_{\ast}} \geq \exp(B_{\ast}h_{x})\), this gives
+\[
+  L - h_{x} \geq b\log(1/\varepsilon) - O\left( \log L \right).
+\]
+For a missing zero use \(0 \leq h_{x} \leq L\). Adding and using \(D_{n} \leq E_{n}\) bounds the upper limit whenever \(a + b > 0\).
+
+\noindent\textbf{Construction.} Fix \(0 < B < B_{\ast}\). If \(A_{\ast} < \infty\), take \(0 < A < A_{\ast}\) and the bilateral weights in Lemma 5. Retain \(- T/A \leq ih \leq T/B\), losing \(O\left( \exp( - T) \right)\) mass by the weighted bounds. Translate the locations to \(s_{i} = T + T/A + ih\) and take \(\left\lfloor {c_{i}\exp(s_{i})} \right\rfloor\) copies of \(\exp( - s_{i})\). The geometric sum of rounding losses is \(O\left( \exp( - T) \right)\). Since \(J\) is bounded, the convolution is at least \(- O\left( \exp( - T) \right)\). Normalization translates it and divides by a mass bounded away from zero. The number of entries is at most
+\[
+  \exp(T + T/A)\sum_{ih \leq T/B}c_{i}\exp(ih) \leq C_{A,B}\exp(\left( 1 + 1/A + (1 - B)/B \right)T).
+\]
+If \(A_{\ast} = \infty\), the initial sign is positive as in §3. Use the integer multiplicities of Lemma 5 before truncation. Retaining \(ih \leq T/B\) loses \(O\left( \exp( - T) \right)\) mass and takes at most \(C_{B}\exp((1 - B)T/B)\) entries. This removes the cost of rounding at the left endpoint.
+
+Allow a further factor \(m\) in dimension by §2. For a bound \(C'\exp(\lambda T)\) choose \(T = \log(n/C')/\lambda\). Let \(B \uparrow B_{\ast}\) and, when finite, \(A \uparrow A_{\ast}\). The lower limit is at least \(1/(a + b)\), including when it is infinite. \qed
+
+\noindent\textbf{The opening example.} Put \(\gamma = 1/\alpha_{-}\). The weights \(j^{- \gamma}\), \(j \geq 5\), give an exact catalyst after normalization. For threshold \(t > 0\) set
+\[
+  h_{t}(v) = \sum_{i}\min(q_{i}v^{- \gamma},t) - \sum_{i}\min(p_{i}v^{- \gamma},t).
+\]
+We need \(\sum_{j \geq 5}h_{t}(j) \geq 0\). For \(t \geq 5^{- \gamma}/10\) each summand is nonnegative by direct comparison. Otherwise \(\int_{0}^{\infty}h_{t}(v)dv = 0\): each single-weight integral is proportional to \(w^{1/\gamma}t^{1 - 1/\gamma}\), and the power sums agree. On \((0,4\rbrack\) the integrand is nonpositive and on \((0,2\rbrack\) it is \(- t\), so \(\int_{4}^{\infty}h_{t}(v)dv \geq 2t\). Replacing the integral by its right endpoint sum costs at most \(t\) for each of the two positive terms by monotonicity. For the subtracted terms it increases the difference. Truncation loses \(O\left( n^{1 - \gamma} \right)\) mass, giving \(E_{n} = O\left( n^{1 - \gamma} \right)\) by §2.
+
+\section{Sharp asymptotics at and above equal entropy}
+
+\noindent\textbf{Proof of Theorem 3.} Write \(K = - J\), \(F = K \ast \mu_{x}\) and \(L = \log n\). Integrating the difference of the distribution functions of §2 gives
+\[
+  \int_{\mathbb{R}}t^{j}K(t)dt = \frac{{\mathbb{E}(I_{p} + Z)}^{j + 1} - {\mathbb{E}(I_{q} + Z)}^{j + 1}}{j + 1}.
+\]
+Thus the moments of \(K\) below order \(r\) vanish and the moment of order \(r\) is \(\Delta/k\). The binomial formula gives the same identities for \(F\) for each finite \(x\).
+
+\noindent\textbf{The polynomial test.} Among degree-\(r\) polynomials with leading coefficient \(s\) and nonnegative on \(\lbrack 0,1\rbrack\), we seek one of least integral. Put \(w(t) = t^{a}(1 - t)^{b}\) and let \(\pi_{d}\) be the monic orthogonal polynomial of degree \(d\) for this weight on \(\lbrack 0,1\rbrack\). Set
+\[
+  P = w\pi_{d}^{2},\quad w(t)\pi_{d}(t) = \frac{( - 1)^{d}(d + a + b)!}{r!}\frac{d^{d}}{dt^{d}}\left\lbrack t^{d + a}(1 - t)^{d + b} \right\rbrack.
+\]
+The second identity follows by matching leading terms and integrating by parts against polynomials of degree below \(d\). Testing against \(\pi_{d}\) gives
+\[
+  \int_{0}^{1}P(t)dt = \frac{d!(d + a + b)!}{r!}\int_{0}^{1}t^{d + a}(1 - t)^{d + b}dt = B.
+\]
+
+For \(r \geq 1\) let \(Q\) be interpolatory quadrature for Lebesgue measure on the distinct zeros of \(P\) in \(\lbrack 0,1\rbrack\). These are the \(d\) simple interior zeros of \(\pi_{d}\) and the endpoints prescribed by \(w\): fewer interior sign changes would contradict orthogonality to the product of the corresponding linear factors. Division by \(w\pi_{d}\) proves exactness through degree \(r - 1\), since the quotient has degree below \(d\). The weights are positive. At an interior node \(z\) test with \(w(t)\left( \frac{\pi_{d}(t)}{t - z} \right)^{2}\). At an endpoint use \(\pi_{d}^{2}\) times the factor of \(w\) for the other endpoint, if present. Each test is nonnegative, vanishes at every other node and has degree at most \(r - 1\).
+
+Write \(R = \mathbf{1}_{\lbrack 0,1\rbrack}dt - Q\). Then \(R(P) = B\) and \(R\left( t^{r} \right) = sB\). Every competing polynomial has the same remainder and nonnegative quadrature sum, proving minimality. For \(r = 0\) take \(P = 1\).
+
+\noindent\textbf{Lower bound.} Put \(T = L + (k + 2)\log L\). The moment identities give
+\[
+  \int_{0}^{\infty}P(t/T)F(t)dt = |\Delta|/\left( kT^{r} \right).
+\]
+Both product distribution functions lie between \(1 - mn\exp( - t)\) and one. Since all roots lie in \(\lbrack 0,1\rbrack\), \(\left| {P(u)} \right| \leq u^{r}\) for \(u \geq 1\). The integral beyond \(T\) is therefore \(O\left( mn\exp( - T) \right) = o\left( T^{- r} \right)\) uniformly in \(x\). On \(\lbrack 0,T\rbrack\) use \(F \leq \sup F\) and \(P(t/T) \geq 0\). Thus \(TB\sup F \geq |\Delta|/\left( kT^{r} \right) - o\left( T^{- r} \right)\), giving \(\liminf L^{k}D_{n} \geq C\).
+
+\noindent\textbf{The limiting density.} For \(r \geq 1\) define the Peano kernel and its normalization by
+\[
+  A(u) = R_{t}\left( \frac{(t - u)_{+}^{r - 1}}{(r - 1)!} \right),\quad f(u) = \frac{sr!}{B}A(u),
+\]
+where the truncated power for \(r = 1\) is \(\mathbf{1}_{t > u}\). Exactness gives \(A = 0\) off \(\lbrack 0,1\rbrack\), and Taylor's formula gives \(R(\varphi) = \int A\varphi^{(r)}\). For \(\varphi^{(r)} \geq 0\) interpolate at all nodes, matching derivatives as well at interior nodes. The Hermite remainder off the nodes is \(sP(t)\varphi^{(r)}(\xi)/r!\) for some \(\xi \in \lbrack 0,1\rbrack\), since the monic nodal product with these multiplicities is \(sP\). Hence \(sR(\varphi) \geq 0\). Taking arbitrary smooth nonnegative functions as \(\varphi^{(r)}\) shows \(sA \geq 0\) almost everywhere. Testing on \(t^{r}\) gives \(\int A = sB/r!\). Thus \(f\) is a probability density, and distributionally on the whole line
+\[
+  \frac{( - 1)^{r}\Delta}{k!}\partial^{r}f = CR \leq Cdt.
+\]
+For \(r = 0\) the inequality holds with \(f = \mathbf{1}_{\lbrack 0,1\rbrack}\). For \(k = 2\) the quadrature is a single mass at zero if \(\Delta > 0\) and at one otherwise. The corresponding densities on \((0,1)\) are \(2(1 - u)\) and \(2u\), respectively.
+
+\noindent\textbf{Realization.} Push this law forward by \(u \mapsto \eta + (1 - 2\eta)u\) for \(0 < \eta < 1/2\), then convolve with a smooth probability density supported in \(( - \eta/2,\eta/2)\). The resulting density \(g\) satisfies \(( - 1)^{r}\Delta g^{(r)}/k! \leq {C(1 - 2\eta)}^{- k}\). For \(g_{L}(t) = g(t/L)/L\), Taylor expansion uniformly in \(t\) gives
+\[
+  \left( K \ast g_{L} \right)(t) = \frac{( - 1)^{r}\Delta}{k!L^{k}}g^{(r)}(t/L) + O_{g}\left( L^{- k - 1} \right),
+\]
+since \(\int|v|^{k}\left| {K(v)} \right|dv < \infty\).
+
+Partition \(\left\lbrack \eta L/2,(1 - \eta/2)L \right\rbrack\) into \(O\left( L^{k + 3} \right)\) intervals of length at most \(L^{- k - 2}\). For each interval of mass \(b_{i}\) under \(g_{L}\), choose \(t_{i}\) in it and take \(\left\lfloor {b_{i}\exp(t_{i})} \right\rfloor\) entries of size \(\exp( - t_{i})\). Their number is at most \(\exp((1 - \eta/2)L)\). Moving mass within intervals costs \(O\left( L^{- k - 2} \right)\) in uniform convolution error since \(K\) is Lipschitz. Rounding loses at most \(O\left( L^{k + 3}\exp( - \eta L/2) \right)\) mass. Normalization translates the convolution and scales it by \(1 + o\left( L^{- k} \right)\). Hence \(\limsup L^{k}D_{n} \leq {C(1 - 2\eta)}^{- k}\). Let \(\eta \downarrow 0\) and use §2, since \(\log\left\lfloor {n/m} \right\rfloor \sim \log n\).
+
+\noindent\textbf{Uniqueness.} Let \(\nu_{n}\) be the law of \(I_{x}/L\) along a feasible sequence of the stated cost. The bound \(\nu_{n}\left( (u,\infty) \right) \leq n^{1 - u}\) for \(u > 1\) gives tightness and puts every weak limit \(\nu\) on \(\lbrack 0,1\rbrack\). Along a convergent subsequence, for each smooth compactly supported \(\varphi\),
+\[
+  \int L^{k}F(Lt)\varphi(t)dt = L^{r}\int\int K(v)\varphi(u + v/L)dvd\nu_{n}(u) \rightarrow \frac{\Delta}{k!}\int\varphi^{(r)}d\nu
+\]
+by Taylor expansion and the moment identities. Since \(\sup F \leq \operatorname{TV}(x,y)\), the distribution \(U = ( - 1)^{r}\Delta\partial^{r}\nu/k!\) satisfies \(U \leq Cdt\). A positive distribution is a measure, so \(U\) is a signed measure supported on \(\lbrack 0,1\rbrack\). The positive measure \(\lambda = C\mathbf{1}_{\lbrack 0,1\rbrack}dt - U\) satisfies
+\[
+  \lambda(P) = CB - |\Delta|/k = 0,
+\]
+using a smooth cutoff equal to one near \(\lbrack 0,1\rbrack\). For \(r = 0\) this gives \(\lambda = 0\) and the uniform law directly. Otherwise \(\lambda\) is supported on the nodes and agrees with \(Cdt\) on \(\lbrack 0,1\rbrack\) on polynomials of degree below \(r\). There are at most \(r\) nodes, so interpolation gives \(\lambda = CQ\). Thus \(\partial^{r}(\nu - fdt) = 0\). A distribution with vanishing \(r\)th derivative is polynomial for \(r \geq 1\), so compact support forces \(\nu = fdt\). This determines every subsequential limit.
+
+Under \(x\), indices with \(y_{i}/x_{i}\) outside \(\lbrack 1/2,2\rbrack\) have mass at most \(2\left\| {x - y} \right\|_{1}\). Elsewhere the scaled information contents differ by at most \(\left( \log 2 \right)/L\). Changing the sampling law to \(y\) costs \(o(1)\) in total variation. \qed
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+M. Klimesh. \href{https://arxiv.org/abs/0709.3680}{Inequalities that collectively completely characterize the catalytic majorization relation} (2007).
+
+\bibitem{ref2}
+S. Turgut. \href{https://arxiv.org/abs/0707.0444}{Necessary and sufficient conditions for the trumping relation} (2007).
+
+\bibitem{ref3}
+G. Aubrun and I. Nechita. \href{https://arxiv.org/abs/quant-ph/0702153}{Catalytic majorization and \(\ell_p\) norms} (2007).
+
+\bibitem{ref4}
+G. Gour, M. P. Müller, V. Narasimhachar, R. W. Spekkens and N. Yunger Halpern. \href{https://arxiv.org/abs/1309.6586}{The resource theory of informational nonequilibrium in thermodynamics} (2013).
+
+\bibitem{ref5}
+N. H. Y. Ng, L. Mančinska, C. Cirstoiu, J. Eisert and S. Wehner. \href{https://arxiv.org/abs/1405.3039}{Limits to catalysis in quantum thermodynamics} (2014).
+
+\bibitem{ref6}
+P. Boes, N. H. Y. Ng and H. Wilming. \href{https://arxiv.org/abs/2009.08391}{The variance of relative surprisal as single-shot quantifier} (2020).
+
+\bibitem{ref7}
+R. Arias, J. de Boer, G. Di Giulio, E. Keski-Vakkuri and E. Tonni. \href{https://arxiv.org/abs/2301.01053}{Sequences of resource monotones from modular Hamiltonian polynomials} (2023).
+
+\bibitem{ref8}
+M. Horodecki, J. Oppenheim and C. Sparaciari. \href{https://arxiv.org/abs/1706.05264}{Approximate majorization} (2017).
+
+\bibitem{ref9}
+L. Pomatto, P. Strack and O. Tamuz. \href{https://arxiv.org/abs/1807.06927}{Stochastic dominance under independent noise} (2018).
+
+\bibitem{ref10}
+T. Fritz. \href{https://arxiv.org/abs/2004.13655}{Characterizing the asymptotic and catalytic stochastic orders on topological abelian groups} (2020).
+
+\bibitem{ref11}
+R. Pereira and S. Plosker. \href{https://arxiv.org/abs/1310.5088}{Dirichlet polynomials, majorization, and trumping} (2013).
+
+\bibitem{ref12}
+R. Pereira and S. Plosker. \href{https://arxiv.org/abs/1405.2845}{Extending a characterization of majorization to infinite dimensions} (2014).
+\end{thebibliography}
+\end{document}

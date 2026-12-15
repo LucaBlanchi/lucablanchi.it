@@ -1,0 +1,381 @@
+% date: 2026-12-14
+% subject: math.NT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Irreducibility and Autocorrelation of Biased Random Binary Polynomials}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\title[Biased random binary polynomials]{Irreducibility and Autocorrelation of Biased Random Binary Polynomials}
+\author{Luca Blanchi}
+\date{December 14, 2026}
+\subjclass[2020]{Primary 11R09; Secondary 11C08, 60C05}
+\keywords{random binary polynomials, irreducibility, Bernoulli coefficients, autocorrelation}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $P$ be a monic polynomial of degree $n$ with constant term one and independent Bernoulli$(p)$ interior coefficients. As $v=np(1-p)$ tends to infinity, the probability that $P$ is reducible over $\mathbb Q$ is
+\[
+  \frac{1}{\sqrt{2\pi v}}+\frac{1+\sqrt{3}}{\pi v}+O(v^{-3/2}).
+\]
+Conditional on the number of ones, the two leading coefficients depend on the total number of ones modulo six. This expansion holds when both symbol counts tend to infinity. The aperiodic autocorrelations determine the binary sequence up to reversal except with probability at most $C\exp(-cn\min(p,1-p))$. For $p\to0$ and $np/\log n\to\infty$ the exceptional probability is $\exp(-(1+o(1))np)$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Consider a random polynomial
+\[
+ P=1+\sum_{i=1}^{n-1} P_i X^i+X^n
+\]
+whose interior coefficients are independent Bernoulli$(p)$ variables. Write $\mathcal B_n$ for the set of these binary polynomials and $\mathbb P_p$ for their law. Put
+\[
+ s=\min(p,1-p),\qquad m=ns,\qquad v=np(1-p).
+\]
+We factor over $\mathbb Q$ and use natural logarithms.
+
+For $p=1/2$, Kogler \cite[Theorem 1.1]{K} proved the Odlyzko--Poonen conjecture \cite{OP}, obtaining a reducibility probability of $\sqrt{2/(\pi n)}+O(1/n)$. We determine the second term and allow either symbol to become arbitrarily rare, provided its expected count tends to infinity.
+
+\begin{theorem}\label{th:1}
+As $v \to \infty$, uniformly in $p = p_{n}$,
+\begin{equation}\label{eq:1}
+  \mathbb{P}_{p}\left( P\text{ is reducible} \right) = \frac{1}{\sqrt{2\pi v}} + \frac{1 + \sqrt{3}}{\pi v} + O\left( v^{-3/2} \right).
+\end{equation}
+\end{theorem}
+The root $-1$ gives the first term. The three quadratic cyclotomic polynomials give the second. Conditioning on the number of ones introduces congruence conditions in both terms (Theorem~\ref{th:7}).
+
+For fixed coefficient laws, Breuillard and Varj\'u \cite{BV} obtained irreducibility results under hypotheses on Dedekind zeta functions. Bary-Soroker, Koukoulopoulos and Kozma \cite[Theorem 2]{BKK} excluded factors of degree up to a positive proportion of $n$ with high probability for nondegenerate laws of finite support, conditional on a nonzero constant term. The same parameter $v$ governs the threshold for the full symmetric Galois group \cite[Theorem 1]{G}. Our proof of \eqref{eq:1} is independent of that result.
+
+\subsection*{Autocorrelation}
+
+For $F(0) \neq 0$ put $F^* = X^{\deg F}F\left( X^{-1} \right)$. For $0\le k\le n$ the coefficient of $X^{n-k}$ in $PP^*$ is the autocorrelation $\sum_{i=0}^{n-k}P_iP_{i+k}$. It counts pairs of support points at displacement $k$. A nontrivial ambiguity occurs precisely on the event
+\[
+  \mathcal{E}_{n} = \left\{ P \in \mathcal{B}_{n}:\exists Q \in \mathcal{B}_{n} \setminus \left\{ P,P^* \right\},\quad QQ^* = PP^* \right\}.
+\]
+
+\begin{theorem}\label{th:2}
+There are absolute constants $c,C > 0$ such that $\mathbb{P}_{p}\left( \mathcal{E}_{n} \right) \leq C\exp(-cm)$ for all $n$ and $0 < p < 1$. If $p \to 0$ and $\frac{np}{\log n} \to \infty$, then
+\[
+  \log\mathbb{P}_{p}\left( \mathcal{E}_{n} \right) = - \left( 1 + o(1) \right)np.
+\]
+\end{theorem}
+
+For $p = \frac{1}{2}$, Kogler \cite[Theorem 1.3]{K} proved exponential decay even for equality modulo four, resolving the difference multiset conjecture of Filaseta and Kalogirou \cite{FK}. The lacunary theorem of Filaseta and Kalogirou fixes the number of terms and samples the exponents in an interval. Here the degree is fixed in each sample and the expected number of terms may grow with it. For related reconstruction problems see Yuan and Wang \cite{YW}.
+
+The difficulty with changing the bias is already visible in the counting estimate. The uniform bound in \cite{K} is $8\left( \frac{3}{4} \right)^{\left\lfloor \frac{n - 1}{4} \right\rfloor}$. Restriction to typical words transfers it to fixed biases satisfying $\log 2 - H(p) < \tfrac14\log(4/3)$, where $H(p) = - p\log p - (1 - p)\log(1 - p)$. For small $p$ even the entire typical set has smaller uniform measure than this bound. We count pairs of polynomials with the same autocorrelations directly, using the first two discrepancies to decide which coefficients to expose together. The gain at low density comes from a cubic term in the exponent of the weighted count (\S~2). At higher densities we encode one factor modulo two (\S~3).
+
+\subsection*{Reduction to two events}
+ We recall the argument of \cite[\S\S~2--3]{K}. If $P = AB$ with monic integral factors of positive degree, both have constant term one since neither has a positive root. Put $Q = A^*B$. Then $Q(1) = P(1)$ and $QQ^* = PP^*$. Comparing middle coefficients gives $\sum_{i}Q_{i}\left( Q_{i} - 1 \right) = 0$, so $Q$ is binary. If $Q = P$ or $P^*$, a factor is reciprocal and divides $P^*$.
+
+Conversely, given a nontrivial companion $Q$, write $P = AB$, $Q = CB$ with $B = \gcd(P,Q)$. Then $AA^* = CC^*$ and $\gcd(A,C) = 1$, so $C = A^*$ by divisibility and equality of degrees. Neither factor is reciprocal. Replacing $Q$ by $Q^*$ if necessary, we may take $\deg A \leq \frac{n}{2}$.
+
+Sections~2 and~3 bound the probability of a nontrivial companion (Theorem~\ref{th:2}). Section~4 treats noncyclotomic factors common to $P$ and $P^*$. This leaves the cyclotomic divisors, which we count under both laws in Section~5.
+
+\section{A weighted count of pairs}
+
+To make the count uniform in the bias, we attach a weight to each occurrence of the rarer symbol. The identity \eqref{eq:2} below lets us choose two differences in the same step, even though their indices may be far apart.
+
+For either choice of a symbol let $k(P)$ count its interior occurrences. A pair in this section consists of $P$ and a nontrivial companion $Q$. In particular $k(P) = k(Q)$.
+
+\begin{proposition}\label{th:3}
+For $0 < u \leq \frac{1}{7}$,
+\[
+  \sum_{(P,Q)}u^{2k(P)} \leq Cn^{2}u^{4}\exp(\frac{9nu^{3}}{2}).
+\]
+\end{proposition}
+
+\subsection{Order of exposure}
+
+Take reversals of differences in ambient degree $n$. Write
+\[
+  D = P - Q,\quad E = P - Q^*,\quad K = D + D^* = E + E^*.
+\]
+Expanding the product and using $QQ^* = PP^*$ gives
+\begin{equation}\label{eq:2}
+  PK = DE.
+\end{equation}
+
+Put $r=\lfloor(n-1)/2\rfloor$. At step $i\le r$ we read the quadruple
+\[
+ (a,b,c,d)=(P_i,P_{n-i},Q_i,Q_{n-i}).
+\]
+ As long as the preceding quadruples have four equal entries each, comparison of the coefficients at $i$ in the reciprocal products gives $a + b = c + d$. Thus the first mixed pair of $P$, at distance $j$, meets a mixed pair of $Q$. Such a $j \leq r$ exists since otherwise $P(1) = Q(1)$ fixes even the possible middle bit. Reverse $Q$ if needed so that $D$ starts at $j$ and $E$ at $h > j$. By \eqref{eq:2}, $K$ starts at $j + h$ with coefficient $D_{j}E_{h} = \pm 1$. Hence $E^*$ starts at $h$ with coefficient $- E_{h}$, forcing $h \leq r$.
+
+Fix $j,h,D_{j},E_{h}$ and any middle bits. After reading through $j$ we know $E$ through $h$ and $K$ through $j + h$. At step $i = j + 1,\ldots,r$ put $\ell = i + h - j$ and $t = i + h$. We know $E$ through $\ell - 1$ and $K$ through $t - 1$. Read the quadruple at $i$ and, if $\ell \leq r$, just the difference $E_{\ell}$ at the later position. Equation \eqref{eq:2} gives
+\begin{equation}\label{eq:3}
+  \begin{aligned}K_t&=E_h D_i+D_j E_\ell+Z_i,\\ Z_i&=\sum_{a=j+1}^{i-1}D_a E_{t-a}-\sum_{a=1}^{i-j}P_a K_{t-a}.\end{aligned}
+\end{equation}
+
+Both sums are known before the choices. In particular $\ell < t$, so $K_{\ell}$ already restricts $E_{\ell}$.
+
+When $t > r$, the target $K_{t}$ is prescribed by reflection or by the middle bits. When also $\ell > r$, either $E_{\ell}$ is a middle difference or $E_{\ell} = K_{n - \ell} - E_{n - \ell}$ with $n - \ell < \ell$. In this case \eqref{eq:3} fixes $D_{i}$.
+
+\subsection{The local inequalities}
+
+Use the designated symbol as one when assigning weights. Complementing the four bits changes the signs of $k = a + b - c - d$, $e = a - d$ and $f = a - c$ together. We allow either sign in \eqref{eq:3}. Give a quadruple weight $M = W_{a + b}W_{c + d}$ with $W = (1,U,V)$ positive. Let $\mathcal{R}(k,e)$ list the pairs $(f,M)$ with these $k,e$, retaining multiplicity, and put $I(k) = \left\{ e:\mathcal{R}(k,e) \neq \varnothing \right\}$.
+
+At step $i>j$, the pair $(k,e)=(K_i,E_i)$ is known. The quadruple determines $f=D_i$. If $\ell\le r$, we also know $L=K_\ell$ and choose only $\xi=E_\ell$ at that index. Equation~\eqref{eq:3} then determines $K_t$. The weight $g$ accounts for a difference chosen in advance and $\varphi$ for the constraint on the future sum.
+
+Choose positive weights
+\[
+  g(0,0) = 1,\quad g(0, \pm 1) = y,\quad g( \pm 1,e) = z,\quad g( \pm 2,e) = w,
+\]
+\[
+  \varphi(0) = 1,\quad\varphi( \pm 1) = x,\quad\varphi( \pm 2) = \tau,\quad\varphi(k) = 0\text{ for }|k| > 2,
+\]
+with $x,\tau \leq 1$. Suppose $T \geq 1 + V^{2}$ and
+\begin{equation}\label{eq:4}
+  \sum_{(f,M) \in \mathcal{R}(k,e)}\sum_{\xi \in I(L)}Mg(L,\xi)\varphi(Z + \alpha f + \beta \xi) \leq Tg(k,e)\varphi(L),
+\end{equation}
+\begin{equation}\label{eq:5}
+  \sum_{(f,M) \in \mathcal{R}(k,e):f = f_{0}}M \leq Tg(k,e).
+\end{equation}
+Here $|L| \leq 2$, $\alpha,\beta \in \{-1,1\}$ and $Z,f_{0}$ are integers.
+
+\begin{lemma}\label{th:4}
+For fixed $j,h$ the sum of the products of the $r$ quadruple weights is at most $CU^{2}yT^{r}$.
+\end{lemma}
+
+\begin{proof} Before $j$ the total weight per step is $1 + V^{2}$, and at $j$ it is at most $4U^{2}$. The orientations, signs and middle bits cost an absolute factor. At step $i > j$ replace $M$ by
+\[
+  \frac{M}{g\left( K_{i},E_{i} \right)} \cdot \frac{g\left( K_{\ell},E_{\ell} \right)}{\varphi(K_{\ell})} \cdot \varphi(K_{t}),
+\]
+omitting the second factor if $\ell > r$ and the third if $t > r$. For $t \leq r$, \eqref{eq:4} bounds the sum at each prefix by $T$. Each future difference is chosen once, irrespective of how many quadruples realize it. For $\ell \leq r < t$ use \eqref{eq:4} with the prescribed target subtracted from $Z_{i}$, since $\varphi$ majorizes the indicator of zero. For $\ell > r$ use \eqref{eq:5}.
+
+Let $\mathcal W$ and $\widetilde{\mathcal W}$ denote the original and modified products over $j<i\le r$. The numerator indices for $g$ run from $h+1$ to $r$, leaving the denominator indices $j+1,\ldots,h$ with product $y$. For $\varphi$ the numerator indices start at $j+h+1$ and the denominator indices at $h+1$, both ending at $r$. Thus, with empty products equal to one,
+\[
+  \frac{\widetilde{\mathcal W}}{\mathcal W}=
+  \frac{1}{y\prod_{h<u\le\min(j+h,r)}\varphi(K_u)}\ge\frac1y .
+\]
+Summing the modified weights one step at a time gives the claimed bound.
+\end{proof}
+
+\subsection{Sparse coefficients}
+
+\begin{proof}[Proof of Proposition~\ref{th:3}] Take $U = z = u$, $V = y = w = \tau = u^{2}$, $x = 2u$ and $T = 1 + 9u^{3}$. Group $\frac{M}{g(k,e)}$ by $f$. The lists of nonzero masses, up to order, are
+\[
+  \left( 1 + u^{4},u^{2},u^{2} \right),\quad\left( 1,u^{2} \right),\quad(1)
+\]
+for $k = e = 0$, $|k| = 1$ and all remaining rows, respectively. The lists of $\frac{g(L,\xi)}{\varphi(L)}$ for $|L| = 0,1,2$ are $\left( 1,u^{2},u^{2} \right)$, $\left( \frac{1}{2},\frac{1}{2} \right)$ and $(1)$. Replace the average of two contributions by the larger. If the two principal masses miss zero in \eqref{eq:4}, the normalized sum is at most $2u + \left( 1 + u^{2} \right)^{4} - 1 < 1$. Otherwise changing just one index misses zero, giving at most
+\[
+  1 + u^{4} + 8u^{3} + 4u^{7} + 4u^{4} \leq 1 + 9u^{3}.
+\]
+The largest single mass gives \eqref{eq:5}. The omitted middle weights are at most one. Summing Lemma~\ref{th:4} over $j,h$ proves the proposition.
+\end{proof}
+
+For $s \leq 0.02$ designate the rarer symbol and $u^{2} = \frac{s}{1 - s}$. Multiplication by $(1 - s)^{n - 1}$ gives
+\[
+  \mathbb{P}_{p}\left( \mathcal{E}_{n} \right) \leq Cm^{2}\exp(-m + \frac{9nu^{3}}{2}) \leq Cm^{2}\exp(-\frac{m}{3}),
+\]
+since $9\frac{u\left( 1 + u^{2} \right)}{2} \leq \frac{2}{3}$. For $p \to 0$ the correction $nu^{3}$ is $o(np)$. For the reverse bound set
+\[
+  A = 1 + X + X^{3},\quad B = 1 + X^{4} + X^{n - 3}.
+\]
+For $n \geq 12$ the three translates in each of $AB,A^*B$ are disjoint and neither factor is reciprocal. Thus $AB \in \mathcal{E}_{n}$ and its probability is $p^{7}(1 - p)^{n - 8}$. If $\frac{np}{\log n} \to \infty$, then $\left| {\log p} \right| \leq \log n = o(np)$ eventually. This proves the logarithmic asymptotic in Theorem~\ref{th:2}.
+
+The assumption $np \to \infty$ alone would not suffice here. If all three-term sums in the support $S$ of $P$ are distinct up to permutation, including repetitions, any interior point $x$ of a companion satisfies $x = b - a$ and $n - x = d - c$ for $a,b,c,d \in S$. Then $b + d + 0 = n + a + c$ forces $x$ or $n - x$ to lie in $S$. The two orientations cannot mix, since for interior $x,y \in S$ a difference $x - (n - y) = a - b$ would give $x + y + b = n + a + 0$. Equal cardinalities now give only the two trivial companions. After cancelling common terms, a nontrivial equality of triple sums must involve interior sites. With $j$ distinct such sites it has $O\left( n^{j - 1} \right)$ choices, since one site is determined. Hence $\mathbb{P}_{p}(\mathcal{E}_{n}) \ll (1 + np)^{6}/n$, ruling out this asymptotic for $np = \log\log n$.
+
+\section{Densities bounded away from zero}
+
+We need two counting facts. First, a nonzero integral polynomial of degree $O(n)$ and Mahler measure $n^{O(1)}$ has $\exp(o(n))$ monic divisors. Indeed, put $A_{n} = \left( \frac{\log n}{\log\log n} \right)^{3}$. By Dobrowolski's theorem \cite{D}, every monic noncyclotomic irreducible $J \neq X$ of degree $O(n)$ satisfies $\log M(J) \geq \frac{c}{A_{n}}$, where $M$ denotes Mahler measure. For bounded degrees use Kronecker's theorem and finiteness at bounded degree and height. Thus there are $O\left( A_{n}\log n \right)$ such factors with multiplicity. There are $O\left( n^{2/3} \right)$ possible cyclotomic factors of degree at most $n^{1/3}$ since $k \leq 2{\phi(k)}^{2}$, and the larger ones have total multiplicity $O\left( n^{2/3} \right)$. Each multiplicity has $O(n)$ choices, including that of $X$.
+
+Second, fix $\varepsilon > 0$ and $s \geq 0.015$. Call a word typical if on every interior interval its count of the rarer symbol differs from expectation by at most $\varepsilon n$, and the same holds for each of the four patterns among the first $a$ opposite pairs for every $a \leq r$. Hoeffding's inequality and a union bound give exponentially small failure probability. This holds simultaneously for $P$ and all its companions. Indeed each companion $Q$ has the same probability as $P$, and $QQ^*$ has Mahler measure at most $n + 1$ by the Euclidean norm bound. Hence each atypical $Q$ accounts for at most $\exp(o(n))$ choices of $P$. Below, errors $O(\varepsilon n + 1)$ have absolute implied constants. A typical word has log probability $- nH(s) + O(\varepsilon n + 1)$, and an interval of length $l$ has at most $\exp(lH(s) + O(\varepsilon n + 1))$ typical realizations.
+
+\subsection{Intermediate densities}
+
+The log weight of a typical pair in Lemma~\ref{th:4} is $rb(s) + O(\varepsilon n + 1)$, where
+\[
+  b(s) = 4s(1 - s)\log U + 2s^{2}\log V.
+\]
+The lemma therefore gives exponential decay if
+\begin{equation}\label{eq:6}
+  \log T - b(s) - 2H(s) \leq - 0.003.
+\end{equation}
+Indeed the log probability is at most $r\left( \log T - b(s) \right) - nH(s) + O\left( \varepsilon n + \log n \right)$, and we take $\varepsilon$ small enough.
+
+The appendix lists six choices of weights covering $[0.015,0.129]$. Group the sixteen quadruples by $(k,e)$, retaining multiplicities. For each group check \eqref{eq:4} for all signs, $|L|\le 2$ and $|Z| \leq 4$ (otherwise the sum vanishes), and \eqref{eq:5} for $\left| f_{0} \right| \leq 1$. The second derivative in \eqref{eq:6} is $8\log U - 4\log V + \frac{2}{s(1 - s)} > 0$, so it suffices to check both endpoints. All logarithms in \S\S~3.1--3.3 can be bounded by reducing to $1 \leq a \leq 2$ and using, for $z = \frac{a - 1}{a + 1}$,
+\[
+  0 \leq \log a - 2\sum_{j = 0}^{30}\frac{z^{2j + 1}}{2j + 1} \leq \frac{2z^{63}}{63\left( 1 - z^{2} \right)}.
+\]
+
+\subsection{Encoding a factor}
+
+\begin{proposition}\label{th:5}
+Uniformly for $0.129 \leq s \leq \frac{1}{2}$, the probability that $P$ has a nonreciprocal monic integral factor of degree at most $\frac{n}{2}$ is exponentially small.
+\end{proposition}
+
+\emph{Proof of Proposition~\ref{th:5}.} Write $P = AB$, $Q = A^*B$, where $A \neq A^*$, $d = \deg A \leq \frac{n}{2}$ and $e = n - d$. We allow $Q = P^*$. Put
+\[
+  R = \left\lfloor \frac{d - 1}{2} \right\rfloor,\quad M = \left\lfloor \frac{e - 1}{2} \right\rfloor.
+\]
+First take $d\ge\gamma n$ for fixed $\gamma>0$. We adapt the division argument of \cite[\S~2]{K}. Suppose the first $R$ opposite pairs of $P$ and $Q$ together admit at most $\exp(Rb_{0} + O(\varepsilon n + 1))$ typical choices.
+
+Work over $\mathbb{F}_{2}$. In addition to these pairs specify $A_{R + 1},\ldots,A_{d - 1}$. The top $R$ interior coefficients of $P$ determine the top $R$ of $B$ by division, since the top $R$ of $A$ are among the specified bits. The top of $Q$ then gives $A_{1},\ldots,A_{R}$ in order. With $A$ known, the bottom of $Q$ gives $B_{1},\ldots,B_{R}$. Continue these divisions using the next $M - R$ bits from the top of $P$ and the bottom of $Q$. At most one middle bit of $B$ remains. The product modulo two determines the binary word $P$.
+
+Taking logarithms of the number of descriptions times the largest typical mass gives the upper bound
+\[
+  Rb_{0} + (d - 1 - R)\log 2 + 2(M - R)H(s) - nH(s) + O(\varepsilon n + 1)
+\]
+\nopagebreak
+\[
+  = \frac{d}{2}\left( b_{0} + \log 2 - 4H(s) \right) + O(\varepsilon n + 1).
+\]
+Thus it suffices to obtain $b_0<4H(s)-\log 2$ with a uniform margin.
+
+\subsection{Counting initial pairs}
+
+For $s \geq 0.2$ write $d^\prime=Q_{n-i}$ for the fourth bit and give each quadruple the square root of the product of the four Bernoulli probabilities. At each step $a + b - c - d'$ is prescribed by the earlier entries, by comparison in $PP^* = QQ^*$. Grouping by the two sums, the weight at any shift is bounded by the squared norm of $\left( 1 - s,2\sqrt{s(1 - s)},s \right)$ by Cauchy--Schwarz. This is $1 + 2s(1 - s)$. Each typical prefix has log weight $- 2RH(s) + O(\varepsilon n + 1)$, so take
+\[
+  b_{0} = 2H(s) + \log(1 + 2s(1 - s)).
+\]
+Now $2H(s) - \log(2 + 4s(1 - s))$ is positive at $0.2$ and nondecreasing up to $\frac{1}{2}$, since $\log(\frac{1 - s}{s}) \geq 1 - 2s$.
+
+For $0.129 \leq s \leq 0.2$ the first mixed pair has index $j \leq \varepsilon n$ except with probability $\left( 1 - 2s(1 - s) \right)^{\left\lfloor {\varepsilon n} \right\rfloor}$. Take $\varepsilon < \frac{\gamma}{4}$. For counting only, orient $Q$ as in \S~2.1, recording whether it was reversed. Since $E$ vanishes through $j$ and $K$ through $2j$, \eqref{eq:2} gives $K_{i + j} = D_{j}E_{i} + Z$ for $i > j$, with $Z$ known from previous quadruples. This holds even if $E = 0$. Thus the choice at $i$ constrains the sum difference $j$ steps later.
+
+Use the weights of \S~2.2 with $U = \sqrt{0.095}$, $V = \sqrt{0.017}$. Put $\psi(0) = 1$ and $\psi(k) = x = 0.378$ otherwise. For $i > j$ multiply the weight by $\frac{\psi(K_{i + j})}{\psi(K_{i})}$, omitting the numerator when $i + j > R$. The product of ratios is at least one by cancellation. For $i + j \leq R$, grouping by $a - d'$ gives the following upper bounds at $\left| K_{i} \right| = 0,1,2$ respectively:
+\[
+  1 + V^{2} + 2U^{2}(1 + x),\quad\frac{U(1 + V)(1 + x)}{x},\quad\frac{V}{x}.
+\]
+Each is at most $1.279$. The first and last $j$ steps cost $O(j)$ in the logarithm. Thus $b_{0} = \log(1.279) - b(s)$ suffices. Convexity and the two endpoint evaluations give $b_{0} + \log 2 - 4H(s) < - 0.0019$.
+
+\subsection{Small factors}
+
+For $d < \gamma n$ we use a variant of the argument in \cite[\S~2.5]{L}. Fix a candidate for $A$ modulo two. Read the actual independent pairs $\left( P_{i},P_{n - i} \right)$ for $1 \leq i \leq M$. From each end divide by $A$ modulo two, then multiply by $A^*$ to predict the corresponding bits of $Q$. This defines the predictions on every word, whether or not $A$ lifts to a divisor. The two ends use disjoint bits since $2M < e$. On each side the predicted bit is the new bit plus a known bit modulo two, since both endpoint coefficients of $A$ are one.
+
+For a genuine factor the coefficient at $i$ in $PP^* = QQ^*$ requires
+\[
+  P_{i} + P_{n - i} - Q_{i} - Q_{n - i} = \sum_{a = 1}^{i - 1}\left( Q_{a}Q_{n - i + a} - P_{a}P_{n - i + a} \right).
+\]
+The right side is fixed by the past. Call the step active if some choice of the two new bits fails this test. Activity is decided before the draw. At an active step the conditional probability of failure is at least $\eta = 0.129^{2}$. If $N_{i}$ counts active steps through $i$, the indicator of survival through $i$ times $(1 - \eta)^{-N_{i}}$ is a supermartingale. Thus the probability of survival with at least $\alpha n$ active steps, summed over the candidates at degree $d$, is at most $2^{d}(1 - \eta)^{\alpha n}$.
+
+At an inactive step each bit agrees with its prediction. Indeed the two differences are functions of separate bits and their sum is constant on all four choices. A flip would give the two values $- 1,1$. Hence for a genuine factorization with fewer than $\alpha n$ active steps,
+\[
+  Q - P = \left( A^* - A \right)B \neq 0
+\]
+has at most $n - 1 - 2M + 2\alpha n \leq d + 2\alpha n + 1$ nonzero coefficients. For $\sigma = \gamma + 2\alpha$ small there are at most $\exp(O\left( \sigma\log(\frac{1}{\sigma}) \right)n + o(n))$ such ternary polynomials by the binomial bound. Each gives $\exp(o(n))$ possible monic divisors $B$ by the first counting fact. For fixed $B$ the top $d$ interior coefficients of $P$ determine the integral quotient by division. The remaining $e - 1$ bits are prescribed, of probability at most $(1 - 0.129)^{e - 1}$.
+
+Choose $\alpha$ small, then $\gamma$ small enough for both estimates, then $\varepsilon$ small relative to $\gamma$. Summing over degrees proves Proposition~\ref{th:5}. Together with \S~1, \S~2.3 and \S~3.1 this proves Theorem~\ref{th:2}.
+
+\section{Common factors}
+
+\begin{lemma}\label{th:6}
+As $v \to \infty$, the probability that $P$ and $P^*$ share a noncyclotomic irreducible factor is $O_{B}\left( m^{-B} \right)$ for every fixed $B > 0$.
+\end{lemma}
+
+\begin{proof} Suppose first that $m \leq \left( \log n \right)^{6}$. Condition on the number of interior ones. Here and in \S~5.1 the minority symbol is the less frequent symbol in the observed interior word, choosing one in a tie. If it is absent, $P$ is a product of cyclotomic polynomials. Otherwise expose all but one of its positions in random order. Then $P = A + \varepsilon X^{j}$ with $\varepsilon \in \left\{ \pm 1 \right\}$ and $j$ uniform on at least $\frac{n - 1}{2}$ sites. Any common factor divides
+\[
+  AA^* - X^{n},
+\]
+since $A \equiv - \varepsilon X^{j}$ and $A^* \equiv - \varepsilon X^{n - j}$ modulo that factor. This fixed monic polynomial of degree $2n$ has polynomially bounded Mahler measure by its coefficient norm. By \S~3 it has $O\left( \left( \log n \right)^{4} \right)$ noncyclotomic irreducible factors. Each can divide $P$ for at most one $j$, since two choices would force a root of unity. Thus the probability is $O\left( \left( \log n \right)^{4}/n \right) = O_{B}\left( m^{-B} \right)$.
+
+For $m > \left( \log n \right)^{6}$ follow \cite[Proposition 3.2]{K}. Put $T = \left( \log n \right)^{4}$. For each prime $T < q \leq 2T$ at least $\frac{n}{5T}$ interior pairs $i,n - i$ with $i < \frac{n}{2}$ satisfy $2i \equiv n\bmod q$. Each is mixed independently with probability $2p(1 - p) \geq s$. Except with probability $O\left( T\exp(-c\frac{m}{T}) \right)$, each prime has at least $\frac{m}{10T}$ such mixed pairs.
+
+Now condition on $S = P + P^*$, which determines the mixed pairs and is divisible by every common factor. For each monic noncyclotomic irreducible $J$ dividing $S$, we have $J\ne X$ and $\deg J\le n$. By \cite[Lemma 3.3]{K}, for sufficiently large $n$ there is a prime $T<q\le 2T$ such that $J$ divides no nonzero polynomial of degree at most $n$ with coefficients in $\{-1,0,1\}$ supported on one residue class modulo $q$. The orientations of the mixed pairs are conditionally independent fair bits. Fix all except those indicated for $q$. At most one assignment can give $J \mid P$, since subtraction would yield a nonzero ternary multiple of $J$ supported on one residue class modulo $q$, contrary to that lemma. Summing over at most $n$ factors costs $O\left( n\exp(-c\frac{m}{T}) \right)$, sufficient since $\frac{m}{T} > \left( \log n \right)^{2}$.
+\end{proof}
+
+\section{Cyclotomic factors}
+
+\begin{theorem}\label{th:7}
+Let $\mathbb{P}^{(k)}$ be the uniform law with exactly $k$ interior ones. Put $p = \frac{k}{n - 1}$ and $I_{b} = \mathbf{1}_{b \mid k + 2}$. As $v \to \infty$,
+\[
+  \mathbb P^{(k)}(P\text{ is reducible})=\frac{2I_2}{\sqrt{2\pi v}}+\frac{2I_2+\tfrac{\sqrt3}{2}(3I_3+1)}{\pi v}+O(v^{-3/2}).
+\]
+\end{theorem}
+
+\emph{Proof of Theorems~\ref{th:1} and~\ref{th:7}.} By \S~1, Theorem~\ref{th:2} and Lemma~\ref{th:6}, we need only count cyclotomic divisors. Conditioning on the number of interior ones costs a factor $O\left( \sqrt{v} \right)$ since the binomial mass at its mean is $(2\pi v)^{-1/2}\left( 1 + O\left( \frac{1}{v} \right) \right)$ by Stirling's formula.
+
+\subsection{Truncation}
+
+We show that the probability of a cyclotomic factor of degree at least four is $O\left( v^{-2} \right)$ under the independent law. This suffices even after conditioning. For $4 \leq d = \phi(j) \leq c_{1}m$ partition the interior sites into $B = \left\lfloor \frac{n - 1}{d} \right\rfloor$ full blocks of length $d$ and a remainder. Each block gives an integral basis modulo $\Phi_{j}$ since $X$ is a unit. In Fourier inversion on the $d$-torus discard the remainder and apply Hölder with exponent $B$ to the blocks. A unimodular change of variables in each gives
+\[
+  \mathbb{P}_{p}\left( \Phi_{j} \mid P \right) \leq \left( \int_{0}^{1}\left| {1 - p + pe^{2\pi it}} \right|^{B}dt \right)^{d} \leq \left( C\sqrt{\frac{d}{m}} \right)^{d},
+\]
+using $\left| {1 - p + pe^{2\pi it}} \right|^{B} \leq \exp(-Bs\sin^{2}(\pi t))$. Choose $c_{1}$ so the base is at most $\frac{1}{2}$. Extract four powers and sum the remaining geometric bound with multiplicity at most $2d^{2}$.
+
+For $c_1m<d\le n$, first exclude the event that either interior count is below eight. Its probability is $O(e^{-cm})$, paid once for all orders. Condition on the weight and reveal all but eight uniformly chosen minority positions. The eight remaining positions form a uniform sample without replacement from at least $(n-1)/2$ sites. We follow \cite[proof of Proposition 7]{G}. For a primitive $j$th root $\zeta$, the sum of $\zeta^i$ over the eight sites $i$ must have a prescribed value. If a solution exists, subtract one fixed solution and partition the sixteen signed terms into minimal vanishing sums. By Mann's theorem \cite{M}, within each part all ratios have order dividing the product of primes up to sixteen. Parts meeting the fixed solution thus give boundedly many residues per variable. Each other part has at least two variables and needs one free site. There are only boundedly many partitions. This leaves at most four free sites, each remaining site having $O\left( 1 + \frac{n}{j} \right)$ choices. Dividing by the number of ordered samples gives $O\left( {\min(j,n)}^{-4} \right)$. Summing over $c_{1}m < j \leq 2n^{2}$ costs $O\left( m^{-3} + n^{-2} \right)$.
+
+More generally the same argument gives $O_{a}\left( v^{-a/2} \right)$ for degrees at least any fixed integer $a \geq 1$. Extract $a$ powers in the first range and reserve $2a + 4$ sites in the second, giving $O_{a}\left( {\min(j,n)}^{-a - 2} \right)$ per order on the good count event.
+
+Since $P(1) > 0$ and no totient equals three, only orders $2,3,4,6$ remain.
+
+\subsection{The lattice at fixed weight}
+
+Let $F$ be a nonempty product of distinct polynomials from this list and put $d=\deg F$. Write $w_{j}$ for the coordinates of $X^{j}$ modulo $F$ in the power basis. Over a period $l$ equal to the least common multiple of the orders, these vectors sum to zero and generate $\mathbb{Z}^{d}$. Put $C_{F} = \frac{1}{l}\sum_{j = 1}^{l}w_{j}w_{j}^{\mathsf{T}}$. To track the count as well use $\left( 1,w_{j} \right)$. Their period average of outer products is $\operatorname{diag}(1,C_{F})$ and their lattice is
+\[
+  \Lambda = \left\{ (a,R) \in \mathbb{Z} \times \mathbb{Z}^{d}:a \equiv R(1)\bmod \left| {F(1)} \right| \right\},
+\]
+identifying $R$ with its polynomial of degree less than $d$. Indeed every polynomial with remainder $R$ is $R + FG$ with $G(1)$ arbitrary, and one period suffices since $F \mid X^{l} - 1$. The joint target $\left( k, - \left( 1 + X^{n} \right)\bmod F \right)$ is admissible exactly when $\left| {F(1)} \right| \mid k + 2$.
+
+In either calculation use a basis of the generated lattice. Denote the resulting vectors by $b_{j}$ in dimension $D$ and their period average of outer products by $C$. Condition on the incomplete period. An admissible target for the remaining sum differs from its mean by $O_{F}(1)$ since the remainder coordinates have period sum zero and the prescribed count is $(n - 1)p$. On $[- \pi,\pi]^{D}$ the characteristic function of one period has modulus at most
+\[
+  \exp(-2p(1 - p)\sum_{j = 1}^{l}\sin^{2}\left( \frac{\langle t,b_j\rangle}{2} \right)).
+\]
+The sum is bounded below by $c_{F}|t|^{2}$ by lattice generation and positive definiteness at zero. After $t = \frac{y}{\sqrt{v}}$ the integrand is dominated by a Gaussian. On $|y| \leq v^{1/12}$ its expansion is
+\[
+  e^{-y^{\mathsf{T}}Cy/2}\left( 1 + iv^{-1/2}B(y) + O_{F}\left( v^{-1}\left( |y|^{2} + |y|^{4} + |y|^{6} \right) \right) \right),
+\]
+where $B$ is a real odd polynomial of degree at most three with bounded coefficients. Indeed derivatives of orders two through four of $\log(1 - p + pe^{it})$ are $O\left( p(1 - p) \right)$ near zero uniformly in $p$, and the missing bounded number of terms affects the quadratic term by $O_{F}\left( \frac{|y|^{2}}{v} \right)$. The odd term integrates to zero. Fourier inversion gives $(2\pi v)^{-D/2}\left( \det C \right)^{-1/2}\left( 1 + O_{F}\left( \frac{1}{v} \right) \right)$.
+
+In the joint case the basis change divides the determinant by $\left| {F(1)} \right|^{2}$. Dividing by the binomial mass yields
+\[
+  \begin{aligned}\mathbb P_p(F\mid P)&=\frac{1+O_F(v^{-1})}{(2\pi v)^{d/2}\sqrt{\det C_F}},\\ \mathbb P^{(k)}(F\mid P)&=\frac{|F(1)|\, I_{|F(1)|}\,(1+O_F(v^{-1}))}{(2\pi v)^{d/2}\sqrt{\det C_F}}.\end{aligned}
+\]
+
+Intersections have degree at least three, so contribute $O\left( v^{-3/2} \right)$ under either law. In order $2,3,4,6$, the values $\Phi_{j}(1)$ are $2,3,2,1$ and the determinants $\det C_{\Phi_{j}}$ are $1,\frac{1}{3},\frac{1}{4},\frac{1}{3}$ by the power bases. Summing gives \eqref{eq:1} and Theorem~\ref{th:7}.\qed
+
+\appendix
+\section{Parameters for \S~3.1}
+
+The first column gives the range of $1000s$. Divide the entries from $U$ through $\tau$ by $10^{7}$ and the last column by $10^{6}$. The \href{https://lucablanchi.it/ai-math/checks/biased-random-binary-polynomials-proof.zip}{verification script and instructions} cover \eqref{eq:4}--\eqref{eq:6} and the prefix estimates in \S~3.3. In the \href{https://github.com/LucaBlanchi/lucablanchi.it/blob/a6118fdf9db9d2b44f2d2faed93d311bbc5f5d55/public/ai-math/checks/biased-random-binary-polynomials-proof.zip}{archived version}, run \texttt{python3 verify.py}. As a check, after solving \eqref{eq:4} and \eqref{eq:5} for $T$ and including $1+V^2$, the smallest slack is about $1.54\cdot10^{-7}$ in the fifth row.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{rrrrrrrrr}
+\hline
+$1000s$ & $U$ & $V$ & $y$ & $z$ & $w$ & $x$ & $\tau$ & $T$ \\
+\hline
+15--35 & 1752970 & 218650 & 302680 & 1735733 & 220000 & 2122244 & 219721 & 1028276 \\
+35--65 & 2288558 & 458653 & 505101 & 2240719 & 498843 & 2891241 & 484687 & 1067207 \\
+65--95 & 2711372 & 631956 & 691368 & 2615797 & 766936 & 3488490 & 731644 & 1114624 \\
+95--115 & 2997107 & 858550 & 825212 & 2865643 & 1001256 & 3905695 & 940623 & 1158694 \\
+115--124 & 3159006 & 1000493 & 902819 & 2994660 & 1138835 & 4135125 & 1059712 & 1187883 \\
+124--129 & 3248899 & 1074317 & 946778 & 3074515 & 963625 & 4258071 & 891726 & 1204762 \\
+\hline
+\end{tabular}
+\end{center}
+\begin{thebibliography}{BBK}
+\raggedright
+
+\bibitem[BKK]{BKK} L. Bary-Soroker, D. Koukoulopoulos and G. Kozma, \href{https://arxiv.org/abs/2007.14567}{Irreducibility of random polynomials: general measures}, \emph{Invent. Math.} \textbf{233} (2023), 1041--1120.
+
+\bibitem[BV]{BV} E. Breuillard and P. P. Varjú, \href{https://doi.org/10.4310/ACTA.2019.v223.n2.a1}{Irreducibility of random polynomials of large degree}, \emph{Acta Math.} \textbf{223} (2019), 195--249.
+
+\bibitem[D]{D} E. Dobrowolski, On a question of Lehmer and the number of irreducible factors of a polynomial, \emph{Acta Arith.} \textbf{34} (1979), 391--401.
+
+\bibitem[FK]{FK} M. Filaseta and A. Kalogirou, \href{https://arxiv.org/abs/2508.12242}{On the irreducibility of the non-cyclotomic part of most 0,1-polynomials with few terms}, \emph{Integers} \textbf{26A} (2026), A10.
+
+\bibitem[G]{G} L. Blanchi, \href{https://lucablanchi.it/ai-math/simple-ramification-random-polynomials.html}{Simple ramification and Galois groups of random polynomials}, preprint, 14 December 2026.
+
+\bibitem[K]{K} C. Kogler, \href{https://arxiv.org/abs/2609.26771v2}{The Odlyzko--Poonen conjecture on irreducibility of random polynomials}, arXiv:2609.26771v2 (2026).
+
+\bibitem[L]{L} L. Blanchi, \href{https://lucablanchi.it/ai-math/irreducibility-random-littlewood-polynomials.html}{Irreducibility of random Littlewood polynomials}, preprint, 14 December 2026.
+
+\bibitem[M]{M} H. B. Mann, \href{https://doi.org/10.1112/S0025579300005210}{On linear relations between roots of unity}, \emph{Mathematika} \textbf{12} (1965), 107--117.
+
+\bibitem[OP]{OP} A. M. Odlyzko and B. Poonen, Zeros of polynomials with 0, 1 coefficients, \emph{Enseign. Math.} (2) \textbf{39} (1993), 317--348.
+
+\bibitem[YW]{YW} Z. Yuan and H. Wang, \href{https://doi.org/10.1080/17415977.2017.1336551}{Phase retrieval for sparse binary signal: uniqueness and algorithm}, \emph{Inverse Probl. Sci. Eng.} \textbf{26} (2018), 641--656.
+\end{thebibliography}
+\end{document}

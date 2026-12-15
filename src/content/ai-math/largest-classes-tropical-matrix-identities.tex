@@ -1,0 +1,122 @@
+% date: 2026-12-13
+% subject: math.RA
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={The Largest Equivalence Classes of Tropical Matrix Identities}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title[Tropical matrix identities]{The Largest Equivalence Classes of Tropical Matrix Identities}
+\author{Luca Blanchi}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 20M05; Secondary 15A80}
+\keywords{Tropical matrices, semigroup identities, random walks}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Two words are equivalent if they agree under every substitution of upper triangular $2\times 2$ tropical matrices for their letters. Among words with $m$ copies each of $a$ and $b$, let $M(m)$ be the largest equivalence class size and $D(m)$ the largest in the generalised Catalan family. Johnson and Tran conjectured that $D(m)=M(m)$ for every $m\ge5$. We prove that $D(m)/M(m)$ tends to zero.
+\end{abstract}
+\maketitle
+
+\section{The conjecture}
+
+Let \(W_{m}\) consist of the words with \(m\) occurrences each of \(a\) and \(b\). Write \(u \sim v\) if \(u = v\) holds under every substitution of upper triangular \(2 \times 2\) tropical matrices for \(a\) and \(b\). Equivalently, \(u = v\) is an identity of the bicyclic monoid \cite{ref2}.
+
+Johnson and Tran \cite[Conjecture 6.9]{ref2} conjectured that for every \(m \geq 5\) a largest class in \(W_{m}\) is one of the generalised Catalan classes
+\[
+  C(r,k) = \left\lbrack ab^{k}(ab)^{r}a^{k}b \right\rbrack
+\]
+with \(r + k + 1 = m\) and \(r,k \geq 2\). Their enumeration verified this up to \(m = 12\). Let \(M(m)\) be the largest class size in \(W_{m}\) and \(D(m)\) the largest among the \(\left| {C(r,k)} \right|\) above.
+
+\noindent\textbf{Theorem.} For some absolute constants \(c,C > 0\) and all sufficiently large \(m\),
+\[
+  c\frac{\left( \log m \right)^{2}}{\log\log m} \leq \log\frac{4^{m}}{M(m)} \leq C\left( \log m \right)^{2}.
+\]
+By contrast, \(\log\left( 4^{m}/D(m) \right) = \Theta(m^{1/3})\). Thus \(D(m)/M(m) \rightarrow 0\).
+
+Draw a word \(w\) as a path from \((0,0)\) to \((m,m)\) with unit steps east for \(a\) and north for \(b\). Let \(A(w)\) and \(B(w)\) be the convex hulls of the starting points of the east and north steps, respectively. By Johnson and Tran \cite[Theorem 2.4]{ref2},
+\[
+  u \sim v\quad \Longleftrightarrow \quad\left( A(u),B(u) \right) = \left( A(v),B(v) \right).
+\]
+We first count how many pairs of polygons suffice to account for half the words. To bound a single class from above we need only the hull of the whole path.
+
+\section{Bounds for the largest class}
+
+\noindent\textbf{Counting pairs of polygons.} Write a uniform random word in \(W_{m}\) as
+\[
+  w = b^{G_{0}}ab^{G_{1}}a\cdots ab^{G_{m}}.
+\]
+The gaps form a uniform weak composition of \(m\) into \(m + 1\) parts and hence are exchangeable. After translation, \(A(w)\) is the hull of the points \(\left( j,G_{1} + \cdots + G_{j} \right)\) for \(0 \leq j \leq m - 1\).
+
+For a walk with \(N\) exchangeable increments and no ties between averages of disjoint nonempty subsets, the number of faces of its convex minorant has the law of the number of cycles of a uniform permutation of \(N\) letters \cite[Theorem 1]{ref1}. Its mean is the harmonic number \(H_{N}\). With ties the mean is at most \(H_{N}\). Indeed, add independent uniform noise on \(\lbrack - \varepsilon,\varepsilon\rbrack\) to each increment. Each strict vertex persists for sufficiently small \(\varepsilon\). The same bound holds for the concave majorant.
+
+Counting the common endpoints only once and using symmetry between the letters, the expected total number of vertices of \(A(w)\) and \(B(w)\) is at most \(4H_{m - 1}\). At least half the words thus have at most \(K = \left\lceil {8H_{m - 1}} \right\rceil\) vertices in total. Listing the vertices in \(\lbrack 0,m\rbrack^{2}\) gives at most \((K + 1)^{2}(m + 1)^{2K}\) such pairs. By the pigeonhole principle,
+\[
+  M(m) \geq \frac{\binom{2m}{m}}{2(K + 1)^{2}(m + 1)^{2K}}.
+\]
+As \(K = O\left( \log m \right)\), Stirling's formula gives \(\log(4^{m}/M(m)) = O\left( \left( \log m \right)^{2} \right)\).
+
+\noindent\textbf{The full path hull.} All words in a class have the same hull \(\operatorname{conv}(A(w) \cup B(w) \cup \{(m,m)\})\). Under \((x,y) \mapsto (x + y,x - y)\) the steps become \((1, \pm 1)\). Each word has probability \(4^{- m}\) in the unconditioned walk of length \(2m\). Thus \(M(m)/4^{m}\) is bounded above by the largest probability in the following lemma with \(n = 2m\).
+
+\noindent\textbf{Lemma.} Let \(\left( S_{j} \right)_{j = 0}^{n}\) be a simple symmetric random walk starting at zero. Put \(Q_{n} = \operatorname{conv}\{\left( j,S_{j} \right):0 \leq j \leq n\}\). For all sufficiently large \(n\), uniformly over convex polygons \(Q\), possibly degenerate,
+\[
+  \Pr\left( Q_{n} = Q \right) \leq \exp( - c\frac{\left( \log n \right)^{2}}{\log\log n})
+\]
+with an absolute constant \(c > 0\).
+
+\emph{Proof.} Put \(L = \log n\) and \(R = \left\lceil L^{4} \right\rceil\). We may assume \(Q\) is the hull of a possible walk. Every vertex must then be visited. If some vertex \((j,y)\) has \(|y| > L\sqrt{j}\), the probability of visiting it is at most \(2\exp( - L^{2}/2)\). We may therefore assume that \(|y| \leq L\sqrt{j}\) at every vertex, including the origin.
+
+Take \(t_{i} = \left\lceil \sqrt{n} \right\rceil\left( 4R^{2} \right)^{i}\) for integers \(i \geq 0\) with \(Rt_{i} \leq n\). There are \(J = \Theta(L/\log L)\) disjoint intervals \(I_{i} = \left\lbrack t_{i}/R,Rt_{i} \right\rbrack\).
+
+Suppose first that no vertex has time coordinate in some \(I_{i}\), and write \(t = t_{i}\). At each vertex \((j,y)\), either \(j < t/R\) or \(j > Rt\), so
+\[
+  |y| \leq L\sqrt{t/R} + Lj/\sqrt{Rt}.
+\]
+Both linear inequalities hold throughout \(Q\) by convexity. Thus for \(t \leq j \leq 2t\) the walk must satisfy
+\[
+  \left| S_{j} \right| \leq 3L\sqrt{t/R} \leq 3\sqrt{t}/L.
+\]
+Sample at times \(t + h,t + 2h,\ldots\) up to \(2t\), with \(h = \left\lceil {At/L^{2}} \right\rceil\). Since \(\max\limits_{x}\Pr(S_{h} = x) \leq C_{0}/\sqrt{h}\) by the central binomial estimate, the conditional probability of landing in the strip given the past is at most
+\[
+  \left( 6\sqrt{t}/L + 1 \right)C_{0}/\sqrt{h} \leq 1/2
+\]
+for a sufficiently large absolute \(A\). Since \(t \geq \sqrt{n}\), there are \(\left\lfloor {t/h} \right\rfloor = \Omega(L^{2})\) samples. Multiplying the conditional bounds gives a probability of at most \(\exp( - \Omega(L^{2}))\).
+
+Otherwise choose one vertex of \(Q\) in each interval. Successive time gaps, including the first gap from zero, are at least \(\sqrt{n}/R\). By independence of the increments, the probability of visiting all these vertices is at most
+\[
+  \left( C_{0}\sqrt{R}n^{- 1/4} \right)^{J} = \exp( - \Omega(L^{2}/\log L)).
+\]
+This proves the lemma. \qed
+
+\section{The generalised Catalan family}
+
+By \cite[Example 4.12]{ref2}, \(\left| {C(r,k)} \right|\) counts Dyck paths of length \(2r\) and height at most \(k\). This is the \((0,0)\) entry of the \(2r\)th power of the adjacency matrix of the path on
+\[
+  \{ 0,\ldots,k\}
+\]
+. Put \(\theta = \pi/(k + 2)\) and \(\lambda = 2\cos\theta\). Keeping the leading eigenvector for the lower bound and using the spectral radius for the upper bound gives
+\[
+  \frac{2\sin^{2}\theta}{k + 2}\lambda^{2r} \leq \left| {C(r,k)} \right| \leq \lambda^{2r}.
+\]
+Since \(\cos\theta \leq \exp( - \theta^{2}/2)\),
+\[
+  \log\frac{4^{m}}{\left| {C(r,k)} \right|} \geq (k + 1)\log 4 + \frac{\pi^{2}r}{(k + 2)^{2}}.
+\]
+For \(k \geq m^{1/3}\) the first term suffices. Otherwise \(r \geq m/2\) for large \(m\) and the second term is \(\Omega(m^{1/3})\). Taking \(k = \left\lfloor m^{1/3} \right\rfloor\) in the spectral lower bound and using \(- \log\cos\theta = O\left( \theta^{2} \right)\) gives the matching order. \qed
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+J. Abramson, J. Pitman, N. Ross and G. Uribe Bravo. \href{https://doi.org/10.1214/ECP.v16-1648}{Convex minorants of random walks and Lévy processes}. \emph{Electron. Commun. Probab.} \textbf{16} (2011), 423--434.
+
+\bibitem{ref2}
+M. Johnson and N. M. Tran. \href{https://doi.org/10.1016/j.jalgebra.2019.03.024}{Geometry and algorithms for upper triangular tropical matrix identities}. \emph{J. Algebra} \textbf{530} (2019), 470--507.
+\end{thebibliography}
+\end{document}

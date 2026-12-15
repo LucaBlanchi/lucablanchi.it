@@ -1,0 +1,254 @@
+% date: 2026-12-14
+% subject: math.GR
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Finite Homomorphism Tests and Subgroup Profiles of Abelian-by-Finite Groups}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title[Finite homomorphism tests]{Finite Homomorphism Tests and Subgroup Profiles of Abelian-by-Finite Groups}
+\author{Luca Blanchi}
+\date{December 14, 2026}
+\subjclass[2020]{Primary 20K01; Secondary 20E07}
+\keywords{Homomorphism counts, finite groups, subgroup profiles}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Fix a finite group $Q$ and a positive integer $m$. We determine when finitely many homomorphism counts distinguish all extensions of $Q$ by finite abelian groups of exponent dividing $m$. For each prime $p$ dividing $m$, the Sylow $p$-subgroups of $Q$ must be cyclic and must be trivial if $p^2$ divides $m$. This criterion holds for tests in either direction and for mixtures of the two. For every prime $p$ we construct arbitrarily large families of non-isomorphic $p$-groups with the same proper subgroup and quotient data, including the sizes of conjugacy classes of subgroups. This answers the ordinary sibling question of Eick and Schanze and gives a logarithmic lower bound for the subgroup profile problem of Gowers for groups of order a power of two.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write \(h(G,H) = \left| {\operatorname{Hom}(G,H)} \right|\). A finite group \(G\) is determined up to isomorphism by the numbers \(h(T,G)\) for all finite groups \(T\), or by the numbers \(h(G,T)\). Indeed, partitioning maps by kernel recovers injection counts in the first case, and partitioning by image recovers surjection counts in the second. Following Ceres, Costoya and Viruel \cite[Definition 4.13]{ref1}, we call the groups \(T\) used in these two tests a left and a right test family, respectively.
+
+When does a fixed finite list of tests suffice for an infinite class? Let \(\mathcal{E}_{m}(Q)\) consist of the finite groups with an abelian normal subgroup of exponent dividing \(m\) and quotient isomorphic to \(Q\). We consider abstract group isomorphism, with no choice of kernel or quotient map specified.
+
+\noindent\textbf{Theorem 1.} Let \(Q\) be finite and \(m \geq 1\). The following are equivalent.
+
+\begin{enumerate}
+\item
+  \(\mathcal{E}_{m}(Q)\) admits a finite left test family.
+\item
+  It admits a finite right test family.
+\item
+  Finitely many counts in the two directions together distinguish its members.
+\item
+  For each prime \(p \mid m\), a Sylow \(p\)-subgroup of \(Q\) is cyclic if \(p^{2} \nmid m\) and trivial if \(p^{2} \mid m\).
+\end{enumerate}
+
+For \(m = p\) the criterion coincides with Higman's criterion for finite representation type \cite{ref2}. In the positive cases the extension class can be confined to a summand of bounded order. In the negative cases even split extensions defeat every finite list of tests. We construct them from irreducible matrices of increasing degree. Linear relations among a bounded number of vectors and their images under such a matrix have a distribution independent of its characteristic polynomial.
+
+Take \(m = p^{2}\) and \(Q = \mathrm{C}_{p}\). In this case we can match all proper subgroups and quotients simultaneously, even for groups whose orders are arbitrarily large. In particular every test group of smaller order gives equal counts in both directions, by partitioning maps by image or by kernel. In the terminology of Eick and Schanze \cite[§1.1]{ref3}, a \emph{sibling tuple} consists of pairwise non-isomorphic groups whose nontrivial proper subgroups can be matched by isomorphism type, preserving conjugacy in both directions and matching the Frattini subgroup and the terms of the upper and lower central series. The proper quotients, counted once per nontrivial normal subgroup, must also agree up to isomorphism with multiplicity.
+
+\noindent\textbf{Theorem 2.} For each prime \(p\) and \(n \geq 2\) there is a sibling tuple of groups of order \(p^{2n + 1}\) with at least
+\[
+  \frac{1}{n(p - 1)}\sum_{d \mid n}\mu(d)p^{n/d}
+\]
+members. Each has class two, exponent \(p^{2}\) and an abelian subgroup of index \(p\).
+
+Here \(\mu\) is the Möbius function. The bound is asymptotic to \(p^{n}/\left( n(p - 1) \right)\) for fixed \(p\), answering the ordinary sibling part of \cite[Question 4.1(a)]{ref3}. Wilson \cite{ref4} constructed large families for odd primes with identical multisets of proper subgroups and quotients and equivalent character tables with power maps. Our groups can be distinguished by the latter invariant (§5).
+
+The \(k\)-profile of a group counts its subgroups of each isomorphism type generated by at most \(k\) elements. Write \(\kappa(N)\) for the least \(k\) at which these profiles distinguish all groups of order \(N\). Gowers \cite{ref5} proposed matching ordered tuples of distinct elements by their word relations. Glauberman and Grabowski \cite{ref6} obtained a lower bound of order \(\sqrt{\log N}\) for the worst case up to order \(N\). Wilson \cite[Theorem 1.2]{ref4} proved \(\kappa(p^{\ell}) = \Theta(\ell)\) for odd primes.
+
+\noindent\textbf{Corollary 3.} For every \(\ell \geq 7\),
+\[
+  \left\lceil {\ell/2} \right\rceil \leq \kappa(2^{\ell}) \leq \ell.
+\]
+
+\emph{Proof.} For \(\ell = 2n + 1\) and \(n \geq 3\), Theorem 2 gives at least two groups (there are at least two monic irreducible binary polynomials of degree \(n\)). Their Frattini quotients have dimension \(n + 1\) by (4) below. All subgroups generated by at most \(n\) elements are proper, so their \(n\)-profiles agree.
+
+Equivalently, one can match ordered \(n\)-tuples with exactly the same word relations. For each matched pair of subgroups transport the generating tuples by any isomorphism. This preserves distinctness if required. Conversely the relations determine the marked group generated by a tuple, and each copy of a given group contributes the same number of generating tuples.
+
+For \(\ell = 2n + 2\) take the direct product of each group with \(\mathrm{C}_{2}\). Keep the second coordinates of the tuples unchanged. A word vanishes in the product precisely when it vanishes in both coordinates, so the profiles still agree. The products remain non-isomorphic since the positive factor \(h\left( T,\mathrm{C}_{2} \right)\) cancels from every left count. Finally every group of order \(2^{\ell}\) is generated by at most \(\ell\) elements. \qed
+
+\section{Finite tests}
+
+\noindent\textbf{Lemma 4.} Let \(D\) be a finite group acting on finite abelian groups \(U_{1},\cdots,U_{s}\). Put
+\[
+  G_{\mathbf{a}} = \left( \bigoplus_{i = 1}^{s}U_{i}^{a_{i}} \right) \rtimes D,\quad\mathbf{a} \in {\mathbb{Z}}_{\geq 0}^{s}.
+\]
+Any finite union of such families admits finite left and right test families.
+
+\emph{Proof.} For each \(\rho:T \rightarrow D\), its lifts to \(G_{\mathbf{a}}\) correspond to crossed homomorphisms into the kernel. Thus
+\[
+  h\left( T,G_{\mathbf{a}} \right) = \sum_{\rho:T \rightarrow D}\prod_{i}\left| {Z^{1}\left( T,U_{i,\rho} \right)} \right|^{a_{i}},\tag{1}
+\]
+where \(T\) acts through \(\rho\).
+
+In the reverse direction fix the restriction \(\rho:D \rightarrow T\). The kernel maps into an abelian subgroup \(B\) of \(T\) normalized by \(\rho(D)\). The number of extensions mapping the kernel into a given such \(B\) is
+\[
+  \prod_{i}\left| {\operatorname{Hom}_{D}\left( U_{i},B \right)} \right|^{a_{i}}.
+\]
+Möbius inversion on the poset of these subgroups gives the counts with image exactly \(B\) on the kernel. Sum over \(B\) and \(\rho\).
+
+In either direction the bases raised to \(a_{i}\) have prime divisors only among those of \(\left| U_{i} \right|\), since the crossed homomorphisms form a subgroup of \(U_{i}^{T}\) and the ordinary module maps are killed by the exponent of \(U_{i}\). Each count is therefore a polynomial in the fixed finite set of variables \(X_{i,p} = p^{a_{i}}\) for \(p \mid \left| U_{i} \right|\).
+
+For two families, possibly the same, use separate variables for each. The differences of their left-count polynomials, as \(T\) varies, generate an ideal in a polynomial ring over \(\mathbb{Q}\). By the Hilbert basis theorem a finite subset of these differences generates it. Equality on the corresponding tests implies equality on all tests. Repeat for right counts and take the union over all pairs of families. \qed
+
+\noindent\textbf{Proof of Theorem 1, sufficiency.} We may assume \(m > 1\). Under condition 4 there are only finitely many indecomposable finite \(({\mathbb{Z}}/m{\mathbb{Z}})\lbrack Q\rbrack\)-modules up to isomorphism. Indeed, split into primary parts. For \(p\) occurring to the first power this is Higman's theorem. For \(p^{e}\) with \(e > 1\) put \(R = {\mathbb{Z}}/p^{e}{\mathbb{Z}}\). Since \(p \nmid |Q|\), every \(R\lbrack Q\rbrack\)-module \(M\) is a summand of \(R\lbrack Q\rbrack \otimes_{R}M\) via the section
+\[
+  x \mapsto \frac{1}{|Q|}\sum_{g \in Q}g \otimes g^{- 1}x
+\]
+of the action map. Decomposing \(M\) over \(R\) and using Krull--Schmidt shows that every indecomposable occurs in one of the modules \(R\lbrack Q\rbrack/p^{j}R\lbrack Q\rbrack\), \(1 \leq j \leq e\).
+
+Write the abelian kernel as \(A = \bigoplus_{i}U_{i}^{a_{i}}\) in terms of these indecomposables. The extension class lies in
+\[
+  H^{2}(Q,A) = \bigoplus_{i}H^{2}\left( Q,U_{i} \right)^{a_{i}}.
+\]
+For each \(i\) retain one copy of each nonzero coordinate value and subtract it from all repeated occurrences. These operations are induced by module automorphisms. Since each cohomology group is finite, the class is now supported on a summand \(A_{0}\) of bounded order. Write \(A = A_{0} \oplus A_{1}\) and choose a cocycle taking values in \(A_{0}\). In the resulting extension the pairs in \(A_{0} \times Q\) form a subgroup \(D\), and the group is \(A_{1} \rtimes D\) with action through \(Q\). Only finitely many \(D \rightarrow Q\) arise up to isomorphism. Apply Lemma 4. \qed
+
+\section{Indistinguishable split extensions}
+
+Let \(k = \mathbb{F}_{p}\). For a monic irreducible \(f \in k\lbrack x\rbrack\) of degree \(n\), put \(K_{f} = k\lbrack x\rbrack/(f)\) and let \(A_{f}\) be multiplication by \(\alpha = x\text{ mod }f\) on \(K_{f}\).
+
+\noindent\textbf{Lemma 5.} For \(r < n\), the number of tuples \(\left( v_{1},\cdots,v_{r} \right) \in K_{f}^{r}\) with any prescribed space of \(k\)-linear relations among
+\[
+  v_{1},\cdots,v_{r},A_{f}v_{1},\cdots,A_{f}v_{r}
+\]
+is independent of \(f\). The same holds for the transpose.
+
+\emph{Proof.} Requiring all relations in a given subspace of \(k^{2r}\) amounts to \((C + \alpha D)v = 0\) over \(K_{f}\), for matrices \(C,D\) over \(k\) with \(r\) columns. Every minor of \(C + xD\) has degree at most \(r\), so specialization preserves its rank over \(k(x)\). Invert on the subspace lattice to count exact relation spaces. A matrix is similar to its transpose. \qed
+
+Let \(P\) be a Sylow \(p\)-subgroup of \(Q\). We use two families of \(P\)-modules \(M_{f}\).
+
+\begin{itemize}
+\item
+  If \(P\) is noncyclic, pass to a quotient \(\mathrm{C}_{p}^{2}\) of its Frattini quotient. On \(K_{f} \oplus K_{f}\) let the generators act by
+\[
+  (u,v) \mapsto (u,v + u),\quad(u,v) \mapsto \left( u,v + A_{f}u \right).\tag{2}
+\]
+
+\item
+  If \(P\) is nontrivial, pass to a quotient \(\mathrm{C}_{p}\). On \(\left( {\mathbb{Z}}/p^{2}{\mathbb{Z}} \right)^{n}\) let a generator act by
+\[
+  I + p{\tilde{A}}_{f},\tag{3}
+\]
+where \({\tilde{A}}_{f}\) is any lift of \(A_{f}\). For \(n \geq 2\) this has order \(p\), also for \(p = 2\).
+\end{itemize}
+
+Construction (2) uses the classical two-map description of modules with radical square zero \cite{ref7}.
+
+\noindent\textbf{Lemma 6.} In either family, a fixed homogeneous linear system over the group ring of \(P\) in \(r < n\) unknowns has the same number of solutions in every \(M_{f}\) of the given degree. This also holds for the dual modules.
+
+\emph{Proof.} In (2) the system takes the form
+\[
+  Cu = 0,\quad Cv + Du + EA_{f}u = 0,
+\]
+where the matrices over \(k\) act on the tuple indices and \(A_{f}\) acts componentwise. The first equation and the solvability of the second for \(v\) depend only on the relations in Lemma 5. Each soluble instance gives \(\left| {\ker C} \right|^{n}\) choices of \(v\), with the kernel taken over \(k\).
+
+In (3) the system matrix is \(B \otimes I + pD \otimes {\tilde{A}}_{f}\) over \({\mathbb{Z}}/p^{2}{\mathbb{Z}}\). Put \(B\) in Smith normal form by row and column operations, transforming \(D\) accordingly. The block corresponding to the unit pivots stays invertible. Eliminating it leaves a block \(p\left( C \otimes I + E \otimes {\tilde{A}}_{f} \right)\) since the off-diagonal blocks are multiples of \(p\). After removing \(p\) and reducing modulo \(p\), its rank over \(k\) is \(n\) times the rank of \(C + \alpha E\) over \(K_{f}\), independent of \(f\) by the minor argument. Each solution modulo \(p\) lifts freely in the remaining unknowns, and the pivot variables are forced. Duality replaces the action differences by negative transposes, interchanging the two summands in (2). \qed
+
+\noindent\textbf{Proof of Theorem 1, necessity.} If condition 4 fails at \(p\), take (2) when \(p^{2} \nmid m\) and (3) otherwise. Put
+\[
+  V_{f} = \operatorname{Ind}_{P}^{Q}M_{f},\quad W_{f} = V_{f} \oplus \left( k\lbrack Q\rbrack \right)^{c},\quad G_{f} = W_{f} \rtimes Q,
+\]
+where \(p^{c} > |Q|\). These groups belong to \(\mathcal{E}_{m}(Q)\). In coset coordinates, any fixed system over the group ring of \(Q\) on \(V_{f}\) becomes a fixed system over that of \(P\) on \(M_{f}\). The same holds for the duals. The regular summands contribute a fixed factor.
+
+For fixed \(T\), formula (1) now gives identical counts \(h\left( T,G_{f} \right)\) for all sufficiently large common degrees \(n\), since the crossed homomorphism equations are linear. For \(h\left( G_{f},T \right)\), the inversion in Lemma 4 reduces the problem to counting \(Q\)-maps \(W_{f} \rightarrow B\) for fixed finite abelian \(Q\)-modules \(B\). By finite abelian duality these correspond to \(Q\)-maps \(B^{\vee} \rightarrow W_{f}^{\vee}\). A finite presentation of \(B^{\vee}\) gives a fixed linear system, so Lemma 6 applies again.
+
+We check that the number of abstract isomorphism types tends to infinity. In (2) the common fixed space is the second summand. From the quotient to this space the two action differences induce \(I,A_{f}\). In (3) multiplication by \(p\) and the action difference induce \(I,A_{f}\) from \(M_{f}/pM_{f}\) to \(pM_{f}\). Thus an isomorphism forces similarity of the matrices, hence equality of the polynomials. An idempotent endomorphism induces on both layers the same idempotent commuting with \(A_{f}\). The centralizer of \(A_{f}\) is the field \(k\left\lbrack A_{f} \right\rbrack\), so the induced idempotent is zero or one. An endomorphism zero on both layers has square zero. Applying this to the idempotent or its complement proves indecomposability.
+
+On restriction to \(P\), the identity coset gives \(M_{f}\) as a summand of \(V_{f}\). By Krull--Schmidt and the orders of the summands, at most \(\lbrack Q:P\rbrack\) different \(f\) can give the same \(V_{f}\) up to isomorphism.
+
+If an abelian subgroup \(B\) of \(G_{f}\) projects nontrivially to \(Q\), its intersection with \(W_{f}\) is fixed by a nonidentity element of \(Q\). This costs at least one dimension in each regular summand. Hence \(|B| \leq |Q|\left| {B \cap W_{f}} \right| \leq |Q|p^{- c}\left| W_{f} \right| < \left| W_{f} \right|\). Thus \(W_{f}\) is the unique abelian subgroup of its order. Any isomorphism identifies the kernels up to a twist by an automorphism of \(Q\). The regular summands are invariant up to isomorphism under twisting and cancel by Krull--Schmidt. Since the number of irreducibles of degree \(n\) tends to infinity, no finite list of tests in either or both directions suffices. \qed
+
+\section{Proper subgroups and quotients}
+
+Take (3) with \(Q = \mathrm{C}_{p}\), without regular summands. Write \(A = A_{f}\), \(V = \left( {\mathbb{Z}}/p^{2}{\mathbb{Z}} \right)^{n}\), \(G_{A} = V \rtimes \langle t\rangle\) with \(t\) of order \(p\) acting by \(I + p\tilde{A}\). Identify \(V/pV\) and \(Z = pV\) with \(E = k^{n}\) via multiplication by \(p\). Since \(A\) is invertible, commutators with \(t\) fill \(Z\), and
+\[
+  Z\left( G_{A} \right) = G_{A}' = \Phi(G_{A}) = Z.\tag{4}
+\]
+Every abelian subgroup not contained in \(V\) meets \(V\) in a subgroup of \(Z\) and hence has order at most \(p^{n + 1} < p^{2n}\). Thus \(V\) is characteristic. An isomorphism induces the same linear map on both layers of \(V\) and sends \(t\) modulo \(V\) to a nonzero power of the other generator. Conversely any such intertwining map lifts to \(V\). Hence
+\[
+  G_{A} \cong G_{A'}\quad \Longleftrightarrow \quad A\text{  is similar to  }cA'\text{  for some  }c \in k^{\times}.\tag{5}
+\]
+
+For each \(r < n\), the multiset of pairs of maps
+\[
+  W \hookrightarrow E,\quad A|_{W}:W \rightarrow E,\quad\dim W = r,\tag{6}
+\]
+up to simultaneous changes of basis in \(W\) and \(E\), is independent of \(f\). Indeed, apply Lemma 5 to ordered independent tuples. The relation space determines the tuple and its images up to an ambient linear isomorphism. Forgetting the ordered basis counts each subspace \(\left| {\operatorname{GL}_{r}(k)} \right|\) times. The same assertion holds on the dual space.
+
+\subsection{Subgroups}
+
+For \(U \leq V\) put \(W = (U + Z)/Z\) and \(B = U \cap Z\). Then \(W \leq B\) under the identification above, and \(W = E\) forces \(U = V\).
+
+For \(W\) proper, match the pairs (6) for \(A\) and \(A'\) and transport every \(B\) containing \(W\) by the matching ambient isomorphism \(S\). For given \(W,B\) the choices of \(U/B\) are the complements to \(Z/B\) in the inverse image of \(W\) modulo \(B\). This is an elementary abelian group because \(W \leq B\). There are \(p^{\dim W\left( n - \dim B \right)}\) choices. Any lift of \(S\) to \(V\) matches them bijectively and intertwines the cyclic actions on their elements since \(SA|_{W} = A'S|_{W}\).
+
+The conjugacy class of \(U\) has size one if \(AW \leq B\) and size \(p\) otherwise. We can match \(V\) and \(Z\) themselves. It remains to count proper subgroups \(H\) projecting onto \(\langle t\rangle\). Write
+\[
+  U = H \cap V,\quad H = \langle U,xt\rangle.
+\]
+Here \(U\) is proper in \(V\). The conditions for this intersection are \(AW \leq B\) and \((xt)^{p} \in B\). Writing \(\overline{x} = x + pV\), summation of the powers of \(I + p\tilde{A}\) gives, in \(Z\),
+\[
+  (xt)^{p} = \begin{cases}
+\overline{x} & p\text{  odd} \\
+(I + A)\overline{x} & p = 2
+\end{cases}.
+\]
+Both maps on \(E\) are invertible since \(f\) has degree greater than one. Thus each \(z \in B\) occurs for exactly \(p^{n}\) choices of \(x\). The isomorphism type of \(H\) is determined by \(U\), the action of \(t\) on \(U\) and \(z\), since adjoining a generator with this action and \(p\)th power gives at most \(p|U|\) elements. These data match under the lift of \(S\) and \(z \mapsto Sz\). Each subgroup occurs \(|U|\) times in this count.
+
+Conjugation by \(V\) translates \(xt\) by all of \(Z\), leaving \(U\) fixed. Two translates give the same subgroup exactly when their difference lies in \(B\). Since \(VH = G_{A}\), the full conjugacy class has size \(\lbrack Z:B\rbrack\). Thus for every type and class size the subgroup counts agree. Dividing by the class size gives the required matching of entire conjugacy classes.
+
+\subsection{Quotients}
+
+A normal subgroup not contained in \(V\) contains \(Z\) by taking commutators with \(V\). These subgroups and their quotients are accounted for by the fixed vector space \(G_{A}/Z\) with its hyperplane \(V/Z\).
+
+For \(1 \neq N \leq V\), put \(W = (N + Z)/Z\), \(B = N \cap Z\). Normality amounts to \(W + AW \leq B\). Since \(B \neq 0\), its annihilator \(D = B^{\bot}\) is proper in \(E^{\ast}\). We have
+\[
+  W \leq \left( D + A^{\ast}D \right)^{\bot}.
+\]
+Match the dual pairs (6) by \(T:E^{\ast} \rightarrow E^{\ast}\) carrying \(D\) to \(D'\) with \(TA^{\ast}|_{D} = (A')^{\ast}T|_{D}\). Then \(S = \left( T^{- 1} \right)^{\ast}\) carries \(B\) to \(B'\) and matches the allowed \(W\). For every \(x \in E\) and \(\lambda \in D\),
+\[
+  (T\lambda)(SAx - A'Sx) = \lambda(Ax) - \left( TA^{\ast}\lambda \right)(Sx) = 0.
+\]
+Thus \(SAx - A'Sx \in B'\) for all \(x\). Lift \(S\) to \(V\) and match each \(N\) with its image \(N'\). The induced map \(V/N \rightarrow V/N'\) intertwines the cyclic actions by the last inclusion, so the corresponding quotients are isomorphic.
+
+\noindent\textbf{Proof of Theorem 2.} The two matchings and (4) give the sibling property. By (5) at most \(p - 1\) monic irreducibles of degree \(n\) give any one isomorphism type. The formula follows by counting elements of degree \(n\) in \(\mathbb{F}_{p^{n}}\) by Möbius inversion and dividing by \(n(p - 1)\). \qed
+
+\section{Power maps}
+
+The extra requirement for strong siblings in \cite{ref3} is equivalence of character tables with power maps. In this family those data recover the group.
+
+\noindent\textbf{Proposition 7.} If \(G_{A}\) and \(G_{A'}\) have equivalent character tables with power maps, they are isomorphic.
+
+\emph{Proof.} Column orthogonality gives the class sizes. Noncentral classes inside \(V\) have size \(p\), those outside have size \(p^{n}\). Thus the correspondence preserves the classes in \(V\). The table determines central multiplication on classes by
+\[
+  \chi(zg) = \chi(z)\chi(g)/\chi(1)\quad(z \in Z).
+\]
+Indeed, the identity column is characterized by positive entries and the characters separate classes. This recovers the group law on \(Z\) and gives a linear isomorphism \(S:Z \rightarrow Z'\) preserving the stabilizers of classes under central multiplication.
+
+An element \(x \in V\) with image \(v \in E\) has \(p\)th power \(v\) in \(Z\) and class \(x + \langle Av\rangle\). The power map therefore forces the matching class to have image \(Sv\), and its stabilizer gives \(S\langle Av\rangle = \langle A'Sv\rangle\). Thus \((A'S)^{- 1}SA\) preserves every line and is scalar. Apply (5). \qed
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+A. Ceres, C. Costoya and A. Viruel. \href{https://arxiv.org/abs/2506.01501}{Hom-counting functions, combinatorial categories and related problems}. arXiv:2506.01501 (2025).
+
+\bibitem{ref2}
+D. G. Higman. Indecomposable representations at characteristic \(p\). \emph{Duke Math. J.} \textbf{21} (1954), 377--381.
+
+\bibitem{ref3}
+B. Eick and H. Schanze. \href{https://arxiv.org/pdf/2603.09363}{The group identification problem for \(p\)-groups of small order}. \emph{Groups Complex. Cryptol.} \textbf{18} (2026), no. 2, 3:1--3:13.
+
+\bibitem{ref4}
+J. B. Wilson. \href{https://doi.org/10.4086/toc.2019.v015a019}{The threshold for subgroup profiles to agree is logarithmic}. \emph{Theory Comput.} \textbf{15} (2019), no. 19, 1--25.
+
+\bibitem{ref5}
+T. Gowers. Comments of 12 November 2011 on R. Lipton, \href{https://rjlipton.com/2011/11/07/the-group-isomorphism-problem-a-possible-polymath-problem/}{The group isomorphism problem --- a possible polymath problem?}
+
+\bibitem{ref6}
+G. Glauberman and Ł. Grabowski. \href{https://theoryofcomputing.org/articles/v011a015/}{Groups with identical \(k\)-profiles}. \emph{Theory Comput.} \textbf{11} (2015), 395--401.
+
+\bibitem{ref7}
+A. Heller and I. Reiner. \href{https://doi.org/10.1215/ijm/1255629829}{Indecomposable representations}. \emph{Illinois J. Math.} \textbf{5} (1961), 314--323.
+\end{thebibliography}
+\end{document}

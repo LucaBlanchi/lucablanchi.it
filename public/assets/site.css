@@ -676,3 +676,18 @@ textarea:focus {
 
 .paper-equation > math { flex: none; margin-inline: auto; }
 .equation-number { flex: none; }
+
+.paper-list-item, .paper-list-item > div, .paper-body { min-width: 0; }
+.paper-body, .paper-list-item p { overflow-wrap: anywhere; }
+.paper-body table { display: block; overflow-x: auto; }
+.paper math[display="inline"], .paper-list math {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+.paper-list math[display="block"], .paper section math[display="block"] {
+  display: block;
+  overflow-x: auto;
+  margin-block: .6em;
+}

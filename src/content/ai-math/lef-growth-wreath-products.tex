@@ -1,0 +1,187 @@
+% date: 2026-12-11
+% subject: math.GR
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={LEF Growth and Residual Girth of Wreath Products}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title[LEF growth of wreath products]{LEF Growth and Residual Girth of Wreath Products}
+\author{Luca Blanchi}
+\date{December 11, 2026}
+\subjclass[2020]{Primary 20F69; Secondary 20E22}
+\keywords{LEF growth, residual girth, wreath products}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $W$ be the restricted wreath product of a nontrivial finite group $A$ with a nonabelian free group of finite rank. If $A$ is nonabelian, the LEF growth of $W$ is doubly exponential. If $A$ is abelian, the ball of radius $n$ in $W$ embeds in a finite quotient of order at most $\exp(O(n\log n))$. For a centreless LEF lamp over a free abelian base of rank $d$, the logarithm of the LEF growth is, up to rescaling, $n^d$ times the logarithm of the LEF growth of the lamp. We extend this formula to nilpotent bases of Carnot type and compute the growth for finitely generated linear lamps over free abelian bases.
+\end{abstract}
+\maketitle
+
+\section{Main results}
+
+Fix a finite symmetric generating set for each group \(G\). Write \(B_{G}(n)\) for its word ball and \(\gamma_{G}(n)\) for the cardinality of that ball. The LEF growth \(L_{G}(n)\) is the least order of a finite group admitting an injection of the ball that preserves \(ab\) whenever \(a,b,ab\) belong to the ball; the minimum is infinity if no such group exists. Bradford obtained bounds for wreath products with finite centreless lamps and asked for computations with infinite lamps or lamps with nontrivial centre \cite[Problem 7.1]{ref1}.
+
+Write \(R_{G}(n)\) for the least order of a finite quotient separating \(B_{G}(n)\) (the residual girth), so \(L_{G}(n) \leq R_{G}(n)\). We use the restricted wreath product with base generators and lamp generators at the identity.
+
+\noindent\textbf{Theorem A (free base).} Fix \(k \geq 2\), a nontrivial finite group \(A\), and \(W = A \wr F_{k}\). If \(A\) is nonabelian, then \(L_{W}(n) = \exp(\exp(\Theta(n)))\). If \(A\) is abelian, there are constants \(c,C > 0\) depending on \(A,k\) such that, for \(n \geq 2\),
+\[
+  \exp(cn) \leq L_{W}(n) \leq R_{W}(n) \leq \exp(Cn\log n).
+\]
+
+For a nonabelian lamp, each site in a ball of radius proportional to \(n\) contributes a factor of at least two to the order of every finite model (§2). Bradford's estimate already gives the stated order for finite centreless lamps \cite[Theorem 1.9]{ref1}. For abelian lamps we represent the configurations in a finite ring (§5). The exponential lower bound already follows from the free subgroup; the upper bound leaves a factor of \(\log n\) in the exponent.
+
+For the lattice estimates below, write \(f \prec g\) if \(f(n) \leq Cg\left( \lceil Cn\rceil \right)\) for some \(C \geq 1\) and all large \(n\), and \(f \approx g\) if both comparisons hold.
+
+\noindent\textbf{Theorem B (centreless lamps).} For every nontrivial finitely generated centreless LEF group \(\Delta\) and \(d \geq 1\),
+\[
+  \log L_{\Delta \wr {\mathbb{Z}}^{d}}(n) \approx n^{d}\log L_{\Delta(n)}.
+\]
+
+For example, take \(\Delta\) to be the group of permutations of \(\mathbb{Z}\) that agree with a translation outside a finite set. Its centre is trivial: commuting with all transpositions forces a permutation to preserve every unordered pair. Bradford's estimate for the symmetric enrichment of \(\mathbb{Z}\) gives \(\log L_{\Delta(n)} \asymp n\log n\) \cite[Theorem 1.3(i)]{ref2}. Thus \(\log L_{\Delta \wr {\mathbb{Z}}^{d}}(n) \asymp n^{d + 1}\log n\). Counting distinct lamp values in a word ball could supply at most order \(n^{d + 1}\) in this argument.
+
+\noindent\textbf{Theorem C (linear lamps).} Let \(\Delta\) be a nontrivial finitely generated linear group over a field. For the restricted wreath product \(G = \Delta \wr {\mathbb{Z}}^{d}\), \(d \geq 1\),
+\[
+  \log L_{G}(n) \asymp \begin{cases}
+n & \Delta\text{  abelian} \\
+n^{d} & \Delta\text{  nonabelian with finite-index centre} \\
+n^{d}\log n & \Delta\text{  virtually nilpotent with infinite-index centre} \\
+n^{d + 1} & \Delta\text{  not virtually nilpotent}
+\end{cases}.
+\]
+Here \(\asymp\) denotes bounds in both directions by constant multiples for large \(n\). With the same base, an infinite cyclic lamp gives order \(n\), an infinite dihedral or integral Heisenberg lamp gives \(n^{d}\log n\), and a nonabelian free lamp gives \(n^{d + 1}\).
+
+\section{A lower bound for arbitrary lamps}
+
+\noindent\textbf{Proposition.} For finitely generated \(\Delta,\Gamma\), with the quotient generating set on \(\Delta/Z(\Delta)\), there is a constant \(c > 0\) such that for all large \(n\),
+\[
+  \log L_{\Delta \wr \Gamma}(n) \geq \gamma_{\Gamma(r)}\log L_{\Delta/Z(\Delta)}(r),\quad r = \lfloor cn\rfloor.
+\]
+
+\noindent\emph{Proof.} Use the base generators and the lamp generators \(S\) at the identity. Write \(a_{x}\) for the copy of \(a\) at site \(x\). Given a local embedding \(\varphi\) into \(Q\), let \(D_{x}\) be generated by \(\varphi(s_{x})\) for \(s \in S\). For distinct \(x,y \in B_{\Gamma(r)}\) the groups \(D_{x},D_{y}\) commute: the commutators of their generators are trivial and all four factors, and their partial products, have length at most \(4(2r + 1)\). Consequently
+\[
+  |Q| \geq \prod_{x \in B_{\Gamma(r)}}\left\lbrack D_{x}:Z\left( D_{x} \right) \right\rbrack,
+\]
+since each \(D_{x}\) meets the product of its predecessors inside its centre.
+
+Choose a lift \(a(u) \in B_{\Delta(r)}\) of each element of the quotient ball. Send \(u\) to the coset of \(\varphi({a(u)}_{x})\) in \(D_{x}/Z\left( D_{x} \right)\). For distinct \(u,v\), the element \({a(u)}^{- 1}a(v)\) fails to commute with some \(s \in S\). Its commutator with \(s\) remains nontrivial at \(x\) by injectivity. Conversely, if \(uv = w\) in the ball, then \(a(u)a(v){a(w)}^{- 1}\) commutes with every \(s \in S\). The corresponding commutators remain trivial at \(x\), so the three image cosets satisfy the same product relation. Indeed all these commutator words have at most \(6r + 2\) lamp letters, and each partial product at \(x\) has length at most \(2|x| + 6r + 2\). Taking \(c = 1/16\) puts them and the two-site relations inside the original ball for large \(n\). Hence \(\left\lbrack D_{x}:Z\left( D_{x} \right) \right\rbrack \geq L_{\Delta/Z(\Delta)}(r)\). The product bound proves the proposition. \qed
+
+\noindent\textbf{The nonabelian case of Theorem A.} For a finite nonabelian lamp the central quotient has at least two elements. The proposition of §2 and the exponential word growth of \(F_{k}\) give the doubly exponential lower bound. Since \(F_{k}\) is linear, it has a finite quotient of order \(\exp(O_{k}(n))\) separating its \(2n\)-ball \cite{ref3}. Applying the local model of §3 to its regular action gives the matching upper bound.
+
+\section{Finite models over the lattice}
+
+\noindent\textbf{Local model.} In a word of length \(n\), the base coordinate and every site visited lie in \(B_{\Gamma(n)}\), and every lamp value lies in \(B_{\Delta(n)}\). Suppose \(\Gamma\) acts on a finite set \(Y\) with orbit map \(x \mapsto xy_{0}\) injective on \(B_{\Gamma(2n)}\), and \(\eta:B_{\Delta(n)} \rightarrow F\) is a local embedding. Write \(P\) for the permutation image of \(\Gamma\). Place the reduced lamp at \(xy_{0}\) for each occupied site \(x\) and send the base coordinate to its permutation in \(P\). This locally embeds the ball in \(F^{Y} \rtimes P\): in multiplying two elements the second support is translated by the first base coordinate, so both supports still lie in the \(2n\)-ball, where their coincidences are preserved exactly. At each collision the two lamp values and their product belong to the lamp ball whenever the two words and their product belong to the wreath-product ball. Thus \(\eta\) preserves the required products. Injectivity follows from the orbit map and injectivity of \(\eta\). This is the finite-action construction for wreath products; compare \cite{ref2}.
+
+For the standard generators of \({\mathbb{Z}}^{d}\) use the regular action of the torus of side \(4n + 1\). Minimizing over lamp models gives
+\[
+  \log L_{G}(n) \leq (4n + 1)^{d}\log L_{\Delta(n)} + d\log(4n + 1).
+\]
+Together with §2 this proves Theorem B.
+
+\noindent\textbf{Corollary.} For every nontrivial finitely generated LEF group \(\Delta\) and \(d \geq 1\),
+\[
+  \log L_{\left( \Delta \wr C_{2} \right) \wr {\mathbb{Z}}^{d}}(n) \approx n^{d}\log L_{\Delta(n)}.
+\]
+
+\noindent\emph{Proof.} Write \(V = \Delta \wr C_{2}\). A central element cannot interchange the two copies of \(\Delta\); commuting with both copies and with the swap gives \(Z(V) = \{(z,z):z \in Z(\Delta)\}\). Thus \(a \mapsto (a,1)Z(V)\) embeds \(\Delta\) in \(V/Z(V)\) with generators of length at most one. Applying §2 with lamp \(V\) gives the lower bound. For the upper bound, a local model \(F\) of the lamp ball gives the model \(F \wr C_{2}\) of the same radius for \(V\) by the construction above. Hence \(L_{V}(n) \leq 2L_{\Delta(n)}^{2}\), and the torus estimate applies. For a Carnot base of growth degree \(D\) as in §4, the same proof uses the coset action there and gives the factor \(n^{D}\). \qed
+
+\noindent\textbf{Proof of Theorem C.} Suppose first that \(Z(\Delta)\) has infinite index. If \(\Delta\) is virtually nilpotent, its residual girth \(R_{\Delta(n)}\) is polynomially bounded: this holds for finitely generated nilpotent groups \cite{ref4} and passes to finite extensions. Indeed, take a normal nilpotent subgroup \(N\) of fixed index \(h\). Schreier rewriting puts \(N \cap B_{\Delta(2n)}\) inside \(B_{N}(Cn)\). A quotient kernel in \(N\) separating that ball has at most \(h\) conjugates in \(\Delta\); their intersection is normal in \(\Delta\) and still has polynomial index. The torus bound gives \(O\left( n^{d}\log n \right)\), while the proposition gives the reverse inequality since an infinite finitely generated group has at least \(r + 1\) elements in its \(r\)-ball.
+
+If \(\Delta\) is linear and not virtually nilpotent, Bou-Rabee and Cornulier's theorem gives \(R_{\Delta(n)} \leq \exp(O(n))\) \cite{ref3}. Its central quotient is linear: conjugation on the vector space spanned by the matrices of a faithful representation has kernel \(Z(\Delta)\). Nor can the quotient be virtually nilpotent, since the inverse image of a nilpotent subgroup under a central extension is nilpotent. By the Tits--Rosenblatt alternative the quotient has exponential word growth \cite[proof of Theorem 1.1]{ref3}. The proposition and the torus bound now give \(\log L_{G}(n) \asymp n^{d + 1}\).
+
+\noindent\textbf{Abelian lamps.} The ball has exponential size for every nontrivial lamp: along a segment of length \(\lfloor cn\rfloor\), choose independently whether to switch a fixed lamp at each site. For the upper bound it suffices to realize the wreath product for each cyclic summand of the lamp as a linear group and apply \cite{ref3}. Projection to the summands, with diagonal base coordinate, embeds the wreath product into the product of those groups; the finite quotient orders multiply.
+
+For the infinite cyclic lamp the faithful affine action on \({\mathbb{Q}}(X_{1},\ldots,X_{d})\) uses translations by Laurent polynomials for the configurations and multiplication by monomials for the base. For a cyclic lamp of order \(p^{a}\), use the field \(K = \mathbb{F}_{p}\left( X_{1},\ldots,X_{d} \right)\) and the finite-dimensional \(K\)-algebra \(V = K\lbrack u\rbrack/\left( u^{p^{a}} \right)\). The base element \(v\) acts by the substitution \(u \mapsto X^{v}u\) and the lamp generator at \(v\) by multiplication by \(1 + X^{v}u\). These operators realize the shift and the commuting lamp relations. To check faithfulness on configurations, write a nonzero configuration as exponents \(0 \leq e_{v} < p^{a}\) and take \(j\) the least \(p\)-adic valuation of its nonzero exponents. In \(\prod_{v}\left( 1 + X^{v}u \right)^{e_{v}}\) the coefficient of \(u^{p^{j}}\) is
+\[
+  \sum_{v:e_{v} \neq 0}\left( e_{v}/p^{j} \right)X^{p^{j}v} \neq 0\quad\text{ in }K,
+\]
+since the monomials are distinct and at least one coefficient survives modulo \(p\). A base substitution fixes \(1\), so it can equal a multiplication operator only if that operator is the identity; its action on \(u\) then forces \(v = 0\).
+
+\noindent\textbf{Finite-index centre.} If \(Z(\Delta)\) has finite index, take \(A\) free abelian of finite index inside the centre. There is an embedding \(\Delta \rightarrow A \times (\Delta/A)\). Indeed, let \(r_{i}\) represent the cosets and write \(gr_{i} = r_{\sigma_{g}(i)}a_{i}(g)\). Then \(g \mapsto \prod_{i}a_{i}(g)\) is a homomorphism to \(A\) by permutation of the factors. On \(A\) it is raising to the power \(\lbrack\Delta:A\rbrack\), hence injective. Pair it with the quotient map. For a finite lamp the torus bound gives log order \(O\left( n^{d} \right)\). Project to the two factors as above to obtain \(O\left( n + n^{d} \right)\); for a nonabelian lamp the proposition supplies a positive constant per site. This completes the proof of Theorem C.
+
+\section{Nilpotent bases}
+
+Let \(\Gamma\) be an infinite finitely generated nilpotent group with Carnot Malcev completion and word growth of degree \(D\). Then for every nontrivial finitely generated centreless LEF lamp,
+\[
+  \log L_{\Delta \wr \Gamma}(n) \approx n^{D}\log L_{\Delta(n)}.
+\]
+For every finite nonabelian lamp the logarithm has order \(n^{D}\), including when the lamp has nontrivial centre. In particular the integral Heisenberg base gives order \(n^{4}\) in this case.
+
+By Cornulier's systolic growth theorem \cite{ref5}, there is a subgroup of index \(m = O\left( n^{D} \right)\) meeting \(B_{\Gamma(4n)}\) only at the identity. Its coset action separates the \(2n\)-ball at the identity coset. The permutation image \(P\) has order polynomial in \(m\): each Sylow subgroup is normal, so its orbits all have the same size \(p^{a}\) dividing \(m\). Every cycle of any of its elements has length dividing \(p^{a}\). Thus the exponent of \(P\) divides \(m\). The lower central factors of \(P\) are abelian of exponent dividing \(m\), each generated by a bounded number of simple commutators since the number of generators and the nilpotency class are bounded by those of \(\Gamma\). This gives \(|P| \leq m^{C}\) with \(C\) depending only on the base. The model of §3 now has order at most \(L_{\Delta(n)}^{m}m^{C}\). The two lower bounds follow from §2 and \(\gamma_{\Gamma(n)} \asymp n^{D}\), since a finite nonabelian lamp has nontrivial central quotient. \qed
+
+\section{Finite abelian lamps over a free group}
+
+We prove the abelian case of Theorem A. A word of length \(2n\) changes at most \(2n\) lamps. For a lamp of order \(p\), the resulting configuration is an element of \(\mathbb{F}_{p}\left\lbrack F_{k} \right\rbrack\) with at most \(2n\) terms. Arvind, Chatterjee, Datta and Mukhopadhyay detect sparse elements of a free group algebra with matrices of dimension logarithmic in the sparsity \cite[§3]{ref6}. We use their isolating positions and keep track of the block structure of the detecting matrices.
+
+\noindent\textbf{Lemma.} Let \(K\) be an algebraically closed field of any characteristic. If \(0 \neq f \in K\left\lbrack F_{k} \right\rbrack\) has \(s\) terms, there is an evaluation on invertible upper block triangular matrices at which \(f\) is nonzero, with at most \(1 + \lfloor\log_{2}s\rfloor\) diagonal blocks of size two.
+
+\noindent\emph{Proof.} Among the support words of maximum reduced length \(D\), isolate one word \(w\) by specifying its letters at \(r \leq \lfloor\log_{2}s\rfloor\) positions. At each step choose a position where the remaining words differ and keep a smallest nonempty class. Its size is at most half the previous size. Read these positions in increasing order.
+
+Put \(h = r + 1\). For each signed letter \(a\) let \(B_{a}\) be the upper bidiagonal matrix with diagonal \(z_{1},\ldots,z_{h}\) and superdiagonal \(y_{a,1},\ldots,y_{a,r}\), all variables independent except for the common diagonal. In entry \((1,h)\) of the product along a word, each path advances at exactly \(r\) positions. Its monomial records the letters there through the \(y\) variables and the intervening gap lengths through the exponents of the \(z\) variables, including both end gaps. Hence the path for the chosen positions of \(w\) contributes a monomial unique among all paths of the maximum-length support words.
+
+Choose distinct lines \(\ell_{a} \subset K^{2}\) for the \(2k\) signed letters. Let \(P_{a}\) project onto \(\ell_{a}\) along \(\ell_{a^{- 1}}\). For each positive generator \(x\), over the rational function field in the variables above and an indeterminate \(t\), substitute
+\[
+  X_{x} = tP_{x} \otimes B_{x} + t^{- 1}P_{x^{- 1}} \otimes B_{x^{- 1}}^{- 1}.
+\]
+The complementary projections show that the coefficient of \(t\) in \(X_{x}^{- 1}\) is \(P_{x^{- 1}} \otimes B_{x^{- 1}}\). In the coefficient of \(t^{D}\) in \(f(X)\) only maximum-length words occur. For \(w = a_{1}\ldots a_{D}\) the first tensor factor \(P_{a_{1}}\ldots P_{a_{D}}\) is nonzero: the image line of each projection differs from the kernel of its predecessor because the word is reduced. Thus the unique monomial above has a nonzero matrix coefficient, including in characteristic two. The constant-word case is immediate. Ordering the basis by the bidiagonal coordinate gives the claimed two-dimensional blocks. Specialization over the infinite field \(K\) preserves a nonzero entry and all denominators. \qed
+
+\noindent\textbf{Separating the ball modulo \(p\).}
+
+For a cyclic lamp of order \(p^{a}\), write \(S = {\mathbb{Z}}/p^{a}{\mathbb{Z}}\) and \(W = S\left\lbrack F_{k} \right\rbrack \rtimes F_{k}\), using the additive group of the group ring and the left multiplication action. A configuration \(f\) in \(B_{W}(2n)\) has at most \(2n\) terms, all of length at most \(2n\). For each nonzero \(f\) write \(f = p^{v}f_{0}\), where \(v < a\) is the minimum valuation of its nonzero coefficients. The reduction of \(f_{0}\) modulo \(p\) is nonzero and independent of the choices in division. List all these reductions and all \(g - 1\) with \(g \neq 1\) arising from \((f,g) \in B_{W}(2n)\). There are at most \(\exp(O_{k}(n))\) entries, by counting words with one cyclic lamp generator and its inverse.
+
+Take \(h = 1 + \lceil\log_{2}(2n + 2)\rceil\) and let each free generator act by a generic upper triangular array of \(h \times h\) blocks of size two, over \(\mathbb{F}_{p}\). The entries on and above the block diagonal are independent indeterminates. By the lemma, applied over the algebraic closure, each listed expression has a nonzero rational entry. Smaller witnesses extend to \(h\) blocks by adjoining identity blocks to each generator.
+
+Multiplying by the product of the \(k\) generic determinants each to power \(2n\) clears all denominators. By the adjugate formula each resulting numerator has total degree \(O_{k}(nh)\): each inverse uses one determinant and an adjugate of degree \(2h - 1\). Select one nonzero numerator for each expression and include the \(k\) determinants themselves. Write \(b = O_{k}(nh)\) for a common positive integer degree bound.
+
+An upper triangular array with \(h\) block rows has \(h(h + 1)/2\) independent blocks. To bound the order of the finite quotient, we prescribe the array from the \(h\) blocks in its first row. The substitution must preserve a nonzero entry for every expression on the list.
+
+Let \(Q\) be the least power of \(p\) exceeding \(b\), and index block rows from zero. For each generator independently replace its block in position \((i,i + j)\) by \(U_{j}^{\left\lbrack Q^{i} \right\rbrack}\), where brackets denote entrywise powers and the \(U_{j}\) are distinct generic two-by-two matrices. In a monomial, the exponent of each new variable becomes \(\sum_{i}e_{i}Q^{i}\), with \(e_{i}\) the exponents of its preimages. Each \(e_{i} \leq b < Q\), so the digits recover the original monomial. Every selected polynomial therefore remains nonzero, of degree at most \(bQ^{h - 1}\).
+
+Take \(q\) to be the least power of \(p\) exceeding the number of selected polynomials times \(bQ^{h - 1}\). Then \(\log q = O_{p,k}(n)\), since \(h\log Q = O_{p,k}\left( \log^{2}n \right)\). The product of the substituted polynomials is nonzero of total degree less than \(q\), so it has a nonzero value over \(\mathbb{F}_{q}\). Fix such a specialization. All generators are invertible and all listed expressions survive.
+
+\noindent\textbf{Lifting the finite quotient.} Write \(q = p^{m}\). Take a monic lift \(H\) over \(S\) of a degree-\(m\) irreducible polynomial defining \(\mathbb{F}_{q}\), and put \(T = S\lbrack u\rbrack/(H)\). This ring is free of rank \(m\) over \(S\), has residue field \(T/pT = \mathbb{F}_{q}\), and has order \(q^{a}\).
+
+The field automorphism \(\sigma:x \mapsto x^{Q}\) lifts to an \(S\)-algebra automorphism \(\tau\) of \(T\). Indeed \(\sigma(u_{0})\) is a simple root of the reduction of \(H\), where \(u_{0}\) denotes the residue of \(u\). Lift this root successively modulo \(p^{j}\): if \(H(y) = 0\) modulo \(p^{j}\), then \(H\left( y + p^{j}z \right) = H(y) + p^{j}zH'(y)\) modulo \(p^{j + 1}\), and \(H'(y)\) is a unit. Sending \(u\) to the lifted root defines an endomorphism. Its matrix on the free \(S\)-module has determinant nonzero modulo \(p\), hence is invertible.
+
+Form upper block triangular arrays \({A(U)}_{i,i + j} = \tau^{i}\left( U_{j} \right)\) over \(T\), applying \(\tau\) entrywise. They form a unital \(S\)-algebra \(\mathcal{A}\): the product \(A(U)A(V)\) has first row
+\[
+  T_{j}' = \sum_{l = 0}^{j}U_{l}\tau^{l}\left( V_{j - l} \right)
+\]
+and block \((i,i + j)\) equal to \(\tau^{i}\left( T_{j}' \right)\). Each array is determined by the \(h\) arbitrary two-by-two blocks in its first row. Thus \(|\mathcal{A}| = |T|^{4h} = q^{4ah}\). Lift only the first row of each specialized generator and use \(\tau\) for the remaining rows. Reduction recovers the chosen field matrices. Their determinants are units modulo \(p\), so the lifts are invertible over \(T\), and their inverses are positive powers in the finite general linear group. Freeness of \(F_{k}\) now gives \(\rho:F_{k} \rightarrow \mathcal{A}^{\times}\); extend it linearly over \(S\).
+
+If \(f = p^{v}f_{0}\) is on the original list of nonzero configurations, some entry of \(\rho(f_{0})\) is nonzero modulo \(p\) by the choice of specialization. That entry is a unit of \(T\), so multiplying it by \(p^{v}\) leaves a nonzero entry because \(v < a\). Likewise \(\rho(g) \neq 1\) for every listed \(g \neq 1\). Thus the homomorphism
+\[
+  (f,g) \mapsto \left( \rho(f),\rho(g) \right) \in \mathcal{A}^{+} \rtimes \mathcal{A}^{\times}
+\]
+has no nonidentity kernel element in \(B_{W}(2n)\). Its image separates \(B_{W}(n)\) and has order at most \(q^{8ah} = \exp(O_{p,a,k}\left( n\log n \right))\).
+
+For a finite abelian lamp, decompose it into cyclic prime-power factors and project to the corresponding wreath products, keeping the base coordinate in each. These maps jointly separate elements and send the ball into the corresponding balls for the union of the cyclic generators. The product of the finitely many quotient orders still has the asserted bound. The free subgroup gives the exponential lower bound. \qed
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+H. Bradford. \href{https://arxiv.org/abs/2104.07111}{Quantifying local embeddings into finite groups}. \emph{Journal of Algebra} (2022).
+
+\bibitem{ref2}
+H. Bradford. \href{https://doi.org/10.1007/s10801-026-01502-1}{Controlling LEF growth in some group extensions}. \emph{Journal of Algebraic Combinatorics} (2026).
+
+\bibitem{ref3}
+K. Bou-Rabee and Y. Cornulier. \href{https://arxiv.org/abs/1408.5837}{Systolic growth of linear groups}. \emph{Proceedings of the American Mathematical Society} 144 (2016), 529--533.
+
+\bibitem{ref4}
+K. Bou-Rabee and D. Studenmund. \href{https://arxiv.org/abs/1406.3763}{Full residual finiteness growths of nilpotent groups}.
+
+\bibitem{ref5}
+Y. Cornulier. \href{https://arxiv.org/abs/1403.5295}{Gradings on Lie algebras, systolic growth, and cohopfian properties of nilpotent groups}.
+
+\bibitem{ref6}
+V. Arvind, A. Chatterjee, R. Datta and P. Mukhopadhyay. \href{https://arxiv.org/abs/1904.12337}{Efficient black-box identity testing over free group algebra}. arXiv:1904.12337.
+\end{thebibliography}
+\end{document}

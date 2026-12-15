@@ -1,0 +1,90 @@
+% date: 2026-12-14
+% subject: math.CT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Homomorphism Counting in Locally Finite Categories with Pushouts}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title[Homomorphism counting]{Homomorphism Counting in Locally Finite Categories with Pushouts}
+\author{Luca Blanchi}
+\date{December 14, 2026}
+\subjclass[2020]{Primary 18A30; Secondary 05C60}
+\keywords{Homomorphism counts, pushouts, locally finite categories}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+In a locally finite category with pushouts, the functions counting morphisms into pairwise non-isomorphic objects are linearly independent over the rationals. This removes the proper factorisation system hypothesis from the categorical Lov\'asz theorem of Dawar, Jakl and Reggio. The proof counts extensions of morphisms and needs only pushouts of pairs of non-monomorphisms.
+\end{abstract}
+\maketitle
+
+\section{The counting theorem}
+
+A category \(C\) is \emph{locally finite} if each hom-set is finite. Put \(h_{A}(X) = \left| {C(X,A)} \right|\). The category is \emph{right-combinatorial} if \(h_{A} = h_{B}\) implies \(A \cong B\).
+
+\noindent\textbf{Theorem 1.} Let \(C\) be locally finite with pushouts. For pairwise non-isomorphic objects \(A_{1},\cdots,A_{n}\), the functions \(h_{A_{1}},\cdots,h_{A_{n}}\) are linearly independent over \(\mathbb{Q}\). In particular, \(C\) is right-combinatorial.
+
+Dually, pullbacks suffice for linear independence of the functions \(\left| {C(A, - )} \right|\).
+
+Following Lovász \cite{ref1} and Pultr \cite{ref2}, Dawar, Jakl and Reggio \cite[Theorem 5]{ref3} proved right-combinatoriality under a proper factorisation system and pushouts. Reggio \cite[Theorem 4.3]{ref4} replaced pushouts by well-foundedness of quotients. Ceres, Costoya and Viruel \cite[Theorem A]{ref5} obtained linear independence under epi--mono factorisation and well-foundedness assumptions.
+
+Fujino and Matsumoto \cite[Theorem 2.11]{ref6} use inclusion--exclusion on selected epimorphisms. Along an epimorphism a map extends in at most one way. For arbitrary arrows the number of extensions still multiplies under pushouts.
+
+\noindent\textbf{Theorem 2.} Let \(C\) be locally finite. For each \(X\) suppose there is a class \(F_{X}\) of arrows with domain \(X\), none having a left inverse. Suppose every non-monomorphism out of \(X\) factors through a member of \(F_{X}\), and every finite nonempty list in \(F_{X}\), allowing repetitions, has a pushout. Then the conclusion of Theorem 1 holds.
+
+The pushout of a list is its colimit, with one copy of the codomain per entry. For Theorem 1 take all non-monomorphisms. Iterating binary pushouts of such pairs suffices since the induced arrow from \(X\) remains non-monic. The selected epimorphisms in \cite[Theorem 2.11]{ref6} also work, since repeating an epimorphism does not change the pushout.
+
+\emph{Proof of Theorem 2.} Suppose \(\sum_{i}c_{i}h_{A_{i}} = 0\) is a nontrivial relation. Discard zero terms. Order the isomorphism classes by existence of a monomorphism. This is a partial order since every monic endomorphism is invertible by finiteness of the endomorphism monoid. Choose \(X = A_{j}\) maximal among the given objects. The only monomorphisms from \(X\) into this family are its automorphisms.
+
+For \(u:X \rightarrow A_{i}\) and \(f:X \rightarrow Y\) put \(\chi_{u}(f) = |\{ g:Y \rightarrow A_{i} \mid gf = u\}|\). These counts are multiplicative for coproducts in \(X \downarrow C\). Indeed, if \(q:X \rightarrow P\) is the pushout arrow for \(f_{1},\cdots,f_{k}\), the universal property gives \(\chi_{u}(q) = \prod_{l}\chi_{u}\left( f_{l} \right)\). Summing over \(u\) counts each map \(P \rightarrow A_{i}\) once. Hence
+\[
+  \sum_{i}c_{i}\sum_{u:X \rightarrow A_{i}}\prod_{l = 1}^{k}\chi_{u}\left( f_{l} \right) = \sum_{i}c_{i}h_{A_{i}}(P) = 0.
+\]
+The empty product gives the same identity with \(P = X\).
+
+Let \(U\) be the finite set of non-monomorphisms from \(X\) into the family. For each \(v \in U\) choose \(f_{v} \in F_{X}\) through which \(v\) factors. Thus \(\chi_{v}\left( f_{v} \right) > 0\), whereas \(\chi_{u}\left( f_{v} \right) = 0\) for every automorphism \(u\) of \(X\), since such a factorisation would give \(f_{v}\) a left inverse. Expanding the product gives
+\[
+  0 = \sum_{i}c_{i}\sum_{u:X \rightarrow A_{i}}\prod_{v \in U}\left( 1 - \frac{\chi_{u}\left( f_{v} \right)}{\chi_{v}\left( f_{v} \right)} \right) = c_{j}\left| {\operatorname{Aut}(X)} \right|.
+\]
+Indeed, for \(u \in U\) the factor indexed by \(u\) vanishes. This contradicts \(c_{j} \neq 0\). \qed
+
+\section{An example without epi--mono factorisations}
+
+Let \(D\) have objects \(a,b,x_{1},x_{2},\cdots\) and generators \(s_{i},t_{i}:x_{i} \rightrightarrows a\) and \(f:a \rightarrow b\), subject only to \(fs_{i} = ft_{i}\). Let \(C\) be the full subcategory of finitely presentable presheaves of sets on \(D\), and write \(y\) for the Yoneda embedding.
+
+Finite colimits in \(C\) are computed pointwise, since filtered colimits of sets commute with finite limits. Every presheaf is a filtered colimit of finite colimits of representables, so every finitely presentable one is a retract of such a finite colimit. Hence it is pointwise finite as \(D\) is locally finite. By Yoneda, maps from any finite colimit of representables into a pointwise finite presheaf form a finite set. Passing to retracts gives local finiteness of \(C\).
+
+Let \(I\) be the pointwise image of \(y(f)\). For finite \(J \subseteq {\mathbb{N}}_{> 0}\) let \(Q_{J}\) be the quotient of \(y(a)\) identifying \(s_{i}\) and \(t_{i}\) for \(i \in J\). Each \(Q_{J}\) is a coequaliser of maps between finite coproducts of representables and \(I = \operatorname{colim}\limits_{J}Q_{J}\) in presheaves. Yet there is no map \(I \rightarrow Q_{J}\). Its component at \(a\) would be forced, and naturality at \(s_{i},t_{i}\) for \(i \notin J\) would identify two distinct elements of \(Q_{J}\left( x_{i} \right)\). Thus \(\operatorname{id}_{I}\) cannot factor through any stage and \(I\) is not finitely presentable.
+
+Monomorphisms in \(C\) are pointwise injective by Yoneda. Epimorphisms are pointwise surjective, since otherwise the two coprojections in the pushout of an epimorphism along itself would differ. Any epi--mono factorisation of \(y(f)\) would therefore have middle object isomorphic to \(I\), which is impossible.
+
+Nor can finitely many proper epimorphisms out of \(y(a)\) cover all its non-monomorphisms as in \cite{ref6}. Each quotient \(y(a) \rightarrow Q_{\{ i\}}\) identifies just one pair of elements. Any proper epimorphism through which it factors must therefore be that same quotient up to isomorphism.
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+L. Lovász. Operations with structures. \emph{Acta Math. Acad. Sci. Hungar.} \textbf{18} (1967), 321--328.
+
+\bibitem{ref2}
+A. Pultr. \href{https://acta.bibl.u-szeged.hu/14440/1/math_035_155-160.pdf}{Isomorphism types of objects in categories determined by numbers of morphisms}. \emph{Acta Sci. Math. (Szeged)} \textbf{35} (1973), 155--160.
+
+\bibitem{ref3}
+A. Dawar, T. Jakl and L. Reggio. \href{https://arxiv.org/abs/2105.03274}{Lovász-type theorems and game comonads}. \emph{LICS} (2021), 1--13.
+
+\bibitem{ref4}
+L. Reggio. \href{https://doi.org/10.1016/j.aim.2022.108712}{Polyadic sets and homomorphism counting}. \emph{Adv. Math.} \textbf{410} (2022), 108712.
+
+\bibitem{ref5}
+A. Ceres, C. Costoya and A. Viruel. \href{https://arxiv.org/abs/2506.01501}{Hom-counting functions, combinatorial categories and related problems}. arXiv:2506.01501 (2025).
+
+\bibitem{ref6}
+S. Fujino and M. Matsumoto. \href{https://arxiv.org/abs/2206.01994}{Lovász's hom-counting theorem by inclusion-exclusion principle}. arXiv:2206.01994 (2022).
+\end{thebibliography}
+\end{document}

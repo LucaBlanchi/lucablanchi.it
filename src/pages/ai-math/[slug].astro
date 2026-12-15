@@ -8,11 +8,11 @@ import { articleNotice, papers } from "../../data/papers";
 import { formatDraftDate } from "../../data/drafts";
 
 export function getStaticPaths() {
-  return papers.map(({ slug, href, pdfHref, leanHref, formalization, leanScope, title, abstract, date, html }) => ({
-    params: { slug }, props: { href, pdfHref, leanHref, formalization, leanScope, title, abstract, date, html },
+  return papers.map(({ slug, href, pdfHref, leanHref, formalization, leanScope, title, abstract, abstractHtml, date, html }) => ({
+    params: { slug }, props: { href, pdfHref, leanHref, formalization, leanScope, title, abstract, abstractHtml, date, html },
   }));
 }
-const { href, pdfHref, leanHref, formalization, leanScope, title, abstract, date, html } = Astro.props;
+const { href, pdfHref, leanHref, formalization, leanScope, title, abstract, abstractHtml, date, html } = Astro.props;
 const verifiers: Record<string, string> = {
   "alexander-quandle-colorings": "/ai-math/checks/verify_alexander_colorings.py",
   "p-adic-betti-numbers": "/ai-math/checks/verify_p_adic_betti.py",
@@ -47,7 +47,7 @@ const leanChecksumHref = leanHref && existsSync(resolve("public", `${leanHref.sl
       <aside class="ai-disclosure"><strong>AI disclosure.</strong> {articleNotice}</aside>
       <section aria-labelledby="abstract">
         <h2 id="abstract">Abstract</h2>
-        <p>{abstract}</p>
+        <div set:html={abstractHtml} />
       </section>
       <div class="paper-body" set:html={html} />
     </article>

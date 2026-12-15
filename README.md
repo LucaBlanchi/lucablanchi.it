@@ -23,31 +23,40 @@ sitemap and full text index pick it up at build time.
 
 ## Writing an AI Math paper
 
-Write one English Typst file in `src/content/ai-math/`. Its lowercase,
-hyphen-separated filename supplies the slug. Begin with the shared paper template:
+Write one self-contained English pdfLaTeX file at
+`src/content/ai-math/<slug>.tex`. The filename is the permanent URL slug.
+Start from `irreducibility-random-littlewood-polynomials.tex` for a numbered
+paper or `largest-classes-tropical-matrix-identities.tex` for a short note.
+See AGENTS.md for editorial and verification checks.
 
-```typst
-#show: paper.with(
-  title: "Title of the paper",
-  abstract: "State the question, main result, and scope in plain English.",
-  date: "2026-12-07",
-)
+Use `amsart`, a literal title, author, explicit manuscript date, MSC2020 codes,
+keywords, a factual AI disclosure in `\thanks`, an abstract without custom
+macros and an inline bibliography. The public comments at the top hold the
+site date (ISO), subject and optional space-separated cross-list. Keep the
+site date unchanged for editorial changes. Only include lean and scope fields
+for papers with corresponding proof archives. Keep private notes outside TeX.
 
-= Introduction
-Introduce the question and define the notation used below.
-```
+    npm run paper:build
+    npm run paper:check
+    npm run build
+    npm run paper:hexagon -- quantum-query-bounds
 
-Organize the argument around assumptions, results and proofs. Label conjectures
-and numerical evidence explicitly. End with limitations, open questions and
-references where applicable. Use Typst math for inline and display equations.
-Attach labels such as `<main-result>` and refer back with `@main-result`.
+Building papers requires Python 3.10+, Pandoc 3.14 and pdfLaTeX (TeX Live
+with AMS, Latin Modern and hyperref). Use PATH or local .tools/pandoc and
+.tools/TinyTeX/bin/<platform>/pdflatex. Run from a trusted checkout.
+The builder skips unchanged papers. Pass slugs to select specific papers.
+Use `python3 scripts/papers.py rebuild <slug>` after changing local tools.
 
-Astro supplies `src/layouts/paper.typ` at compilation. This template controls
-typography, equation and section numbering, and the shared AI disclosure.
-The paper appears in the index automatically. The build compiles the same source
-to semantic HTML with MathML at `/ai-math/<slug>.html` and to a downloadable
-typeset PDF at `/ai-math/<slug>.pdf`. The paper template and the site's paper
-styles control the two presentations.
+Commit the TeX and both generated files in src/generated/ai-math together.
+These files let Astro deploy with Node alone. Astro checks source, generator
+and PDF hashes. Rebuild before restarting dev after paper edits. Delete both
+outputs when removing a paper. Keep historical supplements pinned to the
+version they verify, including any old source paths.
+
+The local export in .review/hexagon/<slug>/ contains source.zip with main.tex,
+the site PDF and editorial-metadata.json. Only the source ZIP is the upload
+artifact. Check classifications, version, roles and disclosures separately.
+There is no network submission or automatic attestation.
 
 ## Changing the design
 
