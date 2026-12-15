@@ -271,7 +271,7 @@ Taking the entire $D times Q$ of §6 as the first factor in this trivial-quotien
 
 #if sys.inputs.at("format", default: "pdf") == "pdf" { pagebreak(weak: true) }
 = Appendix A. Reading digits in the Heisenberg group
-#set par(spacing: 1.15em)
+#set par(spacing: 0.75em)
 
 The Heisenberg group admits a direct alternative to (2). The position of a single break in a sequence of coordinates records a digit. Let $N=p^n$, $n>=1$, and take the elementary generators $a,b$ in positions $(1,2),(2,3)$ of $H_n=UT_3(ZZ slash N ZZ)$. Write
 $ lambda=sum_(i>=1) e_i p^(i-1), quad 0<=e_i<p, quad e_1=1, quad g=[a,b]^lambda. $
@@ -280,7 +280,7 @@ $ (b-1)W=0, quad (a-1)(a-g)(b-1)v=0, quad v-W=(a-1)T. $
 The sum of the nullities over $h$ is
 $ D_n(lambda)=(p-1)lr((5N^2-3-N-frac(p(N^2-1),p+1)-sum_(i=2)^n e_i p^(2i-1))). quad "(A.1)" $
 
-_Proof._ Fix an eigenvalue $zeta$ of $[a,b]$ of order $t=p^i$ and put $m=N/t$. On a simple module the matrices $A,B$ of $a,b$ satisfy $A B=zeta B A$, $A^t=U I$, $B^t=V I$. The first $t$ translates of an $A$-eigenvector under $B$ have distinct eigenvalues and span the module. Conversely, for each pair of $m$-th roots $U,V$, choose a $t$-th root of $U$ as initial eigenvalue and let $B$ shift the basis with final multiplier $V$. Changing the root only shifts the starting line. Each module occurs $t$ times in the regular representation.
+_Proof._ Fix an eigenvalue $zeta$ of $[a,b]$ of order $t=p^i$ and put $m=N/t$. By §1.1 the simple modules are indexed by $A^t=U I$, $B^t=V I$ with $U,V$ ranging over the $m$-th roots of unity. Each occurs $t$ times in the regular module.
 
 For $t=1$ we have $g=1$. If $A=1$, then $W=0$ and $R,T$ are free. Otherwise $T$ is determined, $W$ is free exactly when $B=1$, and $R$ is free exactly when $B=1$ or $A=h$. This gives $2N+(N-1)+(2N-2)=5N-3$ per $h$.
 
@@ -293,4 +293,6 @@ The possible $j$ are $t/p,2t/p,...,(p-1)t/p$. For $i=1$ all satisfy $j>=ell=1$, 
 $ (p-1)(5m-1)-m bold(1)_(i=1)-e_i bold(1)_(i>=2). $
 Multiply by $t phi.alt(t)$ and sum over $i=1,...,n$. Adding the scalar contribution and using $sum_(i=1)^n p^i phi.alt(p^i)=p(N^2-1)/(p+1)$ gives (A.1). $square.stroked.tiny$
 
-The companion matrix of $1+X+...+X^(p-1)$ has precisely the required eigenvalues, each once. Substituting it for $h$ therefore realizes $D_n$ by an integral system. Relative to $lambda=1$, its limiting nullity changes by $-(p-1)p^3 sum_(i>=2)e_i p^(2(i-2))$. Taking one copy with exponent $lambda$ and $p$ copies with an independent exponent interlaces their digits. Since $p-1$ is a unit, the range is a coset of $p^3 ZZ_p$. Filling the three low digits as in §4 and applying §§6–7 gives a one-relator realization of every common value.
+The companion matrix of $1+X+...+X^(p-1)$ has precisely the required eigenvalues, each once. Substituting it for $h$ therefore realizes $D_n$ by an integral system. Relative to $lambda=1$, its limiting nullity changes by $-(p-1)p^3 sum_(i>=2)e_i p^(2(i-2))$. Taking one copy with exponent $lambda$ and $p$ copies with an independent exponent interlaces their digits. Since $p-1$ is a unit, the range is a coset of $p^3 ZZ_p$.
+
+Apply §6 with $D=H=UT_3(ZZ_p)$ and $Q=H_s$ for $s=2r+2$. Since $d phi.alt(d)p^3=(p-1)p^s$, use the characters of §6.2 through level $s$ to fill all residues. Thus §7.5 realizes every common first Betti value in $H times P$ (dimension six). Lifting $Q$ to a second copy of $H$ as in the remark of §7.5 gives the elementary construction in $H times H times P$ (dimension nine). Both targets are torsion-free.
