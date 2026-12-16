@@ -14,6 +14,7 @@
     }
   },
   "prescribed-characteristic-polynomial": {
+    "hexagon": "https://hexagonmath.org/abs/2612.02606v1",
     "lean": {
       "project": "prescribed-characteristic-polynomial",
       "commit": "6ae8a05265497c20e02f1e38893f5a912b90247b"
