@@ -56,6 +56,10 @@ Let \(U\) be the finite set of non-monomorphisms from \(X\) into the family. For
 \]
 Indeed, for \(u \in U\) the factor indexed by \(u\) vanishes. This contradicts \(c_{j} \neq 0\). \qed
 
+\emph{Weak pushouts do not suffice.} Take the \(\mathbb F_2\)-linear category on two objects \(A,B\) with all four hom-spaces one-dimensional and both composites of the arrows \(A\to B\to A\) and \(B\to A\to B\) zero. Adjoin finite direct sums, with matrices as morphisms. Then \(A\not\cong B\), yet a sum of \(r\) copies of \(A\) and \(B\) in any combination has \(2^r\) maps to each.
+
+Every span has a weak pushout. Take the product of the apices of all cocones into \(A\) or \(B\), one factor per cocone. This product is finite. Every cocone into a direct sum factors through the product cocone by taking the corresponding projection for each summand.
+
 \section{An example without epi--mono factorisations}
 
 Let \(D\) have objects \(a,b,x_{1},x_{2},\cdots\) and generators \(s_{i},t_{i}:x_{i} \rightrightarrows a\) and \(f:a \rightarrow b\), subject only to \(fs_{i} = ft_{i}\). Let \(C\) be the full subcategory of finitely presentable presheaves of sets on \(D\), and write \(y\) for the Yoneda embedding.
