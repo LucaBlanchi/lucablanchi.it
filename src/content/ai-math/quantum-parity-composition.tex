@@ -15,6 +15,9 @@
 \setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
 \setlength{\evensidemargin}{\oddsidemargin}
 \setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
 \title[Exact parity composition]{Exact Parity Composition in Quantum Query Complexity}
 \author{Luca Blanchi}
@@ -23,85 +26,106 @@
 \keywords{Quantum query complexity, parity, sums of squares}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Taking the XOR of a Boolean function with parity on $2m$ fresh bits increases its quantum query complexity by exactly $m$ at every error below $1/2$. The proof extracts a Fourier coefficient of a unitary circuit, saving one query per extracted bit. For $n$ divisible by four, the XOR of AND and parity on equal blocks requires $3n/4$ exact queries, whereas both output indicators are sums of squares of degree-$n/2$ amplitudes. We also construct functions with exact sum-of-squares representations at $q=n/2+t$ whose optimal quantum error is $\gamma^{2+o(1)}$. Here $\gamma$ is the binomial upper tail at $q$, $t/\sqrt{n\log n}$ tends to infinity and $t/n$ tends to zero.
+For any total Boolean function $f$, computing the XOR of $f$ with parity on $2m$ additional bits costs exactly $m$ extra quantum queries at every error below $1/2$. The key observation is that the odd part of a query circuit in one input bit can be realized as a block of a circuit with one fewer query.
+
+This identity yields a linear gap between exact quantum query complexity and its sum-of-squares relaxation. For $n$ divisible by four, the XOR of AND and parity on equal blocks requires $3n/4$ exact queries, although both output indicators are squares of polynomials of degree $n/2$.
+
+We also obtain a separation at vanishing error. Let $q=n/2+t$, where $t/\sqrt{n\log n}\to\infty$ and $t=o(n)$, and put $\gamma=\Pr[\operatorname{Bin}(n,1/2)>q]$. We construct functions for which the sum-of-squares error at degree $q$ is zero but the optimal $q$-query error is $\gamma^{2+o(1)}$.
 \end{abstract}
 \maketitle
 
 \section{Composition with parity}
 
+A quantum query may address two disjoint input blocks in superposition. If the task is to compute the XOR of a function on one block and parity on the other, can such queries improve on solving the two problems separately?
+
 Write \(\chi_{S}(x) = ( - 1)^{\sum_{i \in S}x_{i}}\) for a Boolean character. Let \(e_{q}(f)\) denote the least worst-case error of a quantum algorithm making at most \(q\) bit queries to the input of a total Boolean function \(f\). Write \(Q_{\varepsilon}(f)\) for the least query count achieving error at most \(\varepsilon\) and \(Q_{E} = Q_{0}\). All XORs of functions below use disjoint input blocks.
 
-\noindent\textbf{Theorem 1.} For all integers \(r,m \geq 0\) and \(0 \leq \varepsilon < 1/2\),
+\begin{theorem}\label{th:parity} For all integers \(r,m \geq 0\) and \(0 \leq \varepsilon < 1/2\),
 \[
   e_{r + m}\left( f \oplus \operatorname{PARITY}_{2m} \right) = e_{r}(f),\quad Q_{\varepsilon}\left( f \oplus \operatorname{PARITY}_{2m} \right) = Q_{\varepsilon}(f) + m.
 \]
+\end{theorem}
 
-The upper bound follows by computing the parity of each pair with one query \cite{ref3}. The lower bound must allow every query to address both blocks in superposition. The XOR lemma of Lee and Roland \cite{ref4} bounds the bias attainable on many copies of a function. Here the second function is parity and we recover the full error curve of the first.
+One query suffices for the parity of a pair \cite{ref3}, giving the upper bound. The XOR lemma of Lee and Roland \cite[Lemma 1.2]{ref4} bounds the bias attainable on many copies of one function. Here the two functions may be different, and fixing one of them to be parity lets us recover the entire error curve of the other.
 
-The proof acts on the unitary circuit before measurement. Extracting the odd part in one input bit removes one query. Section 2 applies this operation to a single matrix element, using the interference argument of Arunachalam, Briët and Palazuelos \cite[Lemma 3.3]{ref1}. For the description of query algorithms in terms of Fourier completely bounded norms see \cite{ref2}. Sections 3--5 compare quantum algorithms with the sum-of-squares relaxation, first at zero error and then above the half-query threshold.
+We prove the lower bound by extracting a Fourier coefficient of the circuit before measurement. The conversion between a matrix element and an output probability uses the interference argument of Arunachalam, Briët and Palazuelos \cite[Lemma 3.3]{ref1}. Escudero Gutiérrez \cite[Proposition 2.7]{ref2} shows that fixing a bit does not increase the Fourier completely bounded norm at a given degree. Our circuit construction takes the odd part in a bit and lowers the query count by one.
+
+The applications concern the gap between quantum algorithms and sums of squares. Earlier work \cite[Theorem 3]{first} bounds the maximum error of the relaxation over all Boolean functions. We compare the two errors on the same function, first at zero error and then for query budgets just above $n/2$.
 
 \section{Extracting a Fourier coefficient}
 
-The bit oracle sends \(|i,z\rangle\) to \(|i,z \oplus x_{i}\rangle\). In the eigenbasis of the answer flip, a query acts by \(( - 1)^{x_{i}}\) on the minus sector and by the identity on the plus sector. An inactive branch can therefore be included in any query. We allow arbitrary finite workspaces and input-independent unitaries.
+The bit oracle sends \(|i,z\rangle\) to \(|i,z \oplus x_{i}\rangle\). In the eigenbasis of the answer flip, a query acts by \(( - 1)^{x_{i}}\) on the minus sector and by the identity on the plus sector. An inactive branch can therefore be included in any query. We allow arbitrary finite workspaces and input-independent unitaries. An idle query can always use a dummy address with known bit zero.
 
-\noindent\textbf{Lemma 2.} Let \(W(x,y)\) be a unitary circuit with \(T \geq 1\) queries, where \(y\) is one bit. There are fixed isometries \(J,K\) and a unitary circuit \(V(x)\) with \(T - 1\) queries such that
+\begin{lemma}\label{lem:odd} Let \(W(x,y)\) be a unitary circuit with \(T \geq 1\) queries, where \(y\) is one bit. There are fixed isometries \(J,K\) and a unitary circuit \(V(x)\) with \(T - 1\) queries such that
 \[
   K^{\ast}V(x)J = \frac{W(x,0) - W(x,1)}{2}.
 \]
+\end{lemma}
 
-\noindent\emph{Proof.} Absorb the first free gate into the input isometry. Split the workspace as \(A \oplus B\), where \(B\) is the minus sector of address \(y\). The oracle is \(D_{x} \oplus ( - 1)^{y}I_{B}\). Denote the free gate following query \(j + 1\) by \(U_{j}\), starting at \(j = 0\).
+\begin{proof}
+Absorb the first free gate into the input isometry. Split the workspace as \(A \oplus B\), where \(B\) is the minus sector of address \(y\). The oracle is \(D_{x} \oplus ( - 1)^{y}I_{B}\). Denote the free gate following query \(j + 1\) by \(U_{j}\), starting at \(j = 0\).
 
 For an arbitrary starting vector \(v\), let \(a_{j},b_{j}\) be the half-sum and half-difference of the two states after \(j\) queries and their following gates. Thus \(a_{0} = v\), \(b_{0} = 0\). Subscripts \(A,B\) denote components. Adding and subtracting the two evolutions gives
 \[
   a_{j + 1} = U_{j}\left( D_{x}a_{j,A},b_{j,B} \right),\quad b_{j + 1} = U_{j}\left( D_{x}b_{j,A},a_{j,B} \right).
 \]
-In two copies of the workspace, combined by direct sum, store
+The $B$ component passes from one recurrence to the other without a query to $x$. We use this to keep the odd part one step ahead. In the direct sum of two copies of the workspace store
 \[
   w_{j} = \left( \left( a_{j,A},b_{j,B} \right),b_{j + 1} \right).
 \]
-The initial encoding \(w_{0} = \left( \left( v_{A},0 \right),U_{0}\left( 0,v_{B} \right) \right)\) is an input-independent isometry. For \(0 \leq j < T - 1\), apply \(D_{x}\) simultaneously on both \(A\) sectors, leaving both \(B\) sectors idle. This uses one query with the copy label as workspace. Apply \(U_{j}\) on the first copy. The pair is now
+The initial encoding \(w_{0} = \left( \left( v_{A},0 \right),U_{0}\left( 0,v_{B} \right) \right)\) is an input-independent isometry. For \(0 \leq j < T - 1\), apply \(D_{x}\) simultaneously on both \(A\) sectors, leaving both \(B\) sectors idle. A single oracle call suffices. Store the copy label in the workspace, route idle states to the plus sector with distinct labels and undo the routing after the call. Apply \(U_{j}\) on the first copy. The pair is now
 \[
   \left( a_{j + 1},\left( D_{x}b_{j + 1,A},b_{j + 1,B} \right) \right).
 \]
-Swap the two \(B\) sectors and apply \(U_{j + 1}\) on the second copy. The recurrence gives exactly \(w_{j + 1}\). All operations are unitary, including the swap. After \(T - 1\) steps the second copy is \(b_{T}\). Taking \(K\) to be inclusion into that copy proves the identity. \qed
+Swap the two \(B\) sectors and apply \(U_{j + 1}\) on the second copy. The recurrence gives exactly \(w_{j + 1}\). All operations are unitary, including the swap. After $T-1$ steps the second copy is $b_T$, also when $T=1$. Take $J$ to be the initial encoding composed with the first free gate and $K$ the inclusion into the second copy.
+\end{proof}
 
-For \(b\) auxiliary bits let \(\chi(y) = ( - 1)^{\sum_{i}y_{i}}\). Applying the lemma successively realizes \(\mathbb{E}_{y}\left\lbrack \chi(y)W(x,y) \right\rbrack\) as a block of a circuit with \(T - b\) queries when \(b \leq T\). At each step the earlier fixed isometries compose with the new ones. If \(b > T\) the coefficient vanishes, since every matrix entry has Fourier degree at most \(T\).
+For \(b\) auxiliary bits let \(\chi(y) = ( - 1)^{\sum_{i}y_{i}}\). Applying the lemma successively realizes \(\mathbb{E}_{y}\left\lbrack \chi(y)W(x,y) \right\rbrack\) as a block of a circuit with \(T - b\) queries when \(b \leq T\). Indeed, if the current block is $K^*VJ$ and the odd part of $V$ in the next bit is $K_1^*V_1J_1$, the new block is $(K_1K)^*V_1(J_1J)$. If \(b > T\) the coefficient vanishes, since every matrix entry has Fourier degree at most \(T\).
 
-\noindent\textbf{Proof of Theorem 1.} Put \(F = ( - 1)^{f}\). Let \(L_{\varepsilon}(f)\) be the minimum query count of a unitary circuit \(W_{x}\) with fixed unit vectors \(u,v\) such that
+\begin{proof}[Proof of Theorem~\ref{th:parity}]
+Put \(F = ( - 1)^{f}\). Let \(L_{\varepsilon}(f)\) be the minimum query count of a unitary circuit \(W_{x}\) with fixed unit vectors \(u,v\) such that
 \[
-  |\text{Re}\langle u,W_{x}v\rangle - F(x)| \leq 2\varepsilon\quad\text{ for all }x.
+  |\operatorname{Re}\langle u,W_{x}v\rangle - F(x)| \leq 2\varepsilon\quad\text{ for all }x.
 \]
 Then
 \[
   Q_{\varepsilon}(f) = \lceil\frac{L_{\varepsilon}(f)}{2}\rceil.
 \]
-Indeed, purify a decision algorithm and dilate its final binary measurement to a projective measurement. With preparation \(A_{x}\) and output sign observable \(M\), the expected sign is the initial diagonal entry of \(A_{x}^{\ast}MA_{x}\). This doubles the query count. Conversely write \(W_{x} = B_{x}A_{x}\) with the two lengths differing by at most one. Prepare \(A_{x}v\) and \(B_{x}^{\ast}u\) in equal superposition on two branches with a common query schedule, padding the shorter branch. The oracle is self-inverse. A Hadamard measurement of the branch bit has expected sign \(\text{Re}\langle u,W_{x}v\rangle\).
+Indeed, purify a decision algorithm and dilate its final binary measurement to a projective measurement. With preparation \(A_{x}\) and output sign observable \(M\), the expected sign is the initial diagonal entry of \(A_{x}^{\ast}MA_{x}\). This doubles the query count. Conversely write \(W_{x} = B_{x}A_{x}\) with the two lengths differing by at most one. Prepare \(A_{x}v\) and \(B_{x}^{\ast}u\) in equal superposition on two branches with a common query schedule, padding the shorter branch. The oracle is self-inverse. A Hadamard measurement of the branch bit has expected sign \(\operatorname{Re}\langle u,W_{x}v\rangle\).
 
-For the target \(F(x)\chi(y)\), multiply the pointwise approximation by \(\chi(y)\) and average in \(y\). The resulting matrix element approximates \(F\) to the same accuracy. Its real part cannot vanish identically since \(2\varepsilon < 1\), so \(T \geq b\). Extraction gives the lower bound in
+Let $T=L_\varepsilon(f\oplus\operatorname{PARITY}_b)$. For the target \(F(x)\chi(y)\), multiply the pointwise approximation by \(\chi(y)\) and average in \(y\). The resulting matrix element approximates \(F\) to the same accuracy. Its real part cannot vanish identically since \(2\varepsilon < 1\), so \(T \geq b\). Extraction gives the lower bound in
 \[
   L_{\varepsilon}\left( f \oplus \operatorname{PARITY}_{b} \right) = L_{\varepsilon}(f) + b.
 \]
-For the reverse inequality apply the \(b\) individual phases to the circuit for \(f\). Taking ceilings proves the query identity for even \(b\). Equivalently, every error below \(1/2\) achievable with \(r + m\) queries on the XOR is achievable with \(r\) on \(f\), and conversely. A fair coin achieves \(1/2\) on both sides. Taking infima proves the error identity. \qed
+For the reverse inequality apply the \(b\) individual phases to the circuit for \(f\). Taking ceilings proves the query identity for even \(b\). Equivalently, every error below \(1/2\) achievable with \(r + m\) queries on the XOR is achievable with \(r\) on \(f\), and conversely. A fair coin achieves \(1/2\) on both sides. Taking infima proves the error identity.
+\end{proof}
 
 \section{Exact computation and sums of squares}
 
-Let \(e_{q}^{\mathrm{\text{SOS}}}(f)\) be the least uniform error in approximating \(f\) by \(p\) when both \(p\) and \(1 - p\) are sums of squared moduli of Fourier polynomials of degree at most \(q\). Write \(Q_{E}^{\mathrm{\text{SOS}}}\) for the least such degree at zero error. Each query increases amplitude degree by at most one \cite{ref6}, so \(e_{q}^{\mathrm{\text{SOS}}}(f) \leq e_{q}(f)\).
+Let \(e_{q}^{\mathrm{SOS}}(f)\) be the least uniform error in approximating \(f\) by \(p\) when both \(p\) and \(1 - p\) are sums of squared moduli of Fourier polynomials of degree at most \(q\). Write \(Q_{E}^{\mathrm{SOS}}\) for the least such degree at zero error. Each query increases amplitude degree by at most one \cite{ref6}, so \(e_{q}^{\mathrm{SOS}}(f) \leq e_{q}(f)\).
 
-\noindent\textbf{Proposition 3.} For \(a \geq 1\), \(b \geq 0\) and \(h = \operatorname{AND}_{a} \oplus \operatorname{PARITY}_{b}\),
+Xu and Qiu \cite{xq} studied the passage from two sum-of-squares representations to a query algorithm. For the five-bit function that accepts weights three and four, degree-three representations are available, yet four queries are necessary \cite[Theorem 1.1 and Section 4]{xu}. The following family gives a gap linear in the number of bits.
+
+\begin{proposition}\label{prop:and} For \(a \geq 1\), \(b \geq 0\) and \(h = \operatorname{AND}_{a} \oplus \operatorname{PARITY}_{b}\),
 \[
-  Q_{E}(h) = a + \lfloor b/2\rfloor,\quad Q_{E}^{\mathrm{\text{SOS}}}(h) = \max(a,\lceil(a + b)/2\rceil).
+  Q_{E}(h) = a + \lfloor b/2\rfloor,\quad Q_{E}^{\mathrm{SOS}}(h) = \max(a,\lceil(a + b)/2\rceil).
 \]
 In particular, for \(a = b = n/2\) and \(4 \mid n\) the two values are \(3n/4\) and \(n/2\).
+\end{proposition}
 
-\noindent\emph{Proof.} Every exact accepting amplitude for AND is supported on the all-ones input. At least one is nonzero and hence has degree \(a\). Thus \(Q_{E}\left( \operatorname{AND}_{a} \right) = a\) and \(L_{0}\left( \operatorname{AND}_{a} \right) \geq 2a - 1\). Equality follows by storing the first \(a - 1\) bits, applying the last bit as a phase only when all stored bits are one, and uncomputing. The composition identity for \(L_{0}\) in §2 gives the first assertion.
+\begin{proof}
+Every exact accepting amplitude for AND is supported on the all-ones input. At least one is nonzero and hence has degree \(a\). Thus \(Q_{E}\left( \operatorname{AND}_{a} \right) = a\) and \(L_{0}\left( \operatorname{AND}_{a} \right) \geq 2a - 1\). Equality follows by storing the first \(a - 1\) bits, applying the last bit as a phase only when all stored bits are one, and uncomputing. The composition identity for \(L_{0}\) in §2 gives the first assertion.
 
 Fixing \(y = 0\) gives the same degree lower bound \(a\) for exact sums of squares. Also \(h\) has degree \(a + b\), so the amplitude degree is at least \((a + b)/2\). Conversely partition the parity coordinates into \(S,T\) and put \(F = ( - 1)^{\operatorname{AND}_{a}}\). Then
 \[
   h = \left( \left( F\chi_{S} - \chi_{T} \right)/2 \right)^{2},\quad 1 - h = \left( \left( F\chi_{S} + \chi_{T} \right)/2 \right)^{2}.
 \]
-Taking \(|S| = \max(0,\lfloor(b - a)/2\rfloor)\) attains both lower bounds in the stated maximum. \qed
+Taking \(|S| = \max(0,\lfloor(b - a)/2\rfloor)\) gives maximum degree $\max(a+|S|,b-|S|)=\max(a,\lceil(a+b)/2\rceil)$.
+\end{proof}
 
 \section{Membership in a binary linear code}
+
+For the small-error example we need a function whose sign has low Fourier degree but whose quantum error remains positive at a smaller query budget. We use membership in a linear code.
 
 Let \(D \subseteq \mathbb{F}_{2}^{a}\) be a subspace, \(d = |D|\), and \(f_{D} = \mathbf{1}_{D^{\bot}}\). Write \(e_{r}^{\text{par}}\) for the optimum with a single batch of queries. For \(0 \leq r \leq a\) set
 \[
@@ -109,30 +133,38 @@ Let \(D \subseteq \mathbb{F}_{2}^{a}\) be a subspace, \(d = |D|\), and \(f_{D} =
 \]
 where \(|s|\) is Hamming weight.
 
-\noindent\textbf{Lemma 4.} For \(d > 1\),
+\begin{lemma}\label{lem:code} For \(d > 1\),
 \[
-  \frac{m}{m + (d - m)(d - 1)} \leq e_{r}^{\mathrm{\text{SOS}}}\left( f_{D} \right) \leq e_{r}\left( f_{D} \right) \leq e_{r}^{\text{par}}\left( f_{D} \right) \leq \frac{m^{2}}{m^{2} + (d - m)^{2}}.
+  \frac{m}{m + (d - m)(d - 1)} \leq e_{r}^{\mathrm{SOS}}\left( f_{D} \right) \leq e_{r}\left( f_{D} \right) \leq e_{r}^{\text{par}}\left( f_{D} \right) \leq \frac{m^{2}}{m^{2} + (d - m)^{2}}.
 \]
-For \(m = 1\) all three errors equal \(1/\left( 1 + (d - 1)^{2} \right)\). At zero error all three query counts equal \(a - R(D)\), where \(R(D) = \max\limits_{z}\min\limits_{s \in D}|z + s|\) is the covering radius. The parallel formula also follows from Montanaro, Jozsa and Mitchison \cite[Theorem 7]{ref5}.
+For \(m = 1\) all three errors equal \(1/\left( 1 + (d - 1)^{2} \right)\). At zero error all three query counts equal \(a - R(D)\), where \(R(D) = \max\limits_{z}\min\limits_{s \in D}|z + s|\) is the covering radius. \end{lemma}
 
-\noindent\emph{Proof.} Let \(P\) project in counting measure onto characters of weight at most \(r\). On \(A = D^{\bot}\) characters agree exactly within cosets of \(D\). One representative per coset, divided by \(\sqrt{|A|}\), gives an orthonormal basis on \(A\). Each available character contributes \(1/d\) times the corresponding rank-one projection to \(P\lbrack A\rbrack\). Hence \(\left\| {P\lbrack A\rbrack} \right\| = 1 - m/d = \beta\).
+The parallel formula at zero error also follows from Montanaro, Jozsa and Mitchison \cite[Theorem 7]{ref5}.
+
+\begin{proof}
+We apply the compression argument of \cite[Section 1]{first}. Let \(P\) project in counting measure onto characters of weight at most \(r\). On \(A = D^{\bot}\) characters agree exactly within cosets of \(D\). One representative per coset, divided by \(\sqrt{|A|}\), gives an orthonormal basis on \(A\). Each character of weight at most $r$ contributes $|A|/2^a=1/d$ times the corresponding rank-one projection to \(P\lbrack A\rbrack\). Hence \(\left\| {P\lbrack A\rbrack} \right\| = 1 - m/d = \beta\).
 
 Restriction to \(A\) on the range of \(P\) has squared norm \(\beta\). Applying this to each accepting amplitude and summing gives \(\sum_{A}p \leq \beta\sum_{x}p(x)\). At error \(e\) this implies \((1 - \beta)(1 - e) \leq \beta(d - 1)e\) since \(A\) has density \(1/d\). This proves the lower bound.
 
-In a minimizing coset query the uniform superposition over its \(d - m\) available characters. This number is positive because the zero character is available in \(D\). On \(A\) the resulting state agrees up to phase with the state at zero. Off \(A\) its overlap with that state has modulus at most \(m/(d - m)\) by cancellation over the full coset. Project onto the state at zero and accept on success with probability \((d - m)^{2}/\left( m^{2} + (d - m)^{2} \right)\). This gives the upper bound. Finally \(m = 0\) first occurs at \(\min\limits_{z}\max\limits_{s \in D}|z + s| = a - R(D)\) by complementing \(z\). The trivial code gives the constant function. \qed
+Choose a coset attaining $m$. Use one batch of $r$ queries to apply phases to the uniform superposition over its \(d - m\) available characters. Each character uses its support as the list of addresses, padded with idle queries. There is at least one available character since the coset $D$ contains zero. On \(A\) the resulting state agrees up to phase with the state at zero. Off \(A\) its overlap with that state has modulus at most \(m/(d - m)\) by cancellation over the full coset. Project onto the state at zero and accept on success with probability \((d - m)^{2}/\left( m^{2} + (d - m)^{2} \right)\). This gives the upper bound. Finally \(m = 0\) first occurs at \(\min\limits_{z}\max\limits_{s \in D}|z + s| = a - R(D)\) by complementing \(z\). The trivial code gives the constant function.
+\end{proof}
 
 \section{A separation at vanishing error}
 
-\noindent\textbf{Theorem 5.} Suppose \(q = n/2 + t\) is an integer, \(t/\sqrt{n\ln n} \rightarrow \infty\) and \(t/n \rightarrow 0\). Put \(\gamma = \Pr\left\lbrack \text{Bin}(n,1/2) > q \right\rbrack\). There are Boolean functions \(h_{n}\) specified by polynomially many bits such that
+\begin{theorem}\label{th:gap} Suppose \(q = n/2 + t\) is an integer, \(t/\sqrt{n\ln n} \rightarrow \infty\) and \(t/n \rightarrow 0\). Put \(\gamma = \Pr\left\lbrack \text{Bin}(n,1/2) > q \right\rbrack\). There are Boolean functions \(h_{n}\) specified by polynomially many bits such that
 \[
-  e_{q}^{\mathrm{\text{SOS}}}\left( h_{n} \right) = 0,\quad e_{q}\left( h_{n} \right) = \gamma^{2 + o(1)}.
+  e_{q}^{\mathrm{SOS}}\left( h_{n} \right) = 0,\quad e_{q}\left( h_{n} \right) = \gamma^{2 + o(1)}.
 \]
+\end{theorem}
 
-\noindent\emph{Proof.} Set \(b = 4t\), an even integer, \(a = n - b\) and \(r = q - b/2 = a/2 + t\). In the \(a\)-cube let \(C,H\) be the sets of weights strictly above \(r,q\), respectively, with densities \(\lambda,\eta\). We have
+\begin{proof}
+Set \(b = 4t\), an even integer, \(a = n - b\) and \(r = q - b/2 = a/2 + t\). In the \(a\)-cube let \(C,H\) be the sets of weights strictly above \(r,q\), respectively, with densities \(\lambda,\eta\). We have
 \[
   \lambda = \gamma^{1 + o(1)},\quad\eta = \lambda^{9 + o(1)}.
 \]
 Indeed for \(u = t\) or \(3t\) on \(l = a\) or \(n\) bits the log tail is \(- \left( 2 + o(1) \right)u^{2}/l\). The first mass in the tail bounds it from below, and \(l + 1\) times that mass bounds it from above. Stirling's formula and the Taylor expansion of binary entropy give a remainder \(O\left( u^{4}/l^{3} + \ln l \right)\) in the log estimate. Now \(a \sim n\) and \(q - a/2 = 3t\).
+
+The two tails play different roles. Avoiding $H$ will put every Fourier character of the sign of $f_D$ within the degree budget $q$. Meeting $C$ in every coset will force positive error at the reduced budget $r$.
 
 We construct a subspace \(D\) of size \(d\) between \(4a/\lambda\) and \(8a/\lambda\), avoiding \(H\), such that every coset contains at least \(\lambda d/4\) points of \(C\). Starting with \(D_{0} = \{ 0\}\), use the potential
 \[
@@ -151,33 +183,42 @@ Stop at the first power \(d = 2^{J} \geq 4a/\lambda\). Since \(\ln(1/\lambda) = 
 \[
   \frac{A_{J}}{d} \geq A_{0} + \sum_{j < J}\frac{\ln(1 - p_{j})}{2^{j + 1}} \geq \left( 1 - \exp( - 1) \right)\lambda - J\left( \eta + 2^{- a} \right) \geq \lambda/2
 \]
-for large \(n\), using \(\ln(1 - p) \geq - 2p\) for \(p \leq 1/2\). Each term in the average is therefore at most \(2^{a}\exp( - \lambda d/2) \leq \exp( - \lambda d/4)\), proving the coset bound.
+for large \(n\), using \(\ln(1 - p) \geq - 2p\) for \(p \leq 1/2\). Since $\Psi$ averages over $2^a$ points, each summand is at most \(2^{a}\exp( - \lambda d/2) \leq \exp( - \lambda d/4)\), proving the coset bound.
 
-Take \(D = D_{J}\) and \(h_{n} = f_{D} \oplus \operatorname{PARITY}_{b}\). The Fourier support of \(( - 1)^{f_{D}}\) lies in \(D\) by character orthogonality. Since \(D\) avoids \(H\) and \(b \leq q\) eventually, the two squares of §3 with \(F = ( - 1)^{f_{D}}\) and \(S\) empty have amplitude degree at most \(q\). Meanwhile \(\lambda d/4 \leq m \leq \lambda d\) by the construction and averaging. Theorem 1 and Lemma 4 yield
+Take \(D = D_{J}\) and \(h_{n} = f_{D} \oplus \operatorname{PARITY}_{b}\). The Fourier support of \(( - 1)^{f_{D}}\) lies in \(D\) by character orthogonality. Since \(D\) avoids \(H\) and \(b \leq q\) eventually, the two squares of §3 with \(F = ( - 1)^{f_{D}}\) and \(S\) empty have amplitude degree at most \(q\). Meanwhile \(\lambda d/4 \leq m \leq \lambda d\) by the construction and averaging. Theorem~\ref{th:parity} and Lemma~\ref{lem:code} yield
 \[
   \frac{\lambda^{2}}{32a} \leq e_{r}\left( f_{D} \right) = e_{q}\left( h_{n} \right) \leq \frac{\lambda^{2}}{\lambda^{2} + (1 - \lambda)^{2}}.
 \]
-The lower bound uses \(m + (d - m)(d - 1) \leq d^{2}\). Since \(\ln a = o\left( \ln(1/\gamma) \right)\), these bounds give the stated exponent. A basis of \(D\) suffices to specify the function. \qed
+The lower bound follows from $m+(d-m)(d-1)\le d^2$, $m\ge\lambda d/4$ and $d<8a/\lambda$. Since \(\ln a = o\left( \ln(1/\gamma) \right)\), these bounds give the stated exponent. A basis of $D$ needs at most $aJ$ bits.
+\end{proof}
 
-Theorem 5 separates the errors on a single function at each budget. Whether their maxima over all Boolean functions have different asymptotic orders remains open.
+For comparison, the maximum sum-of-squares error at this budget is of order $\gamma^2$ \cite[Theorem 3]{first}. Theorem~\ref{th:gap} compares the two errors on one function and does not separate their maxima.
 
 \begin{thebibliography}{99}
 \bibitem{ref1}
-\href{https://arxiv.org/abs/1711.07285}{S. Arunachalam, J. Briët and C. Palazuelos. \emph{Quantum query algorithms are completely bounded forms}.}
+\href{https://arxiv.org/abs/1711.07285}{S. Arunachalam, J. Briët and C. Palazuelos. \emph{Quantum query algorithms are completely bounded forms}.} arXiv:1711.07285.
 
 \bibitem{ref2}
-\href{https://arxiv.org/abs/2304.06713}{F. Escudero Gutiérrez. \emph{Influences of Fourier completely bounded polynomials and classical simulation of quantum algorithms}.}
+\href{https://arxiv.org/abs/2304.06713}{F. Escudero Gutiérrez. \emph{Influences of Fourier completely bounded polynomials and classical simulation of quantum algorithms}.} arXiv:2304.06713.
 
 \bibitem{ref3}
 \href{https://doi.org/10.1103/PhysRevLett.81.5442}{E. Farhi, J. Goldstone, S. Gutmann and M. Sipser. Limit on the speed of quantum computation in determining parity. \emph{Phys. Rev. Lett.} \textbf{81} (1998), 5442--5444.}
 
 \bibitem{ref4}
-\href{https://arxiv.org/abs/1104.4468}{T. Lee and J. Roland. \emph{A strong direct product theorem for quantum query complexity}.}
+\href{https://arxiv.org/abs/1104.4468}{T. Lee and J. Roland. \emph{A strong direct product theorem for quantum query complexity}.} arXiv:1104.4468.
 
 \bibitem{ref5}
-\href{https://arxiv.org/abs/1111.0475}{A. Montanaro, R. Jozsa and G. Mitchison. \emph{On exact quantum query complexity}.}
+\href{https://arxiv.org/abs/1111.0475}{A. Montanaro, R. Jozsa and G. Mitchison. \emph{On exact quantum query complexity}.} arXiv:1111.0475.
 
 \bibitem{ref6}
 \href{https://doi.org/10.1145/502090.502097}{R. Beals, H. Buhrman, R. Cleve, M. Mosca and R. de Wolf. Quantum lower bounds by polynomials. \emph{J. ACM} \textbf{48} (2001), 778--797.}
+\bibitem{first}
+L. Blanchi. \href{https://hexagonmath.org/abs/2612.02306v1}{Worst-case quantum query complexity of total Boolean functions at small error}. Hexagon 2612.02306v1 (2026).
+
+\bibitem{xq}
+G. Xu and D. Qiu. \href{https://doi.org/10.1007/s11128-020-02975-0}{From the sum-of-squares representation of a Boolean function to an optimal exact quantum query algorithm}. \emph{Quantum Inf. Process.} \textbf{20} (2021), 33.
+
+\bibitem{xu}
+G. Xu, H. Zhang, M. Wu, S. Xue and M. Liu. \href{https://arxiv.org/abs/2610.24518}{Exact quantum query complexity of the five-bit symmetric Boolean function $\mathrm{EXACT}^{5}_{3,4}$}. arXiv:2610.24518 (2026).
 \end{thebibliography}
 \end{document}
