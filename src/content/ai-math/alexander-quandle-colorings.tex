@@ -41,6 +41,8 @@ A different duality governs coloring equivalence. Put \(A^{\vee} = \operatorname
 
 \noindent\textbf{Theorem 2.} The least order of a finite connected Alexander quandle \(A\) with \(A \not\approx  A^{\ast}\) is \(81\). A knot of genus three suffices at this order.
 
+Hou \cite{hou} classified Alexander quandles of order \(p^n\) for \(n \leq 4\), including order \(81\), up to isomorphism. Theorem 1 determines which isomorphism classes give the same coloring counts.
+
 The transpose in a Seifert presentation accounts for the adjoint in Theorem 1. Conversely, by varying just one block of a Seifert matrix we can count homomorphisms from every finite module into \(A \oplus A^{\dagger}\).
 
 \section{Recovering the module}
@@ -86,7 +88,7 @@ Let \(H(r)\) be a square polynomial matrix. Choose \(m\) such that \(r^{m}\) act
 \]
 satisfies \(\ker(X_{L} - rI) \simeq \ker L(r)\) on either module. The first \(d - 1\) block rows force the coordinates to be \(y,ry,\ldots,r^{d - 1}y\) and the last imposes \(L(r)y = 0\). Thus \(k_{C}(H) = k_{E}(H)\). Padding by zero rows or columns extends this to rectangular matrices, since a zero column multiplies both counts by the same factor.
 
-Every finite \({\mathbb{Z}}\lbrack r\rbrack\)-module \(F\) is finitely presented. Applying the kernel equality to a presentation gives \(\left| {\operatorname{Hom}(F,C)} \right| = \left| {\operatorname{Hom}(F,E)} \right|\). Grouping homomorphisms by their kernels gives
+We finish with the homomorphism-counting argument of Lovász \cite{lovasz}, adapted to modules. Every finite \({\mathbb{Z}}\lbrack r\rbrack\)-module \(F\) is finitely presented. Applying the kernel equality to a presentation gives \(\left| {\operatorname{Hom}(F,C)} \right| = \left| {\operatorname{Hom}(F,E)} \right|\). Grouping homomorphisms by their kernels gives
 \[
   \left| {\operatorname{Hom}(F,C)} \right| = \sum_{U \leq F}\left| {\operatorname{Inj}(F/U,C)} \right|,
 \]
@@ -119,7 +121,7 @@ The realizing surface has genus three. Since \(V_{X}\) is nonsingular, \(\det(tV
 
 \section{Minimality}
 
-Coloring counts multiply under direct sums. By primary decomposition it suffices to show that each admissible primary summand of order less than \(81\) is isomorphic to its adjoint \(A^{\vee}\) or to \(A^{\ast}\). Either suffices by Theorem 1.
+Write \(R\) for the action of \(r=(1-t)^{-1}\) on an arbitrary finite connected Alexander quandle. Coloring counts multiply under direct sums. By primary decomposition it suffices to show that each admissible primary summand of order less than \(81\) is isomorphic to its adjoint \(A^{\vee}\) or to \(A^{\ast}\). Either suffices by Theorem 1.
 
 Cyclic groups are self-adjoint under the usual product pairing. For elementary abelian groups use similarity to the transpose over a field. For odd primes the only remaining possibility is \({\mathbb{Z}}/9 \oplus {\mathbb{Z}}/3\).
 
@@ -158,10 +160,15 @@ S. Nelson. \href{https://arxiv.org/abs/math/0202281}{Classification of finite Al
 \bibitem{ref2}
 W. E. Clark, M. Elhamdadi, M. Saito and T. Yeatman. \href{https://doi.org/10.1142/S0218216514500357}{Quandle colorings of knots and applications}. \emph{J. Knot Theory Ramifications} \textbf{23} (2014), 1450035.
 
+\bibitem{hou}
+X.-D. Hou. \href{https://doi.org/10.1142/S0218216512500794}{Finite modules over \(\mathbb Z[t,t^{-1}]\)}. \emph{J. Knot Theory Ramifications} \textbf{21} (2012), 1250079.
+
 \bibitem{ref3}
 L. Traldi. \href{https://doi.org/10.1142/S0218216518500761}{Multivariate Alexander colorings}. \emph{J. Knot Theory Ramifications} \textbf{27} (2018), 1850076.
 
 \bibitem{ref4}
 S. Friedl. \href{https://doi.org/10.1142/S0218216509007622}{Realizations of Seifert matrices by hyperbolic knots}. \emph{J. Knot Theory Ramifications} \textbf{18} (2009), 1471--1474.
+\bibitem{lovasz}
+L. Lovász. \href{https://doi.org/10.1007/BF02280291}{Operations with structures}. \emph{Acta Math. Acad. Sci. Hungar.} \textbf{18} (1967), 321--328.
 \end{thebibliography}
 \end{document}
