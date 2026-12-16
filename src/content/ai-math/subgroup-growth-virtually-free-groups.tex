@@ -1,5 +1,6 @@
 % date: 2026-12-14
 % subject: math.GR
+% cross-list: math.CO
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb}
@@ -10,118 +11,146 @@
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
-\setlength{\textwidth}{386pt}
+\setlength{\textwidth}{400pt}
 \setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
 \setlength{\evensidemargin}{\oddsidemargin}
 \setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
 \begin{document}
 \title[Subgroup growth]{Non-Holonomicity of Subgroup Growth in Virtually Free Groups}
 \author{Luca Blanchi}
 \date{December 14, 2026}
 \subjclass[2020]{Primary 20E07; Secondary 20E08}
-\keywords{Subgroup growth, virtually free groups, D-finite series}
+\keywords{Subgroup growth, virtually free groups, D-finite series, hypermaps}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $G$ be a finitely generated virtually free group that is not virtually cyclic. The ordinary generating series counting subgroups of $G$ by index is not D-finite, even when subgroups are counted up to conjugacy. Both conclusions hold also for free subgroups. This answers two questions of Ciobanu and Kolpakov on hypermaps. To count conjugacy classes we separate automorphisms of transitive actions by order. Those of sufficiently large order contribute a series of strictly smaller Gevrey order.
+Let $G$ be a finitely generated virtually free group that is not virtually cyclic. We prove that the ordinary generating series counting subgroups of $G$ by index is not D-finite, whether subgroups are counted individually or up to conjugacy. Both conclusions remain valid when the count is restricted to free subgroups. In particular, the generating series for rooted and unrooted $(p,q)$-hypermaps are not D-finite for $p,q\geq 2$ with $pq\geq 6$, answering a question of Ciobanu and Kolpakov in the rooted case. The key step is to express the conjugacy-class series as the logarithm of a D-finite series plus a remainder of strictly smaller Gevrey order.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 
-Write \(s_{n}(G)\) for the number of subgroups of index \(n\) in \(G\) and \(c_{n}(G)\) for the number of their conjugacy classes. A superscript \(f\) restricts either count to free subgroups. A series is \emph{D-finite} if it satisfies a nonzero homogeneous linear differential equation over \({\mathbb{C}}(z)\).
+Let \(s_n(G)\) count the subgroups of index \(n\) in \(G\), and let \(c_n(G)\) count their conjugacy classes. A superscript \(f\) restricts either count to free subgroups. A formal power series is \emph{D-finite} if it satisfies a nonzero homogeneous linear differential equation over \(\mathbb C(z)\).
 
-\noindent\textbf{Theorem 1.} If \(G\) is finitely generated and virtually free but not virtually cyclic, none of the sequences \(s_{n}(G),c_{n}(G),s_{n}^{f}(G),c_{n}^{f}(G)\) satisfies a nontrivial linear recurrence with polynomial coefficients. Equivalently, none of their ordinary generating series is D-finite.
+\begin{theorem}\label{subgroups}
+Let \(G\) be a finitely generated virtually free group that is not virtually cyclic. None of the four sequences
+\[
+  s_n(G),\qquad c_n(G),\qquad s_n^f(G),\qquad c_n^f(G)
+\]
+satisfies a nontrivial linear recurrence with polynomial coefficients. Equivalently, none of their ordinary generating series is D-finite.
+\end{theorem}
 
-For \(G = \mathrm{C}_{p} \ast \mathrm{C}_{q}\), with \(p,q \geq 2\) and \(pq \geq 6\), Ciobanu and Kolpakov \cite{ref1} identified the two free-subgroup series with those of rooted and unrooted \((p,q)\)-hypermaps. They proved non-holonomicity in the rooted cases governed by a classical Riccati equation. Theorem 1 extends this to the higher Riccati equations \cite[Question 5.6]{ref1}. It also answers Question 6.8 on transcendence of the unrooted series. Transcendence alone follows from the zero radius of convergence (§4), whereas D-finite series can have factorial growth. The question of differential algebraicity \cite[Question 6.9]{ref1} remains open here. The rooted connected paving series of Bottinelli, Ciobanu and Kolpakov \cite{ref2} is another special case.
+For \(G=C_p*C_q\) with \(p,q\ge 2\) and \(pq\ge 6\), the sequences \(s_n^f\) and \(c_n^f\) count rooted and unrooted \((p,q)\)-hypermaps, respectively \cite[Theorems 4.2 and 6.2]{ref1}. Ciobanu and Kolpakov proved non-holonomicity for rooted hypermaps in the classical Riccati cases. Theorem~\ref{subgroups} answers their Question 5.6 for the higher orders of the Riccati hierarchy. For unrooted hypermaps the transcendence asked for in Question 6.8 already follows from the growth estimate in \cite[Theorem 6.1(ii)]{ref1}. We exclude even D-finiteness, leaving open the differential algebraicity question in \cite[Question 6.9]{ref1}. For \(C_2*C_2*C_2\), the result on \(s_n^f\) recovers the theorem of Bottinelli, Ciobanu and Kolpakov on rooted connected pavings \cite[Theorems 4.1 and 4.3]{ref2}.
 
-The exponential generating series for labelled actions is D-finite. Its logarithm counts transitive actions with weight the reciprocal of the automorphism group order. To remove this weight we count actions with a distinguished automorphism and separate the contributions by order.
+The logarithm of the exponential generating series for labelled actions counts each transitive \(G\)-set \(X\) with weight \(1/|\operatorname{Aut}_G(X)|\). For free stabilizers, M\"uller \cite{Mu} obtained a linear differential equation for the labelled series. Together with the logarithmic derivative formula for \(s_n^f\) (see \cite[formulas (8)--(10)]{MS}), this gives the result for \(s_n^f\) directly by Lemma~\ref{log} and the growth estimate in \S4.
+
+To count conjugacy classes we give each \(X\) weight one by marking an automorphism. Low-order automorphisms can occur in every action. In the direct product of \(C_2\) with a free group of rank two, for instance, the central involution contributes as much as the identity whenever the stabilizers are free. We retain all orders up to a fixed cutoff inside one logarithm and bound the remaining terms by counting permutations in a centralizer.
 
 \section{Logarithms and Gevrey order}
 
-For \(\sigma \geq 0\) let \(\mathcal{G}_{\sigma}\) consist of the series \(\sum_{n}f_{n}z^{n}\) satisfying \(\left| f_{n} \right| \leq AB^{n}(n!)^{\sigma}\) for some \(A,B > 0\). Write \(K_{\sigma}\) for its fraction field.
+For \(\sigma\ge 0\) let \(\mathcal G_\sigma\) consist of the series \(\sum_n f_nz^n\) with \(|f_n|\le AB^n(n!)^\sigma\) for some \(A,B>0\). Write \(K_\sigma\) for its fraction field.
 
-\noindent\textbf{Lemma 2.} Let \(P \in 1 + z{\mathbb{C}}\left\lbrack \lbrack z\rbrack \right\rbrack\) be D-finite with \(P \notin \mathcal{G}_{\sigma}\). If \(E \in \mathcal{G}_{\sigma}\), then \(\log P + E\) satisfies no nonzero homogeneous linear differential equation over \(K_{\sigma}\).
+\begin{lemma}\label{log}
+Let \(P\in 1+z\mathbb C[[z]]\) be D-finite with \(P\notin\mathcal G_\sigma\). If \(E\in\mathcal G_\sigma\), then \(\log P+E\) satisfies no nonzero homogeneous linear differential equation over \(K_\sigma\).
+\end{lemma}
 
-\emph{Proof.} The ring \(\mathcal{G}_{\sigma}\) is closed under differentiation, integration and analytic composition at the constant terms. For composition, subtract the constant terms and majorize each input coefficient of degree \(n\) after division by \((n!)^{\sigma}\). The resulting majorants converge, and their composition with the absolute Taylor series majorizes the normalized output since \(\prod_{i}n_{i}! \leq \left( \sum_{i}n_{i} \right)!\). In particular units have Gevrey inverses. Division by \(z\) preserves the bound when the constant term vanishes, so \(K_{\sigma} = \mathcal{G}_{\sigma}\left\lbrack z^{- 1} \right\rbrack\) is a differential field.
+\begin{proof}
+The ring \(\mathcal G_\sigma\) is closed under differentiation, integration and analytic composition at the constant terms. For composition, subtract the constant terms and replace each input coefficient of degree \(n\) by its absolute value divided by \((n!)^\sigma\). Composing these convergent series with the absolute Taylor series of the outer function majorizes the normalized output since \(\prod_i n_i!\le(\sum_i n_i)!\). In particular units have Gevrey inverses. Division by \(z\) preserves the bound when the constant term vanishes, so \(K=K_\sigma=\mathcal G_\sigma[z^{-1}]\) is a differential field.
 
-We claim that any \(y \in {\mathbb{C}}\left\lbrack \lbrack z\rbrack \right\rbrack\) algebraic over \(K_{\sigma}\) belongs to \(\mathcal{G}_{\sigma}\). Take a polynomial \(Q(Y)\) over \(\mathcal{G}_{\sigma}\) with \(Q(y) = 0\) and \(Q'(y) \neq 0\), using separability. Set \(t = \operatorname{ord}_{z}Q'(y)\) and write \(y = y_{0} + z^{N}v\) with \(N > t\) and \(\deg y_{0} < N\). The polynomial \(z^{- N - t}Q\left( y_{0} + z^{N}V \right)\) has Gevrey coefficients. Indeed \(Q\left( y_{0} \right)\) vanishes to order at least \(N + t\) by expansion at \(y\), \(Q'\left( y_{0} \right)\) has order \(t\), and terms of degree at least two carry \(z^{2N}\) before division. Modulo \(z\) the resulting equation is linear with nonzero slope. By the analytic implicit function theorem its root \(v\) is an analytic function of the coefficient series near their constant terms. This proves the claim.
+Suppose that \(\log P+E\) satisfies such an equation. Its derivatives span a finite-dimensional space over \(K\), and hence so do those of \(u=P'/P\), since \(E'\in K\). We give the short argument for the logarithmic derivative criterion of Morrison and Singer in this setting (see \cite[Proposition 5 and the remark following it]{ref3}).
 
-If \(\log P + E\) satisfied such an equation, its derivatives would span a finite-dimensional space over \(K_{\sigma}\). The same would hold for \(u = P'/P\), since \(E' \in K_{\sigma}\). Both \(P\) and \(u\) would then satisfy linear differential equations over \(K_{\sigma}\). By Singer \cite[p. 762, following Proposition 5]{ref3}, \(u\) is algebraic over \(K_{\sigma}\). Indeed \(K_{\sigma}\) and \({\mathbb{C}}((z))\) have the same constants \(\mathbb{C}\). Hence \(u \in \mathcal{G}_{\sigma}\) by the claim, and integration followed by exponentiation gives \(P \in \mathcal{G}_{\sigma}\), a contradiction. \qed
+Filter \(A=K[u,u',\ldots]\) by total degree in the indicated generators. Differentiation \(D\) preserves this filtration. Dividing a monic linear differential equation of order \(m\) for \(P\) by \(P\) expresses \(u^m\) as a polynomial of degree less than \(m\) in the generators, since
+\[
+  P^{(j)}/P=(D+u)^j(1).
+\]
+Thus the degree-one class of \(u\) in the associated graded algebra is nilpotent. The induced derivation preserves nilpotence. Indeed, if \(x^r=0\), differentiating \(r\) times gives \(r!(Dx)^r\in(x)\). Hence the classes of all derivatives of \(u\) are nilpotent. Finitely many of them generate the graded algebra over \(K\), so it is finite-dimensional. The same holds for \(A\), and \(u\) is algebraic over \(K\).
+
+It remains to show that \(u\in\mathcal G_\sigma\). By separability choose \(Q\in\mathcal G_\sigma[Y]\) with \(Q(u)=0\) and \(Q'(u)\ne 0\). Put \(t=\operatorname{ord}_z Q'(u)\) and write \(u=u_0+z^Nv\) with \(N>t\) and \(\deg u_0<N\). The polynomial \(z^{-N-t}Q(u_0+z^NV)\) has Gevrey coefficients and reduces modulo \(z\) to a linear polynomial with nonzero slope. Indeed, expansion at \(u\) gives \(\operatorname{ord}_z Q(u_0)\ge N+t\) and \(\operatorname{ord}_z Q'(u_0)=t\), and higher terms carry \(z^{2N}\) before division. By the analytic implicit function theorem the simple root is an analytic function of the coefficients near their constant terms. Substitution gives \(v\) by formal uniqueness. Thus \(v\) and \(u\) are Gevrey of order \(\sigma\), whence \(P=\exp(\int_0^z u)\in\mathcal G_\sigma\), a contradiction.
+\end{proof}
 
 \section{Permutation actions}
 
-Let \(\mathcal{F}\) be the family of all finite-index subgroups or of the free ones. Call a finite \(G\)-set admissible if all point stabilizers belong to the chosen family. For \(d \geq 1\) let \(h_{d,n}\) count actions of \(G \times \mathrm{C}_{d}\) on \(n\) labelled points whose restriction to \(G\) is admissible and whose restriction to \(\mathrm{C}_{d}\) is free. Put \(F_{d}(z) = \sum_{n \geq 0}h_{d,n}z^{n}/n!\).
+Let \(\mathcal{F}\) be the family of all finite-index subgroups or of the free ones. Call a finite \(G\)-set admissible if all point stabilizers belong to the chosen family. For \(d \geq 1\) let \(h_{d,n}\) count actions of \(G \times C_d\) on \(n\) labelled points whose restriction to \(G\) is admissible and whose restriction to \(C_d\) is free. Put \(F_d(z)=\sum_{n\ge 0}h_{d,n}z^n/n!\).
 
-\noindent\textbf{Lemma 3.} Each \(F_{d}\) is D-finite.
+\begin{lemma}\label{actions}
+For each \(d\ge 1\), the series \(F_d\) is D-finite.
+\end{lemma}
 
-\emph{Proof.} Write \(G\) as the fundamental group of a finite connected graph of finite groups. Taking the direct product of each vertex and edge group with \(\mathrm{C}_{d}\), with identity maps on that factor, gives a graph of groups for \(G \times \mathrm{C}_{d}\). We use the enumeration by vertex action types of Schlage-Puchta \cite[§2]{ref4}.
+\begin{proof}
+By Karrass, Pietrowski and Solitar \cite[Theorem 1]{KPS}, \(G\) is the fundamental group of a finite connected graph of finite groups. Taking the direct product of every vertex and edge group with \(C_d\), with identity maps on that factor, gives a graph of groups for \(G\times C_d\). We follow Schlage-Puchta \cite[§2]{ref4} in organizing actions by vertex types and derive the exact weights below.
 
-In the free-subgroup case the original vertex groups must act freely. This is equivalent to admissibility because finite vertex stabilizers intersect a free subgroup trivially, and a subgroup acting freely on the Bass--Serre tree is free. Freeness on \(\mathrm{C}_{d}\) can also be tested at each vertex. Thus at each vertex we have a finite list of allowed transitive types.
+In the free-subgroup case the original vertex groups must act freely. This is equivalent to admissibility because finite vertex stabilizers intersect a free subgroup trivially, and a subgroup acting freely on the Bass--Serre tree is free. Freeness on \(C_d\) can also be tested at each vertex. The two freeness conditions are imposed separately. Thus at each vertex we have a finite list of allowed transitive types.
 
-For a finite group \(L\), an \(L\)-set with \(m_{T}\) orbits of each transitive type \(T\) has automorphism group of order \(\prod_{T}m_{T}!a_{T}^{m_{T}}\), where \(a_{T} = \left| {\operatorname{Aut}_{L}(T)} \right|\). Fix vertex actions up to isomorphism, all of size \(n\), whose restrictions agree up to isomorphism at the two ends of each edge. Write \(A_{v},A_{e}\) for the vertex and edge automorphism orders. The contribution to \(h_{d,n}/n!\) is
-\[
-  \frac{\prod_{e}A_{e}}{\prod_{v}A_{v}},\tag{1}
-\]
-with each unoriented edge counted once. There are \(n!/A_{v}\) choices at a root. Along a spanning tree the number of choices at a new vertex inducing the prescribed labelled edge action is \(A_{e}/A_{v}\), by orbit-stabilizer. Each remaining stable letter has \(A_{e}\) choices of intertwining bijection.
+For a finite group \(L\), an \(L\)-set with \(m_{T}\) orbits of each transitive type \(T\) has automorphism group of order \(\prod_{T}m_{T}!a_{T}^{m_{T}}\), where \(a_{T} = \left| {\operatorname{Aut}_{L}(T)} \right|\). In particular, \(T\) has \(|T|!/a_T\) labellings and \(a_T\) need not equal \(|T|\). Fix vertex actions up to isomorphism, all of size \(n\), whose restrictions agree up to isomorphism at the two ends of each edge. Write \(A_{v},A_{e}\) for the vertex and edge automorphism orders. The contribution to \(h_{d,n}/n!\) is
+\begin{equation}\label{weights}
+  \frac{\prod_e A_e}{\prod_v A_v},
+\end{equation}
+with each unoriented edge counted once. There are \(n!/A_{v}\) choices at a root \(v\). Along a spanning tree the number of choices at a new vertex inducing the prescribed labelled edge action is \(A_{e}/A_{v}\), by orbit-stabilizer. Each remaining stable letter has \(A_{e}\) choices of intertwining bijection.
 
-We realize the sum of (1) as a diagonal. Give each vertex a variable \(x_{v}\). For each edge \(e\) and transitive edge type \(U\), introduce three variables \(u_{eU},v_{eU},w_{eU}\). The first two mark the two ends separately, even for a loop. For an allowed type \(T\) at vertex \(v\), form a monomial \(M_{vT}\) starting with \(x_{v}^{|T|}\). At every incident end include its marker for each \(U\) raised to the multiplicity of \(U\) in the restriction of \(T\) to that edge.
+We realize the sum of \eqref{weights} as a diagonal. Give each vertex a variable \(x_{v}\). For each edge \(e\) and transitive edge type \(U\), introduce three variables \(u_{eU},v_{eU},w_{eU}\). The first two mark the two ends separately, even for a loop. For an allowed type \(T\) at vertex \(v\), form a monomial \(M_{vT}\) starting with \(x_{v}^{|T|}\). At every incident end include its marker for each \(U\) raised to the multiplicity of \(U\) in the restriction of \(T\) to that edge.
 
-Take the product of the following factors, one per vertex type and one per edge type respectively, suppressing the edge subscripts on \(u,v,w\):
+For each vertex type and each edge type take the respective factors (omitting subscripts on \(u,v,w\))
 \[
   \exp(M_{vT}/a_{T}),\quad\frac{\sum_{m \geq 0}m!a_{U}^{m}w^{m}}{1 - uvw}.
 \]
-Extract the coefficient with every exponent equal to \(n\). The vertex factors enforce the sizes and contribute \(1/\prod_{v}A_{v}\). For a term \(w^{m}(uvw)^{j}\) of an edge factor we need \(m + j = n\), forcing both vertex restrictions to supply exactly \(m\) copies of \(U\). Conversely every compatible multiplicity has \(m \leq n\) and determines \(j\) uniquely. The weight \(m!a_{U}^{m}\) thus gives precisely the required edge factor.
+In their product extract the coefficient with every exponent equal to \(n\). The vertex factors enforce the sizes and contribute \(1/\prod_{v}A_{v}\). For a term \(w^{m}(uvw)^{j}\) of an edge factor we need \(m + j = n\), forcing both vertex restrictions to supply exactly \(m\) copies of \(U\). Conversely every compatible multiplicity has \(m \leq n\) and determines \(j\) uniquely. The weight \(m!a_{U}^{m}\) thus gives precisely the required edge factor.
 
-The product is D-finite in all its variables. The exponential factors have polynomial logarithmic derivatives, and the univariate factorial series has a first-order coefficient recurrence. Lipshitz's diagonal theorem \cite{ref5} now gives the result. \qed
+The product is D-finite in all its variables. The exponential factors have polynomial logarithmic derivatives, and the univariate factorial series has a first-order coefficient recurrence. Lipshitz's diagonal theorem \cite{ref5} now gives the result.
+\end{proof}
 
 \section{Transitive actions and conjugacy classes}
 
+\begin{proof}[Proof of Theorem~\ref{subgroups}]
 Write \(a_{n},b_{n}\) for the subgroup and conjugacy-class counts in \(\mathcal{F}\), with ordinary series \(S,C\). For a transitive admissible \(G\)-set \(X\) put \(A(X) = \operatorname{Aut}_{G}(X)\) and define
 \[
-  B_{d}(z) = \sum_{\lbrack X\rbrack}\frac{|\{\tau \in A(X):\operatorname{ord}(\tau) = d\}|}{\left| {A(X)} \right|}z^{|X|}.
+  B_d(z) = \sum_{[X]}\frac{|\{\tau \in A(X):\operatorname{ord}(\tau) = d\}|}{|A(X)|}z^{|X|}.
 \]
-An equivariant automorphism fixing one point fixes them all. Thus \(A(X)\) acts freely, so \(d\) divides \(|X|\) whenever the numerator is nonzero. Each \(X\) gives \(|X|/\left| {A(X)} \right|\) distinct point stabilizers. Hence
-\[
-  C = \sum_{d \geq 1}B_{d},\quad S = zB'_{1}.\tag{2}
-\]
+An equivariant automorphism fixing one point fixes them all. Thus \(A(X)\) acts freely, so \(d\) divides \(|X|\) whenever the numerator is nonzero. The points with a given stabilizer form one \(A(X)\)-orbit, so \(X\) gives \(|X|/|A(X)|\) distinct subgroups. Hence
+\begin{equation}\label{counts}
+  C=\sum_{d\ge 1}B_d,\qquad S=zB'_1.
+\end{equation}
 
-The exponential formula for labelled actions gives
-\[
-  \log F_{d}(z) = \sum_{j \mid d}\frac{1}{j}B_{d/j}\left( z^{j} \right).\tag{3}
-\]
-Indeed, in a transitive \(\left( G \times \mathrm{C}_{d} \right)\)-set the cyclic factor permutes the \(G\)-orbits transitively. Their number \(j\) divides \(d\). On one orbit \(X\) the \(j\)th power of a fixed generator acts as some \(\tau \in A(X)\) of order \(d/j\), since \(\mathrm{C}_{d}\) acts freely. Conversely take \(j\) copies of \(X\) and cycle them, applying \(\tau\) on the last step. This recovers the action up to isomorphism, and \(\tau\) is determined up to conjugacy in \(A(X)\). An automorphism can send the first copy to any of the \(j\) copies and there choose any element of the centralizer of \(\tau\). Its values elsewhere are then forced. Summing reciprocal automorphism orders over conjugacy classes of \(\tau\) gives (3).
+This decomposition by order is also implicit in the conjugacy-class formulas of Mednykh and Nedela \cite[Theorem 3.2]{MN} and Mednykh \cite[Theorem 1]{ref6}. By the exponential formula, \(\log F_d\) counts the transitive actions in \(F_d\) with reciprocal automorphism weights. Grouping them by the number of \(G\)-orbits gives
+\begin{equation}\label{cycles}
+  \log F_d(z)=\sum_{j\mid d}\frac{1}{j}B_{d/j}(z^j).
+\end{equation}
 
-Let \(r\) be the size of a finite generating set of \(G\). Choose a free subgroup of index \(k\) and rank \(q \geq 2\). Then
+Indeed, in a transitive \(\left( G \times C_d \right)\)-set the cyclic factor permutes the \(G\)-orbits transitively. Their number \(j\) divides \(d\). On one orbit \(X\) the \(j\)th power of a fixed generator acts as some \(\tau \in A(X)\) of order \(d/j\), since \(C_d\) acts freely. Conversely take \(j\) copies of \(X\) and cycle them, applying \(\tau\) on the last step. This recovers the action up to isomorphism, and \(\tau\) is determined up to conjugacy in \(A(X)\). An automorphism is determined by the image of the first copy and an intertwiner on it, giving \(j\,|C_{A(X)}(\tau)|\) choices. Summing the reciprocal over conjugacy classes of \(\tau\) gives the factor \(1/j\) times the weight in \(B_{d/j}\), as in \eqref{cycles}.
+
+\emph{Growth of the individual counts.} Let \(r\) be the size of a finite generating set of \(G\). Choose a free subgroup of index \(k\) and rank \(q \geq 2\). Then
 \[
   a_{n} \leq n(n!)^{r - 1},\quad a_{km} \geq (m!)^{q - 1}.
 \]
-For the first bound there are at most \((n!)^{r}\) transitive actions, with \((n - 1)!\) for each stabilizer of point one. For the second, send the first free generator to an \(m\)-cycle and the rest to arbitrary permutations. All resulting subgroups are free. Since \(a_{n}/n \leq b_{n} \leq a_{n}\), both series have radius zero and are transcendental. Put
+For the first bound there are at most \((n!)^{r}\) transitive actions, with \((n - 1)!\) for each stabilizer of point one. For the second, sending the first free generator to an \(m\)-cycle and the others to arbitrary permutations gives \((m-1)!(m!)^{q-1}\) transitive actions. Each point stabilizer has index \(km\) in \(G\), is free and occurs at most \((m-1)!\) times. Since \(a_{n}/n \leq b_{n} \leq a_{n}\), both series have radius zero and are transcendental. Put
 \[
-  \mu = \operatorname{lim\ sup}\limits_{n \rightarrow \infty}\frac{\log(1 + a_{n})}{n\log n},\quad 0 < (q - 1)/k \leq \mu \leq r - 1.
+  \mu = \limsup_{n\to\infty}\frac{\log(1 + a_{n})}{n\log n},\quad 0 < (q - 1)/k \leq \mu \leq r - 1.
 \]
-For \(\eta > \mu\) all \(B_{d}\) belong to \(\mathcal{G}_{\eta}\) by coefficientwise comparison with \(S\). On the other hand \(B_{1} = \log F_{1}\) and \(\left\lbrack z^{n} \right\rbrack F_{1} \geq a_{n}/n\), so \(F_{1} \notin \mathcal{G}_{\sigma}\) for \(\sigma < \mu\). If \(S = z\left( \log F_{1} \right)'\) were D-finite, so would be its integral after division by \(z\), contrary to Lemma 2 with \(\sigma = 0\).
+For every \(\eta>\mu\), Stirling's formula gives \(S\in\mathcal G_\eta\). Each \(B_d\) is bounded coefficientwise by \(C\), hence by \(S\). Since \(F_1=\exp B_1\), we have
+\[
+  [z^n]F_1\ge [z^n]B_1=a_n/n.
+\]
+Thus \(F_1\notin\mathcal G_\sigma\) for \(\sigma<\mu\). If \(S\) were D-finite, integrating \(S/z\) would make \(\log F_1\) D-finite, contrary to Lemmas~\ref{log} and~\ref{actions} with \(\sigma=0\).
 
-For the conjugacy classes we use Mednykh's formula \cite[Theorem 1]{ref6}, keeping track of the kernel in the free-subgroup case. For \(n = md\),
+\emph{Conjugacy classes.} For \(n=md\), a generator of a free \(C_d\)-action has cycle type \(d^m\) and centralizer \(C_d\wr S_m\) of order \(W=d^m m!\). There are \(n!/W\) such permutations. Each of the \(r\) generators of \(G\) must act in this centralizer (compare \cite[formula (5-5)]{Tam} for unrestricted actions). Counting all \(W^r\) choices gives
 \[
-  \left\lbrack z^{n} \right\rbrack B_{d} = \frac{1}{n}\sum_{\lbrack G:K\rbrack = m}\left| {\operatorname{Epi}_{\mathcal{F}}\left( K,\mathrm{C}_{d} \right)} \right|,\tag{4}
+  [z^n]B_d\le [z^n]\log F_d\le [z^n]F_d
+  \le W^{r-1}\le n^{(r-1)n/d}.
 \]
-where we count only epimorphisms with kernel in \(\mathcal{F}\). Indeed each actual subgroup \(H\) of index \(n\) contributes the elements of order \(d\) in \(N_{G}(H)/H\). Such an element specifies the inverse image \(K\) of its cyclic subgroup and the isomorphism \(K/H \rightarrow \mathrm{C}_{d}\) sending it to a fixed generator. This is reversible. Each class contributes \(n/\left| {A(X)} \right|\) actual subgroups, proving (4).
+The first two inequalities follow from \eqref{cycles} and the nonnegativity of the coefficients of \(\log F_d\). Since only divisors of \(n\) contribute, Stirling's formula gives \(\sum_{d>D}B_d\in\mathcal G_{(r-1)/(D+1)}\).
 
-By Schreier's bound \(K\) has at most \(1 + (r - 1)m\) generators. Applying the upper bound for all index-\(m\) subgroups gives
+Summing \eqref{cycles} over \(d\le D\) and using \eqref{counts}, we obtain
 \[
-  \left\lbrack z^{n} \right\rbrack B_{d} \leq \frac{{m(m!)}^{r - 1}d^{1 + (r - 1)m}}{n} \leq n^{(r - 1)n/d}.
+  C=\log P_D+E_D,\qquad P_D=\prod_{d=1}^D F_d,
 \]
-Consequently \(\sum_{d > D}B_{d} \in \mathcal{G}_{(r - 1)/(D + 1)}\) by Stirling's formula, since at most \(n\) terms contribute in degree \(n\).
+where
+\[
+  E_D=\sum_{d>D}B_d-\sum_{d\le D}\sum_{\substack{j\mid d\\j>1}}\frac1j B_{d/j}(z^j).
+\]
+Choose \(\mu<\eta<2\mu\) and \(D\) large enough that \((r-1)/(D+1)<\mu\). Substitution of \(z^j\) takes \(\mathcal G_\eta\) into \(\mathcal G_{\eta/j}\) since \((m!)^j\le(jm)!\). Hence \(E_D\in\mathcal G_\sigma\) for \(\sigma=\max\{\eta/2,(r-1)/(D+1)\}<\mu\).
 
-Finally sum (3) for \(d \leq D\). By (2),
-\[
-  C = \log P_{D} + E_{D},\quad P_{D} = \prod_{d = 1}^{D}F_{d},
-\]
-
-\[
-  E_{D} = \sum_{d > D}B_{d} - \sum_{d \leq D}\sum_{j \mid d,j > 1}\frac{1}{j}B_{d/j}\left( z^{j} \right).
-\]
-Choose \(\mu < \eta < 2\mu\) and \(D\) so large that \((r - 1)/(D + 1) < \mu\). Substitution of \(z^{j}\) takes \(\mathcal{G}_{\eta}\) into \(\mathcal{G}_{\eta/j}\) since \((m!)^{j} \leq (jm)!\). Thus \(E_{D} \in \mathcal{G}_{\sigma}\) for \(\sigma = \max(\eta/2,(r - 1)/(D + 1)) < \mu\). By Lemma 3 the product \(P_{D}\) is D-finite. Its coefficients dominate those of \(F_{1}\) since all factors have nonnegative coefficients and constant term one. Hence \(P_{D} \notin \mathcal{G}_{\sigma}\), and Lemma 2 excludes D-finiteness of \(C\). \qed
+By Lemma~\ref{actions}, \(P_D\) is D-finite. Its coefficients dominate those of \(F_1\) since all factors have nonnegative coefficients and constant term one. Thus \(P_D\notin\mathcal G_\sigma\), and Lemma~\ref{log} excludes D-finiteness of \(C\).
+\end{proof}
 
 \begin{thebibliography}{99}
 \bibitem{ref1}
@@ -130,8 +159,17 @@ L. Ciobanu and A. Kolpakov. \href{https://doi.org/10.1016/j.disc.2019.01.014}{Fr
 \bibitem{ref2}
 R. Bottinelli, L. Ciobanu and A. Kolpakov. \href{https://doi.org/10.1007/s00229-021-01321-7}{Three-dimensional maps and subgroup growth}. \emph{Manuscripta Math.} \textbf{168} (2022), 549--570.
 
+\bibitem{Mu}
+T. W. M\"uller. \href{https://doi.org/10.1112/jlms/s2-44.1.75}{Combinatorial aspects of finitely generated virtually free groups}. \emph{J. London Math. Soc.} (2) \textbf{44} (1991), 75--94.
+
+\bibitem{MS}
+T. W. M\"uller and J.-C. Schlage-Puchta. \href{https://www.mathematik.uni-rostock.de/storages/uni-rostock/Alle_MNF/Mathematik/Struktur/Lehrstuehle/Algebra/papers/freesubgroupcongruences.pdf}{Modular arithmetic of free subgroups}. \emph{Forum Math.} \textbf{17} (2005), 375--405.
+
 \bibitem{ref3}
 M. F. Singer. \href{https://singer.math.ncsu.edu/papers/alg_rel_tams.pdf\#page=11}{Algebraic relations among solutions of linear differential equations}. \emph{Trans. Amer. Math. Soc.} \textbf{295} (1986), 753--763.
+
+\bibitem{KPS}
+A. Karrass, A. Pietrowski and D. Solitar. \href{https://doi.org/10.1017/S1446788700015445}{Finite and infinite cyclic extensions of free groups}. \emph{J. Austral. Math. Soc.} \textbf{16} (1973), 458--466.
 
 \bibitem{ref4}
 J.-C. Schlage-Puchta. \href{https://doi.org/10.1007/s11856-010-0044-7}{The subgroup growth spectrum of virtually free groups}. \emph{Israel J. Math.} \textbf{177} (2010), 229--251.
@@ -139,7 +177,13 @@ J.-C. Schlage-Puchta. \href{https://doi.org/10.1007/s11856-010-0044-7}{The subgr
 \bibitem{ref5}
 L. Lipshitz. \href{https://doi.org/10.1016/0021-8693(88)90166-4}{The diagonal of a D-finite power series is D-finite}. \emph{J. Algebra} \textbf{113} (1988), 373--378.
 
+\bibitem{MN}
+A. Mednykh and R. Nedela. \href{https://fpsac-archive.github.io/FPSAC06/SITE06/papers/09.pdf}{Counting unrooted hypermaps on closed orientable surface}. In \emph{Formal Power Series and Algebraic Combinatorics}, San Diego, 2006.
+
 \bibitem{ref6}
 A. Mednykh. \href{https://doi.org/10.1016/j.jalgebra.2008.06.006}{Counting conjugacy classes of subgroups in a finitely generated group}. \emph{J. Algebra} \textbf{320} (2008), 2209--2217.
+
+\bibitem{Tam}
+H. Tamanoi. \href{https://doi.org/10.2140/agt.2003.3.791}{Generalized orbifold Euler characteristics of symmetric orbifolds and covering spaces}. \emph{Algebr. Geom. Topol.} \textbf{3} (2003), 791--856.
 \end{thebibliography}
 \end{document}
