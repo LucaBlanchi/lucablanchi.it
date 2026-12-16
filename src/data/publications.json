@@ -17,13 +17,13 @@
     "hexagon": "https://hexagonmath.org/abs/2612.02606v1",
     "lean": {
       "project": "prescribed-characteristic-polynomial",
-      "commit": "6ae8a05265497c20e02f1e38893f5a912b90247b"
+      "commit": "f310d8cff71a13f13b4c36d9e30309a052d55553"
     }
   },
   "reducible-integer-matrices": {
     "lean": {
       "project": "reducible-integer-matrices",
-      "commit": "6ae8a05265497c20e02f1e38893f5a912b90247b",
+      "commit": "f310d8cff71a13f13b4c36d9e30309a052d55553",
       "companion": "prescribed-characteristic-polynomial"
     }
   }
