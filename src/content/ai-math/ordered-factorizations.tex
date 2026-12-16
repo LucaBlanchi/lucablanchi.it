@@ -22,7 +22,7 @@
 \keywords{Ordered factorizations, maximal order, moments}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $g(n)$ count ordered factorizations of $n$ into integers greater than one, and let $h(n)$ count ordered factorizations into primes. Write $s$ for the solution of $\zeta(s)=2$ for $g$, or of $P(s)=1$ for $h$, where $P$ is the prime zeta function. For each function, the logarithm of its maximum up to $x$ is $s\log x$ minus a term asymptotic to an explicit constant times $(\log x)^{1/s}/\log\log x$. We evaluate both constants, confirming the conjecture of Deléglise, Hernane and Nicolas for $g$ and answering Hernane's question on the record values of $h$. For moments of fixed order $b>1/s$, the same method gives the second-order coefficient as an integral involving Poisson mass functions.
+Let $g(n)$ count ordered factorizations of $n$ into integers greater than one, and let $h(n)$ count ordered factorizations into primes. For $u=g$ or $h$, let $s$ be the solution of $\zeta(s)=2$ or $P(s)=1$, respectively, where $P$ is the prime zeta function. We show that $s\log x-\log\max_{n\le x}u(n)$ is asymptotic to $C_u(\log x)^{1/s}/\log\log x$ and evaluate both constants in terms of the Riemann zeta function and the prime zeta function. This answers questions of Deléglise, Hernane and Nicolas for $g$ and of Hernane for $h$. For each fixed $b>1/s$ with $b\ne 1$, we also determine the second term in $\log\sum_{n\le x}u(n)^b$. Its coefficient is given by an integral involving Poisson mass functions.
 \end{abstract}
 \maketitle
 
@@ -38,7 +38,8 @@ Following earlier work of Hille, Erdős, Evans, and Klazar and Luca \cite{ref4},
 \[
   c_{1}\frac{\left( \log x \right)^{1/\rho}}{\log\log x} \leq \rho\log x - \log\max\limits_{n \leq x}g(n) \leq c_{2}\frac{\left( \log x \right)^{1/\rho}}{\log\log x}\tag{1}
 \]
-for sufficiently large \(x\). Deléglise, Hernane and Nicolas ask whether the normalized second term converges along the record values of \(g\). Lebowitz-Lockard states the conjecture for the maximum over all \(n \leq x\) \cite[p.~584]{ref5}. For ordered factorizations into primes, Hernane and Nicolas \cite{ref3} established analogous bounds with \(\sigma\) in place of \(\rho\); the corresponding question for the record values of \(h\) appears in Hernane's thesis \cite[§2.7, Problem 1]{ref2}. Lebowitz-Lockard \cite[Theorems 1.2--1.3 and §8]{ref5} also obtained bounds for the moments of both functions, with distinct constants in the correction terms for the ranges considered here.
+for sufficiently large \(x\). Deléglise, Hernane and Nicolas \cite[§6, Problem 2, published version]{ref1} ask whether the normalized second term converges along the record values of \(g\). Lebowitz-Lockard states the conjecture for the maximum over all \(n \leq x\) \cite[p.~584]{ref5}. For ordered factorizations into primes, Hernane and Nicolas \cite{ref3} established analogous bounds with \(\sigma\) in place of \(\rho\); the corresponding question for the record values of \(h\) appears in Hernane's thesis \cite[§2.7, Problem 1, (2.7.130)]{ref2}.
+Lebowitz-Lockard \cite[Theorems 1.2--1.3 and §8]{ref5} also bounded the moments of both functions. For \(u=g\) or \(h\), write \(s=\rho\) or \(\sigma\), respectively. For \(b>1\), his bounds give the order of magnitude of the difference between \(\log\sum_{n\le x}u(n)^b\) and \(bs\log x\). For \(1/s<b<1\), the ratio of the upper bound to the lower bound for this difference is of order \((\log\log x)^2\).
 
 For \(s > 1\) and \(x > e\), set
 \[
@@ -60,7 +61,7 @@ C_{h} & = - \frac{\sigma^{2}\zeta(1/\sigma)}{\left( - P'(\sigma) \right)^{1/\sig
 \end{aligned}
 \]
 
-In particular, the second formula gives the conjectured asymptotic along the \(h\)-champions, i.e. integers \(N\) for which \(h(n) < h(N)\) for every \(n < N\).
+In particular, the second formula gives the asymptotic asked for in Hernane's thesis along the \(h\)-champions, i.e. integers \(N\) for which \(h(n) < h(N)\) for every \(n < N\).
 
 The same argument determines the moment constants. For \(0 < b < \infty\) we use \(\left\| u \right\|_{b} = \left( \sum_{j}|u(j)|^{b} \right)^{1/b}\), also when \(b < 1\), and write \(\left\| u \right\|_{\infty} = \sup\limits_{j}|u(j)|\). Let \(\pi_{\lambda}\) be the Poisson probability mass function of mean \(\lambda\) and put
 \[
@@ -124,7 +125,7 @@ We next establish the estimates for the prime coordinates that are needed to dea
 \[
   r(j) = \binom{k + j - 1}{j}(1 - q)^{k}q^{j},\quad q = p^{- s},\quad\lambda = kq.
 \]
-Write \(m\) for its mean. Uniformly in \(k \geq 1\) and \(p\),
+The mean \(m\) is \(\lambda\) in the Poisson case and \(\lambda/(1-q)\) in the negative binomial case. Uniformly in \(k \geq 1\) and \(p\),
 \[
   |\log\left\| r \right\|_{b}|\underset{b,s}{\ll}\begin{cases}
 \lambda^{\min(1,b)}, & 0 < \lambda \leq 1, \\
