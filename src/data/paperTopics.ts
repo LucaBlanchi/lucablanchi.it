@@ -18,12 +18,14 @@ const topics: Record<string, string[]> = {
     "weakly-unbounded-quantum-queries",
     "radical-rule-polynomial-calculus",
   ],
-  "Topology and group invariants": [
-    "alexander-quandle-colorings",
+  "Realisation of topological invariants": [
     "l2-torsion-polytopes",
     "non-normal-towers-p-adic-approximation",
     "p-adic-betti-numbers",
     "simplicial-volume-fixed-fundamental-group",
+  ],
+  "Knots and manifolds": [
+    "alexander-quandle-colorings",
     "simplicial-volumes-projective-lens-spaces",
   ],
   "Group growth and stability": [
