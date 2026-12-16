@@ -21,9 +21,10 @@
     }
   },
   "reducible-integer-matrices": {
+    "hexagon": "https://hexagonmath.org/abs/2612.02648v1",
     "lean": {
       "project": "reducible-integer-matrices",
-      "commit": "f310d8cff71a13f13b4c36d9e30309a052d55553",
+      "commit": "c48eacade13c3901a1010acc58654679f5a340cb",
       "companion": "prescribed-characteristic-polynomial"
     }
   }
