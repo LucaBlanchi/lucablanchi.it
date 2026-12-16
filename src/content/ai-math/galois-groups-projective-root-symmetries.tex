@@ -1,73 +1,220 @@
-% date: 2026-12-14
+% date: 2026-12-16
 % subject: math.NT
+% cross-list: math.GR
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb}
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Galois Groups of Polynomials with Projective Root Symmetries}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Galois Groups of Polynomials with Prescribed Projective Root Symmetries}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
-\setlength{\textwidth}{386pt}
+\setlength{\textwidth}{400pt}
 \setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
 \setlength{\evensidemargin}{\oddsidemargin}
 \setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
 \begin{document}
-\title[Projective root symmetries]{Galois Groups of Polynomials with Projective Root Symmetries}
+\title[Projective root symmetries]{Galois Groups of Polynomials with Prescribed Projective Root Symmetries}
 \author{Luca Blanchi}
-\date{December 14, 2026}
+\date{December 16, 2026}
 \subjclass[2020]{Primary 12F12; Secondary 20B15}
-\keywords{Galois groups, projective symmetries, permutation groups}
+\keywords{Galois groups, projective symmetries, permutation groups, Hilbert irreducibility}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $p$ be the least prime divisor of $n\ge5$ and put $k=n/p$. Among irreducible polynomials over the rationals of degree $n$ whose roots admit a nontrivial M\"obius symmetry, the largest possible order of the Galois group is $(p-1)p^kk!$. Equality determines the permutation group. We classify the primitive groups that occur. Besides two affine families of prime degree, the only example is the holomorph of $A_5$ in degree $60$. For icosahedral symmetry we determine the maximum in each admissible degree by varying the projective coordinates of the fibres of Klein's icosahedral function.
+Let $H$ be the group of M\"obius transformations permuting the roots of an irreducible polynomial over the rationals. For every possible $H$ and degree $n\ge5$, we prove that the largest possible Galois group is the full normaliser of $H$ in $S_n$. We determine all admissible pairs $(H,n)$ and classify the primitive actions with nontrivial symmetry. For free orbits we realise the automorphisms of $H$ by varying the coordinates and the centraliser by varying the fibres of the quotient map.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 
-Let \(f \in {\mathbb{Q}}\lbrack X\rbrack\) be irreducible of degree \(n \geq 5\), with root set \(\Omega\) and Galois group \(G\) acting on \(\Omega\). Write \(H\) for the setwise stabiliser of \(\Omega\) in \(\operatorname{PGL}_{2}\left( \overline{\mathbb{Q}} \right)\). Bhargava and Yang \cite[Theorem 5]{ref1} proved that \(G = S_{n}\) implies \(H = 1\). Xiao \cite{ref2} asked how symmetries of the roots constrain the Galois group. We first determine the largest possible order of \(G\).
+Let \(f\in\mathbb Q[X]\) be irreducible of degree \(n\ge5\), with root set \(\Omega\) and Galois group \(G\). Write \(H\) for the full stabiliser of \(\Omega\) in \(\operatorname{PGL}_2(\overline{\mathbb Q})\). Bhargava and Yang \cite[Theorem 5]{ref1} proved that \(G=S_n\) implies \(H=1\). Their argument uses the inclusion
+\begin{equation}\label{eq:normal}
+ G\le N_{\operatorname{Sym}(\Omega)}(H).
+\end{equation}
+Motivated by Xiao's question \cite{ref2} on the relation between the two groups, we ask how large \(G\) can be for prescribed \(H\).
 
-\noindent\textbf{Theorem 1.} Suppose \(H \neq 1\). Let \(p\) be the least prime divisor of \(n\) and \(k = n/p\). Then
+Write \(D_m\) for the dihedral group of order \(2m\), \(V=D_2\), and \(\varphi\) for Euler's totient function.
+
+\begin{theorem}\label{thm:main}
+The following are exactly the possible pairs \((H,n)\). Each pair determines the action of \(H\) up to relabelling. In every case there is an irreducible polynomial over \(\mathbb Q\) for which equality holds in \eqref{eq:normal}.
+For \(r\) regular orbits put \(R(h,r)=h^r r!\). The maxima in this case are
 \[
-  |G| \leq (p - 1)p^{k}k!.
+\begin{array}{c|c|c}
+ H & n & \max |G| \\ \hline
+ 1 & n\ge5 & n!\\
+ C_m\ (m\ge2) & mr,\ r\ge3 & \varphi(m)R(m,r)\\
+ V & 4r,\ r\ge2 & 6R(4,r)\\
+ D_m\ (m\ge3) & 2mr,\ r\ge1 & m\varphi(m)R(2m,r)\\
+ A_4 & 12r,\ r\ge1 & 24R(12,r)\\
+ S_4 & 24r,\ r\ge1 & 24R(24,r)\\
+ A_5 & 60r,\ r\ge1 & 120R(60,r)
+\end{array}
 \]
-Equality holds precisely when, after labelling the roots by \(\mathbb{F}_{p} \times \{ 1,\cdots,k\}\), the group consists of all permutations
+The remaining possibilities are single exceptional orbits.
 \[
-  (x,i) \mapsto \left( ax + b_{i},\pi(i) \right),\quad a \in \mathbb{F}_{p}^{\times},\quad b_{i} \in \mathbb{F}_{p},\quad\pi \in S_{k}.
+\begin{array}{c|c|c}
+ H & n & \max |G| \\ \hline
+ D_m\ (m\ge5) & m & m\varphi(m)\\
+ S_4 & 6,8,12 & 48\\
+ A_5 & 12,20,30 & 240
+\end{array}
 \]
-Equality occurs over \(\mathbb{Q}\) for every \(n \geq 5\).
+For \(H\cong A_5\) and \(n=30\) every such polynomial has \(G\cong S_5\times C_2\).
+\end{theorem}
 
-The multiplier \(a\) is common to all blocks. The bound is attained by polynomials \(g\left( X^{p} \right)\). Their generic geometric group \(C_{p} \wr S_{k}\) is a special case of the monodromy calculation in \cite{ref3}. The factor \(p - 1\) comes from the cyclotomic field.
+Prescribing a group up to projective conjugacy leaves room to vary its field of definition. For odd \(m\ge3\), Gow and McGuire \cite[Theorem 51]{ref4} obtain order \(2m\varphi(m)\) for \(X^{2m}-tX^m+1\) over \(\mathbb Q(t)\). Allowing the dihedral group to move gives \(2m^2\varphi(m)\). Similarly, their computation for a generic icosahedral fibre in fixed coordinates \cite[Example 6]{ref4} gives 240, whereas the maximum in degree 60 is 7200.
 
-\noindent\textbf{Theorem 2.} If \(H \neq 1\) and \(G\) is primitive, the following list is complete up to permutation isomorphism. Write \(D_{p}\) for the dihedral group of order \(2p\).
+We use moving coordinates as in Doyle and McMullen \cite{ref7}. We take the coordinates from a quotient by an auxiliary group normalising \(H\), then take the roots from the quotient by \(H\) in those coordinates. The two steps account for the image and the kernel of conjugation on \(H\).
 
-\begin{enumerate}
-\item
-  \(n = p\) is prime, \(H \cong D_{p}\) and \(G = \operatorname{AGL}_{1}\left( \mathbb{F}_{p} \right)\).
-\item
-  \(n = p\) is prime, \(p \equiv 3\left( \text{mod }4 \right)\), \(H \cong D_{p}\) and \(G = \mathbb{F}_{p} \rtimes \left( \mathbb{F}_{p}^{\times} \right)^{2}\) in its affine action.
-\item
-  \(n = 60\), \(H \cong A_{5}\) and \(G = \operatorname{Hol}(A_{5}) = A_{5} \rtimes \operatorname{Aut}(A_{5})\) acting on \(A_{5}\).
-\end{enumerate}
+\section{Orbit types and exact stabilisers}\label{sec:geometry}
 
-All three cases occur over \(\mathbb{Q}\).
+Over any characteristic-zero field \(F\), let \(L\) be the splitting field of a finite Galois-stable configuration of at least three points. Every projectivity preserving the configuration is defined over \(L\), since three points and their images determine it. Conjugation by a Galois permutation applies the field automorphism to its coefficients, proving \eqref{eq:normal}. If \(G\) is transitive, the orbits of \(H\), and likewise of any characteristic subgroup of \(H\), all have the same size.
 
-\noindent\textbf{Theorem 3.} Suppose \(H \cong A_{5}\). Then \(n \in \{ 12,20,30\}\) or \(n = 60r\) for some \(r \geq 1\). The maximum of \(|G|\) is 240 in each of the first three degrees and \(120 \cdot 60^{r}r!\) in degree \(60r\). In degree 30 one necessarily has \(G \cong S_{5} \times C_{2}\).
-
-Gow and McGuire \cite[Example 6]{ref4} report order 240 for a generic fibre of Klein's icosahedral function over \({\mathbb{Q}}(t)\). To reach 7200 in degree 60 we change coordinates using a second fibre.
-
-\section{The order bound}
-
-More generally, let \(\Omega\) be a Galois-stable configuration of at least three points over a field \(F\) of characteristic zero, with splitting field \(L\) and \(G = \operatorname{Gal}(L/F)\). Each element of its geometric stabiliser \(H\) is defined over \(L\), since three points and their images determine it. Acting on coefficients gives
+\subsection{Exceptional orbits}
+Over an algebraically closed field of characteristic zero each nontrivial finite projective group is conjugate to exactly one of the rotation groups below \cite{ref5}. We use the orbit description of Wu and Xu \cite[Section 3]{wu}. A point stabiliser in such a group is cyclic, being a finite subgroup of the affine group. The nontrivial stabilisers occur at the ends of the rotation axes. The sizes of the corresponding orbits, with repetitions, are
 \[
-  G \leq N_{\operatorname{Sym}(\Omega)}(H).\tag{1}
+\begin{array}{c|ccccc}
+ H&C_m&D_m&A_4&S_4&A_5\\ \hline
+ &1,1&2,m,m&4,4,6&6,8,12&12,20,30 .
+\end{array}
 \]
-Consequently every characteristic subgroup of \(H\) has orbits of equal size when \(G\) is transitive. By the classification of finite subgroups of \(\operatorname{PGL}_{2}\) in characteristic zero \cite{ref5}, \(H\) is cyclic, dihedral, \(A_{4}\), \(S_{4}\) or \(A_{5}\). Point stabilisers in \(H\) are cyclic, since a finite group of affine transformations embeds in the multiplicative group via the multiplier.
+For \(D_m\), \(m\ge3\), use \(z\mapsto\zeta_m z\) and \(z\mapsto1/z\), with \(\zeta_m\) a primitive \(m\)th root of unity. The two orbits \(z^m=\pm1\) together have the larger symmetry group \(D_{2m}\). Either alone is a regular polygon, with full stabiliser \(D_m\) for \(m\ge5\). Indeed a projectivity preserving its vertices preserves their circle and hence their cyclic order up to reversal.
 
-\noindent\textbf{Proof of Theorem 1.} Suppose first that \(H\) has a characteristic subgroup of prime order \(q\). This covers cyclic groups and dihedral groups with rotation subgroup of order greater than two, by taking a prime-order subgroup of the rotations. All its orbits have size \(q\) by transitivity of \(G\) and faithfulness. Label each orbit so that a fixed generator acts by \(x \mapsto x + 1\). Its normaliser consists precisely of the permutations in Theorem 1 with \(q\) in place of \(p\) and \(j = n/q\) blocks, since conjugation must send the generator to the same power on every orbit. Its order is
+The three short \(V\)-orbits together form an octahedron. For \(A_4\) the two four-point orbits together form a cube and the six-point orbit an octahedron. All have full group \(S_4\). Neither \(S_4\) nor \(A_5\) lies in a larger finite projective group. This proves the restrictions in the second table and identifies each action, since each exceptional orbit for either of these two groups is unique of its size.
+
+\subsection{Regular orbits}
+For \(C_m\) acting by multiplication, one or two free orbits always have an extra symmetry \(z\mapsto c/z\), where \(c\) is the product of two orbit representatives, repeated for one orbit. We show that in every case of the first table a generic union has exactly the stated stabiliser.
+
+Fix \(H\ne1\) over \(\overline{\mathbb Q}\). A union of \(r\) free orbits depends on \(r\) independent parameters, one per orbit. A larger stabiliser \(B\) has order at most \(n!\), so there are only finitely many possibilities up to conjugacy. For a fixed representative \(B_0\) over \(\overline{\mathbb Q}\), choose a copy of \(H\) inside \(B_0\) and a conjugator carrying it to \(H\). There are finitely many choices of the copy, and all other such conjugators differ on the left by the projective normaliser of \(H\).
+
+This normaliser is finite for noncyclic \(H\), since it permutes the finite set of fixed points of nonidentity elements, which has at least three points. For cyclic \(H\) it preserves a pair and has dimension one. A \(B_0\)-invariant set contributes at most \(\lfloor n/|B_0|\rfloor\) parameters, since only free orbits vary. Thus a union with extra symmetries has at most \(\lfloor r/2\rfloor\) parameters for noncyclic \(H\), and at most \(1+\lfloor r/2\rfloor\) for cyclic \(H\). Both bounds are strictly less than \(r\) in the stated ranges. Here the parameter count bounds the transcendence degree of the point coordinates, since they are obtained by applying the conjugator to finitely many orbits.
+
+For \(H=1\) take \(n\) independent points. A permutation preserving all ordered cross-ratios preserves each four-element subset, since a cross-ratio depends on all four variables. It is therefore trivial for \(n\ge5\). The generic polynomial has group \(S_n\) over the field of elementary symmetric functions.
+
+\section{Realising the normaliser on regular orbits}\label{sec:construction}
+
+Label \(r\) regular orbits by \(H\times\{1,\ldots,r\}\), with \(H\) acting on the left. A commuting permutation is determined by the images of the \(r\) identity elements. Thus the centraliser consists of independent right translations and permutations of the orbits. Every automorphism of \(H\) acts diagonally on the labels, so the permutation normaliser has order
+\[
+ |\operatorname{Aut}(H)|\,|H|^r r!.
+\]
+We realise the two factors in turn.
+
+\subsection{The action on the symmetries}
+Start with a copy \(H_0\) of \(H\) stable under Galois over \(\mathbb Q\). Choose a finite, likewise stable group \(K\) of projectivities normalising \(H_0\) so that conjugation by \(K\) and Galois action on the coefficients together generate \(\operatorname{Aut}(H_0)\).
+
+For \(C_m\) take the standard rotations and \(K=H_0\). Cyclotomic Galois gives every unit modulo \(m\). For \(D_m=\langle a,s\rangle\), \(m\ge3\), take \(a(z)=\zeta_m z\), \(s(z)=1/z\) and \(K=D_{2m}\). Conjugation by \(z\mapsto\zeta_{2m}z\), with \(\zeta_{2m}^2=\zeta_m\), fixes \(a\) and sends \(s\) to \(as\). Together with the cyclotomic action this gives all \(m\varphi(m)\) automorphisms, since the rotation subgroup is characteristic. Conjugation by rotations in \(D_m\) itself would give only even shifts of the reflection index when \(m\) is even.
+
+For \(V,A_4,S_4\) take \(K\) to be the stabiliser of \(0,\infty,\pm1,\pm i\), an octahedral \(S_4\). Its normal Klein four group and its alternating subgroup are characteristic. Conjugation induces \(S_3\) on \(V\) and the full automorphism group \(S_4\) on both \(A_4\) and \(S_4\).
+
+For \(A_5\) take \(K=H_0\) in Klein's model \cite[Appendix]{ref7}, the stabiliser of the zeros of \(XY(X^{10}+11X^5Y^5-Y^{10})\). For a projectivity \(h\) represented by \(M\), the conjugacy invariant
+\[
+ I(h)=\operatorname{tr}(M)^2/\det(M)
+\]
+is independent of the representative. For order five it takes the values \((3\pm\sqrt5)/2\), since the eigenvalue ratio is a primitive fifth root of unity. A Galois automorphism moving \(\sqrt5\) therefore supplies the outer automorphism needed to generate \(\operatorname{Aut}(A_5)\cong S_5\) with the inner automorphisms.
+
+\subsection{Moving coordinates}
+For any finite group \(B\) of projectivities stable under Galois over a characteristic-zero field \(k\), a quotient map defined over \(k\) is
+\[
+ J_B(z)=\sum_{b\in B}\frac{1}{b(z)-c},
+\]
+where \(c\in k\) has trivial stabiliser and lies outside the orbit of infinity. The sum is Galois-invariant and \(B\)-invariant. Its \(|B|\) distinct simple poles give the required degree.
+
+Take a quotient \(J\) for \(K\) over \(\mathbb Q\), let \(x\) be transcendental and put \(u=J(x)\), \(k=\mathbb Q(u)\).
+We use the osculating M\"obius transformation \cite[Section 3.1]{dumas}, the unique projectivity agreeing with \(J(z)-J(x)\) through second order at \(x\). It is
+\begin{equation}\label{eq:jet}
+  g_{x}(z) = \frac{2J'(x)^{2}(z - x)}{2J'(x) - J''(x)(z - x)}.
+\end{equation}
+The derivative is nonzero at the generic point. Uniqueness follows since two distinct projectivities cannot have a difference vanishing to order three. For every \(a \in K\), the expansion of \(g_{ax}(az)\) agrees to the same order with \(J(az) - J(ax) = J(z) - J(x)\). Thus
+\begin{equation}\label{eq:equiv}
+  g_{ax} = g_{x} \circ a^{- 1}.
+\end{equation}
+
+Put \(H'=g_xH_0g_x^{-1}\). If \(\sigma\) fixes \(k\), then \(\sigma x=bx\) for some \(b\in K\). By \eqref{eq:equiv}, writing \(\tau\) for its restriction to the constants, we have
+\[
+ \sigma(g_x h g_x^{-1})=g_x b^{-1}\tau(h)b g_x^{-1}\qquad(h\in H_0).
+\]
+Thus \(H'\) is stable over \(k\). Every \(b\) occurs with \(\tau=1\) since the extension \(\overline{\mathbb Q}(x)/\overline{\mathbb Q}(u)\) has deck group \(K\). Every \(\tau\) occurs with \(b=1\) by extending it with \(x\) fixed. The Galois action on \(H'\) is therefore the full automorphism group.
+
+For the icosahedral quotient used in Section~\ref{sec:examples}, Doyle and McMullen \cite[Appendix, The icosahedral iteration]{ref7} give a rational family \(\phi_x\) satisfying \(\phi_{ax}=a\circ\phi_x\) and compute the polynomial of the twelve vertices in the resulting coordinates. Our coordinates differ from theirs by a projectivity over \(\mathbb Q(u)\). Indeed, \(g_x\circ\phi_x\) is unchanged under \(x\mapsto ax\), so its matrix entry ratios lie in \(\mathbb Q(x)\cap\overline{\mathbb Q}(u)=\mathbb Q(u)\). For related changes of variables in the level-five modular setting see Fisher \cite[Lemma 8.4 and Sections 12--13]{fisher}.
+
+\subsection{The centraliser}
+Take a quotient \(q\) over \(k\) for the moved group \(H'\). Let \(y_1,\ldots,y_r\) be independent over \(\bar k\), put \(t_i=q(y_i)\) and write \(e\) for the list of elementary symmetric functions of the \(t_i\). The \(t_i\) are independent since each \(y_i\) is algebraic over \(k(t_i)\). Over \(F=k(e)\) take
+\[
+ \Omega=\bigcup_{i=1}^r q^{-1}(t_i)
+        =\{h(y_i):h\in H',\ 1\le i\le r\}.
+\]
+This set is Galois-stable since \(q\) is defined over \(k\) and the unordered set of values is defined over \(F\). Its exact stabiliser is \(H'\) by Section~\ref{sec:geometry}, applied over \(\bar k\). Since \(F/k\) is purely transcendental, the full action on \(H'\) persists over \(F\). It factors through the splitting group because three roots and their images determine each symmetry.
+
+If \(L\) is the splitting field, then \(L\bar k=\bar k(y_1,\ldots,y_r)\), as the \(y_i\) themselves are roots. Over \(\bar k(e)\) the substitutions \(y_i\mapsto b_i(y_{\pi(i)})\), for \(b_i\in H'\) and \(\pi\in S_r\), act by
+\[
+ (h,i)\longmapsto(hb_i,\pi(i)).
+\]
+They restrict faithfully to \(L\), giving the entire centraliser. Together with surjectivity on \(\operatorname{Aut}(H')\) this proves equality in \eqref{eq:normal}. The centraliser alone is transitive.
+
+For unions of icosahedral fibres see also Shaska and Sevilla \cite[Section 3.2]{shaska}. For \(K=H_0\) and a single free orbit, the two fibres over the algebraic closure of the constants give the left and right translations in the self-twist construction of Dèbes \cite[Sections 3.1--3.2]{debes}. Section~\ref{sec:examples} makes these actions explicit.
+
+\subsection{Specialisation}\label{sec:hilbert}
+Here and below we use Hilbert irreducibility \cite[Proposition 3.3.5 and Theorem 3.4.1]{ref6} over a rational function field over \(\mathbb Q\). In the preceding construction the parameters are \(u\) and \(e\). Specialising the \(t_i\) individually would lose the permutations of the fibres for \(r>1\).
+
+For clarity, choose a primitive element of the splitting field. Away from the zeros of finitely many denominators and discriminants, the labelled roots and all conjugates of the primitive element specialise as rational expressions in it, and it remains expressible in the roots. Hilbert irreducibility keeps its minimal polynomial irreducible on a Hilbert set. The specialised field thus has the original degree, is generated by the distinct roots, and carries the same Galois permutations by the specialised conjugate expressions.
+
+A permutation is projective exactly when it preserves every ordered cross-ratio, since three images determine the projectivity. For each nonprojective permutation exclude the vanishing of the norm of one nonzero cross-ratio difference. The equalities for projective permutations persist. These finitely many open conditions preserve the exact stabiliser, and transitivity gives irreducibility over \(\mathbb Q\).
+
+\section{Exceptional orbits}\label{sec:orbits}
+
+\subsection{Polygons}
+On a regular \(m\)-gon the normaliser of \(D_m\) preserves the characteristic rotation subgroup and hence lies in the affine group of \(\mathbb Z/m\). Conversely every affine permutation normalises \(D_m\). For any prime \(\ell\nmid m\), the polynomial \(X^m-\ell\) has splitting field of degree \(m\varphi(m)\), by Eisenstein at an unramified prime above \(\ell\) in \(\mathbb Q(\zeta_m)\). This gives the full normaliser.
+
+\subsection{Octahedral and icosahedral orbits}
+For \(\Omega=H/P\) the centraliser of \(H\) acts by right multiplication and has order \([N_H(P):P]\). This is two in all six exceptional cases. In \(S_4\) the stabilisers of orders \(4,3,2\) have normalisers of orders \(8,6,4\), respectively. The last stabiliser is generated by a transposition, since the double transpositions already fix the ends of the order-four axes. In \(A_5\) the stabilisers of orders \(5,3,2\) have normalisers of orders \(10,6,4\). Conjugation on \(H\) thus bounds the permutation normaliser by \(2|\operatorname{Aut}(H)|\), giving 48 and 240.
+
+For any Galois-stable configuration with splitting field \(L/F\), the cross-ratio criterion of Section~\ref{sec:hilbert} gives
+\begin{equation}\label{eq:cross}
+ F(\text{all ordered cross-ratios})=L^{G\cap H}.
+\end{equation}
+Let \(K_n\) denote the field generated over \(\mathbb Q\) by the cross-ratios of the exceptional orbit of size \(n\) for the group in question. This field is unchanged by projective conjugacy. It is not real, since otherwise sending three points to \(0,1,\infty\) puts the orbit on a circle in the Riemann sphere. The group would preserve cyclic order up to reversal and hence be cyclic or dihedral. In the icosahedral case the same three-point normalisation puts the symmetry matrices over \(K_n\), so \(I(h)\) for \(h\) of order five gives \(\sqrt5\in K_n\). Thus \([K_n:\mathbb Q]\) is at least two for \(S_4\) and at least four for \(A_5\).
+
+Take \(K=H_0\) in Section~\ref{sec:construction} and let \(\Delta\) be the exceptional orbit. Its size determines it, so it is Galois-stable. The set \(g_x\Delta\) is stable over \(k=\mathbb Q(u)\) by \eqref{eq:equiv}. Over \(\overline{\mathbb Q}(u)\), replacing \(x\) by \(ax\) sends the label \(z\in\Delta\) to \(a^{-1}z\). This gives the full transitive group \(H'=g_xH_0g_x^{-1}\) inside the arithmetic group \(G\). By \eqref{eq:cross},
+\[
+ [G:H']=[kK_n:k]=[K_n:\mathbb Q].
+\]
+The resulting orders are therefore exactly 48 and 240, respectively. Specialising \(u\) as above gives the required polynomials.
+
+A degree-six example already occurs among the twists in Fité and Sutherland \cite[Table 6]{fite}. Their sextic \(X^6-5X^4+10X^3-5X^2+2X-1\) has octahedral branch set and squarefree factor degrees \((2,4)\) and \((6)\) modulo 7 and 23 respectively. The normaliser is \(S_4\times C_2\), since all automorphisms of \(S_4\) are inner. A subgroup with elements of orders four and six projects onto \(S_4\), as \(A_4\) has no element of order four. It cannot itself be \(S_4\), which has no element of order six.
+
+\subsection{Icosahedral fields and rigidity}
+For \(A_5\) the fields of degree four just obtained are
+\begin{equation}\label{eq:fields}
+ K_{12}=\mathbb Q(\zeta_5),\quad K_{20}=\mathbb Q(\sqrt5,\sqrt{-3}),\quad
+ K_{30}=\mathbb Q(\sqrt5,i).
+\end{equation}
+In degree 12 send the fixed points of an element of order five to \(0,\infty\). The ratio of the coordinates of another point and its image is a cross-ratio and a primitive fifth root of unity. The same argument in degree 20 gives a primitive cube root of unity. In degree 30 conjugate a Klein four subgroup to that generated by \(z \mapsto - z\) and \(z \mapsto 1/z\). Its involutions have fixed points \(0,\infty, \pm 1, \pm i\), giving the cross-ratio \(i\). These inclusions prove \eqref{eq:fields}.
+
+Equations \eqref{eq:cross} and \eqref{eq:fields} give \(|G| = 4\left| {G \cap H} \right|\). Since \(30 \mid |G|\), the intersection has order divisible by 15. No proper subgroup of \(A_{5}\) has this property, since groups of order 15 are cyclic and \(A_{5}\) is simple. Hence \(G\) is the full normaliser of order 240.
+
+To identify it write \(\Omega = H/P\) with \(P\) generated by \((12)(34)\) in cycle notation. Conjugation by the transposition \((12)\) preserves \(P\) and induces an involution on \(H/P\) acting on the left translations by the corresponding outer automorphism. Together with the left translations it generates a copy of \(S_{5}\). The centraliser of \(H\) has order two, is normal in the normaliser and intersects this copy trivially. Thus \(G \cong S_{5} \times C_{2}\).
+This completes the proof of Theorem~\ref{thm:main}.
+
+\section{The universal bound and primitive actions}\label{sec:prim}
+
+\begin{theorem}\label{thm:order}
+Suppose \(H\ne1\). Let \(p\) be the least prime divisor of \(n\) and put \(k=n/p\). Then
+\[
+ |G|\le(p-1)p^k k!.
+\]
+Equality holds precisely when the roots can be labelled by \(\mathbb F_p\times\{1,\ldots,k\}\) so that \(G\) consists of all permutations
+\[
+ (x,i)\mapsto(ax+b_i,\pi(i)),\qquad
+ a\in\mathbb F_p^\times,\quad (b_1,\ldots,b_k)\in\mathbb F_p^k,\quad \pi\in S_k.
+\]
+Equality occurs over \(\mathbb Q\) for every \(n\ge5\).
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+Suppose first that \(H\) has a characteristic subgroup of prime order \(q\). This covers cyclic groups and dihedral groups with rotation subgroup of order greater than two, by taking a prime-order subgroup of the rotations. All its orbits have size \(q\) by transitivity of \(G\) and faithfulness. Label each orbit so that a fixed generator acts by \(x \mapsto x + 1\). Its normaliser consists precisely of the permutations in Theorem~\ref{thm:order} with \(q\) in place of \(p\) and \(j = n/q\) blocks, since conjugation must send the generator to the same power on every orbit. Its order is
 \[
   M_{j} = (n/j - 1)(n/j)^{j}j!.
 \]
@@ -77,33 +224,33 @@ For \(1 \leq j < k\),
 \]
 Indeed the last factor is at least \(1/4\) by monotonicity of \((1 - 1/x)^{x}\) for \(x \geq 2\), and \(n - j \geq 4\), \(n \geq 6\) whenever such a \(j\) exists. Thus \(j \leq k\) gives the bound, with equality only at \(j = k\) and for the full normaliser.
 
-If \(H\) is the Klein four group, \(A_{4}\) or \(S_{4}\), it has a characteristic Klein four subgroup \(V\). Its orbits have size two or four. In the first case every point is fixed by one of three involutions, each with two fixed points on \(\mathbb{P}^{1}\). Thus \(n = 6\) and \(G\) preserves three pairs, so it lies in \(C_{2} \wr S_{3}\), precisely the group in Theorem 1. In the second case \(n = 4s\), \(s \geq 2\). The centraliser of \(V\) has order \(4^{s}s!\), by independent translations on its regular orbits and permutations of the orbits. Hence
+If \(H\) is the Klein four group, \(A_{4}\) or \(S_{4}\), it has a characteristic Klein four subgroup \(V\). Its orbits have size two or four. In the first case every point is fixed by one of three involutions, each with two fixed points on \(\mathbb{P}^{1}\). Thus \(n = 6\) and \(G\) preserves three pairs, so it lies in \(C_{2} \wr S_{3}\), precisely the group in Theorem~\ref{thm:order}. In the second case \(n = 4s\), \(s \geq 2\). The centraliser of \(V\) has order \(4^{s}s!\), by independent translations on its regular orbits and permutations of the orbits. Hence
 \[
   |G| \leq 6 \cdot 4^{s}s! < 2^{2s}(2s)!,
 \]
 since \((2s)!/s! \geq 12\).
 
-For \(H \cong A_{5}\) the bounds of Theorem 3, proved independently below, are strictly smaller. In degrees 12, 20 and 30 this is immediate. For \(n = 60r\), use \(2^{30} > 120 \cdot 60\) and \((30r)! \geq r!\). This proves the upper bound and the equality criterion.
+For \(H\cong A_5\) the normaliser bounds proved in Theorem~\ref{thm:main} are strictly smaller. This is immediate in degrees 12, 20 and 30. For \(n=60r\), use \(2^{30}>120\cdot60\) and \((30r)!\ge r!\).
 
-For sharpness take independent indeterminates \(y_{1},\cdots,y_{k}\) and let \(F\) be generated over \(\mathbb{Q}\) by the elementary symmetric functions of their \(p\)th powers. The polynomial \(\prod_{i = 1}^{k}\left( X^{p} - y_{i}^{p} \right)\) has splitting field \({\mathbb{Q}}(\zeta_{p},y_{1},\cdots,y_{k})\) over \(F\), where \(\zeta_{p}\) is a primitive \(p\)th root of unity. Permuting and independently scaling the \(y_{i}\) by \(p\)th roots of unity and acting on \(\zeta_{p}\) give the entire group displayed in Theorem 1 on the roots \(\zeta_{p}^{x}y_{i}\). Hilbert irreducibility \cite{ref6} preserves this transitive group at rational specialisations, and multiplication by \(\zeta_{p}\) still permutes the roots. \qed
+For prime \(n\) the polygon case gives equality. For composite \(n\) we have \(k\ge3\), so the regular \(C_p\) case of Theorem~\ref{thm:main} gives equality.
+\end{proof}
 
-\section{Primitive actions}
+The translations are independent, but the multiplier \(a\) is common to all blocks. Polynomials \(g(X^p)\) attain the bound. Their generic geometric group \(C_p\wr S_k\) is a special case of the monodromy calculation of Esterov and Lang \cite{ref3}. The factor \(p-1\) comes from the cyclotomic field.
 
-Let \(K\) be generated over \(F\) by the cross-ratios of all ordered quadruples of distinct roots. Then
-\[
-  K = L^{G \cap H}.\tag{2}
-\]
-Indeed a permutation preserving every cross-ratio agrees with the unique projectivity prescribed by the images of three points, since the cross-ratio with these points determines each remaining point. A simultaneous projective change of coordinates leaves the cross-ratios unchanged.
+\begin{theorem}\label{thm:primitive}
+Suppose \(H\ne1\) and \(G\) is primitive. Up to permutation isomorphism the possibilities are
+\begin{enumerate}
+\item \(n=p\) prime, \(H\cong D_p\) and \(G=\operatorname{AGL}_1(\mathbb F_p)\).
+\item \(n=p\) prime, \(p\equiv3\pmod4\), \(H\cong D_p\) and \(G=\mathbb F_p\rtimes(\mathbb F_p^\times)^2\) in its affine action.
+\item \(n=60\), \(H\cong A_5\) and \(G=\operatorname{Hol}(A_5)=A_5\rtimes\operatorname{Aut}(A_5)\) acting on \(A_5\).
+\end{enumerate}
+All three cases occur over \(\mathbb Q\).
+\end{theorem}
 
-\noindent\textbf{Proof of Theorem 2.} Return to \(F = {\mathbb{Q}}\). Every nontrivial subgroup of \(\operatorname{Sym}(\Omega)\) normalised by a primitive \(G\) is transitive, by considering its orbits. This excludes the cases with characteristic Klein four subgroup. In the prime-order case of §2 it forces \(n = p\) and, after a projective change of coordinates, \(\Omega = \mu_{p}\), the set of \(p\)th roots of unity. Indeed a generator is conjugate to multiplication by \(\zeta_{p}\) and the orbit can be rescaled. Inversion also preserves this set, so \(H = D_{p}\) by the classification and transitivity of the rotation subgroup.
+\begin{proof}
+A nontrivial subgroup of \(\operatorname{Sym}(\Omega)\) normalised by a primitive \(G\) is transitive, since its orbits form a \(G\)-invariant partition. This excludes the cases with a characteristic Klein four subgroup. If \(H\) has a characteristic subgroup of prime order, that subgroup is transitive and hence regular of prime degree. By Theorem~\ref{thm:main} we have \(H=D_p\).
 
-For \(\mu_{p}\) the cyclotomic group acts by multipliers and meets \(D_{p}\) in the two multipliers \(\pm 1\). Applying (2) to this model gives \(K = {\mathbb{Q}}(\zeta_{p} + \zeta_{p}^{- 1})\) in every coordinate system. By (1), \(G \leq \operatorname{AGL}_{1}\left( \mathbb{F}_{p} \right)\), and transitivity forces it to contain the translation subgroup. By (2) its multipliers map onto \(\mathbb{F}_{p}^{\times}/\{ \pm 1\}\). In the cyclic group \(\mathbb{F}_{p}^{\times}\) the only possibilities are the whole group and, when \(p \equiv 3\left( \text{mod }4 \right)\), the subgroup of squares.
-
-The full group occurs by Theorem 1. For the second case put \(s = \sqrt{- p} \in E = {\mathbb{Q}}(\zeta_{p})\) by the quadratic Gauss sum and take
-\[
-  F_{t}(X) = \frac{(t - s)(1 + sX)^{p} - (t + s)(1 - sX)^{p}}{2s} \in {\mathbb{Q}}(t)\lbrack X\rbrack.
-\]
-Over \(E(t)\) its roots correspond under \(y = (1 + sX)/(1 - sX)\) to \(y^{p} = (t + s)/(t - s)\). The simple zero at \(- s\) gives degree \(p\), hence all translations on the indices of \(\zeta_{p}^{i}y_{0}\), for a fixed solution \(y_{0}\). An automorphism over \({\mathbb{Q}}(t)\) of the compositum with \(E\) sending \(\zeta_{p}\) to \(\zeta_{p}^{a}\) sends \(s\) to \(\chi(a)s\), where \(\chi\) is the quadratic character, and \(y_{0}\) to \(\zeta_{p}^{b}y_{0}^{\chi(a)}\). On the \(X\)-roots its multiplier is \(a\chi(a)\) because changing the sign of \(s\) inverts the coordinate \(y\). Every \(a\) occurs by normality and the resulting multipliers are exactly the squares. Apply Hilbert irreducibility as above.
+For the model \(\mu_p\) with cross-ratio field \(K_p\), the cyclotomic group acts by multipliers and meets \(D_{p}\) in the two multipliers \(\pm 1\). Applying \eqref{eq:cross} to this model gives \(K_p = {\mathbb{Q}}(\zeta_{p} + \zeta_{p}^{- 1})\) in every coordinate system. By \eqref{eq:normal}, \(G \leq \operatorname{AGL}_{1}\left( \mathbb{F}_{p} \right)\), and transitivity forces it to contain the translation subgroup. For its multiplier group \(M\), \eqref{eq:cross} gives \([M:M\cap\{\pm1\}]=[K_p:\mathbb Q]=(p-1)/2\), so \(M\{\pm1\}=\mathbb F_p^\times\). In the cyclic group \(\mathbb{F}_{p}^{\times}\) the only possibilities are the whole group and, when \(p \equiv 3\left( \text{mod }4 \right)\), the subgroup of squares.
 
 It remains to consider \(H \cong A_{5}\). Transitivity gives \(\Omega = H/P\) with \(P\) cyclic of order 1, 2, 3 or 5. For \(P \neq 1\) the centraliser of \(H\) is \(N_{H}(P)/P\) acting on the right, of order two in each case. This contradicts primitivity since \(G\) normalises the centraliser.
 
@@ -113,54 +260,42 @@ Thus \(H\) is regular of degree 60 and its centraliser \(C\) is the opposite reg
 \]
 with index two between the extremes.
 
-For a projectivity \(h\) represented by \(M\), put \(I(h) = {\operatorname{tr}(M)}^{2}/\det(M)\). This is independent of the representative and invariant under conjugacy. For order five it takes the two values \(\left( 3 \pm \sqrt{5} \right)/2\), since the eigenvalue ratio is a primitive fifth root of unity. Hence \(\sqrt{5} \in L\), and some element of \(G\) induces an outer automorphism of \(H\) by exchanging the values. This proves \(G = \operatorname{Hol}(H)\). Its realisation is given in §5. \qed
+Since \(H\) is defined elementwise over the splitting field, the invariant \(I(h)\) of Section~\ref{sec:construction} gives \(\sqrt5\) in that field. Some element of \(G\) therefore induces an outer automorphism, proving \(G=\operatorname{Hol}(H)\). Conversely this full normaliser occurs by Theorem~\ref{thm:main} and is primitive. A block containing the identity is a subgroup by the translations and is invariant under inner automorphisms, so simplicity leaves only the trivial blocks.
 
-\section{Icosahedral orbits}
-
-Suppose \(H \cong A_{5}\). By Klein's description of the icosahedral action \cite[Appendix]{ref7}, there is one orbit each of sizes 12, 20 and 30 on \(\mathbb{P}^{1}\), and all other orbits have size 60. The exceptional orbits are the fixed points of elements of orders 5, 3 and 2, respectively. All \(H\)-orbits in \(\Omega\) have equal size by (1), giving the asserted alternatives for \(n\).
-
-Conjugation maps the normaliser of \(H\) to \(\operatorname{Aut}(H) \cong S_{5}\) with kernel the centraliser. For \(r\) regular orbits the centraliser has order \(60^{r}r!\), by independent right translations and permutations of the orbits. On each exceptional orbit it has order two by §3. This proves the bounds in Theorem 3.
-
-For the exceptional orbits the cross-ratio fields over \(\mathbb{Q}\) are
+The full affine group occurs by Theorem~\ref{thm:order}. Both affine actions are primitive by prime degree. For the second case put \(s = \sqrt{- p} \in E = {\mathbb{Q}}(\zeta_{p})\) by the quadratic Gauss sum and take
 \[
-  K_{12} = {\mathbb{Q}}(\zeta_{5}),\quad K_{20} = {\mathbb{Q}}(\sqrt{5},\sqrt{- 3}),\quad K_{30} = {\mathbb{Q}}(\sqrt{5},i).\tag{3}
+  F_{t}(X) = \frac{(t - s)(1 + sX)^{p} - (t + s)(1 - sX)^{p}}{2s} \in {\mathbb{Q}}(t)\lbrack X\rbrack.
 \]
-Indeed Klein's quotient \(J = - H_{20}^{3}/T_{30}^{2}\) in the notation of \cite{ref7} has rational coefficients and these three orbits are the reduced fibres over \(1,0,\infty\), respectively. Applying (1) and (2) to these rational models bounds the field degrees by \(\left\lbrack N_{\operatorname{Sym}(\Omega)}(H):H \right\rbrack \leq 4\). Normalising three points to \(0,1,\infty\) puts all points and hence all projectivities in \(H\) over the cross-ratio field. Thus \(I(h)\) gives \(\sqrt{5}\) in all three fields.
+Over \(E(t)\) its roots correspond under \(y = (1 + sX)/(1 - sX)\) to \(y^{p} = (t + s)/(t - s)\). The simple zero at \(- s\) gives degree \(p\), hence all translations on the indices of \(\zeta_{p}^{i}y_{0}\), for a fixed solution \(y_{0}\). An automorphism over \({\mathbb{Q}}(t)\) of the compositum with \(E\) sending \(\zeta_{p}\) to \(\zeta_{p}^{a}\) sends \(s\) to \(\chi(a)s\), where \(\chi\) is the quadratic character, and \(y_{0}\) to \(\zeta_{p}^{b}y_{0}^{\chi(a)}\). On the \(X\)-roots its multiplier is \(a\chi(a)\) because changing the sign of \(s\) inverts the coordinate \(y\). Every \(a\) occurs by normality and the resulting multipliers are exactly the squares. Hilbert irreducibility gives the required specialisations.
+\end{proof}
 
-In degree 12 send the fixed points of an element of order five to \(0,\infty\). The ratio of the coordinates of another point and its image is a cross-ratio and a primitive fifth root of unity. The same argument in degree 20 gives a primitive cube root of unity. In degree 30 conjugate a Klein four subgroup to that generated by \(z \mapsto - z\) and \(z \mapsto 1/z\). Its involutions have fixed points \(0,\infty, \pm 1, \pm i\), giving the cross-ratio \(i\). These inclusions prove (3).
+\section{Explicit examples}\label{sec:examples}
 
-In degree 30, (2) and (3) give \(|G| = 4\left| {G \cap H} \right|\). Since \(30 \mid |G|\), the intersection has order divisible by 15. No proper subgroup of \(A_{5}\) has this property, since groups of order 15 are cyclic and \(A_{5}\) is simple. Hence \(G\) is the full normaliser of order 240.
-
-To identify it write \(\Omega = H/P\) with \(P\) generated by \((12)(34)\) in cycle notation. Conjugation by the transposition \((12)\) preserves \(P\) and induces an involution on \(H/P\) acting on the left translations by the corresponding outer automorphism. Together with the left translations it generates a copy of \(S_{5}\). The centraliser of \(H\) has order two, is normal in the normaliser and intersects this copy trivially. Thus \(G \cong S_{5} \times C_{2}\).
-
-\section{Realising the icosahedral bounds}
-
-Fix Klein's quotient \(J\) as in §4 and write \(H\) for its geometric deck group. Let \(x\) be transcendental over \(\mathbb{Q}\) and set \(u = J(x)\). We need a projectivity \(g_{x}\) such that changing \(x\) to another point of its fibre changes \(g_{x}\) by right composition with an element of \(H\).
-
-Take the unique projectivity agreeing with \(J(z) - J(x)\) through second order at \(x\), namely
+A single choice \(u=2\) works in all four degrees \(12,20,30,60\). In the notation of Klein's forms \cite[Appendix]{ref7}, write
 \[
-  g_{x}(z) = \frac{2J'(x)^{2}(z - x)}{2J'(x) - J''(x)(z - x)}.\tag{4}
+\begin{aligned}
+ F_{12}&=z(z^{10}+11z^5-1),\\
+ H_{20}&=-z^{20}+228z^{15}-494z^{10}-228z^5-1,\\
+ T_{30}^2&=1728F_{12}^5-H_{20}^3,\qquad J=-H_{20}^3/T_{30}^2.
+\end{aligned}
 \]
-The derivative is nonzero at the generic point. Uniqueness follows since two distinct projectivities cannot have a difference vanishing to order three. For every \(a \in H\), the expansion of \(g_{ax}(az)\) agrees to the same order with \(J(az) - J(ax) = J(z) - J(x)\). Thus
+Choose any \(x\) above 2. For \(t=1,0,\infty,3\) take the monic polynomial with roots \(1/g_x(z)\) for the distinct points \(z\) above \(t\), including \(z=\infty\) for \(t=1\). These roots are finite since \(z\ne x\), and \eqref{eq:equiv} makes each set independent of the lift \(x\), hence Galois-stable.
+
+Put \(E=\mathbb Q(\zeta_{60})\). All deck transformations are defined over \(\mathbb Q(\zeta_5)\), since they permute the vertices \(0,\infty\) and the fifth-root-of-unity multiples of \((-1\pm\sqrt5)/2\). The other exceptional points are also rational over \(E\). For order three the eigenvalue ratio is a primitive cube root of unity and the trace is nonzero, so both eigenlines are defined over \(E\). For order two all involutions are conjugate to \(z\mapsto-1/z\), which preserves the vertices and fixes \(\pm i\).
+
+On the two regular fibres over 2 and 3, Galois over \(E\) commutes with the deck transformations and so acts through \(A_5\times A_5\) by right translations. For \(P_t=H_{20}^3+tT_{30}^2\) the following entries give the common degree of all irreducible factors modulo \(\ell\).
 \[
-  g_{ax} = g_{x} \circ a^{- 1}.\tag{5}
+\begin{array}{c|cc}
+ \ell & P_2 & P_3\\ \hline
+ 181 & 5 & 3\\
+ 421 & 3 & 5
+\end{array}
 \]
+Both polynomials retain degree 60. Each entry \(d\) is prime, so it suffices to check \(P_t\mid z^{\ell^d}-z\) and \(\gcd(P_t,z^\ell-z)=1\) modulo \(\ell\). In particular the reductions are squarefree.
 
-First take \(r\) further independent transcendentals \(y_{1},\cdots,y_{r}\), put \(t_{j} = J\left( y_{j} \right)\) and let \(F\) be generated over \(\mathbb{Q}\) by \(u\) and the elementary symmetric functions of the \(t_{j}\). Consider
-\[
-  \Omega = \bigcup_{j = 1}^{r}g_{x}\left( J^{- 1}\left( t_{j} \right) \right).
-\]
-By (5) this set depends only on \(u\) and the unordered values \(t_{j}\). More precisely every automorphism over \(F\) permutes the original fibres and replaces \(x\) by some \(ax\), and \(g_{x}\) is defined by a rational formula over \(\mathbb{Q}\). Hence the configuration descends to \(F\). Its full projective symmetry group is \(g_{x}Hg_{x}^{- 1}\) since no larger finite subgroup of \(\operatorname{PGL}_{2}\) contains \(A_{5}\).
+Both primes split completely in \(E\). Taking powers of the two Frobenius elements therefore gives elements of orders 3 and 5 supported on each factor separately. No proper subgroup of \(A_5\) has order divisible by 15, so the image is the full product. On the transformed degree-60 fibre label the roots by \(h\in H_0\) using \(1/g_x(hy)\) with \(J(y)=3\). Sending \((x,y)\) to \((ax,by)\) sends \(h\) to \(a^{-1}hb\) by \eqref{eq:equiv}. This action is faithful since \(H_0\) has trivial centre. Adjoining the action on \(\sqrt5\) doubles its order to 7200 over \(\mathbb Q\). On each transformed exceptional orbit the first factor induces the full group of projective symmetries in the new coordinates. Equations \eqref{eq:cross} and \eqref{eq:fields} thus give order 240 over \(\mathbb Q\). All four actions are transitive.
 
-The extension \(\overline{\mathbb{Q}}(x,y_{1},\cdots,y_{r})/\left( \overline{\mathbb{Q}}F \right)\) is Galois of degree \(60^{r + 1}r!\). Indeed, independent deck transformations on each variable and permutations of the last \(r\) variables give this many automorphisms, and ordering the \(t_{j}\) and solving the \(r + 1\) fibre equations gives the matching upper bound. These automorphisms act faithfully on the roots \(g_{x}\left( hy_{j} \right)\), \(h \in H\). An element in the kernel must fix each orbit index. If it sends \(x\) to \(ax\) and \(y_{j}\) to \(b_{j}y_{j}\), it sends the label \(h\) in orbit \(j\) to \(a^{- 1}hb_{j}\) by (5). Fixing every label forces \(b_{j} = a\) and \(a\) central, hence trivial.
-
-Thus the geometric group is transitive of order \(60^{r + 1}r!\). It embeds by restriction into the arithmetic group and fixes \(\sqrt{5}\), which belongs to the splitting field by §3 but not to the purely transcendental field \(F\). Its index is therefore at least two, hence exactly two by §4.
-
-For a single exceptional orbit \(\Delta\) use \(F = {\mathbb{Q}}(u)\) and \(\Omega = g_{x}(\Delta)\). Again (5) gives descent. Over \(\overline{\mathbb{Q}}(u)\) the cover \(J(x) = u\) acts faithfully and transitively on the roots by (5), giving precisely the group \(g_{x}Hg_{x}^{- 1}\). The cross-ratio field over \(F\) is \(FK_{n}\) by (3), of degree four over \(F\). Thus (2) gives arithmetic order \(4 \cdot 60 = 240\).
-
-After a fixed rational change of coordinates avoiding infinity, the monic polynomial on the configuration lies in \(F\lbrack X\rbrack\). Hilbert irreducibility \cite{ref6} preserves the arithmetic group at rational specialisations. We may exclude ramification of the variable fibres, collisions, poles and singular coordinate changes by taking norms of the relevant nonvanishing conditions over the finite choices of lifts. Thus icosahedral symmetry persists, and transitivity gives irreducibility.
-
-For \(r = 1\) the group is the full holomorph. Left and right translations already act primitively since a subgroup strictly containing the diagonal in \(A_{5} \times A_{5}\) contains a nonidentity element of the first factor, hence that entire factor by simplicity. This finishes the proofs of Theorems 2 and 3. \qed
+The \href{https://lucablanchi.it/ai-math/checks/verify_icosahedral.py}{Python verifier} (\texttt{anc/verify\_icosahedral.py}) checks the table and constructs the four polynomials using only the standard library of Python 3.9 or later. Run it with \texttt{-{}-json} to obtain primitive integer coefficients in ascending order.
 
 \begin{thebibliography}{99}
 \bibitem{ref1}
@@ -183,5 +318,23 @@ J.-P. Serre. \emph{Topics in Galois Theory}. Second edition. A K Peters, 2008.
 
 \bibitem{ref7}
 P. Doyle and C. McMullen. \href{https://math.dartmouth.edu/~doyle/docs/icos/icos.pdf}{Solving the quintic by iteration}. \emph{Acta Math.} \textbf{163} (1989), 151--180.
+
+\bibitem{dumas}
+D. Dumas. \href{https://arxiv.org/abs/0902.1951}{Complex projective structures}. arXiv:0902.1951 (2009).
+
+\bibitem{fisher}
+T. Fisher. \href{https://arxiv.org/abs/math/0610403}{The Hessian of a genus one curve}. arXiv:math/0610403 (2010).
+
+\bibitem{shaska}
+T. Shaska and D. Sevilla. \href{https://arxiv.org/abs/1209.1868}{Hyperelliptic curves with reduced automorphism group \(A_5\)}. arXiv:1209.1868 (2012).
+
+\bibitem{debes}
+P. Dèbes. \href{https://arxiv.org/abs/1404.4074}{On the Malle conjecture and the self-twisted cover}. arXiv:1404.4074 (2014).
+
+\bibitem{wu}
+Y. Wu and B. Xu. \href{https://arxiv.org/abs/1704.07583}{Moduli spaces of unordered \(n\ge5\) points on the Riemann sphere and their singularities}. arXiv:1704.07583 (2017).
+
+\bibitem{fite}
+F. Fité and A. V. Sutherland. \href{https://arxiv.org/abs/1203.1476}{Sato--Tate distributions of twists of \(y^2=x^5-x\) and \(y^2=x^6+1\)}. \emph{Algebra Number Theory} \textbf{8} (2014), 543--585.
 \end{thebibliography}
 \end{document}
