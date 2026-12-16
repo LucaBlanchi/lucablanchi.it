@@ -1,17 +1,14 @@
 """Cross-check a continuous-cutoff witness with the reference row verifier."""
 import argparse
-import gzip
-import json
 from fractions import Fraction
 from pathlib import Path
 
-from two_cutoffs import certified_program, reference
+from two_cutoffs import certified_program, load_witness, reference
 from verify import verify
 
 
 def check(path):
-    with gzip.open(path,"rt") as source:
-        witness=json.load(source)
+    witness=load_witness(path)
     program=certified_program(witness)
     dual=witness["dual"]
     scale=dual["scale"]
@@ -34,5 +31,5 @@ def check(path):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("witness",type=Path)
+    parser.add_argument("witness",type=Path,nargs="?")
     check(parser.parse_args().witness)

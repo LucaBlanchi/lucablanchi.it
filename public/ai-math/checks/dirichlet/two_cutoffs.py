@@ -474,9 +474,18 @@ def certified_program(package):
     return model(F(9, 10), 16, True, local=True, signed=True)
 
 
+def load_witness(path=None):
+    if path is None:
+        path = Path(__file__).with_name("two-cutoffs.json")
+        if not path.is_file():
+            path = path.with_suffix(".json.gz")
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as source:
+        return json.load(source)
+
+
 def main():
-    with gzip.open(Path(__file__).with_name("two-cutoffs.json.gz"), "rt") as source:
-        package = json.load(source)
+    package = load_witness()
     upper = verify(certified_program(package), package["dual"])
     assert upper == F(package["upper"])
     assert 1 / upper > F(76451947, 100000000)

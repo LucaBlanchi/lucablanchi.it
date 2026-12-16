@@ -14,14 +14,9 @@ export function getStaticPaths() {
 }
 const { hexagon, palomar, leanSource } = Astro.props;
 const { href, pdfHref, leanHref, formalization, leanScope, title, abstract, abstractHtml, date, html } = Astro.props;
-const verifiers: Record<string, string> = {
-  "alexander-quandle-colorings": "/ai-math/checks/verify_alexander_colorings.py",
-  "p-adic-betti-numbers": "/ai-math/checks/verify_p_adic_betti.py",
-  "joint-word-distributions": "/ai-math/checks/verify_word_pairs.py",
-};
-const verifierHref = verifiers[Astro.params.slug];
 const proofHref = `/ai-math/checks/${Astro.params.slug}-proof.zip`;
 const hasProof = existsSync(resolve("public", proofHref.slice(1)));
+const verifierHref = hasProof ? null : html.match(/href="(\/ai-math\/checks\/[^"]+\.py)"/)?.[1];
 ---
 
 <BaseLayout title={title} description={abstract} currentPath={href} bodyClass="paper-surface">

@@ -11,6 +11,8 @@ import subprocess
 import tempfile
 import zipfile
 
+from supplements import supplements
+
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = ROOT / 'src/content/ai-math'
 DEST = ROOT / 'src/generated/ai-math'
@@ -172,11 +174,10 @@ def process(source, action):
     if action == 'check':
         if not fresh:
             raise ValueError('Stale outputs')
-        for link in re.findall(r'href="(/ai-math/checks/[^"]+)"', data['html']):
-            if not (ROOT / 'public' / link.lstrip('/')).is_file():
-                raise ValueError('Missing supplement '+link)
+        supplements(slug, data['html'], action)
         return
     if fresh and action == 'build':
+        supplements(slug, data['html'], action)
         return
     tex = source.read_text()
     meta, fields = metadata(tex)
@@ -192,11 +193,14 @@ def process(source, action):
             DEST.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(work / 'main.pdf', document)
             path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
+    ancillary = supplements(slug, data['html'], action)
     if action == 'hexagon':
         folder = ROOT / '.review/hexagon' / slug
         folder.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(folder/'source.zip','w',zipfile.ZIP_DEFLATED) as z:
             z.write(source,'main.tex')
+            for name, content in ancillary.items():
+                z.writestr('anc/' + name, content)
         shutil.copyfile(document, folder/'main.pdf')
         (folder/'editorial-metadata.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False)+'\n')
         print(folder)

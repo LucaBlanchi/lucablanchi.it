@@ -57,6 +57,21 @@ the site PDF and editorial-metadata.json. Only the source ZIP is the upload
 artifact. Check classifications, version, roles and disclosures separately.
 There is no network submission or automatic attestation.
 
+## Python supplements
+
+Link each script and required data file in the TeX using
+`https://lucablanchi.it/ai-math/checks/...`. Keep the files under
+`public/ai-math/checks/`. The site offers a single script directly. For a
+package, use a dedicated directory and link `<slug>-proof.zip` from the paper.
+The build generates this ZIP from the linked files, the optional README.md
+and, when requested, SHA256SUMS. Run `npm run paper:build` even after changes
+to scripts alone. `npm run paper:check` checks links and package freshness.
+
+The Hexagon source ZIP includes the linked Python files and JSON, CSV or TSV
+data together under `anc/`. A .json.gz witness is unpacked as .json. The
+standalone ZIP, README and checksums stay on the site. Include run instructions
+in the paper and test the commands from a fresh extraction of each archive.
+
 ## Lean supplements and public records
 
 Use src/data/publications.json for published Hexagon and Palomar record URLs.

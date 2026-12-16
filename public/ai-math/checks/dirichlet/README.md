@@ -3,7 +3,9 @@
 Extract the ZIP into one directory. Both checkers use Python 3, the standard library and exact rational arithmetic. Run with assertions enabled (the default).
 
     python3 verify.py
-    python3 cross_check.py two-cutoffs.json.gz
+    python3 cross_check.py
+
+In the paper source ZIP, run these commands from anc/. Both checkers use two-cutoffs.json there and two-cutoffs.json.gz in the standalone package. The second checker also accepts an explicit witness path.
 
 Both commands reconstruct the same two-cutoff program and read the same witness. The first groups quadratic tests by matrix. The second expands each test into a scalar inequality. Both must give the following upper bound on the mass:
 

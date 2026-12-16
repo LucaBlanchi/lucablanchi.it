@@ -34,6 +34,12 @@ const sources = import.meta.glob<string>("../content/ai-math/*.tex", {
   import: "default",
 });
 
+// The builder writes JSON last. Track it so Vite reloads after the PDF is ready.
+const outputs = import.meta.glob<PaperInfo>("../generated/ai-math/*.json", {
+  eager: true,
+  import: "default",
+});
+
 const hash = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 const builderHash = hash(readFileSync("scripts/papers.py"));
 
@@ -42,11 +48,10 @@ function loadPaper(path: string, source: string) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     throw new Error(`Use a lower-case, hyphen-separated filename for ${path}`);
   }
-  const output = resolve("src/generated/ai-math", slug);
-  const info: PaperInfo = JSON.parse(readFileSync(output + ".json", "utf8"));
-  const pdf = readFileSync(output + ".pdf");
-  if (info.sourceHash !== hash(source) || info.builderHash !== builderHash || info.pdfHash !== hash(pdf)) {
-    throw new Error("Stale paper outputs. Run npm run paper:build");
+  const info = outputs[`../generated/ai-math/${slug}.json`];
+  const pdf = readFileSync(resolve("src/generated/ai-math", slug + ".pdf"));
+  if (!info || info.sourceHash !== hash(source) || info.builderHash !== builderHash || info.pdfHash !== hash(pdf)) {
+    throw new Error(`Stale paper outputs for ${slug}. Run npm run paper:build`);
   }
   const leanHref = `/ai-math/checks/${slug}-lean.zip`;
   const archive = resolve("public", leanHref.slice(1));
