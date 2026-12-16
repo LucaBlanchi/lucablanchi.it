@@ -1,4 +1,7 @@
 {
+  "biased-random-binary-polynomials": {
+    "hexagon": "https://hexagonmath.org/abs/2612.02896v1"
+  },
   "irreducibility-random-littlewood-polynomials": {
     "hexagon": "https://hexagonmath.org/abs/2612.02151v1",
     "lean": {
