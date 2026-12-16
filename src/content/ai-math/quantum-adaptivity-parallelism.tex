@@ -1,0 +1,283 @@
+% date: 2026-12-16
+% subject: cs.CC
+% cross-list: quant-ph
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Adaptivity and Parallelism in Quantum Query Complexity}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Adaptivity and parallelism]{Adaptivity and Parallelism in Quantum Query Complexity}
+\author{Luca Blanchi}
+\date{December 16, 2026}
+\subjclass[2020]{Primary 68Q12; Secondary 81P68}
+\keywords{Quantum query complexity, nonadaptive algorithms, random Boolean functions}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+How much can adaptivity reduce the error of a quantum algorithm with a fixed query budget? Let $n/2<q<n$ and put $\gamma=\Pr[\mathrm{Bin}(n,1/2)>q]$. If $(q-n/2)/\sqrt{n\log n}\to\infty$, almost every Boolean function on $n$ bits admits a $q$-query algorithm with worst-case error $O(n^2\gamma^2)$. Combined with the known asymptotic $\gamma/2$ for the optimal one-batch error of almost every function, this gives a separation at the same query budget. We construct the adaptive algorithm by modifying a random orthogonal matrix so that each output amplitude uses only input amplitudes available in time.
+
+For every fixed $0<\varepsilon<1/2$, the maximum nonadaptive quantum query complexity over all Boolean functions on $n$ bits is $n/2+\Theta_\varepsilon(\sqrt n)$. The lower bound uses a mixture of noise operators on the Boolean cube.
+\end{abstract}
+\maketitle
+
+\section{Two comparisons at a fixed budget}
+
+Van Dam's oracle interrogation algorithm \cite{vd} makes all its queries in parallel. With $q$ queries it recovers the entire $n$-bit input except with probability
+\[
+ \gamma=\Pr[\mathrm{Bin}(n,1/2)>q].
+\]
+If we want just one prescribed bit of information about the input, how much can we gain by interleaving queries with computation?
+
+Write $e_q(f)$ for the least worst-input error of a quantum algorithm computing a total Boolean function $f$ with at most $q$ queries. Write $e_q^{\mathrm{par}}(f)$ for the same quantity when the queries must be made in one batch. We use the bit oracle in the eigenbasis of the answer flip. A query applies the phase $(-1)^{x_i}$ on the active sector of address $i$ and acts trivially on the inactive sector. We count only queries. The circuit may depend on the whole truth table of $f$.
+
+Ambainis et al.\ \cite{absw} determined the leading term of the bounded-error query complexity of almost every Boolean function. We compare the two errors above the central range. Put
+\[
+ \beta=\Pr[\mathrm{Bin}(2n,1/2)>2q],\qquad
+ L=nD(q/n\|1/2),
+\]
+where $D(p\|1/2)=p\log(2p)+(1-p)\log(2(1-p))$ and logarithms are natural.
+
+\begin{theorem}\label{th:adaptive}
+For a uniformly random Boolean function $f$ on $n$ bits, with probability $1-\exp(-\Omega(n))$,
+\[
+ e_q(f)\le Cn\beta\le 4Cn^2\gamma^2
+\]
+simultaneously for all integers $n/2<q<n$ with $L\ge 1024\log n$. Here $C$ is an absolute constant.
+\end{theorem}
+
+The numerical cutoff ensures that the powers of a small random matrix decay faster than the moment estimates grow. For any sequence $q<n$ with $(q-n/2)/\sqrt{n\log n}\to\infty$, we have $L/\log n\to\infty$ and $\gamma\le e^{-L}$. By \cite[Theorem 2]{first}, almost every function satisfies $e_q^{\mathrm{par}}(f)\sim\gamma/2$. Consequently, with probability tending to one,
+\[
+ e_q(f)/e_q^{\mathrm{par}}(f)=O(n^2\gamma)=o(1).
+\]
+For example, one can take $q=\lceil n/2+n^{2/3}\rceil$. No matching lower bound can hold throughout the range of Theorem~\ref{th:adaptive}. At $q=n-1$ only indicators of singletons and their complements have positive error \cite[Theorem 6]{agz}.
+
+Our second question concerns the hardest function when only one batch is allowed. Set
+\[
+ E^{\mathrm{par}}(n,q)=\max_f e_q^{\mathrm{par}}(f),\qquad
+ M^{\mathrm{par}}(n,\varepsilon)=\min\{q:E^{\mathrm{par}}(n,q)\le\varepsilon\}.
+\]
+Montanaro \cite{mon} proved a linear lower bound for every total function depending on all $n$ bits. The next result gives the order of the additive term in the worst case.
+
+\begin{theorem}\label{th:parallel}
+For $q=n/2+t$ with $0\le t=o(\sqrt n)$,
+\[
+ E^{\mathrm{par}}(n,q)\ge
+ \frac12-O\left(\frac1{\sqrt{\log(\sqrt n/(1+t))}}\right).
+\]
+For every fixed $0<\varepsilon<1/2$,
+\[
+ M^{\mathrm{par}}(n,\varepsilon)=n/2+\Theta_\varepsilon(\sqrt n).
+\]
+\end{theorem}
+
+For unrestricted queries the same order of the additive term is known for fixed errors below $1/10$ \cite[Theorem 1]{first}. Theorem~\ref{th:parallel} uses the orthogonality of the Fourier components of a one-batch algorithm. Its hard function may depend on $q$.
+
+Both proofs use the orthogonal Walsh matrix $H$, with $N=2^n$ and $H_{Sx}=\chi_S(x)/\sqrt N$, where $\chi_S(x)=(-1)^{\sum_{i\in S}x_i}$. Write $h_x=He_x$ and $F(x)=(-1)^{f(x)}$. The matrix
+\[
+ U=H\operatorname{diag}(F)H
+\]
+has $Uh_x=F(x)h_x$. To compute $f$ adaptively we will approximate $U$ by a matrix whose relevant entries obey a constraint on $|R|+|S|$. In the parallel model both indices must separately have weight at most $q$.
+
+\section{Scheduling the queries}
+
+Suppose the character $\chi_S$ is ready after $|S|$ steps. An output that still needs to query the bits of $R$ can use this character if $|S|+|R|\le T$. The following lemma implements all such transfers coherently.
+
+\begin{lemma}\label{lem:time}
+Let $\mathcal I$ be a family of masks of weight at most $T$, and $K$ the coordinate projection onto $\mathcal I$. Let $V$ be a real orthogonal $N\times N$ matrix satisfying
+\[
+ V_{RS}=0\quad\text{if } R,S\in\mathcal I,\quad |R|+|S|>T.
+\]
+Then $h_x^T K V K h_x$ is a matrix element between fixed unit vectors of a circuit using $T$ queries. For $T=2q$, putting $v=Kh_x$ and $\tau=1-|\mathcal I|/N$, one obtains a $q$-query algorithm with error on $x$ equal to
+\begin{equation}\label{eq:error}
+ \frac{\tau}{2}+\frac14\|Vv-F(x)v\|^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use two orthogonal copies of $\mathbb R^N$ for input and output and two extra idle coordinates. Start with amplitude $1/\sqrt N$ on each input $S\in\mathcal I$, and use the analogous output vector for comparison. Complete the two vectors to unit length with amplitude $\sqrt\tau$ on different idle coordinates. Retain all input coordinates outside $\mathcal I$, initially zero.
+
+On input coordinate $S\in\mathcal I$ query the bits of $S$ in the first $|S|$ steps. On output coordinate $R\in\mathcal I$ query the bits of $R$ in the last $|R|$ steps. At each step a single oracle call implements all these phases by routing each coordinate to its prescribed address, keeping its label and then undoing the routing.
+
+At time $j$, after $j$ queries and before the next, swap the input vector $r_R=V^T e_R$ with output basis vector $e_R$ for every $R\in\mathcal I$ with $T-|R|=j$. Include times $0$ and $T$. The swaps use the full orthonormal rows, including their coordinates outside $\mathcal I$. All subsequent input phases fix $r_R$ by the zero condition.
+
+Indeed, at every time the input vector equals the vector obtained without swaps minus the previously extracted rows multiplied by their extracted amplitudes. This holds inductively since the next output coordinate is empty and the input phases fix all rows already extracted. Orthogonality therefore makes the amplitude extracted at $R$ equal to $(VKh_x)_R$. It acquires the phase $\chi_R(x)$ on the output side, giving the asserted matrix element.
+
+For $T=2q$ factor the circuit as $BA$ with $q$ queries in each half. Interfere the initial vector evolved by $A$ with the comparison vector evolved by $B^*$, using equal branch weights \cite[Lemma 3.3]{abp}. Both branches use the same self-inverse oracle. Measuring the branch in the Hadamard basis gives expected sign $v^TVv$. Expanding $(1-F(x)v^TVv)/2$ using $\|v\|^2=1-\tau$ gives \eqref{eq:error}.
+\end{proof}
+
+\section{An adaptive algorithm for random functions}
+
+Fix a budget as in Theorem~\ref{th:adaptive} and put $t=q-n/2$. We retain slightly more than the masks of weight at most $q$. This makes the lost mass small while confining every forbidden entry to a small principal submatrix.
+
+\subsection{The forbidden entries}
+Take $T=2q$ and
+\[
+ \mathcal I=\{S:|S|\le n/2+3t/2\},\qquad
+ P=\operatorname{diag}(\mathbf1_{\{|S|>n/2+t/2\}}),\qquad Q=1-P.
+\]
+Every pair forbidden by Lemma~\ref{lem:time} belongs to the $P$ block. With $\alpha=\operatorname{rank}(P)/N$, Chernoff's inequality gives
+\begin{equation}\label{eq:tails}
+ \tau\le e^{-9L/4},\qquad \alpha\le e^{-L/8}.
+\end{equation}
+Indeed, $D(1/2+u\|1/2)/u^2$ increases from $2$ to $4\log 2$ for $0<u\le1/2$, by the power series of the logarithm. If $3t/2\ge n/2$ then $\tau=0$.
+
+On the range of $P$ put $A=PUP$. Let $E$ agree with $A$ on the forbidden pairs in $\mathcal I\times\mathcal I$ and vanish elsewhere. Set $B=A-E$. We use $\|\cdot\|$ for operator norm and $\|\cdot\|_F$ for Frobenius norm. Each entry of $U$ has second moment $1/N$ under the independent random signs $F(x)$. Counting pairs by their combined weight gives
+\begin{equation}\label{eq:mass}
+ \mathbb E\|E\|_F^2/N\le\beta .
+\end{equation}
+
+Write $p_x=Ph_x$. The Rademacher series $A=\sum_x F(x)p_xp_x^T$ has variance matrix $\sum_x(p_xp_x^T)^2=\alpha P$. Hence \cite[Theorem 4.1.1]{tropp}
+\[
+ \Pr[\|A\|>e^{-L/32}]
+ \le 2N\exp(-e^{L/16}/2).
+\]
+For each fixed row weight the forbidden entries form a rectangular compression of $A$. Summing over the weights gives $\|E\|\le(n+1)\|A\|$. Thus outside the exceptional event, for large $n$,
+\begin{equation}\label{eq:good}
+ \max(\|A\|,\|B\|)\le (n+2)e^{-L/32}\le r=e^{-L/64}\le n^{-16}.
+\end{equation}
+
+\subsection{Restoring orthogonality}
+Simply erasing $E$ would spoil orthogonality. We extend the change $A\mapsto B$ to a change of $U$ and estimate its effect on each $h_x$.
+
+For a symmetric strict contraction $C$ on the range of $P$ put $D_C=(1-C^2)^{1/2}$. Under \eqref{eq:good}, $W=QUP D_A^{-1}$ is an isometry into the range of $Q$. Indeed, $PUQUP=P-A^2$ since $U^2=1$. The other block equation gives $QUQW=-WA$. Thus on the orthogonal sum of the ranges of $P$ and $W$, identifying the second summand by $W$, the matrix of $U$ is
+\[
+ \begin{pmatrix} A&D_A\\ D_A&-A\end{pmatrix}.
+\]
+Replace $A$ by $B$ throughout this display, leaving the invariant orthogonal complement unchanged. The resulting $V$ is orthogonal since $B$ commutes with $D_B$, and its $P$ block has the required zeros.
+
+For $s=\pm1$ put $R_s(C)=(sI-C)D_C^{-1}$. The vectors in this block of eigenvalue $s$ are exactly $(p,R_s(C)p)$, by the two block equations. For $s=F(x)$ the component of $h_x$ in the block is $(p_x,R_s(A)p_x)$. Replacing its second coordinate by $R_s(B)p_x$ gives a vector fixed by $sV$. It follows that
+\[
+ \|(V-sI)h_x\|\le 2\|(R_s(A)-R_s(B))p_x\|.
+\]
+Since $\|h_x-Kh_x\|=\sqrt\tau$, Lemma~\ref{lem:time} bounds the error on $x$ by
+\begin{equation}\label{eq:target}
+ O\left(\tau+\|(R_s(A)-R_s(B))p_x\|^2\right).
+\end{equation}
+
+\subsection{From the mean to the worst input}
+The linear term of $R_s(A)-R_s(B)$ is $-E$. We estimate each higher power separately so that the small factor $r$ in \eqref{eq:good} pays for the increase in degree.
+
+\begin{lemma}\label{lem:powers}
+With probability $1-\exp(-\Omega(n))$, simultaneously for all the budgets of Theorem~\ref{th:adaptive} and all $x$,
+\[
+ \sum_{j=1}^{128}\|(A^j-B^j)p_x\|\le C\sqrt{n\beta}.
+\]
+\end{lemma}
+
+\begin{proof}
+Define $M_j=A^j-B^j$ on the entire probability space. On the good event, telescoping gives $\|M_j\|_F\le j r^{j-1}\|E\|_F$. Everywhere $\|M_j\|\le1+(n+2)^j$. The exceptional probability is at most $2N\exp(-n^{64}/2)$, whereas $\beta\ge4^{-n}$ and $L\le n\log2$. Thus \eqref{eq:mass} gives, for $1\le j\le128$,
+\[
+ \mathbb E\|M_j\|_F^2/N\le 2j^2r^{2j-2}\beta.
+\]
+Translating the random truth table by $a$ preserves its law and conjugates $U$, hence also $M_j$, by the diagonal matrix with entries $\chi_S(a)$. This matrix sends $p_x$ to $p_{x\oplus a}$. Consequently $\mathbb E\|M_jp_x\|^2$ is constant in $x$ and equals the left side above, since $\sum_x p_xp_x^T=P$.
+
+Each coordinate of $Y=M_jp_x$ is a polynomial of degree at most $j$ in the independent signs. Applying the Bonami--Beckner inequality \cite[Chapter 9]{od} to the coordinates and the triangle inequality in $L^n$ to their squares yields
+\[
+ (\mathbb E\|Y\|^{2n})^{1/(2n)}
+ \le(2n-1)^{j/2}(\mathbb E\|Y\|^2)^{1/2}.
+\]
+The probability that $\|Y\|$ exceeds twice the right side is at most $2^{-2n}$. A union bound over at most $128n2^n$ triples $(j,q,x)$ gives the assertion on summing
+\[
+ C\sqrt{n\beta}\sum_{j=1}^{128} j(\sqrt{2n}\,r)^{j-1}=O(\sqrt{n\beta}).
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:adaptive}]
+Intersect the event of Lemma~\ref{lem:powers} with \eqref{eq:good} for all the budgets. The coefficients of $(s-z)(1-z^2)^{-1/2}$ have modulus at most one for either sign. The constant terms cancel, so truncation after degree $128$ gives
+\[
+ \|(R_s(A)-R_s(B))p_x\|
+ \le C\sqrt{n\beta}+2r^{129}/(1-r).
+\]
+This holds even though $s=F(x)$ depends on the truth table.
+
+Put $a_j=2^{-n}\binom nj$. Since $q$ is a mode of $\mathrm{Bin}(n,q/n)$, we have $a_q\ge e^{-L}/(n+1)$ by comparing the two masses at $q$. Hence
+\[
+ \gamma\ge a_{q+1}=\frac{n-q}{q+1}a_q\ge\frac{e^{-L}}{n(n+1)}.
+\]
+In particular $\tau+r^{258}=o(\gamma^2)$ by \eqref{eq:tails} and $L\ge1024\log n$. Two independent counts both exceeding $q$ give $\beta\ge\gamma^2$. Substitution in \eqref{eq:target} proves the first inequality.
+
+For the converse comparison, use log-concavity in the convolution of the two binomial laws. The mass at $2j$ is at most $(n+1)a_j^2$. For $q\le j<n$, the mass at $2j+1$ is at most
+\[
+ 2(n-j)a_ja_{j+1}=2(j+1)a_{j+1}^2,
+\]
+since there are $2(n-j)$ terms, largest at the two central indices. Summing yields $\beta\le(3n+1)\sum_{j>q}a_j^2\le4n\gamma^2$.
+\end{proof}
+
+\section{The parallel threshold}
+
+We prove Theorem~\ref{th:parallel}. A single query batch can put weight only on masks in $\mathcal B=\{S:|S|\le q\}$. Our lower bound uses a distribution of shifts that rarely keeps a vector concentrated in this ball. Complementation alone fails near the middle layer. We perturb the complement at several scales so that each layer contributes substantially at only a few scales.
+
+\subsection{A signed test}
+Let $w$ be real on the cube, with $\mathbb E_x|w(x)|=1$ under the uniform measure. Use input probabilities $|w(x)|/N$ and target sign $\operatorname{sgn}w(x)$, chosen arbitrarily at zeros. Set
+\[
+ \widehat w(S)=\mathbb E_x w(x)\chi_S(x),\qquad
+ K_{ST}=\widehat w(S\triangle T)^2.
+\]
+The average bias (twice the success probability minus one) of any one-batch algorithm is at most $\sqrt{\|K[\mathcal B]\|}$, where brackets denote principal restriction.
+
+Indeed, group the query basis states by the set of addresses queried an odd number of times in the active sector \cite{mon}. The states before measurement have the form $\sum_{S\in\mathcal B}u_S\chi_S(x)v_S$ with orthonormal $v_S$ and a nonnegative unit vector $u$. Put $D=\operatorname{diag}(u)$, extending $u$ by zero. As in the uniform-input argument of \cite[Section 2]{first}, the bias is at most the trace norm of $DH\operatorname{diag}(w)HD$, by testing against the output observable. Take a real orthogonal matrix $O$ attaining this trace norm. Cauchy--Schwarz bounds its square by
+\[
+ (u^TKu)\sum_{S,T}u_Su_TO_{ST}^2\le u^TKu,
+\]
+using $2u_Su_T\le u_S^2+u_T^2$ and orthogonality. This step allows arbitrary real $w$.
+
+Given any probability law $\nu$ on masks, choose $\widehat w_0(S)=\pm\sqrt{\nu(S)}$ with independent uniform signs. Parseval gives $\mathbb E_x w_0^2=1$, and averaging over the signs gives a fourth moment at most three by pairing the indices. Some choice thus satisfies $\mathbb E_x w_0^4\le3$, whence $\mathbb E_x|w_0|\ge1/\sqrt3$ by H\"older. After normalization $K$ is a scalar multiple, by at most three, of the convolution matrix $\nu(S\triangle T)$.
+
+\subsection{Noise at several scales}
+Put $a=1+t$. Use the $k$ scales $\sigma_j=2^ja\le\sqrt n/4$, starting with $j=0$. Let $K_j$ send a mask to its complement and then flip each bit independently with probability $p_j=\sigma_j^2/n$. These symmetric matrices are convolution matrices. Choose $\nu$ corresponding to their average.
+
+Group masks in $\mathcal B$ by distance $d=q-|S|$ from the boundary. Let $P_0$ project onto $0\le d<2a$ and $P_i$ onto $2^ia\le d<2^{i+1}a$ for $i\ge1$. For a start at $d\ge0$, the signed distance $d'$ after one step of $K_j$ satisfies
+\[
+ \mathbb E d'=2(1-p_j)t-(1-2p_j)d\le2t,\qquad
+ \operatorname{Var}(d')=np_j(1-p_j)\le\sigma_j^2.
+\]
+Each atom has mass $O(1/\sigma_j)$. Indeed the modulus of the characteristic function is
+\[
+ (1-4p_j(1-p_j)\sin^2(u/2))^{n/2}
+ \le e^{-c\sigma_j^2u^2}\qquad (|u|\le\pi),
+\]
+and Fourier inversion gives the bound.
+
+For $i\le j$ the probability of landing in band $i$ is therefore $O(2^{i-j})$. For $i\ge j+2$ the band lies at least $2^{i-1}a$ above the mean, so Chebyshev gives $O(2^{-2(i-j)})$. Including $i=j+1$ trivially, the probability is $O(2^{-|i-j|})$ for every start in the ball. Applying the row and column sum bound for the operator norm and using symmetry gives
+\[
+ \|P_iK_jP_\ell\|\le C b_{i-j} b_{\ell-j},
+ \qquad b_h=2^{-|h|/2}.
+\]
+For a unit vector $v$ supported on the ball put $z_i=\|P_iv\|$, extended by zero to negative indices. Young's inequality yields
+\[
+ \left|v^T\left(\frac1k\sum_j K_j\right)v\right|
+ \le\frac Ck\sum_j\left(\sum_i b_{i-j}z_i\right)^2
+ \le\frac Ck\|b\|_1^2.
+\]
+Thus the average bias for the signed test is $O(k^{-1/2})$. The worst-input error is at least the average error. Since $k$ has order $\log(\sqrt n/(1+t))$, this proves the first assertion. For fixed $\varepsilon<1/2$, a subsequence of successful budgets at most $n/2+o(\sqrt n)$ would contradict it by monotonicity. Van Dam's algorithm and a binomial tail bound give the matching upper bound, proving Theorem~\ref{th:parallel}.
+
+\begin{thebibliography}{99}
+\bibitem{absw} A. Ambainis, A. Ba\v{c}kurs, J. Smotrovs and R. de Wolf. \href{https://doi.org/10.4230/LIPIcs.STACS.2013.446}{Optimal quantum query bounds for almost all Boolean functions}. STACS 2013, 446--453.
+
+\bibitem{agz} A. Ambainis, J. Gruska and S. Zheng. \href{https://www.rintonpress.com/xxqic15/qic-15-56/0435-0452.pdf}{Exact quantum algorithms have advantage for almost all Boolean functions}. Quantum Inf. Comput. 15 (2015), 435--452.
+
+\bibitem{abp} S. Arunachalam, J. Bri\"et and C. Palazuelos. \href{https://arxiv.org/abs/1711.07285}{Quantum query algorithms are completely bounded forms}. arXiv:1711.07285.
+
+\bibitem{first} L. Blanchi. \href{https://hexagonmath.org/abs/2612.02306v1}{Worst-case quantum query complexity of total Boolean functions at small error}. Hexagon 2612.02306v1 (2026).
+
+\bibitem{vd} W. van Dam. \href{https://doi.org/10.1109/SFCS.1998.743486}{Quantum oracle interrogation: Getting all information for almost half the price}. FOCS 1998, 362--367.
+
+\bibitem{mon} A. Montanaro. \href{https://doi.org/10.1016/j.ipl.2010.09.009}{Nonadaptive quantum query complexity}. Inf. Process. Lett. 110 (2010), 1110--1113.
+
+\bibitem{od} R. O'Donnell. \href{https://doi.org/10.1017/CBO9781139814782}{Analysis of Boolean Functions}. Cambridge University Press, 2014.
+
+\bibitem{tropp} J. A. Tropp. \href{https://users.cms.caltech.edu/~jtropp/books/Tro14-Introduction-Matrix-FnTML-rev.pdf}{An introduction to matrix concentration inequalities}. Found. Trends Mach. Learn. 8 (2015), 1--230.
+\end{thebibliography}
+\end{document}
