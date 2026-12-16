@@ -1,122 +1,292 @@
-% date: 2026-12-13
+% date: 2026-12-16
 % subject: math.RA
+% cross-list: math.PR math.CO
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb}
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={The Largest Equivalence Classes of Tropical Matrix Identities}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Largest Equivalence Classes for Upper Triangular Tropical Matrices of Order Two}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
-\setlength{\textwidth}{386pt}
+\setlength{\textwidth}{400pt}
 \setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
 \setlength{\evensidemargin}{\oddsidemargin}
 \setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
-\title[Tropical matrix identities]{The Largest Equivalence Classes of Tropical Matrix Identities}
+\title[Largest classes of tropical matrix identities]{Largest Equivalence Classes for Upper Triangular Tropical Matrices of Order Two}
 \author{Luca Blanchi}
-\date{December 13, 2026}
-\subjclass[2020]{Primary 20M05; Secondary 15A80}
-\keywords{Tropical matrices, semigroup identities, random walks}
+\date{December 16, 2026}
+\subjclass[2020]{Primary 20M05; Secondary 15A80, 60G50}
+\keywords{Tropical matrices, bicyclic monoid, random walks, convex hulls}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Two words are equivalent if they agree under every substitution of upper triangular $2\times 2$ tropical matrices for their letters. Among words with $m$ copies each of $a$ and $b$, let $M(m)$ be the largest equivalence class size and $D(m)$ the largest in the generalised Catalan family. Johnson and Tran conjectured that $D(m)=M(m)$ for every $m\ge5$. We prove that $D(m)/M(m)$ tends to zero.
+Two binary words are equivalent if they agree under every substitution of upper triangular $2\times2$ tropical matrices for their letters. Let $M_{n,k}$ be the largest class size among words of length $n$ on $a,b$ with $k$ copies of $a$. We prove that $\log(\binom nk/M_{n,k})$ is asymptotic to $3(\log n)^2/(8\log\log n)$, uniformly when $k/n$ stays away from zero and one, and determine the next term. For equal letter counts, the largest generalised Catalan class has size $o(M_{n,n/2})$, disproving a conjecture of Johnson and Tran. The proof bounds the probability that a random walk has a prescribed convex hull and constructs many paths with the same two labelled hulls.
 \end{abstract}
 \maketitle
 
-\section{The conjecture}
+\section{The largest class}
 
-Let \(W_{m}\) consist of the words with \(m\) occurrences each of \(a\) and \(b\). Write \(u \sim v\) if \(u = v\) holds under every substitution of upper triangular \(2 \times 2\) tropical matrices for \(a\) and \(b\). Equivalently, \(u = v\) is an identity of the bicyclic monoid \cite{ref2}.
+Write \(u\sim v\) if the identity \(u=v\) holds in the monoid of upper triangular tropical matrices of order two, or equivalently in the bicyclic monoid. Let \(M_{n,k}\) be the largest size of a class of words on \(a,b\) with \(k\) letters \(a\) and \(n-k\) letters \(b\).
 
-Johnson and Tran \cite[Conjecture 6.9]{ref2} conjectured that for every \(m \geq 5\) a largest class in \(W_{m}\) is one of the generalised Catalan classes
+For equal letter counts \(m,m\), Johnson and Tran \cite[Conjecture 6.9]{JT} proposed that a largest class belongs to the generalised Catalan family
 \[
-  C(r,k) = \left\lbrack ab^{k}(ab)^{r}a^{k}b \right\rbrack
+ C(r,h)=[ab^h(ab)^ra^hb],\qquad r+h+1=m,\quad r,h\ge2.
 \]
-with \(r + k + 1 = m\) and \(r,k \geq 2\). Their enumeration verified this up to \(m = 12\). Let \(M(m)\) be the largest class size in \(W_{m}\) and \(D(m)\) the largest among the \(\left| {C(r,k)} \right|\) above.
+They verified this for \(5\le m\le12\). We show that the conjecture fails for every sufficiently large \(m\).
 
-\noindent\textbf{Theorem.} For some absolute constants \(c,C > 0\) and all sufficiently large \(m\),
+All logarithms are natural. Put \(L=\log n\) and \(\ell=\log L\).
+
+\begin{theorem}\label{main}
+Fix \(0<\eta<1/2\). Uniformly for \(\eta\le k/n\le1-\eta\),
+\begin{equation}\label{expansion}
+ \log\frac{\binom nk}{M_{n,k}}
+ =\frac{3L^2}{8\ell}+\frac{3L^2\log\ell}{8\ell^2}
+ +O_\eta\left(\frac{L^2}{\ell^2}\right).
+\end{equation}
+\end{theorem}
+
+For comparison, if \(D(m)=\max_{r,h}|C(r,h)|\) under the constraints above, we show in §5 that
 \[
-  c\frac{\left( \log m \right)^{2}}{\log\log m} \leq \log\frac{4^{m}}{M(m)} \leq C\left( \log m \right)^{2}.
+ D(m)\sim \frac{8\log 4}{m}\,4^m
+ \exp\left(-\tfrac32(2\pi^2\log^2 4)^{1/3}m^{1/3}\right).
 \]
-By contrast, \(\log\left( 4^{m}/D(m) \right) = \Theta(m^{1/3})\). Thus \(D(m)/M(m) \rightarrow 0\).
+Thus \(D(m)/M_{2m,m}\to0\).
 
-Draw a word \(w\) as a path from \((0,0)\) to \((m,m)\) with unit steps east for \(a\) and north for \(b\). Let \(A(w)\) and \(B(w)\) be the convex hulls of the starting points of the east and north steps, respectively. By Johnson and Tran \cite[Theorem 2.4]{ref2},
+\subsection{Two labelled hulls}
+Draw a word as a path with steps east for \(a\) and north for \(b\). Its class is determined by the two convex hulls of the starting points of steps of each type, and conversely \cite[Theorem 2.4 and Lemma 3.2]{JT}. Set \(p=k/n\). The invertible map \((x,y)\mapsto(x+y,x-p(x+y))\) takes the path to the graph of
 \[
-  u \sim v\quad \Longleftrightarrow \quad\left( A(u),B(u) \right) = \left( A(v),B(v) \right).
+ S_j=\sum_{i=1}^j(B_i-p),\qquad B_i=\mathbf 1_{\{\text{letter }i=a\}}.
 \]
-We first count how many pairs of polygons suffice to account for half the words. To bound a single class from above we need only the hull of the whole path.
+The label at time \(j<n\) is \(B_{j+1}\). The two labelled hulls together with the endpoint determine the full hull \(Q_n=\operatorname{conv}\{(j,S_j):0\le j\le n\}\).
 
-\section{Bounds for the largest class}
+Take the \(B_i\) independent with law \(\operatorname{Bernoulli}(p)\). Every word with \(S_n=0\) has probability \(e^{-nH(p)}\), where \(H(p)=-p\log p-(1-p)\log(1-p)\). By Stirling's formula \(\log\binom nk=nH(p)+O_\eta(L)\). We work with the unconditioned walk.
 
-\noindent\textbf{Counting pairs of polygons.} Write a uniform random word in \(W_{m}\) as
+\subsection{Outline}
+Put \(g=\lfloor L/\ell\rfloor\). It suffices to prove
+\begin{equation}\label{target}
+ nH(p)-\log M_{n,k}=\frac{3L^2}{8\log g}+O_\eta(g^2).
+\end{equation}
+Indeed, \(\log g=\ell-\log\ell+O(1/g)\), so
 \[
-  w = b^{G_{0}}ab^{G_{1}}a\cdots ab^{G_{m}}.
+ \frac{1}{\log g}=\frac1\ell+\frac{\log\ell}{\ell^2}+O(\ell^{-2}).
 \]
-The gaps form a uniform weak composition of \(m\) into \(m + 1\) parts and hence are exchangeable. After translation, \(A(w)\) is the hull of the points \(\left( j,G_{1} + \cdots + G_{j} \right)\) for \(0 \leq j \leq m - 1\).
+Constants below may depend on \(\eta\). We call the negative logarithm of a probability its cost.
 
-For a walk with \(N\) exchangeable increments and no ties between averages of disjoint nonempty subsets, the number of faces of its convex minorant has the law of the number of cycles of a uniform permutation of \(N\) letters \cite[Theorem 1]{ref1}. Its mean is the harmonic number \(H_{N}\). With ties the mean is at most \(H_{N}\). Indeed, add independent uniform noise on \(\lbrack - \varepsilon,\varepsilon\rbrack\) to each increment. Each strict vertex persists for sufficiently small \(\varepsilon\). The same bound holds for the concave majorant.
+A vertex of a prescribed hull at time \(t\) requires a visit to a specified point and a path on one side of a supporting line both before and after the visit. Each of these three conditions contributes about \(\tfrac12\log t\) to the negative log probability. Widely spaced vertices save visits but force the path into a narrow strip between them. In §2 we bound these two costs together. In §§3--4 we construct a class with peaks spaced by a factor \(g^4\) from either end. The sum of \(\log t\) over these peaks, measuring time from the nearer end, is \(L^2/(4\log g)+O(L)\).
 
-Counting the common endpoints only once and using symmetry between the letters, the expected total number of vertices of \(A(w)\) and \(B(w)\) is at most \(4H_{m - 1}\). At least half the words thus have at most \(K = \left\lceil {8H_{m - 1}} \right\rceil\) vertices in total. Listing the vertices in \(\lbrack 0,m\rbrack^{2}\) gives at most \((K + 1)^{2}(m + 1)^{2K}\) such pairs. By the pigeonhole principle,
+\section{The probability of a prescribed hull}
+
+\begin{proposition}\label{atom}
+For independent Bernoulli increments with parameter \(p\in[\eta,1-\eta]\), uniformly over all polygons \(Q\), including segments,
 \[
-  M(m) \geq \frac{\binom{2m}{m}}{2(K + 1)^{2}(m + 1)^{2K}}.
+ -\log\Pr(Q_n=Q)\ge \frac{3L^2}{8\log g}-O_\eta(g^2).
 \]
-As \(K = O\left( \log m \right)\), Stirling's formula gives \(\log(4^{m}/M(m)) = O\left( \left( \log m \right)^{2} \right)\).
+\end{proposition}
 
-\noindent\textbf{The full path hull.} All words in a class have the same hull \(\operatorname{conv}(A(w) \cup B(w) \cup \{(m,m)\})\). Under \((x,y) \mapsto (x + y,x - y)\) the steps become \((1, \pm 1)\). Each word has probability \(4^{- m}\) in the unconditioned walk of length \(2m\). Thus \(M(m)/4^{m}\) is bounded above by the largest probability in the following lemma with \(n = 2m\).
+Fix a possible hull \(Q\) with terminal point \((n,z)\) and write \(E=\{Q_n=Q\}\). Use the two walks \(S_j\) and \(S_{n-j}-S_n\), reflecting the prescribed points by \((j,y)\mapsto(n-j,y-z)\) for the second walk. All vertices must be visited. If in either orientation a vertex has \(|y|>L\sqrt j\), Hoeffding's inequality gives \(\Pr(E)\le 2e^{-2L^2}\). We henceforth exclude this case.
 
-\noindent\textbf{Lemma.} Let \(\left( S_{j} \right)_{j = 0}^{n}\) be a simple symmetric random walk starting at zero. Put \(Q_{n} = \operatorname{conv}\{\left( j,S_{j} \right):0 \leq j \leq n\}\). For all sufficiently large \(n\), uniformly over convex polygons \(Q\), possibly degenerate,
+\subsection{Heights}
+We first account for the probability of reaching the heights of the vertices. In each orientation and each interval \(2^i\le j<2^{i+1}\) containing vertices, choose one maximising \(|y|/\sqrt j\). Write \(b_i=y/\sqrt j\) there and \(b_i=0\) on empty intervals. Let \(V\) be the sum of the \(b_i^2\) over both orientations.
+
+For each choice let \(v_i\) be the indicator of the first \(j\) increments divided by \(\sqrt j\), or the negative indicator of the last \(j\) divided by \(\sqrt j\) in the reverse orientation. Thus \(v_i\cdot X=b_i\) on \(E\), where \(X=(B_j-p)_{j=1}^n\). Set \(u=\lambda\sum_i b_i v_i\), summing over both orientations. Within either orientation,
 \[
-  \Pr\left( Q_{n} = Q \right) \leq \exp( - c\frac{\left( \log n \right)^{2}}{\log\log n})
+ |\langle v_i,v_j\rangle|\le \sqrt2\,2^{-|i-j|/2}.
 \]
-with an absolute constant \(c > 0\).
+Summing rows and then combining the two vectors gives \(\|u\|^2\le C\lambda^2V\).
 
-\emph{Proof.} Put \(L = \log n\) and \(R = \left\lceil L^{4} \right\rceil\). We may assume \(Q\) is the hull of a possible walk. Every vertex must then be visited. If some vertex \((j,y)\) has \(|y| > L\sqrt{j}\), the probability of visiting it is at most \(2\exp( - L^{2}/2)\). We may therefore assume that \(|y| \leq L\sqrt{j}\) at every vertex, including the origin.
+Under the probability measure with density \(e^{u\cdot X}/\mathbb E e^{u\cdot X}\), the increments remain independent. Since \(u\cdot X=\lambda V\) on \(E\) and \(\log\mathbb E e^{u\cdot X}\le\|u\|^2/8\), a small fixed \(\lambda>0\) gives
+\begin{equation}\label{tilt}
+ \Pr(E)\le e^{-cV}\Pr_u(E).
+\end{equation}
+The new success probability at step \(j\) is \(pe^{u_j}/(1-p+pe^{u_j})\). Summing the geometric series of contributions to \(u_j\) bounds its change from \(p\) by
+\[
+ C L\left(j^{-1/2}+(n+1-j)^{-1/2}\right).
+\]
+At distances at least \(L^8/3\) from both ends the probabilities therefore lie in \([\eta/2,1-\eta/2]\) for large \(n\). On any \(d\) such steps the largest atom of the sum is \(O(d^{-1/2})\), by Fourier inversion: the modulus of the characteristic function on \([-\pi,\pi]\) is at most \(\exp(-cd\sin^2(\theta/2))\).
 
-Take \(t_{i} = \left\lceil \sqrt{n} \right\rceil\left( 4R^{2} \right)^{i}\) for integers \(i \geq 0\) with \(Rt_{i} \leq n\). There are \(J = \Theta(L/\log L)\) disjoint intervals \(I_{i} = \left\lbrack t_{i}/R,Rt_{i} \right\rbrack\).
+\subsection{Visits to vertices}
+In each orientation start at the artificial time \(a_0=\lceil L^8\rceil\). From \(a\) select the earliest vertex time \(t\ge4a\) strictly below \(T=\lfloor n/8\rfloor\), and repeat from \(t\). When none remains, append the artificial time \(T\). There are \(O(L)\) times. For each consecutive pair \(a,b\) there is no vertex in \([4a,b)\).
 
-Suppose first that no vertex has time coordinate in some \(I_{i}\), and write \(t = t_{i}\). At each vertex \((j,y)\), either \(j < t/R\) or \(j > Rt\), so
-\[
-  |y| \leq L\sqrt{t/R} + Lj/\sqrt{Rt}.
-\]
-Both linear inequalities hold throughout \(Q\) by convexity. Thus for \(t \leq j \leq 2t\) the walk must satisfy
-\[
-  \left| S_{j} \right| \leq 3L\sqrt{t/R} \leq 3\sqrt{t}/L.
-\]
-Sample at times \(t + h,t + 2h,\ldots\) up to \(2t\), with \(h = \left\lceil {At/L^{2}} \right\rceil\). Since \(\max\limits_{x}\Pr(S_{h} = x) \leq C_{0}/\sqrt{h}\) by the central binomial estimate, the conditional probability of landing in the strip given the past is at most
-\[
-  \left( 6\sqrt{t}/L + 1 \right)C_{0}/\sqrt{h} \leq 1/2
-\]
-for a sufficiently large absolute \(A\). Since \(t \geq \sqrt{n}\), there are \(\left\lfloor {t/h} \right\rfloor = \Omega(L^{2})\) samples. Multiplying the conditional bounds gives a probability of at most \(\exp( - \Omega(L^{2}))\).
+At each selected vertex time \(t\), fix a supporting line of \(Q\) before observing the walk. Its slope lies between the slopes from the vertex to the two endpoints, hence has absolute value at most \(CL/\sqrt t\). Put \(d=\lfloor t/L^4\rfloor\). Reading outwards from \(t\) in either direction, the path must stay on the prescribed side of the line for \(d\) steps.
 
-Otherwise choose one vertex of \(Q\) in each interval. Successive time gaps, including the first gap from zero, are at least \(\sqrt{n}/R\). By independence of the increments, the probability of visiting all these vertices is at most
+Each of these events has probability \(O(d^{-1/2})\) under \(\Pr_u\). Indeed, subtract the line and choose the sign so the partial sums must stay nonpositive. The independent increments have absolute value at most 2, variance at least \(c>0\) and means bounded in absolute value by \(\delta=CL/\sqrt t\), with \(\delta\sqrt d=o(1)\). Stop at the first exit from \([-h,0]\) or at time \(d\), where \(h=\sqrt d\). Before stopping, the conditional expected change of
 \[
-  \left( C_{0}\sqrt{R}n^{- 1/4} \right)^{J} = \exp( - \Omega(L^{2}/\log L)).
+ f(x)=(2-x)(x+h+2)
 \]
-This proves the lemma. \qed
+is at most \(h\delta-c\), since \(|f'|\le h\) on this interval. The function stays nonnegative through the overshoot, so the expected stopping time is \(O(h)\). The chance of lasting to \(d\) is \(O(1/h)\). The expected stopped position is at least \(-O(\delta h)\) and at most \(2-h\Pr_u(\text{lower exit})\). This gives the same bound for a lower exit and proves the assertion.
+
+Condition on the walk up to \(\lceil t/2\rceil\). The two side conditions relative to the vertex use disjoint increments. After revealing these, a visit still requires one prescribed sum between \(\lceil t/2\rceil\) and \(t-d\). By the atom bound the three conditions together have conditional probability at most
+\begin{equation}\label{pin}
+ C d^{-1}t^{-1/2}\le C L^4t^{-3/2}.
+\end{equation}
+
+\subsection{Gaps between visits}
+For each consecutive pair \(a,b\) put \(r=b/a\) and, using the heights in its orientation, set
+\[
+ U_{ab}^2=1+\sum_{2^i<4a}\frac{2^{i+1}}{a}b_i^2
+             +\sum_{2^{i+1}>b}\frac{b}{2^i}b_i^2 .
+\]
+For each \(i\) both sums of weights over the gaps are bounded by geometric series, apart from at most one final term. Thus \(\sum U_{ab}^2\le C(V+L)\) over both ends.
+
+Suppose \(r\ge256\). Every vertex either has \(j<4a\), so \(|y|\le U_{ab}\sqrt a\), or has \(j\ge b\), so \(|y|\le U_{ab}j/\sqrt b\). By convexity the sum of these bounds holds throughout \(Q\) in the chosen coordinates. For \(\sqrt{ab}\le j\le2\sqrt{ab}\) this gives \(|S_j|\le3U_{ab}\sqrt a\) in the forward orientation, and the same bound for the reverse walk.
+
+Starting at \(\lceil\sqrt{ab}\rceil\), sample after each \(\lceil C U_{ab}^2a\rceil\) steps within this interval. Given the past up to the preceding sample, the atom bound makes the probability of landing in the strip at most \(1/2\) for \(C\) large. Thus the conditional probability of satisfying the strip restriction is at most
+\[
+ \exp(C-c\sqrt r/U_{ab}^2).
+\]
+Increasing \(C\) covers intervals with no sample and ratios below 256.
+
+\subsection{Combining the bounds}
+The sampling intervals lie between \(16a\) and \(b/8\), disjoint from the visit blocks \([\lceil t/2\rceil,t+d]\). The two ends use disjoint increments, since the reverse walk is measured from its own starting point. All choices depend only on \(Q\). Applying the conditional bounds in order from each end, then using \eqref{tilt} and \eqref{pin}, gives
+\begin{align*}
+ -\log\Pr(E)
+ &\ge \tfrac32\sum_t\log t+cV+c\sum_{a,b}\sqrt r/U_{ab}^2-O(L\ell)\\
+ &\ge \tfrac32\sum_t\log t+c'\sum_{a,b}r^{1/4}-O(L\ell).
+\end{align*}
+Here \(t\) runs over genuine selected times at both ends. The second line follows from the bound on \(\sum U_{ab}^2\) and the arithmetic-geometric mean inequality.
+
+Write \(x_a=\log a\). Integrating \(x\) on each log interval gives
+\[
+ L^2-O(L)\le x_T^2-x_{a_0}^2\le \sum_{a,b}x_b\log r.
+\]
+For any fixed \(A>1\), \(\log r\le4\log(Ag)+4r^{1/4}/(Ag)\). Since \(\sum x_b=\sum_t\log t+2x_T\), we obtain
+\[
+ \tfrac32\sum_t\log t\ge
+ \frac{3L^2}{8\log(Ag)}-O(L)
+ -\frac{3L}{2Ag\log(Ag)}\sum_{a,b}r^{1/4}.
+\]
+As \(g\log g\sim L\), we can choose \(A\) large enough to absorb the last sum while retaining half its positive coefficient. Replacing \(\log(Ag)\) by \(\log g\) costs \(O(g^2)\), and \(L\ell=o(g^2)\). This proves Proposition~\ref{atom} and the lower bound in \eqref{target}.
+
+\section{Bridges below a chord}
+
+To match the power \(t^{-3/2}\) in \eqref{pin} we need paths that reach a prescribed endpoint and stay on one side of their chord. The permitted distance from the chord will vary along the path.
+
+\begin{lemma}\label{bridge}
+Let \(S\) be a centred Bernoulli walk with parameter \(p\in[\eta,1-\eta]\). Fix an attainable endpoint \(vd\) at time \(d\), where \(|v|\le\eta/4\). Suppose \(W>0\) on \([0,d]\), \(W^2\) is \(1\)-Lipschitz, \(W\le\sqrt d/2\), and \(W(0)=W(d)=w_0\). Put \(I=\int_0^d W(x)^{-2}\,dx\). If \(\min W\) is sufficiently large, then
+\[
+ \Pr\bigl(S_d=vd,\ -W(j)\le S_j-vj\le0\ \text{for all }j\bigr)
+ \ge c w_0^{-3}\exp\bigl(-C(dv^2+I)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Change the Bernoulli parameter to \(p+v\), making the deviations from the chord centred. On reaching the endpoint the likelihood ratio of the original law to the new one is
+\[
+ \exp\left(-d\left[(p+v)\log\frac{p+v}{p}
+ +(1-p-v)\log\frac{1-p-v}{1-p}\right]\right)\ge e^{-Cdv^2}
+\]
+by Taylor's theorem.
+
+Since \(W\le\sqrt d/2\), we have \(I\ge4\). Divide the interval into \(N=\lceil KI\rceil\) pieces of equal integral for a large fixed \(K\), rounding the interior cuts to the nearest integers. On each unrounded piece the variation of \(\log W^2\) is at most \(1/K\), since \(|(W^2)'|\le1\) almost everywhere. Rounding changes squared widths by at most one. Thus on a rounded piece of length \(l\) starting at width \(w\),
+\[
+ 0.99w\le W\le1.01w,\qquad w^2/(3K)\le l\le3w^2/K
+\]
+once \(\min W\) is sufficiently large.
+
+At every interior cut require the depth below the chord to lie between \(W/4\) and \(W/3\), giving at least \(cW\) choices on the translated integer lattice. For any specified cut values, including depth zero at the two ends, the displacement relative to the chord on each piece is \(O(w)=O_K(\sqrt l)\). It has the correct lattice residue and is attainable for large \(l\), since \(p+v\) stays away from zero and one. Stirling's formula gives probability at least \(c_K/w\) for this displacement.
+
+Conditional on its endpoints, a piece is a uniform permutation of prescribed steps. Let \(X_j\) be its partial sums centred about its own chord. At least half the bridges satisfy \(\max_j|X_j|\le w/32\). Indeed, \(X_j/(l-j)\) is a martingale for \(j<l\), since the remaining centred increments sum to \(-X_j\). With population variance \(\sigma^2\le1\), sampling without replacement gives \(\mathbb E X_j^2=j(l-j)\sigma^2/(l-1)\). Applying the maximal inequality to the squared martingale up to \(\lfloor l/2\rfloor\) and reversing the sequence for the other half bounds the failure probability by
+\[
+ \frac{2l^2}{(l-1)(w/32)^2}=O(1/K).
+\]
+Take \(K\) large. On an interior piece every such bridge lies in the strip.
+
+On the first piece we count cyclic shifts, as in the cycle lemma \cite{DM}. For a bridge satisfying the preceding bound, write \(Z_j=X_j-ju/l\) for the displacement relative to the global chord. Thus \(0.24w\le u\le0.35w\). The suffix maxima \(M_j=\max_{i\ge j}Z_i\) decrease from \(M_0\ge0\) to \(-u\) in drops of size at most one. Hence there are at least \(u\) indices \(j<l\) with
+\[
+ M_j>M_{j+1},\qquad M_j>M_0-u.
+\]
+At each such index \(Z_j=M_j\). Start the cyclic shift just after \(j\). Before wrapping, its partial sums are nonpositive by the suffix maximum, and afterwards they are at most \(M_0-u-Z_j\le0\). They are bounded below by
+\[
+ -(\max Z-\min Z)-u\ge-2u-w/16>-0.99w.
+\]
+Each output has at most \(l\) preimage pairs of a bridge and a shift index, even for periodic sequences. Thus a fraction at least \(u/(2l)\ge c_K/w\) of all first-piece bridges fit. Reading backwards and negating increments gives the same estimate on the last piece.
+
+Multiply the piece probabilities and sum over the cut values. Each interior width cancels the inverse width from the piece starting there. This leaves \(w_0^{-1}\) for the first displacement and a factor comparable to \(w_0^{-1}\) at each end for staying on the correct side. The remaining factors cost at most \(O_K(N)\) in the negative logarithm.
+\end{proof}
+
+\section{A class with prescribed peaks}
+
+\subsection{Fixing the two hulls}
+Choose integers \(B>20/\eta\) and \(C\) sufficiently large in terms of \(B,\eta\). Prescribe peaks at the times
+\[
+ a_i=Cg^{4i+1}\le n/4,\qquad i=0,1,\ldots.
+\]
+Append \(T'=\lfloor n/4\rfloor\) if the last time is less than \(T'/2\). Consecutive times \(a,b\) then satisfy \(2\le b/a\le2g^4\). Also prescribe peaks at the reflected times \(n-a\).
+
+At each \(t=a\) or \(n-a\) choose a height \(Y_t\) within one of \(\sqrt{ag}\) on the lattice \(\mathbb Z-pt\). Fix the \(B\) steps immediately before the peak to be ones and the \(B\) steps immediately after it to be zeros. Fix the prefix up to the first such run and the suffix after the last so that the walk starts and ends at zero, with both letters among the first two steps and among the last two. This is possible since on either outer piece of length \(Cg-B\) the required number of ones differs from its mean by at most \(\sqrt C g+O(B+1)\). All fixed steps together cost \(O_\eta(g)\) in the negative logarithm.
+
+For either label take the hull of the starting points of its fixed steps alone. We show that both hulls contain the region between height 2 and the chord of every free segment. The first and last two steps supply each hull with a chord of absolute height at most 2 spanning all free times. At each peak each hull contains a start within one unit in time and height of \((t,Y_t)\). Join this start to the outer point on either side. The absolute slope is at most
+\[
+ \frac{\sqrt{ag}+4}{a-2}\le\eta/4 .
+\]
+At \(t\pm B\) the resulting height is at least \(Y_t-1-(B+1)\eta/4\), above the prescribed height there, which lies between \(Y_t-B>2\) and \(Y_t-B\eta\). Vertical interpolation therefore puts both ends of each free segment in both hulls. Convexity gives the claimed region.
+
+\subsection{Filling the free segments}
+Read a noncentral segment from the outer to the inner peak on its side. On the right this reverses time and complements the letters, giving parameter \(1-p\). Only the peak times are reflected. The two sides have independent free increments.
+
+Between successive peaks at distances \(a,b\) from the nearer end, let \(d=b-a-2B\) be the free length, \(h+2\) the starting height and \(v\) the chord slope in this orientation. Since \(b\ge2a\),
+\[
+ d\asymp b,\qquad h\asymp\sqrt{ag},\qquad v\asymp\sqrt{g/b}.
+\]
+The bounded rounding errors preserve these estimates and the endpoint displacement has the required lattice residue. For large \(n\), \(0<v\le\eta/4\), so the endpoint is attainable. Use
+\[
+ W(x)=\min\left\{\frac{h+v\min(x,d-x)}{2},\frac1v,\frac{\sqrt d}{2}\right\}.
+\]
+The first term keeps the strip above height 2. The cap \(1/v\) gives \(|(W^2)'|\le1\) wherever the derivative exists. The minimum width tends uniformly to infinity since even the second peak time is \(Cg^5\) for large \(n\). Moreover
+\[
+ \int_0^d W(x)^{-2}\,dx\le \frac{8}{hv}+dv^2+4=O(g),
+\]
+as \(1/(hv)=O(\sqrt{b/a}/g)\) and \(b/a\le2g^4\). Lemma~\ref{bridge} and \(W(0)\le h\) give a cost at most \(\tfrac32\log a+O(g)\) per segment.
+
+The central segment has length \(d\asymp n\) and slope \(O(B/n)\), since the two innermost heights differ by at most two before allowing for the fixed steps. Its chord has height of order \(\sqrt{ng}\), so the constant width \(\sqrt d/2\) works at cost \(O(L)\).
+
+All free starts now lie in both prescribed hulls. Thus each labelled hull equals that of its fixed starts and all the resulting words belong to one class. The probabilities multiply because each segment prescribes only its own increments relative to fixed endpoints. Since every resulting word has probability \(e^{-nH(p)}\), the total cost bounds \(nH(p)-\log M_{n,k}\) from above. On either side the regular log times form an arithmetic progression of step \(4\log g\) from \(\log(Cg)\) to within \(O(\log g)\) of \(L\). Hence the sum of \(\log a\) over the segment starts on that side is
+\[
+ \frac{1}{4\log g}\int_0^L x\,dx+O(L)=\frac{L^2}{8\log g}+O(L).
+\]
+There are \(O(g)\) segments. The total cost is at most \(3L^2/(8\log g)+O(g^2)\), completing \eqref{target} and Theorem~\ref{main}.
+
+\subsection{Consequences}
+The expansion in \eqref{expansion} holds also for \(-\log\max_Q\Pr(Q_n=Q)\) for any \(p\in[\eta,1-\eta]\). Indeed, Proposition~\ref{atom} gives one direction. For the other, use the construction with \(k\) nearest to \(np\) and parameter \(k/n\). Changing the centring shears the graph and changing the parameter costs \(O_\eta(1/n)\) in the negative logarithm on this level, by the likelihood calculation in Lemma~\ref{bridge}.
+
+One may also maximise over all binary words of length \(n\). Different contents are distinguished by scalar diagonal substitutions. Taking \(p=1/2\) in Proposition~\ref{atom} and using the middle level for the reverse bound gives the same expansion for \(\log(2^n/\max_k M_{n,k})\).
+
+The spacing of the peaks is also reflected in the geometry of any largest class. Apply the selection of §2 to its full hull. For fixed \(0<\alpha<\beta<1\), on each side the number of selected vertices with times in \([n^\alpha,n^\beta]\) is
+\[
+ \frac{(\beta-\alpha)L}{4\log g}+O_{\eta,\alpha,\beta}(g/\log g).
+\]
+Indeed the full hull has probability at least that of the class. The positive coefficient retained at the end of §2 gives \(\sum r^{1/4}=O(g^2)\). Put \(h=4\log g\). Then \(\sum(\log r-h)_+\le (4/g)\sum r^{1/4}=O(g)\). The visit bound gives \(h\sum x_b\le L^2+O(Lg)\), while \(\sum x_b\log r\ge L^2-O(L)\). Combining these estimates yields \(\sum x_b(h-\log r)_+=O(Lg)\). Thus over the gaps ending in the given interval the sum of \(|\log r-h|\) is \(O_\alpha(g)\). Each gap has log length \(O(\log g)\), so their total log length is \((\beta-\alpha)L+O(\log g)\), as required.
 
 \section{The generalised Catalan family}
 
-By \cite[Example 4.12]{ref2}, \(\left| {C(r,k)} \right|\) counts Dyck paths of length \(2r\) and height at most \(k\). This is the \((0,0)\) entry of the \(2r\)th power of the adjacency matrix of the path on
+By Johnson and Tran \cite[Example 4.12]{JT}, \(|C(r,h)|\) counts Dyck paths of length \(2r\) and height at most \(h\). We optimise their formula. Put
 \[
-  \{ 0,\ldots,k\}
+ a=\log4,\quad y=h+2,\quad r=m+1-y,\quad
+ F(y)=ay+\pi^2m/y^2,\quad z=(2\pi^2m/a)^{1/3}.
 \]
-. Put \(\theta = \pi/(k + 2)\) and \(\lambda = 2\cos\theta\). Keeping the leading eigenvector for the lower bound and using the spectral radius for the upper bound gives
-\[
-  \frac{2\sin^{2}\theta}{k + 2}\lambda^{2r} \leq \left| {C(r,k)} \right| \leq \lambda^{2r}.
-\]
-Since \(\cos\theta \leq \exp( - \theta^{2}/2)\),
-\[
-  \log\frac{4^{m}}{\left| {C(r,k)} \right|} \geq (k + 1)\log 4 + \frac{\pi^{2}r}{(k + 2)^{2}}.
-\]
-For \(k \geq m^{1/3}\) the first term suffices. Otherwise \(r \geq m/2\) for large \(m\) and the second term is \(\Omega(m^{1/3})\). Taking \(k = \left\lfloor m^{1/3} \right\rfloor\) in the spectral lower bound and using \(- \log\cos\theta = O\left( \theta^{2} \right)\) gives the matching order. \qed
+The count is the \((0,0)\) entry of the \(2r\)-th power of the adjacency matrix of the path on \(\{0,\ldots,h\}\). Its spectral radius \(2\cos(\pi/y)\) gives \(|C(r,h)|/4^m\le\exp(-F(y)+O(1))\) for all admissible \(y\), since \(\log\cos x\le-x^2/2\) for \(0\le x<\pi/2\).
 
-\begin{thebibliography}{99}
-\bibitem{ref1}
-J. Abramson, J. Pitman, N. Ross and G. Uribe Bravo. \href{https://doi.org/10.1214/ECP.v16-1648}{Convex minorants of random walks and Lévy processes}. \emph{Electron. Commun. Probab.} \textbf{16} (2011), 423--434.
+For \(z/2\le y\le2z\) the two extreme eigenvalues have combined weight \(4\sin^2(\pi/y)/y\). All others have absolute value at most \(2\cos(2\pi/y)\), giving relative error \(O(y^3e^{-cm/y^2})\). Since \(2r\log\cos(\pi/y)=-\pi^2m/y^2+O(1/z)\), we obtain
+\[
+ \frac{|C(r,h)|}{4^m}=16\pi^2 y^{-3}e^{-F(y)}(1+O(1/z)).
+\]
+The integer nearest the minimiser \(z\) attains the value at \(z\) up to a factor \(1+O(1/z)\). Outside this interval \(F(y)-F(z)\ge cz\). Inside, \(F(y)-F(z)\ge c(y-z)^2/z\) and \(3|\log(y/z)|\le C|y-z|/z\). Completing the square gives the matching upper bound. Thus
+\[
+ D(m)=4^m\frac{8\log4}{m}e^{-F(z)}(1+O(m^{-1/3})).
+\]
+Since \(F(z)=\tfrac32(2\pi^2\log^2 4)^{1/3}m^{1/3}\), the conclusion follows from Theorem~\ref{main} with \(n=2m\) and \(k=m\).
 
-\bibitem{ref2}
+\begin{thebibliography}{9}
+\bibitem{DM}
+A. Dvoretzky and T. Motzkin. \href{https://doi.org/10.1215/S0012-7094-47-01423-3}{A problem of arrangements}. \emph{Duke Math. J.} \textbf{14} (1947), 305--313.
+
+\bibitem{JT}
 M. Johnson and N. M. Tran. \href{https://doi.org/10.1016/j.jalgebra.2019.03.024}{Geometry and algorithms for upper triangular tropical matrix identities}. \emph{J. Algebra} \textbf{530} (2019), 470--507.
 \end{thebibliography}
 \end{document}
