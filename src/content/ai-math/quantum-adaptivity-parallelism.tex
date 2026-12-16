@@ -7,10 +7,10 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Adaptivity and Parallelism in Quantum Query Complexity}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={The Critical Window for Nonadaptive Quantum Query Complexity}}
 \raggedbottom
-\addtolength{\textheight}{14pt}
-\addtolength{\topmargin}{-7pt}
+\addtolength{\textheight}{20pt}
+\addtolength{\topmargin}{-10pt}
 \setlength{\textwidth}{386pt}
 \setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
 \setlength{\evensidemargin}{\oddsidemargin}
@@ -19,265 +19,429 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
-\title[Adaptivity and parallelism]{Adaptivity and Parallelism in Quantum Query Complexity}
+\title[The critical window for nonadaptive queries]{The Critical Window for Nonadaptive Quantum Query Complexity}
 \author{Luca Blanchi}
 \date{December 16, 2026}
 \subjclass[2020]{Primary 68Q12; Secondary 81P68}
-\keywords{Quantum query complexity, nonadaptive algorithms, random Boolean functions}
+\keywords{Quantum query complexity, nonadaptive algorithms, Boolean functions, Gaussian noise operators}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-How much can adaptivity reduce the error of a quantum algorithm with a fixed query budget? Let $n/2<q<n$ and put $\gamma=\Pr[\mathrm{Bin}(n,1/2)>q]$. If $(q-n/2)/\sqrt{n\log n}\to\infty$, almost every Boolean function on $n$ bits admits a $q$-query algorithm with worst-case error $O(n^2\gamma^2)$. Combined with the known asymptotic $\gamma/2$ for the optimal one-batch error of almost every function, this gives a separation at the same query budget. We construct the adaptive algorithm by modifying a random orthogonal matrix so that each output amplitude uses only input amplitudes available in time.
-
-For every fixed $0<\varepsilon<1/2$, the maximum nonadaptive quantum query complexity over all Boolean functions on $n$ bits is $n/2+\Theta_\varepsilon(\sqrt n)$. The lower bound uses a mixture of noise operators on the Boolean cube.
+How much better than guessing can one do with half as many parallel quantum queries as input bits? For every Boolean function on $n$ bits, $\lceil n/2\rceil$ queries suffice for success probability $1/2+(\pi+o(1))/(2\log n)$ on every input. This guarantee is sharp even on uniformly random inputs. We determine the leading term of the advantage for every additional budget $o(\sqrt n)$. With $c\sqrt n$ additional queries, the optimal bias under uniform inputs converges to the value of a Gaussian optimization problem. In particular, the threshold for average success $2/3$ is $n/2+(c_*+o(1))\sqrt n$, where $0.0257595<c_*<0.0257650$. Parities selected by a short address attain this threshold. For worst-case inputs we obtain a separate variational formula.
 \end{abstract}
 \maketitle
 
-\section{Two comparisons at a fixed budget}
+\section{Introduction}
 
-Van Dam's oracle interrogation algorithm \cite{vd} makes all its queries in parallel. With $q$ queries it recovers the entire $n$-bit input except with probability
+Van Dam's algorithm \cite{vd} uses $q$ simultaneous queries to recover an entire $n$-bit string with probability $\Pr[\mathrm{Bin}(n,1/2)\le q]$. At $q=\lceil n/2\rceil$ this is only $1/2+O(n^{-1/2})$. How much can we gain if we need just one bit of information, specified by an arbitrary Boolean function known to the algorithm?
+
+All queries are made in one batch, with arbitrary joint preparation and measurement. In the eigenbasis of the bit flip a query applies the phase $(-1)^{x_i}$ at address $i$ and acts trivially on an idle sector. We charge only for queries. For a target sign $F(x)=(-1)^{f(x)}$ and an output sign $Y$, the bias at $x$ is $F(x)\mathbb E[Y\mid x]$, twice the success probability minus one. Write
 \[
- \gamma=\Pr[\mathrm{Bin}(n,1/2)>q].
+ b(n,q)=\min_F\max_{\mathcal A}\min_x F(x)\mathbb E[Y\mid x],
+ \qquad
+ b_{\mathrm{av}}(n,q)=\min_F\max_{\mathcal A}\mathbb E[F(x)Y],
 \]
-If we want just one prescribed bit of information about the input, how much can we gain by interleaving queries with computation?
+where $F$ ranges over all total Boolean signs, $\mathcal A$ uses at most $q$ parallel queries, and the last expectation takes $x$ uniform. All logarithms are natural unless indicated.
 
-Write $e_q(f)$ for the least worst-input error of a quantum algorithm computing a total Boolean function $f$ with at most $q$ queries. Write $e_q^{\mathrm{par}}(f)$ for the same quantity when the queries must be made in one batch. We use the bit oracle in the eigenbasis of the answer flip. A query applies the phase $(-1)^{x_i}$ on the active sector of address $i$ and acts trivially on the inactive sector. We count only queries. The circuit may depend on the whole truth table of $f$.
-
-Ambainis et al.\ \cite{absw} determined the leading term of the bounded-error query complexity of almost every Boolean function. We compare the two errors above the central range. Put
-\[
- \beta=\Pr[\mathrm{Bin}(2n,1/2)>2q],\qquad
- L=nD(q/n\|1/2),
-\]
-where $D(p\|1/2)=p\log(2p)+(1-p)\log(2(1-p))$ and logarithms are natural.
-
-\begin{theorem}\label{th:adaptive}
-For a uniformly random Boolean function $f$ on $n$ bits, with probability $1-\exp(-\Omega(n))$,
-\[
- e_q(f)\le Cn\beta\le 4Cn^2\gamma^2
-\]
-simultaneously for all integers $n/2<q<n$ with $L\ge 1024\log n$. Here $C$ is an absolute constant.
-\end{theorem}
-
-The numerical cutoff ensures that the powers of a small random matrix decay faster than the moment estimates grow. For any sequence $q<n$ with $(q-n/2)/\sqrt{n\log n}\to\infty$, we have $L/\log n\to\infty$ and $\gamma\le e^{-L}$. By \cite[Theorem 2]{first}, almost every function satisfies $e_q^{\mathrm{par}}(f)\sim\gamma/2$. Consequently, with probability tending to one,
-\[
- e_q(f)/e_q^{\mathrm{par}}(f)=O(n^2\gamma)=o(1).
-\]
-For example, one can take $q=\lceil n/2+n^{2/3}\rceil$. No matching lower bound can hold throughout the range of Theorem~\ref{th:adaptive}. At $q=n-1$ only indicators of singletons and their complements have positive error \cite[Theorem 6]{agz}.
-
-Our second question concerns the hardest function when only one batch is allowed. Set
-\[
- E^{\mathrm{par}}(n,q)=\max_f e_q^{\mathrm{par}}(f),\qquad
- M^{\mathrm{par}}(n,\varepsilon)=\min\{q:E^{\mathrm{par}}(n,q)\le\varepsilon\}.
-\]
-Montanaro \cite{mon} proved a linear lower bound for every total function depending on all $n$ bits. The next result gives the order of the additive term in the worst case.
+Below $\lceil n/2\rceil$ both biases vanish. Indeed the expected output has degree at most $2q$ \cite{beals} and is then orthogonal to parity. At the threshold the advantage is already of order $1/\log n$.
 
 \begin{theorem}\label{th:parallel}
-For $q=n/2+t$ with $0\le t=o(\sqrt n)$,
+For integers $0\le t=o(\sqrt n)$, put $q=\lceil n/2\rceil+t$ and $L=\log(\sqrt n/(1+t))$. Then
 \[
- E^{\mathrm{par}}(n,q)\ge
- \frac12-O\left(\frac1{\sqrt{\log(\sqrt n/(1+t))}}\right).
+ b(n,q)\sim b_{\mathrm{av}}(n,q)\sim\frac{\pi}{2L}.
 \]
-For every fixed $0<\varepsilon<1/2$,
-\[
- M^{\mathrm{par}}(n,\varepsilon)=n/2+\Theta_\varepsilon(\sqrt n).
-\]
+The lower bound allows the function to be specified after measurement. The matching examples can be computed exactly in two batches with fewer than $n/2$ queries.
 \end{theorem}
 
-For unrestricted queries the same order of the additive term is known for fixed errors below $1/10$ \cite[Theorem 1]{first}. Theorem~\ref{th:parallel} uses the orthogonality of the Fourier components of a one-batch algorithm. Its hard function may depend on $q$.
-
-Both proofs use the orthogonal Walsh matrix $H$, with $N=2^n$ and $H_{Sx}=\chi_S(x)/\sqrt N$, where $\chi_S(x)=(-1)^{\sum_{i\in S}x_i}$. Write $h_x=He_x$ and $F(x)=(-1)^{f(x)}$. The matrix
+For any fixed success probability between $1/2$ and $1$, the worst function therefore requires $n/2+\Theta(\sqrt n)$ parallel queries. The upper bound follows from oracle interrogation. To determine the coefficient we study the window
 \[
- U=H\operatorname{diag}(F)H
+ (2q-n)/\sqrt n\longrightarrow a,\qquad 0<a<\infty .
 \]
-has $Uh_x=F(x)h_x$. To compute $f$ adaptively we will approximate $U$ by a matrix whose relevant entries obey a constraint on $|R|+|S|$. In the parallel model both indices must separately have weight at most $q$.
-
-\section{Scheduling the queries}
-
-Suppose the character $\chi_S$ is ready after $|S|$ steps. An output that still needs to query the bits of $R$ can use this character if $|S|+|R|\le T$. The following lemma implements all such transfers coherently.
-
-\begin{lemma}\label{lem:time}
-Let $\mathcal I$ be a family of masks of weight at most $T$, and $K$ the coordinate projection onto $\mathcal I$. Let $V$ be a real orthogonal $N\times N$ matrix satisfying
+Let $\mu$ be standard Gaussian measure, with density $\phi$ and distribution function $\Phi$. Let $\mathcal G_a$ consist of nonnegative unit vectors in $L^2(\mu)$ vanishing above $a$. For standard normals $X,Y$ of correlation $r$ put
 \[
- V_{RS}=0\quad\text{if } R,S\in\mathcal I,\quad |R|+|S|>T.
+ C_g(r)=\mathbb E[g(X)g(Y)],\qquad
+ V(a)=\max_{g\in\mathcal G_a}\min_{-1\le r\le0} C_g(r).
 \]
-Then $h_x^T K V K h_x$ is a matrix element between fixed unit vectors of a circuit using $T$ queries. For $T=2q$, putting $v=Kh_x$ and $\tau=1-|\mathcal I|/N$, one obtains a $q$-query algorithm with error on $x$ equal to
-\begin{equation}\label{eq:error}
- \frac{\tau}{2}+\frac14\|Vv-F(x)v\|^2.
-\end{equation}
-\end{lemma}
 
-\begin{proof}
-Use two orthogonal copies of $\mathbb R^N$ for input and output and two extra idle coordinates. Start with amplitude $1/\sqrt N$ on each input $S\in\mathcal I$, and use the analogous output vector for comparison. Complete the two vectors to unit length with amplitude $\sqrt\tau$ on different idle coordinates. Retain all input coordinates outside $\mathcal I$, initially zero.
+\begin{theorem}\label{th:uniform}
+In this window $b_{\mathrm{av}}(n,q)\to V(a)$. The function $V$ is continuous and strictly increasing from zero to one. The same limit holds for both biases if the minimum is restricted to tables of parities of the data bits indexed by $\lceil4\log_2 n\rceil$ address bits included in the input.
+\end{theorem}
 
-On input coordinate $S\in\mathcal I$ query the bits of $S$ in the first $|S|$ steps. On output coordinate $R\in\mathcal I$ query the bits of $R$ in the last $|R|$ steps. At each step a single oracle call implements all these phases by routing each coordinate to its prescribed address, keeping its label and then undoing the routing.
+For arbitrary functions the worst-input bias also has a limit, denoted by $B_*(a)$. Section~\ref{sec:worst} gives a formula in which signed distributions on finite cubes replace the single correlation $r$. We know $B_*(a)\le V(a)$. Whether equality holds for all $a$ is open. The distinction matters for the numerical coefficient in Section~\ref{sec:success}, which concerns uniform inputs.
 
-At time $j$, after $j$ queries and before the next, swap the input vector $r_R=V^T e_R$ with output basis vector $e_R$ for every $R\in\mathcal I$ with $T-|R|=j$. Include times $0$ and $T$. The swaps use the full orthonormal rows, including their coordinates outside $\mathcal I$. All subsequent input phases fix $r_R$ by the zero condition.
+\subsection{Relation to earlier work}
+Montanaro \cite{mon} proved a linear lower bound for nonadaptive algorithms computing functions that depend on all input bits. Deng et al.\ \cite{deng} studied the additive cost above $n/2$ for symmetric functions with unrestricted queries. For parallel queries, \cite[Theorem 2]{first} gives worst-case error asymptotic to $\gamma/2$ when $\gamma=\Pr[\mathrm{Bin}(n,1/2)>q]$ tends to zero through positive values. Here $\gamma$ stays bounded away from zero.
 
-Indeed, at every time the input vector equals the vector obtained without swaps minus the previously extracted rows multiplied by their extracted amplitudes. This holds inductively since the next output coordinate is empty and the input phases fix all rows already extracted. Orthogonality therefore makes the amplitude extracted at $R$ equal to $(VKh_x)_R$. It acquires the phase $\chi_R(x)$ on the output side, giving the asserted matrix element.
+We use the Fourier overlap bound and the sampling of addressed parities from \cite[Section 2]{first}. The choice of the parity distribution is decisive. Near half the input length we mix over a logarithmic range of scales and obtain the Hilbert matrix. At distance of order $\sqrt n$ the layers of the cube instead give a Gaussian operator on a half-line. The cutoff records the query budget, and the correlation records the fraction of bits in the parity.
 
-For $T=2q$ factor the circuit as $BA$ with $q$ queries in each half. Interfere the initial vector evolved by $A$ with the comparison vector evolved by $B^*$, using equal branch weights \cite[Lemma 3.3]{abp}. Both branches use the same self-inverse oracle. Measuring the branch in the Hadamard basis gives expected sign $v^TVv$. Expanding $(1-F(x)v^TVv)/2$ using $\|v\|^2=1-\tau$ gives \eqref{eq:error}.
-\end{proof}
+\section{The threshold at half the input length}
 
-\section{An adaptive algorithm for random functions}
+\subsection{A universal algorithm}
+For a mask $S$ write $\chi_S(x)=(-1)^{\sum_{i\in S}x_i}$. We seek a signed combination of squares of low-degree functions equal to a point mass. The cost in bias is the total mass before cancellation.
 
-Fix a budget as in Theorem~\ref{th:adaptive} and put $t=q-n/2$. We retain slightly more than the masks of weight at most $q$. This makes the lost mass small while confining every forbidden entry to a small principal submatrix.
 
-\subsection{The forbidden entries}
-Take $T=2q$ and
+Define $G,H$ by
 \[
- \mathcal I=\{S:|S|\le n/2+3t/2\},\qquad
- P=\operatorname{diag}(\mathbf1_{\{|S|>n/2+t/2\}}),\qquad Q=1-P.
+ A(z)=\prod_{j=1}^n(1+(-1)^j z/\sqrt j)=G(z^2)+zH(z^2).
 \]
-Every pair forbidden by Lemma~\ref{lem:time} belongs to the $P$ block. With $\alpha=\operatorname{rank}(P)/N$, Chernoff's inequality gives
-\begin{equation}\label{eq:tails}
- \tau\le e^{-9L/4},\qquad \alpha\le e^{-L/8}.
-\end{equation}
-Indeed, $D(1/2+u\|1/2)/u^2$ increases from $2$ to $4\log 2$ for $0<u\le1/2$, by the power series of the logarithm. If $3t/2\ge n/2$ then $\tau=0$.
-
-On the range of $P$ put $A=PUP$. Let $E$ agree with $A$ on the forbidden pairs in $\mathcal I\times\mathcal I$ and vanish elsewhere. Set $B=A-E$. We use $\|\cdot\|$ for operator norm and $\|\cdot\|_F$ for Frobenius norm. Each entry of $U$ has second moment $1/N$ under the independent random signs $F(x)$. Counting pairs by their combined weight gives
-\begin{equation}\label{eq:mass}
- \mathbb E\|E\|_F^2/N\le\beta .
-\end{equation}
-
-Write $p_x=Ph_x$. The Rademacher series $A=\sum_x F(x)p_xp_x^T$ has variance matrix $\sum_x(p_xp_x^T)^2=\alpha P$. Hence \cite[Theorem 4.1.1]{tropp}
+Multiplying by $A(-z)$ gives $G(k)^2-kH(k)^2=\mathbf1_{\{k=0\}}$ at all integers $0\le k\le n$. For any real polynomial $D$ of degree at most $t$ with $D(0)=1$, set
 \[
- \Pr[\|A\|>e^{-L/32}]
- \le 2N\exp(-e^{L/16}/2).
+ g(y)=D(|y|)G(|y|),\qquad h_i(y)=y_iD(|y|)H(|y|).
 \]
-For each fixed row weight the forbidden entries form a rectangular compression of $A$. Summing over the weights gives $\|E\|\le(n+1)\|A\|$. Thus outside the exceptional event, for large $n$,
-\begin{equation}\label{eq:good}
- \max(\|A\|,\|B\|)\le (n+2)e^{-L/32}\le r=e^{-L/64}\le n^{-16}.
-\end{equation}
+Since $\deg H\le\lfloor(n-1)/2\rfloor$, these functions have Walsh degree at most $q$. On the cube $g^2-\sum_i h_i^2$ is the point mass at zero.
 
-\subsection{Restoring orthogonality}
-Simply erasing $E$ would spoil orthogonality. We extend the change $A\mapsto B$ to a change of $U$ and estimate its effect on each $h_x$.
-
-For a symmetric strict contraction $C$ on the range of $P$ put $D_C=(1-C^2)^{1/2}$. Under \eqref{eq:good}, $W=QUP D_A^{-1}$ is an isometry into the range of $Q$. Indeed, $PUQUP=P-A^2$ since $U^2=1$. The other block equation gives $QUQW=-WA$. Thus on the orthogonal sum of the ranges of $P$ and $W$, identifying the second summand by $W$, the matrix of $U$ is
+Use counting norms. Choose $v$ among these functions proportionally to $\|v\|_2^2$. Prepare its normalized Walsh transform, apply the phases $\chi_S(x)$ in one batch by listing the elements of $S$ and padding with idle queries, and transform back. The measured string $z$ has probability $v(x\oplus z)^2/\|v\|_2^2$. Return $F(z)$ for $g$ and $-F(z)$ otherwise. The expected sign is $F(x)/C$, where
 \[
- \begin{pmatrix} A&D_A\\ D_A&-A\end{pmatrix}.
+ C=\|g\|_2^2+\sum_i\|h_i\|_2^2=1+2\sum_{k=1}^n B_kD(k)^2,\qquad
+ B_k=\binom nk G(k)^2 .
 \]
-Replace $A$ by $B$ throughout this display, leaving the invariant orthogonal complement unchanged. The resulting $V$ is orthogonal since $B$ commutes with $D_B$, and its $P$ block has the required zeros.
+Only $z$ and the choice of sign need be retained.
 
-For $s=\pm1$ put $R_s(C)=(sI-C)D_C^{-1}$. The vectors in this block of eigenvalue $s$ are exactly $(p,R_s(C)p)$, by the two block equations. For $s=F(x)$ the component of $h_x$ in the block is $(p_x,R_s(A)p_x)$. Replacing its second coordinate by $R_s(B)p_x$ gives a vector fixed by $sV$. It follows that
+\begin{lemma}\label{lem:mass}
+For $1\le k\le n/2$,
 \[
- \|(V-sI)h_x\|\le 2\|(R_s(A)-R_s(B))p_x\|.
-\]
-Since $\|h_x-Kh_x\|=\sqrt\tau$, Lemma~\ref{lem:time} bounds the error on $x$ by
-\begin{equation}\label{eq:target}
- O\left(\tau+\|(R_s(A)-R_s(B))p_x\|^2\right).
-\end{equation}
-
-\subsection{From the mean to the worst input}
-The linear term of $R_s(A)-R_s(B)$ is $-E$. We estimate each higher power separately so that the small factor $r$ in \eqref{eq:good} pays for the increase in degree.
-
-\begin{lemma}\label{lem:powers}
-With probability $1-\exp(-\Omega(n))$, simultaneously for all the budgets of Theorem~\ref{th:adaptive} and all $x$,
-\[
- \sum_{j=1}^{128}\|(A^j-B^j)p_x\|\le C\sqrt{n\beta}.
+ B_k=\frac{1+O(k^{-1/2}+\sqrt{k/n})}{2\pi k},
+ \qquad \sum_{n/2<j\le n} B_j=O(1).
 \]
 \end{lemma}
-
 \begin{proof}
-Define $M_j=A^j-B^j$ on the entire probability space. On the good event, telescoping gives $\|M_j\|_F\le j r^{j-1}\|E\|_F$. Everywhere $\|M_j\|\le1+(n+2)^j$. The exceptional probability is at most $2N\exp(-n^{64}/2)$, whereas $\beta\ge4^{-n}$ and $L\le n\log2$. Thus \eqref{eq:mass} gives, for $1\le j\le128$,
+At $z=\sqrt k$ one of $A(z),A(-z)$ vanishes. The surviving product is $2G(k)$ and its $k$th factor is 2. Dividing the remaining squared factors by $|1-k/j|$, whose product is $\binom nk^{-1}$, gives
 \[
- \mathbb E\|M_j\|_F^2/N\le 2j^2r^{2j-2}\beta.
+ \log B_k=\sum_{d=1}^{k-1}(-1)^d F_-(d)+\sum_{d=1}^{n-k}(-1)^d F_+(d),
+ \qquad F_\pm(d)=\log\frac{(\sqrt k+\sqrt{k\pm d})^2}{d}.
 \]
-Translating the random truth table by $a$ preserves its law and conjugates $U$, hence also $M_j$, by the diagonal matrix with entries $\chi_S(a)$. This matrix sends $p_x$ to $p_{x\oplus a}$. Consequently $\mathbb E\|M_jp_x\|^2$ is constant in $x$ and equals the left side above, since $\sum_x p_xp_x^T=P$.
+Take an even $R\asymp\sqrt k$ with $R<k-1$ for large $k$. Up to $R$ replace $F_\pm(d)$ by $\log(4k/d)$. The difference is monotone from zero, so the alternating sum changes by $O(R/k)$. Wallis's formula gives
+\[
+ \log\frac{(R-1)!!}{R!!}=\frac12\log\frac{2}{\pi R}+O(1/R).
+\]
+From $R+1$ to $M$ the sum is
+\[
+ -\tfrac12 F_\pm(R)+\tfrac12(-1)^M F_\pm(M)+O(1/R+1/\sqrt k).
+\]
+Indeed the error is half an alternating sum of successive differences. The derivative $-\sqrt k/(d\sqrt{k\pm d})$ has magnitude decreasing for the plus sign and decreasing then increasing for the minus sign. Split at the turning point, isolating the crossing interval. The endpoint magnitudes on $[R,M]$ are $O(1/R+1/\sqrt k)$ for $M=k-1$ on the minus side and any $M\ge R$ on the plus side.
 
-Each coordinate of $Y=M_jp_x$ is a polynomial of degree at most $j$ in the independent signs. Applying the Bonami--Beckner inequality \cite[Chapter 9]{od} to the coordinates and the triangle inequality in $L^n$ to their squares yields
-\[
- (\mathbb E\|Y\|^{2n})^{1/(2n)}
- \le(2n-1)^{j/2}(\mathbb E\|Y\|^2)^{1/2}.
-\]
-The probability that $\|Y\|$ exceeds twice the right side is at most $2^{-2n}$. A union bound over at most $128n2^n$ triples $(j,q,x)$ gives the assertion on summing
-\[
- C\sqrt{n\beta}\sum_{j=1}^{128} j(\sqrt{2n}\,r)^{j-1}=O(\sqrt{n\beta}).
-\]
+Each side thus contributes $-\tfrac12\log(2\pi k)$ up to its last endpoint and $O(k^{-1/2})$. We have $F_-(k-1)=O(k^{-1/2})$ and $F_+(n-k)=O(\sqrt{k/n})$ for $k\le n/2$. For $k>n/2$ and $M=n-k\ge R$, use $\exp(F_+(M)/2)\le2\sqrt{n/M}$ to get $B_k=O(1/\sqrt{kM})$. For $M<R$ the plus sum is nonpositive, leaving $O(k^{-1/2})$ on $O(\sqrt n)$ nodes. Both tails sum to $O(1)$. The same monotonicity handles bounded $k$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{th:adaptive}]
-Intersect the event of Lemma~\ref{lem:powers} with \eqref{eq:good} for all the budgets. The coefficients of $(s-z)(1-z^2)^{-1/2}$ have modulus at most one for either sign. The constant terms cancel, so truncation after degree $128$ gives
+Take the normalized Fej\'er kernel
 \[
- \|(R_s(A)-R_s(B))p_x\|
- \le C\sqrt{n\beta}+2r^{129}/(1-r).
+ D(x)=\frac{|\sum_{j=0}^t e^{ij\theta}|^2}{(t+1)^2},
+ \qquad x=n(1-\cos\theta)/2.
 \]
-This holds even though $s=F(x)$ depends on the truth table.
+It is a polynomial of degree at most $t$ and $|D(x)|\le\min(1,T/x)$ with $T=n/(1+t)^2$. In Lemma~\ref{lem:mass} the errors sum to $O(1)$ and the part above $T$ costs $O(T^2\sum_{k>T}k^{-3})=O(1)$ apart from the bounded terminal tail. Hence $C\le(\log T)/\pi+O(1)=2L/\pi+O(1)$.
 
-Put $a_j=2^{-n}\binom nj$. Since $q$ is a mode of $\mathrm{Bin}(n,q/n)$, we have $a_q\ge e^{-L}/(n+1)$ by comparing the two masses at $q$. Hence
-\[
- \gamma\ge a_{q+1}=\frac{n-q}{q+1}a_q\ge\frac{e^{-L}}{n(n+1)}.
-\]
-In particular $\tau+r^{258}=o(\gamma^2)$ by \eqref{eq:tails} and $L\ge1024\log n$. Two independent counts both exceeding $q$ give $\beta\ge\gamma^2$. Substitution in \eqref{eq:target} proves the first inequality.
+\subsection{Parities selected by an address}
 
-For the converse comparison, use log-concavity in the convolution of the two binomial laws. The mass at $2j$ is at most $(n+1)a_j^2$. For $q\le j<n$, the mass at $2j+1$ is at most
+An address of $m$ bits specifies a subset $R$ of $N=n-m$ data bits. The required sign is $\chi_R(x)$ on the data. A single batch must prepare for every possible $R$ before learning the address.
+
+Group the query basis by the parity mask $S$ of the active data addresses \cite{mon}. The data phases give a state $\sum_S u_S\chi_S(x)v_S$ with orthonormal $v_S$ and a common nonnegative unit vector $u$ supported on $|S|\le q$. Address phases commute with these phases and can be absorbed into the measurement, even if the address is given away after the batch. For any fixed address, averaging the output against $\chi_R$ on uniform data leaves only pairs $S,S\triangle R$. Since the output observable has norm at most one, the bias is at most
 \[
- 2(n-j)a_ja_{j+1}=2(j+1)a_{j+1}^2,
+ \sum_S u_S u_{S\triangle R}.
 \]
-since there are $2(n-j)$ terms, largest at the two central indices. Summing yields $\beta\le(3n+1)\sum_{j>q}a_j^2\le4n\gamma^2$.
+It therefore suffices to find a distribution of translations with small operator norm after compression to the ball $|S|\le q$.
+
+\subsection{A logarithmic mixture}
+In this subsection only, put $a=q-N/2$. Let $K_\sigma$ be the compression of the random translation that complements a mask and then flips coordinates independently with probability $p=\sigma^2/N$.
+
+\begin{lemma}\label{lem:hilbert}
+If $A/(1+a)\to\infty$ and $B/\sqrt N\to0$ with $A<B$, then
+\[
+ \left\|\int_A^B K_\sigma\,\frac{d\sigma}{\sigma}\right\|\le\frac\pi2+o(1).
+\]
+\end{lemma}
+\begin{proof}
+The integrated matrix is symmetric, entrywise nonnegative and permutation invariant. Averaging a nonnegative top eigenvector over permutations shows that its norm is attained on vectors constant on layers. Index these by depth $i=q-|S|$. Let $P_{ij}$ be the probability of reaching depth $j$ from $i$ before discarding negative depths. By reversibility the entries in the orthonormal layer basis are $\sqrt{P_{ij}P_{ji}}$.
+
+The new depth has mean $2(1-p)a-(1-2p)i$ and variance $\sigma^2(1-p)$. For fixed $M$ and $0\le i,j\le M\sigma$ we have uniformly
+\[
+ \sqrt{P_{ij}P_{ji}}=\frac1\sigma\left(\phi((i+j+1)/\sigma)+o(1)\right),
+\]
+where $\phi$ is the standard normal density. Indeed the centered characteristic function at $u/\sigma$ has logarithm $-(1-p)u^2/2+O(|u|^3/\sigma)$ on compact intervals by summing the Bernoulli expansions. Its modulus on $[-\pi\sigma,\pi\sigma]$ is
+$(1-4p(1-p)\sin^2(u/(2\sigma)))^{N/2}\le e^{-cu^2}$.
+Fourier inversion gives the claim since $(1+a)/\sigma+Mp=o(1)$. The same majorant gives an atom bound $O(1/\sigma)$ even for either half of the summands.
+
+For $i+j\ge8\sigma$ the deviation from the mean is at least $(i+j)/2$. At least one of two nearly equal independent halves deviates by $(i+j)/4$. Use Bernstein's inequality on that half and the atom bound on the other. Together with the central bound this gives
+$P_{ij}\le C\sigma^{-1}\exp(-c(i+j)/\sigma)$ everywhere.
+With $z=i+j+1$ and $v=z/\sigma$, the integrated entry is thus at most
+\[
+ \frac1z\left(\int_0^\infty\phi(v)\,dv+M o(1)+Ce^{-cM}\right).
+\]
+First let $n$ and then $M$ tend to infinity. The Hilbert matrix $(1/(i+j+1))_{i,j\ge0}$ has norm at most $\pi$ by Schur's test with weights $(i+1/2)^{-1/2}$. Indeed the midpoint sum for the convex integrand $y^{-1/2}/(x+y)$ is bounded by its integral $\pi/\sqrt x$ at $x=i+1/2$. This proves the lemma.
 \end{proof}
 
-\section{The parallel threshold}
+\subsection{Sampling the address table}\label{sec:sample}
+Here and in Section~\ref{sec:average} take $m=\lceil4\log_2 n\rceil$ and $N=n-m$. For any law of $R$, draw $2^m$ independent masks from it, one for each address. Before compression the translations have a common Walsh basis, and each eigenvalue is a sign. Hoeffding's inequality and a union bound over $2^N$ characters give operator error at most $1/n$ with probability tending to one. Compression can only decrease this error.
 
-We prove Theorem~\ref{th:parallel}. A single query batch can put weight only on masks in $\mathcal B=\{S:|S|\le q\}$. Our lower bound uses a distribution of shifts that rarely keeps a vector concentrated in this ball. Complementation alone fails near the middle layer. We perturb the complement at several scales so that each layer contributes substantially at only a few scales.
+For Theorem~\ref{th:parallel} put $u=1+t+m$, $J=\log(\sqrt N/u)$, $A=u e^{\sqrt J}$ and $B=\sqrt N e^{-\sqrt J}$. Then $J\sim L$ since the change in the logarithm is bounded if $t\ge m$ and is $O(\log\log n)$ otherwise, when $L\sim\frac12\log n$. Draw $\sigma$ with density $1/(\sigma\log(B/A))$ on $[A,B]$ and use the translation in Lemma~\ref{lem:hilbert}. Its number of omissions has conditional mean $\sigma^2\ge A^2$. A Chernoff bound shows that all entries omit at least $A^2/2$ positions with high probability. Reading the address and then computing the selected parity in pairs costs at most $m+\lceil(N-A^2/2)/2\rceil<n/2$ queries. Since $\log(B/A)\sim L$, the lemma bounds the uniform bias by $(\pi/2+o(1))/L$. This proves Theorem~\ref{th:parallel}.
 
-\subsection{A signed test}
-Let $w$ be real on the cube, with $\mathbb E_x|w(x)|=1$ under the uniform measure. Use input probabilities $|w(x)|/N$ and target sign $\operatorname{sgn}w(x)$, chosen arbitrarily at zeros. Set
+\section{The limit for uniform inputs}\label{sec:average}
+
+\subsection{From masks to Gaussian overlaps}
+Let $H$ now denote the orthogonal Walsh matrix on the $n$-cube. With a nonnegative unit vector of amplitudes $u_S$ supported on $|S|\le q$, prepare the state with coordinates $u_S\chi_S(x)$. Measure the sign observable $H\operatorname{diag}(F)H$. Its $(S,T)$ entry is $\widehat F(S\triangle T)$, with the Fourier coefficient normalized by the uniform mean. Averaging the bias gives
 \[
- \widehat w(S)=\mathbb E_x w(x)\chi_S(x),\qquad
- K_{ST}=\widehat w(S\triangle T)^2.
+ \sum_R\widehat F(R)^2\sum_S u_S u_{S\triangle R}
+ \ \ge\ \min_R\sum_S u_S u_{S\triangle R}
 \]
-The average bias (twice the success probability minus one) of any one-batch algorithm is at most $\sqrt{\|K[\mathcal B]\|}$, where brackets denote principal restriction.
+by Parseval. For a parity $R$ the observable is translation by $R$, giving this parity's overlap on every input.
 
-Indeed, group the query basis states by the set of addresses queried an odd number of times in the active sector \cite{mon}. The states before measurement have the form $\sum_{S\in\mathcal B}u_S\chi_S(x)v_S$ with orthonormal $v_S$ and a nonnegative unit vector $u$. Put $D=\operatorname{diag}(u)$, extending $u$ by zero. As in the uniform-input argument of \cite[Section 2]{first}, the bias is at most the trace norm of $DH\operatorname{diag}(w)HD$, by testing against the output observable. Take a real orthogonal matrix $O$ attaining this trace norm. Cauchy--Schwarz bounds its square by
-\[
- (u^TKu)\sum_{S,T}u_Su_TO_{ST}^2\le u^TKu,
-\]
-using $2u_Su_T\le u_S^2+u_T^2$ and orthogonality. This step allows arbitrary real $w$.
+Take continuous $g\in\mathcal G_a$ compactly supported strictly below $a$. Use amplitudes proportional to $g(Z_S)$, where $Z_S=(2|S|-n)/\sqrt n$. The budget holds eventually. For uniform $S$ the two depths $Z_S,Z_{S\triangle R}$ have correlation $1-2|R|/n$. Along any sequence for which this correlation converges, the pair converges to the corresponding Gaussian pair by the central limit theorem in each direction, including at the endpoints. The normalizing mean square tends to one. By subsequence compactness, the error in replacing every overlap by $C_g(1-2|R|/n)$ tends to zero uniformly in $R$.
 
-Given any probability law $\nu$ on masks, choose $\widehat w_0(S)=\pm\sqrt{\nu(S)}$ with independent uniform signs. Parseval gives $\mathbb E_x w_0^2=1$, and averaging over the signs gives a fourth moment at most three by pairing the indices. Some choice thus satisfies $\mathbb E_x w_0^4\le3$, whence $\mathbb E_x|w_0|\ge1/\sqrt3$ by H\"older. After normalization $K$ is a scalar multiple, by at most three, of the convolution matrix $\nu(S\triangle T)$.
+Write $h_j$ for the orthonormal probabilists' Hermite polynomials. Conditional expectation $T_r f(x)=\mathbb E[f(Y)\mid X=x]$ sends $h_j$ to $r^j h_j$, by the generating function $\exp(tx-t^2/2)$. Thus
+\[
+ C_g(r)=\sum_{j\ge0}r^j\langle g,h_j\rangle^2 .
+\]
+Positive correlations cannot give less than $C_g(0)$. Approximation in $L^2$ changes every overlap by at most twice the distance for unit vectors. This proves the lower bound for all functions under uniform inputs. For an addressed parity read the address in the same batch, spending $q-m$ queries on the data. The limiting cutoff is unchanged, and the parity measurement gives the worst-input guarantee.
 
-\subsection{Noise at several scales}
-Put $a=1+t$. Use the $k$ scales $\sigma_j=2^ja\le\sqrt n/4$, starting with $j=0$. Let $K_j$ send a mask to its complement and then flip each bit independently with probability $p_j=\sigma_j^2/n$. These symmetric matrices are convolution matrices. Choose $\nu$ corresponding to their average.
+\subsection{Choosing the distribution of parities}
+Let $P_a$ be multiplication by the indicator of $(-\infty,a]$. We claim that
+\begin{equation}\label{eq:dual}
+ V(a)=\inf_\nu\left\|P_a\left(\sum_r\nu_r T_r\right)P_a\right\|,
+\end{equation}
+where $\nu$ ranges over finitely supported probability measures on $(-1,0]$.
 
-Group masks in $\mathcal B$ by distance $d=q-|S|$ from the boundary. Let $P_0$ project onto $0\le d<2a$ and $P_i$ onto $2^ia\le d<2^{i+1}a$ for $i\ge1$. For a start at $d\ge0$, the signed distance $d'$ after one step of $K_j$ satisfies
-\[
- \mathbb E d'=2(1-p_j)t-(1-2p_j)d\le2t,\qquad
- \operatorname{Var}(d')=np_j(1-p_j)\le\sigma_j^2.
-\]
-Each atom has mass $O(1/\sigma_j)$. Indeed the modulus of the characteristic function is
-\[
- (1-4p_j(1-p_j)\sin^2(u/2))^{n/2}
- \le e^{-c\sigma_j^2u^2}\qquad (|u|\le\pi),
-\]
-and Fourier inversion gives the bound.
+Use the weakly compact nonnegative unit ball on the half-line. For $|r|<1$ the operator $T_r$ is compact by its Hermite expansion, so the quadratic form is weakly continuous. Taking the infimum over $-1<r\le0$ includes the endpoint by continuity in $r$. The infimum is upper semicontinuous and attains a positive maximum, as seen by testing the normalized indicator of $[-a,a]$. Hence a maximizer has norm one.
 
-For $i\le j$ the probability of landing in band $i$ is therefore $O(2^{i-j})$. For $i\ge j+2$ the band lies at least $2^{i-1}a$ above the mean, so Chebyshev gives $O(2^{-2(i-j)})$. Including $i=j+1$ trivially, the probability is $O(2^{-|i-j|})$ for every start in the ball. Applying the row and column sum bound for the operator norm and using symmetry gives
+For finitely many correlations, the downward closure of the attainable payoff vectors is convex. Indeed a mixture of profiles $g_i$ with weights $p_i$ is dominated in every coordinate by $(\sum_i p_i g_i^2)^{1/2}$ by Cauchy--Schwarz. Separating this closed set from the open orthant above the optimal minimum gives nonnegative weights of sum one on the correlations. The largest weighted payoff is the operator norm, since taking absolute values of a test function dominates the absolute value of its quadratic form. Finally, any level strictly above $V(a)$ is already excluded by finitely many constraints by compactness. This proves \eqref{eq:dual}.
+
+\subsection{Convergence of the compressed operators}
+Fix $\nu$ in \eqref{eq:dual}. Draw $r$ from $\nu$ and include each data bit independently in $R$ with probability $(1-r)/2$. By Section~\ref{sec:sample} it suffices to bound the norm of the ideal mixture compressed to $|S|\le q$. As in Lemma~\ref{lem:hilbert} we may work on radial functions.
+
+Before compression the normalized sum of all Walsh characters of degree $j$ is an eigenfunction of eigenvalue $d_j=\sum_r\nu_r r^j$. Use uniform measure on masks and coordinate signs $2\mathbf1_{\{i\in S\}}-1$. In this orthonormal radial basis multiplication by $(2|S|-N)/\sqrt N$ has zero diagonal and successive off-diagonal entries
+$\sqrt{(j+1)(1-j/N)}$, by counting the ways to insert or delete one index. Starting from the constant function, this recurrence converges in each fixed degree to the Hermite recurrence.
+
+Discarding degrees $j\ge M$ costs at most $(\max_{r\in\operatorname{supp}\nu}|r|)^M$ in operator norm, also after compression. At fixed $M$ the Gram matrix of the retained functions after compression converges to
 \[
- \|P_iK_jP_\ell\|\le C b_{i-j} b_{\ell-j},
- \qquad b_h=2^{-|h|/2}.
+ G_{ij}=\int_{-\infty}^a h_i h_j\,d\mu,\qquad 0\le i,j<M.
 \]
-For a unit vector $v$ supported on the ball put $z_i=\|P_iv\|$, extended by zero to negative indices. Young's inequality yields
+Indeed $(2q-N)/\sqrt N\to a$, and subgaussian tails give uniform integrability of each fixed polynomial. For either Gram matrix $G$ the finite-rank norm is that of $G^{1/2}\operatorname{diag}(d_j)G^{1/2}$ by polar decomposition of the synthesis map. Letting $N$ and then $M$ tend to infinity proves convergence to the norm in \eqref{eq:dual}. Taking the infimum proves the matching upper bound.
+
+\subsection{Dependence on the cutoff}
+Compactly supported profiles give lower semicontinuity of $V$. Each norm in \eqref{eq:dual} is continuous in $a$ by strong convergence of the projections and compactness of the middle operator. This gives upper semicontinuity. At zero, reflection gives zero overlap and the same compactness argument gives $V(0)=0$. For $\gamma=1-\Phi(a)$, testing at $r=0$ and using the normalized half-line indicator with the union bound give
 \[
- \left|v^T\left(\frac1k\sum_j K_j\right)v\right|
- \le\frac Ck\sum_j\left(\sum_i b_{i-j}z_i\right)^2
- \le\frac Ck\|b\|_1^2.
+ (1-2\gamma)/(1-\gamma)\le V(a)\le 1-\gamma.
 \]
-Thus the average bias for the signed test is $O(k^{-1/2})$. The worst-input error is at least the average error. Since $k$ has order $\log(\sqrt n/(1+t))$, this proves the first assertion. For fixed $\varepsilon<1/2$, a subsequence of successful budgets at most $n/2+o(\sqrt n)$ would contradict it by monotonicity. Van Dam's algorithm and a binomial tail bound give the matching upper bound, proving Theorem~\ref{th:parallel}.
+
+For $b>a$ take an optimizer $g$ at $a$ and let $s$ increase to one from below. The overlaps of $T_s g$ are $C_g(s^2r)\ge V(a)$, whereas its squared norm is at most $1-(1-s^2)\operatorname{Var}_\mu(g)$ by the Hermite expansion. The variance is positive. Jensen's inequality and reversibility give
+\[
+ \int_b^\infty(T_sg)^2\,d\mu\le\int g^2 T_s\mathbf1_{(b,\infty)}\,d\mu
+ \le 1-\Phi\left(\frac{b-sa}{\sqrt{1-s^2}}\right).
+\]
+Cutting off at $b$ therefore costs $o(1-s^2)$ in every overlap. Renormalizing proves strict increase and completes Theorem~\ref{th:uniform}.
+
+\section{The limit for worst-case inputs}\label{sec:worst}
+
+For a fixed encoding, a worst-case guarantee is equivalent by minimax to a guarantee against every prior, with the measurement allowed to depend on the prior. Multiplying the prior by the target sign gives a signed measure. This accounts for the extra variable in the following game.
+
+\subsection{The Gaussian game}
+A test consists of an integer $m\ge1$, a probability vector $\alpha$ on $m$ coordinates and a real function $w$ on the $m$-cube with uniform mean absolute value one. Write $d=2^m$, $W=H\operatorname{diag}(w)H$ with $H$ the orthogonal Walsh matrix of this cube. For nonnegative $u$ put
+\[
+ D_u=\operatorname{diag}(\sqrt{u_s}),\qquad
+ \Psi_W(u)=d^{-1}\|D_u W D_u\|_1 ,
+\]
+where the matrix norm is the trace norm. For independent standard normals $G_j$ define
+\[
+ Z_s=\sum_{j=1}^m(-1)^{s_j}\sqrt{\alpha_j}G_j,\qquad
+ J_{\alpha,w}(p)=\mathbb E\,\Psi_W((p(Z_s))_s).
+\]
+Here $p$ is a density relative to $\mu$, supported on $(-\infty,a]$. We keep the norm inside the expectation.
+
+\begin{theorem}\label{th:worst}
+If $(2q-n)/\sqrt n\to a>0$, then
+\[
+ b(n,q)\longrightarrow B_*(a)=
+ \max_p\inf_{m,\alpha,w} J_{\alpha,w}(p).
+\]
+The function $B_*$ is continuous and nondecreasing. Restricting the tests to characters gives $V(a)$.
+\end{theorem}
+
+Indeed for $w=\chi_R$ the matrix translates by $R$, so the payoff is $C_{\sqrt p}(1-2\sum_{j\in R}\alpha_j)$. Every correlation is available already with two coordinates. We prove the rest of the theorem in three steps. First we replace a discrete encoding by a Gaussian profile uniformly over priors. For the converse we realize a fixed test by parities on random blocks. Finally we combine finitely many such tests in one Boolean function.
+
+\subsection{The finite game}
+With $u$ of mean one the mask probabilities are $u_s/d$. For prior $\pi$ and target $F$, take $w(x)=d\pi(x)F(x)$. The signed average of the state projectors is $D_u W D_u/d$. Maximizing over Hermitian contractions gives $\Psi_W(u)$ by diagonalization. Each contraction $A$ defines a measurement with effects $(I\pm A)/2$. The finite-dimensional minimax theorem applies to these contractions and the simplex of priors.
+
+The following dual formula also holds when some intensities vanish:
+\[
+ \Psi_W(u)=\inf_{T\ge W,\,T\ge-W} d^{-1}\sum_s u_s T_{ss}.
+\]
+For positive $u$, conjugate by $D_u$ and take the minimum trace of a common upper bound for both signs of $D_u W D_u$. In an eigenbasis each diagonal entry is at least the absolute eigenvalue, with equality attained by the absolute value. For general $u$ the same lower bound holds and approximation by $u+\varepsilon$ gives the reverse inequality since $T$ is positive semidefinite. Thus $\Psi_W$ is concave, increasing and homogeneous. It is at most the mean $\bar u$ since $|W|$ has unit diagonal. Factoring $W$ through $|W|^{1/2}$ and applying Hilbert--Schmidt Cauchy--Schwarz to the two terms of the difference gives
+\begin{equation}\label{eq:stability}
+ |\Psi_W(u)-\Psi_W(v)|\le
+ (\sqrt{\bar u}+\sqrt{\bar v})\sqrt{\overline{|u-v|}}.
+\end{equation}
+Indeed $\|(D_u-D_v)|W|^{1/2}\|_2^2\le\sum_s|u_s-v_s|$. The same bound holds after averaging with means replaced by expected means.
+
+\subsection{Replacement uniformly over priors}
+By \eqref{eq:stability} it suffices for the lower bound to take a smooth density $p$ of compact support strictly below $a$. Use mask intensities $p((2|s|-n)/\sqrt n)$ divided by their mean, which tends to one. The budget holds eventually. For any signed prior, translation of every mask by the same mask leaves $W$ invariant. Averaging over translations therefore gives the unnormalized payoff as the expectation of $\Psi_W$ at
+\[
+ u_s=p\left(n^{-1/2}\sum_{j=1}^n(-1)^{s_j}\epsilon_j\right)
+\]
+for independent uniform signs $\epsilon_j$. Only the original encoding needs to meet the budget. Replacing the signs by Gaussians gives a test with $\alpha_j=1/n$.
+
+The dimension $d=2^n$ grows with $n$, and a prior can put all its mass on one input. We therefore need an error bound independent of both $d$ and the spectrum of $W$. Add $\eta>0$ to the intensities at both ends of the replacement, at cost $O_p(\sqrt\eta)$ by \eqref{eq:stability}. This makes the diagonal factors invertible even when $W$ is singular.
+
+Condition on all but one coordinate. Its scaled contribution $t$ gives a diagonal $D(t)$ with entries $\sqrt{p(z_s\pm t)+\eta}$. We claim that
+\[
+ d^{-1}\|D(t)WD(t)\|_1=c_0+c_1t+c_2t^2+O_{p,\eta}(|t|^3)
+\]
+uniformly in the conditioned values $z_s$. The coefficients may depend on them. The difficulty is that the nonzero eigenvalues can be arbitrarily close to zero.
+
+\emph{A uniform disk.} Put $A=D(0)WD(0)$ and let $R(t)$ be the quadratic Taylor polynomial of $D(t)D(0)^{-1}$. Its coefficients are bounded in operator norm in terms of $p,\eta$ alone. On a complex disk about zero of radius depending only on these parameters we have $\|R-I\|\le1/5$, hence $\|R^{-2}-I\|\le9/16$. In particular $\operatorname{Re}\langle y,R^{-2}y\rangle>0$ for $y\ne0$.
+
+Consider $RAR$ on this disk. An eigenvector $x$ for a nonzero imaginary eigenvalue $i\lambda$ would give $Ay=i\lambda R^{-2}y$ with $y=Rx$. Taking the inner product with $y$ contradicts the reality of $\langle y,Ay\rangle$. Moreover if $x\ne0$ were in both the kernel and the range of $RAR$, then $y=Rx$ would satisfy
+\[
+ Ay=0,\qquad R^{-2}y=R^{-1}x\in\operatorname{ran} A .
+\]
+This contradicts orthogonality of the kernel and range of $A$. Thus zero is semisimple and its algebraic multiplicity is constant, since $R$ is invertible.
+
+\emph{The remainder.} Sum the eigenvalues in the right half-plane and subtract those in the left, counting multiplicities. This difference is holomorphic on the disk. Locally one can use contours separating the two groups from zero, and the sums agree wherever the neighborhoods overlap. On the real diameter the difference is $\|RAR\|_1$. On the whole disk its modulus is bounded by the sum of the eigenvalue moduli, at most $\|RAR\|_1$ by unitary triangularization. Since $\|W\|_1=d$,
+\[
+ d^{-1}\|RAR\|_1\le \|R\|^2(\|p\|_\infty+\eta).
+\]
+Cauchy's estimates give a uniform cubic remainder on the half disk. For real $t$ replacing $R$ by the true diagonal ratio changes the normalized trace norm by $O_{p,\eta}(|t|^3)$, by the operator norm Taylor estimate on each factor. Outside the half disk the claimed estimate follows from boundedness of the original function and of the three coefficients.
+
+The sign and Gaussian contributions have the same first two moments and third absolute moments of order $n^{-3/2}$. Summing the conditional errors over $n$ replacements costs $O_{p,\eta}(n^{-1/2})$. Before regularization the Gaussian payoff is at least the infimum over tests for $p$. Letting $n$ tend to infinity and then $\eta$ to zero gives the lower bound.
+
+\subsection{Lifting a test to the data bits}
+Call a test regular if all $\alpha_j>0$ and $W_{st}=0$ whenever $s=t$ or $s,t$ are complementary. These tests suffice in the infimum. Adjoin two bits, multiply $w$ by the sign of the first and ignore the second. At zero weight on both new bits, $W$ acquires tensor factors equal to a swap and an identity, with no change in payoff. Perturb all weights to be positive. Continuity for fixed $p$ follows by continuous approximation in $L^1(\mu)$ and \eqref{eq:stability}.
+
+Reserve $\lceil4\log_2 n\rceil$ address bits, leaving $N$ data bits. For a fixed regular test assign each data position independently to block $j$ with probability $\alpha_j$, conditioning on nonempty blocks. Evaluate $w$ on the $m$ block parities. The absolute value of this lift is a density relative to uniform data and its sign specifies the target, with value $+1$ at zeros. By Fourier expansion the lifted Walsh matrix splits into copies of $W$ on cosets of the span of the block masks.
+
+The assignment average is concave in the encoding intensities and invariant under data permutations. The same holds for any mixture of tests. Thus a maximizing encoding can be taken radial, with intensities $p_N(Z)$ of mean one, where $Z=(2|S|-N)/\sqrt N$ for a uniform mask $S$, and zero above the budget. Denote by $Z_s$ the depth after toggling the blocks indicated by $s$. The averaged payoff is $\mathbb E\Psi_W((p_N(Z_s))_s)$ since the starting point in a coset is immaterial.
+
+A radial encoding may concentrate all its mass on one layer. Weak convergence of the weighted depth laws need not give a limiting density of mass one. The next lemma shows why regular tests can discard the singular mass. For example, on the central layer with $N$ even, both the identity and translation by the complementary mask would retain the full payoff.
+
+\begin{lemma}\label{lem:compact}
+Suppose the laws of $Z$ weighted by $p_N(Z)$ converge weakly on the extended real line to $\lambda$. Write $p$ for the density of its absolutely continuous part relative to $\mu$. For every fixed regular test,
+\[
+ \limsup_N\mathbb E\Psi_W((p_N(Z_s))_s)\le J_{\alpha,w}(p).
+\]
+Here $J$ is given by the same integral even if $\int p\,d\mu<1$. The assertion also holds with the Gaussian vector in place of the discrete depths and $p_N\,d\mu$ converging weakly to $\lambda$.
+\end{lemma}
+\begin{proof}
+We can drop the conditioning on nonempty blocks at cost $o(1)$. For every assignment each coordinate has expected intensity one and the payoff is bounded by the mean intensity.
+
+\emph{Tails.} For $W_{st}\ne0$ the two depths are sums of independent pairs of unbiased signs of correlation
+$\rho_{st}=1-2\sum_{j\in s\triangle t}\alpha_j$ with $|\rho_{st}|<1$. Erasing intensities on $|Z|>R$ costs $o_R(1)$ uniformly in $N$. To see this, bound the trace norm by the sum of absolute entries. Each deleted entry costs at most $|W_{st}|$ times the sum of two terms of the form
+\[
+ \mathbb E[f(Z_s)g(Z_t)],\qquad f(z)=\sqrt{p_N(z)}\mathbf1_{\{|z|>R\}},\quad g(z)=\sqrt{p_N(z)},
+\]
+interchanging $s,t$ for the second. Both functions have norm at most one under the depth law. In the radial basis of Section~\ref{sec:average} the pairing is diagonal with multipliers $\rho_{st}^j$. Degrees $j\ge M$ thus cost at most $|\rho_{st}|^M$. For each fixed lower degree the coefficient of $f$ is bounded by the $L^2$ norm of the basis polynomial on the tail, uniformly small by the polynomial moment bounds there. Choose $M$ first and then $R$. The test has fixed dimension. The same proof uses Hermites for Gaussian vectors.
+
+\emph{Conditional limits.} Choose $R$ with neither endpoint an atom of $\lambda$. Weight the joint law of all depths by $p_N(Z_s)\mathbf1_{\{|Z_s|\le R\}}$, calling the resulting measure $\xi_{N,s}$. Its limit is the conditional Gaussian vector law given $Z_s=z$, integrated against $\lambda$ on $[-R,R]$. Indeed, condition on the individual signs forming depth $s$. They are independent of the block assignments because the original mask is uniform. Given these signs with normalized sum $z$, the conditional mean in coordinate $t$ is $\rho_{st}z$ and the covariance in coordinates $t,u$ is $\rho_{tu}-\rho_{st}\rho_{su}$. Each centered summand is $O_m(N^{-1/2})$. The central limit theorem in each direction applies even for singular covariance, uniformly on bounded $z$ by taking convergent subsequences. For Gaussian vectors the conditional law already has this form.
+
+\emph{Passing to the limit.} For finite positive measures $\xi_s$ on the compact product of extended lines consider
+\[
+ \int\Psi_W\big((d\xi_s/d\kappa)_s\big)\,d\kappa,\qquad \kappa=\sum_s\xi_s .
+\]
+By homogeneity any dominating measure gives the same answer. The functional is upper semicontinuous under joint weak convergence. Jensen bounds it above by $\sum_C\Psi_W((\xi_s(C))_s)$ for each finite partition. Take nested partitions of vanishing mesh with boundaries null for the limiting measures. These sums converge to the integral by convergence of conditional expectations and continuity on the simplex. Each sum is continuous at the limit. Thus the limsup of the integrals is bounded by every limiting partition sum, hence by the limiting integral.
+
+For the measures $\xi_{N,s}$ this integral is exactly the truncated payoff, using the original joint law as dominating measure. In the limit write $\lambda=p\mu+\lambda^\perp$ and let $E$ be a $\mu$-null set carrying $\lambda^\perp$ on $[-R,R]$. The part from $p\mu$ gives the densities $p(Z_s)\mathbf1_{\{|Z_s|\le R\}}$ under the ordinary joint Gaussian law. The singular measures $\xi_s^\perp$ are carried by $\{Z_s\in E\}$, whose finite union is null for that joint law.
+
+\emph{Why singular mass contributes zero.} Whenever $W_{st}\ne0$, the conditional law of $Z_t$ given $Z_s=z$ has variance $1-\rho_{st}^2>0$ for every $z$. Consequently $\xi_s^\perp\{Z_t\in E\}=0$, even though $\xi_t^\perp$ is carried by this event. These two measures are mutually singular. Relative to $\sum_s\xi_s^\perp$ their densities therefore have product zero almost everywhere. Since there are only finitely many pairs and $W_{ss}=0$, the matrix inside the trace norm vanishes on the singular part. The remaining integral is at most $J_{\alpha,w}(p)$ by monotonicity. Sending $R$ to infinity proves the lemma.
+\end{proof}
+
+\subsection{One function for finitely many tests}
+Enumerate the regular tests with rational data. They are dense for each fixed profile by \eqref{eq:stability}, since the zero entries impose rational linear constraints on $w$. Fix the first $k$ tests and take $N$ at least as large as their dimensions. Let $v_{N,k}$ be the maximum over feasible radial intensities of the least of the $k$ assignment averages. Then
+\[
+ \limsup_N v_{N,k}\le c_k=\sup_p\min_{i\le k}J_i(p),\qquad
+ c_k\downarrow B_*(a).
+\]
+For the first inequality pass to a common weak limit along a maximizing subsequence. The limiting measure is supported on $[-\infty,a]$. Apply Lemma~\ref{lem:compact} and add any missing mass to the density below $a$, which can only improve the payoffs. For the second assertion apply the Gaussian part of the lemma to near maximizers as $k$ increases, testing each fixed index in turn against the same limit. This proves attainment too. Allowing the cutoffs to converge to $a$ proves upper semicontinuity by the same argument. Approximation by smooth densities supported strictly below $a$ and \eqref{eq:stability} give lower semicontinuity. Monotonicity follows by inclusion.
+
+It remains to realize these averages with a short address. By convex separation as in \eqref{eq:dual}, there is a distribution on the first $k$ tests for which the maximum averaged payoff is $v_{N,k}$. Permutation averaging allows all intensities. We must approximate this bound simultaneously for every encoding, even one concentrated at a single mask.
+
+Write $M=\max_{i\le k}\|w_i\|_\infty$. Each lifted matrix $W$ has norm at most $M$. Add $\varepsilon>0$ to all intensities, even the forbidden ones, for the optimization only. By \eqref{eq:stability} the optimum rises by $O(\sqrt\varepsilon)$. At a maximizer $u^*$ of the smoothed average put $D=D_{u^*+\varepsilon}$ and use for each sample the dual majorant
+\[
+ T=D^{-1}|DWD|D^{-1}.
+\]
+Its diagonal divided by $2^N$ is the gradient of the smoothed payoff. Indeed the majorants at two positive intensities bound the increment from both sides and depend continuously on the intensity. Taking the derivative toward any feasible $u$ shows that the average diagonal paired with $u$ in normalized counting measure is at most its pairing with $u^*$, hence at most the smoothed optimum.
+
+For $0<\delta M<1$ replace $T$ by
+\[
+ T'=T(I+\delta T)^{-1}+\frac{\delta M^2}{1-\delta M}I.
+\]
+It still dominates both signs of $W$. Inversion reverses order on positive definite matrices, so $T(I+\delta T)^{-1}\ge(\pm W)(I\pm\delta W)^{-1}$. The scalar correction covers the deficit by spectral calculus. This adds at most the correction to the normalized pairing and bounds the norm by $1/\delta+\delta M^2/(1-\delta M)$.
+
+Sample a test and assignment independently for each address. Hoeffding's inequality and a union bound over the $2^N$ diagonal entries give simultaneous error at most $1/n$ with high probability for fixed $k,\delta,\varepsilon$. The empirical dual bound now holds for every feasible $u$ of mean one. Use the uniform address prior and the lifted prior on each fiber. Address phases can again be postponed to the measurement, so the common data intensities satisfy this bound. This gives
+\[
+ b(n,q)\le v_{N,k}+O(\sqrt\varepsilon)+
+ \delta M^2/(1-\delta M)+1/n .
+\]
+Let $n$ tend to infinity, then send $\varepsilon,\delta$ to zero and finally $k$ to infinity. This completes Theorem~\ref{th:worst}.
+
+\subsection{When do the limits agree?}
+There is a unique nonnegative maximizing profile $g_a$ for $V(a)$. Indeed take a weak limit on $[-1,0]$ of minimizing mixtures in \eqref{eq:dual}. For each profile the quadratic form converges by continuity in the correlation. Hence the limiting operator has norm at most $V(a)$, and every maximizing profile attains this norm as a Rayleigh quotient. The mixture cannot consist of reflection alone, since the compressed reflection has norm one for $a>0$. Its remaining part has a strictly positive kernel on the half-line. Thus a nonnegative top eigenfunction is positive almost everywhere there, and an orthogonal real eigenfunction at the same eigenvalue would change sign and strictly increase its quotient upon taking absolute values.
+
+By attainment in Theorem~\ref{th:worst}, equality $B_*(a)=V(a)$ therefore holds exactly when $J_{\alpha,w}(g_a^2)\ge V(a)$ for every finite test. In particular, a single strict violation at this profile would separate the two limits.
+
+\section{The query budget for success probability two thirds}\label{sec:success}
+
+For fixed $1/2<p<1$, Theorem~\ref{th:uniform} gives the maximum over functions of the least budget for average success $p$:
+\[
+ n/2+\left(\tfrac12 V^{-1}(2p-1)+o(1)\right)\sqrt n.
+\]
+Indeed budgets on either side of the proposed coefficient give limiting biases strictly on opposite sides of $2p-1$. The same inversion holds for worst-case inputs on addressed parities.
+
+\begin{proposition}\label{prop:constant}
+At $p=2/3$ the coefficient $c_*=\tfrac12 V^{-1}(1/3)$ satisfies
+\[
+ 0.0257595<c_*<0.0257650 .
+\]
+\end{proposition}
+
+The certificates in Appendix~\ref{sec:cert} show $V(0.051519)<1/3<V(0.051530)$. For the first inequality the most negative correlation used is $-0.98430$. Hence every sampled parity has weight at most $0.993N$ with high probability by concentration and a union bound. The examples witnessing the lower bound on queries can therefore be computed exactly with fewer than $0.497n$ queries in two batches. For arbitrary functions and worst-case inputs only the lower bound on queries follows from this calculation.
+
+\subsection{The two ends of the window}
+Both $B_*(a)$ and $V(a)$ are asymptotic to $\pi/(2\log(2/a))$ as $a\downarrow0$. For any sequence $a_j\downarrow0$ choose $n_j$ so large that $a_j\sqrt{n_j}\ge j$ and the biases at $t_j=\lfloor a_j\sqrt{n_j}/2\rfloor$ approximate their fixed-parameter limits within $o(1/\log(2/a_j))$. Apply Theorem~\ref{th:parallel} along this diagonal. At the other end, for $\gamma=1-\Phi(a)$, the finite parallel error bound $\gamma_n/(2(1-\gamma_n))$ of \cite[Section 2]{first}, with $\gamma_n=\Pr[\mathrm{Bin}(n,1/2)>q]$, gives
+\[
+ 1-\frac{\gamma}{1-\gamma}\le B_*(a)\le V(a)\le 1-\gamma .
+\]
+Thus both deficits are asymptotic to $\gamma$ as $a\to\infty$.
+
+\appendix
+\section{Numerical certificates}\label{sec:cert}
+
+The \href{https://lucablanchi.it/ai-math/checks/quantum-adaptivity-parallelism-proof.zip}{verification archive} contains
+\href{https://lucablanchi.it/ai-math/checks/quantum-adaptivity-parallelism/upper.py}{\texttt{upper.py}},
+\href{https://lucablanchi.it/ai-math/checks/quantum-adaptivity-parallelism/lower.py}{\texttt{lower.py}} and
+\href{https://lucablanchi.it/ai-math/checks/quantum-adaptivity-parallelism/steps.tsv}{\texttt{steps.tsv}}.
+With Python 3 and \texttt{python-flint} 0.9.0, run \texttt{python3 upper.py} and \texttt{python3 lower.py} in the directory containing these files, keeping assertions enabled. Both checks use Arb ball arithmetic.
+
+\subsection{Upper bound on the bias}
+At $a=0.051519$ use the mixture assigning mass $0.59718$ to $-0.62458$ and the remaining mass to $-0.98430$. With $d_j$ as in Section~\ref{sec:average}, the tail from $M=896$ has norm at most $d_M<2.802\cdot10^{-7}$. Set $t=1/3-d_M$, $D=\operatorname{diag}(d_0,\ldots,d_{M-1})$. Let $B$ have columns $P_a h_j$, $j<M$, and $G=B^*B$. Integration by parts gives $G_{00}=\Phi(a)$ and, evaluating all functions at $a$,
+\begin{align*}
+ G_{jj}&=G_{j-1,j-1}-\phi h_j h_{j-1}/\sqrt j,\quad j\ge1,\\
+ (i-j)G_{ij}&=\phi(h_i h'_j-h'_i h_j),\quad i\ne j .
+\end{align*}
+Use $h'_j=\sqrt j\,h_{j-1}$ and $(\phi h'_j)'=-j\phi h_j$.
+
+With odd degrees first, $tD^{-1}-G$ has 448 negative pivots followed by 448 positive ones. The script certifies their signs by leading minors in successive Schur complements, in blocks of 16. Thus $tD^{-1}-G$ and $tD^{-1}$ have the same inertia. Taking both Schur complements of the symmetric block matrix with diagonal blocks $I,tD^{-1}$ and upper right block $B$ gives $I-BDB^*/t>0$ on the range of $B$. Adding the tail leaves the largest eigenvalue strictly below $1/3$. The full operator preserves nonnegativity, so its largest eigenvalue controls the norm.
+
+\subsection{Lower bound on the bias}
+At $a=0.051530$ the table gives breakpoints in units of $10^{-5}$ and values of $g$ to their right in units of $10^{-7}$. Set $g=0$ outside $[-5,a]$. Write $S=\int g^2\,d\mu$ and $c_j=\langle g,h_j\rangle^2/S$. A jump $\Delta$ at $z$ contributes $\Delta(1-\Phi(z))$ to the zeroth inner product and $\Delta\phi(z)h_{j-1}(z)/\sqrt j$ to the $j$th for $j\ge1$.
+
+The script checks $c_0>1/3$. At correlation $-x$ with $0\le x\le1-2\sigma^2$, $\sigma=0.016$, it bounds the normalized overlap below by
+\[
+ \sum_{j=0}^M c_j(-x)^j-\left(1-\sum_{j=0}^M c_j\right)x^{M+1},
+ \qquad M=14500 .
+\]
+The absolute coefficients sum to one. On $[l,r]$ the second derivative is bounded in modulus by $2/(1-r)^2$ since $\binom j2 r^{j-2}(1-r)^2\le1$. Bisection verifies that the smaller endpoint value minus $(r-l)^2/(4(1-r)^2)$ exceeds $1/3$ on every resulting interval.
+
+For $1-2\sigma^2\le x\le1$ write $X=B+A$, $Y=B-A$ with independent centered normals of variances $(1-x)/2$ for $B$ and $(1+x)/2$ for $A$. On $|B|\le h=0.05$, $|A|\le a-B$, both arguments lie in $[-0.153,a]$, where the table gives $g(z)\ge c+dz\ge0$ almost everywhere, $c=2.91$, $d=5.5$. The density of $A$ is at least $\phi((a+h)/\sqrt{1-\sigma^2})$ on the integration interval. Integrating the product of the linear bounds in $A$ gives $2((a-B)(c+dB)^2-d^2(a-B)^3/3)$. By symmetry and $\mathbb E B^2\le\sigma^2$ the overlap before normalization is at least
+\[
+ 2\phi\left(\frac{a+h}{\sqrt{1-\sigma^2}}\right)
+ \left[(ac^2-d^2a^3/3)(2\Phi(h/\sigma)-1)-2cd\sigma^2\right].
+\]
+This exceeds $S/3$ by interval arithmetic.
 
 \begin{thebibliography}{99}
-\bibitem{absw} A. Ambainis, A. Ba\v{c}kurs, J. Smotrovs and R. de Wolf. \href{https://doi.org/10.4230/LIPIcs.STACS.2013.446}{Optimal quantum query bounds for almost all Boolean functions}. STACS 2013, 446--453.
-
-\bibitem{agz} A. Ambainis, J. Gruska and S. Zheng. \href{https://www.rintonpress.com/xxqic15/qic-15-56/0435-0452.pdf}{Exact quantum algorithms have advantage for almost all Boolean functions}. Quantum Inf. Comput. 15 (2015), 435--452.
-
-\bibitem{abp} S. Arunachalam, J. Bri\"et and C. Palazuelos. \href{https://arxiv.org/abs/1711.07285}{Quantum query algorithms are completely bounded forms}. arXiv:1711.07285.
+\bibitem{beals} R. Beals, H. Buhrman, R. Cleve, M. Mosca and R. de Wolf. \href{https://arxiv.org/abs/quant-ph/9802049}{Quantum lower bounds by polynomials}. J. ACM 48 (2001), 778--797.
 
 \bibitem{first} L. Blanchi. \href{https://hexagonmath.org/abs/2612.02306v1}{Worst-case quantum query complexity of total Boolean functions at small error}. Hexagon 2612.02306v1 (2026).
 
 \bibitem{vd} W. van Dam. \href{https://doi.org/10.1109/SFCS.1998.743486}{Quantum oracle interrogation: Getting all information for almost half the price}. FOCS 1998, 362--367.
 
+\bibitem{deng} Y. Deng, Z. Hao, H. Lin, Q. Liu, V. Mirrokni, J. Shao and D. P. Woodruff. \href{https://arxiv.org/abs/2611.09809}{Beyond the $n/2$ threshold: Quantum query complexity for computing Hamming weight and symmetric functions}. arXiv:2611.09809.
+
 \bibitem{mon} A. Montanaro. \href{https://doi.org/10.1016/j.ipl.2010.09.009}{Nonadaptive quantum query complexity}. Inf. Process. Lett. 110 (2010), 1110--1113.
-
-\bibitem{od} R. O'Donnell. \href{https://doi.org/10.1017/CBO9781139814782}{Analysis of Boolean Functions}. Cambridge University Press, 2014.
-
-\bibitem{tropp} J. A. Tropp. \href{https://users.cms.caltech.edu/~jtropp/books/Tro14-Introduction-Matrix-FnTML-rev.pdf}{An introduction to matrix concentration inequalities}. Found. Trends Mach. Learn. 8 (2015), 1--230.
 \end{thebibliography}
 \end{document}
