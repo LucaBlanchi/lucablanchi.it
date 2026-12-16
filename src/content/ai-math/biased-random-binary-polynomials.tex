@@ -26,11 +26,13 @@
 \keywords{random binary polynomials, irreducibility, Bernoulli coefficients, autocorrelation}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $P$ be a monic polynomial of degree $n$ with constant term one and independent Bernoulli$(p)$ interior coefficients. As $v=np(1-p)$ tends to infinity, the probability that $P$ is reducible over $\mathbb Q$ is
+Let $P$ be a random monic polynomial of degree $n$ with constant term one and independent Bernoulli$(p)$ interior coefficients. As $v=np(1-p)\to\infty$, we show that the probability of reducibility over $\mathbb Q$ is
 \[
-  \frac{1}{\sqrt{2\pi v}}+\frac{1+\sqrt{3}}{\pi v}+O(v^{-3/2}).
+  \frac{1}{\sqrt{2\pi v}}+\frac{1+\sqrt{3}}{\pi v}+O(v^{-3/2}),
 \]
-Conditional on the number of ones, the two leading coefficients depend on the total number of ones modulo six. This expansion holds when both symbol counts tend to infinity. The aperiodic autocorrelations determine the binary sequence up to reversal except with probability at most $C\exp(-cn\min(p,1-p))$. For $p\to0$ and $np/\log n\to\infty$ the exceptional probability is $\exp(-(1+o(1))np)$.
+uniformly in $p$. We also give a two-term expansion for a uniform choice of $k$ interior ones. Here $p=k/(n-1)$ and we again require $v\to\infty$. The coefficients depend on $k+2$ modulo six.
+
+The main step is a weighted count of pairs of binary sequences with the same aperiodic autocorrelations. In the independent model the probability that these fail to determine the sequence up to reversal is at most $C\exp(-cn\min(p,1-p))$. If $p\to0$ and $np/\log n\to\infty$, this probability is $\exp(-(1+o(1))np)$.
 \end{abstract}
 \maketitle
 
@@ -46,7 +48,7 @@ whose interior coefficients are independent Bernoulli$(p)$ variables. Write $\ma
 \]
 We factor over $\mathbb Q$ and use natural logarithms.
 
-For $p=1/2$, Kogler \cite[Theorem 1.1]{K} proved the Odlyzko--Poonen conjecture \cite{OP}, obtaining a reducibility probability of $\sqrt{2/(\pi n)}+O(1/n)$. We determine the second term and allow either symbol to become arbitrarily rare, provided its expected count tends to infinity.
+For $p=1/2$, Kogler \cite[Theorem 1.1]{K} proved the Odlyzko--Poonen conjecture \cite{OP}. In Remark~3.4 he records the first three terms of the reducibility probability, including $4(1+\sqrt3)/(\pi n)$ as the second term. We obtain the first two terms uniformly as the bias varies, even when the expected number of occurrences of one symbol tends to infinity arbitrarily slowly.
 
 \begin{theorem}\label{th:1}
 As $v \to \infty$, uniformly in $p = p_{n}$,
@@ -56,7 +58,7 @@ As $v \to \infty$, uniformly in $p = p_{n}$,
 \end{theorem}
 The root $-1$ gives the first term. The three quadratic cyclotomic polynomials give the second. Conditioning on the number of ones introduces congruence conditions in both terms (Theorem~\ref{th:7}).
 
-For fixed coefficient laws, Breuillard and Varj\'u \cite{BV} obtained irreducibility results under hypotheses on Dedekind zeta functions. Bary-Soroker, Koukoulopoulos and Kozma \cite[Theorem 2]{BKK} excluded factors of degree up to a positive proportion of $n$ with high probability for nondegenerate laws of finite support, conditional on a nonzero constant term. The same parameter $v$ governs the threshold for the full symmetric Galois group \cite[Theorem 1]{G}. Our proof of \eqref{eq:1} is independent of that result.
+Under the Riemann hypothesis for Dedekind zeta functions, Breuillard and Varj\'u \cite[Corollaries 3 and 4]{BV} obtained the leading term for $p=1/2$. For a fixed nondegenerate law of finite second moment and all coefficients sampled independently from that law, they reduced reducibility to roots at zero and roots of unity of bounded degree, up to any prescribed polynomial error. For fixed nondegenerate laws of finite support, Bary-Soroker, Koukoulopoulos and Kozma \cite[Theorem 2]{BKK} unconditionally excluded factors of degree up to a positive proportion of $n$ with high probability, conditional on a nonzero constant term.
 
 \subsection*{Autocorrelation}
 
@@ -72,7 +74,7 @@ There are absolute constants $c,C > 0$ such that $\mathbb{P}_{p}\left( \mathcal{
 \]
 \end{theorem}
 
-For $p = \frac{1}{2}$, Kogler \cite[Theorem 1.3]{K} proved exponential decay even for equality modulo four, resolving the difference multiset conjecture of Filaseta and Kalogirou \cite{FK}. The lacunary theorem of Filaseta and Kalogirou fixes the number of terms and samples the exponents in an interval. Here the degree is fixed in each sample and the expected number of terms may grow with it. For related reconstruction problems see Yuan and Wang \cite{YW}.
+For $p = \frac{1}{2}$, Kogler \cite[Theorem 1.3]{K} proved exponential decay even for equality modulo four, resolving the difference multiset conjecture of Filaseta and Kalogirou \cite{FK}. Schinzel's theorem, as stated in \cite[Theorem 1]{FK}, fixes the number of terms and samples the exponents in an interval. Here the degree is fixed in each sample and the expected number of terms may grow with it. For sparse phase retrieval see Yuan and Wang \cite{YW}. Jaganathan, Oymak and Hassibi \cite[Theorem III.2]{JOH} recover random supports of expected size $O(n^{1/2-\varepsilon})$ from the support of the autocorrelation, assuming continuous amplitudes. We use the multiplicities of the differences.
 
 The difficulty with changing the bias is already visible in the counting estimate. The uniform bound in \cite{K} is $8\left( \frac{3}{4} \right)^{\left\lfloor \frac{n - 1}{4} \right\rfloor}$. Restriction to typical words transfers it to fixed biases satisfying $\log 2 - H(p) < \tfrac14\log(4/3)$, where $H(p) = - p\log p - (1 - p)\log(1 - p)$. For small $p$ even the entire typical set has smaller uniform measure than this bound. We count pairs of polynomials with the same autocorrelations directly, using the first two discrepancies to decide which coefficients to expose together. The gain at low density comes from a cubic term in the exponent of the weighted count (\S~2). At higher densities we encode one factor modulo two (\S~3).
 
@@ -87,7 +89,7 @@ Sections~2 and~3 bound the probability of a nontrivial companion (Theorem~\ref{t
 
 To make the count uniform in the bias, we attach a weight to each occurrence of the rarer symbol. The identity \eqref{eq:2} below lets us choose two differences in the same step, even though their indices may be far apart.
 
-For either choice of a symbol let $k(P)$ count its interior occurrences. A pair in this section consists of $P$ and a nontrivial companion $Q$. In particular $k(P) = k(Q)$.
+Fix one of the two symbols and let $k(P)$ count its interior occurrences. A pair in this section consists of $P$ and a nontrivial companion $Q$. In particular $k(P) = k(Q)$.
 
 \begin{proposition}\label{th:3}
 For $0 < u \leq \frac{1}{7}$,
@@ -113,12 +115,12 @@ Put $r=\lfloor(n-1)/2\rfloor$. At step $i\le r$ we read the quadruple
 \]
  As long as the preceding quadruples have four equal entries each, comparison of the coefficients at $i$ in the reciprocal products gives $a + b = c + d$. Thus the first mixed pair of $P$, at distance $j$, meets a mixed pair of $Q$. Such a $j \leq r$ exists since otherwise $P(1) = Q(1)$ fixes even the possible middle bit. Reverse $Q$ if needed so that $D$ starts at $j$ and $E$ at $h > j$. By \eqref{eq:2}, $K$ starts at $j + h$ with coefficient $D_{j}E_{h} = \pm 1$. Hence $E^*$ starts at $h$ with coefficient $- E_{h}$, forcing $h \leq r$.
 
-Fix $j,h,D_{j},E_{h}$ and any middle bits. After reading through $j$ we know $E$ through $h$ and $K$ through $j + h$. At step $i = j + 1,\ldots,r$ put $\ell = i + h - j$ and $t = i + h$. We know $E$ through $\ell - 1$ and $K$ through $t - 1$. Read the quadruple at $i$ and, if $\ell \leq r$, just the difference $E_{\ell}$ at the later position. Equation \eqref{eq:2} gives
+Fix $j,h,D_{j},E_{h}$ and any middle bits. After reading through $j$ we know $E$ through $h$ and $K$ through $j + h$. At step $i = j + 1,\ldots,r$ put $\ell = i + h - j$ and $t = i + h$. At the start of the step we know $E$ through $\ell - 1$ and $K$ through $t - 1$. Read the quadruple at $i$ and, if $\ell \leq r$, just the difference $E_{\ell}$ at the later position. Equation \eqref{eq:2} gives
 \begin{equation}\label{eq:3}
   \begin{aligned}K_t&=E_h D_i+D_j E_\ell+Z_i,\\ Z_i&=\sum_{a=j+1}^{i-1}D_a E_{t-a}-\sum_{a=1}^{i-j}P_a K_{t-a}.\end{aligned}
 \end{equation}
 
-Both sums are known before the choices. In particular $\ell < t$, so $K_{\ell}$ already restricts $E_{\ell}$.
+Both sums involve only known coefficients. Since $\ell<t$, we already know $K_\ell$ when choosing $E_\ell$. This is the reason for reading a single difference ahead of the quadruples.
 
 When $t > r$, the target $K_{t}$ is prescribed by reflection or by the middle bits. When also $\ell > r$, either $E_{\ell}$ is a middle difference or $E_{\ell} = K_{n - \ell} - E_{n - \ell}$ with $n - \ell < \ell$. In this case \eqref{eq:3} fixes $D_{i}$.
 
@@ -148,7 +150,7 @@ Here $|L| \leq 2$, $\alpha,\beta \in \{-1,1\}$ and $Z,f_{0}$ are integers.
 For fixed $j,h$ the sum of the products of the $r$ quadruple weights is at most $CU^{2}yT^{r}$.
 \end{lemma}
 
-\begin{proof} Before $j$ the total weight per step is $1 + V^{2}$, and at $j$ it is at most $4U^{2}$. The orientations, signs and middle bits cost an absolute factor. At step $i > j$ replace $M$ by
+\begin{proof} Before $j$ the total weight per step is $1 + V^{2}$, and at $j$ it is at most $4U^{2}$. The orientations, signs and middle bits cost an absolute factor. We charge for each choice of $E_\ell$ when we make it and cancel the charge when we reach its quadruple. At step $i > j$ replace $M$ by
 \[
   \frac{M}{g\left( K_{i},E_{i} \right)} \cdot \frac{g\left( K_{\ell},E_{\ell} \right)}{\varphi(K_{\ell})} \cdot \varphi(K_{t}),
 \]
@@ -242,7 +244,7 @@ For $s \geq 0.2$ write $d^\prime=Q_{n-i}$ for the fourth bit and give each quadr
 \]
 Now $2H(s) - \log(2 + 4s(1 - s))$ is positive at $0.2$ and nondecreasing up to $\frac{1}{2}$, since $\log(\frac{1 - s}{s}) \geq 1 - 2s$.
 
-For $0.129 \leq s \leq 0.2$ the first mixed pair has index $j \leq \varepsilon n$ except with probability $\left( 1 - 2s(1 - s) \right)^{\left\lfloor {\varepsilon n} \right\rfloor}$. Take $\varepsilon < \frac{\gamma}{4}$. For counting only, orient $Q$ as in \S~2.1, recording whether it was reversed. Since $E$ vanishes through $j$ and $K$ through $2j$, \eqref{eq:2} gives $K_{i + j} = D_{j}E_{i} + Z$ for $i > j$, with $Z$ known from previous quadruples. This holds even if $E = 0$. Thus the choice at $i$ constrains the sum difference $j$ steps later.
+For $0.129 \leq s \leq 0.2$ take $\varepsilon < \gamma/4$. First discard all $P$ with no mixed pair among the first $\lfloor\varepsilon n\rfloor$ pairs. Their total probability is $(1-2s(1-s))^{\lfloor\varepsilon n\rfloor}$. For the remaining words let $j\le\varepsilon n$ be the first mixed index. Orient $Q$ as in \S~2.1 for the prefix count and record the orientation so that we can undo it before division. Since $E$ vanishes through $j$ and $K$ through $2j$, \eqref{eq:2} gives $K_{i+j}=D_jE_i+Z$ for $i>j$, with $Z$ known from previous quadruples. This holds even if $E=0$. Thus the choice at $i$ constrains the sum difference $j$ steps later.
 
 Use the weights of \S~2.2 with $U = \sqrt{0.095}$, $V = \sqrt{0.017}$. Put $\psi(0) = 1$ and $\psi(k) = x = 0.378$ otherwise. For $i > j$ multiply the weight by $\frac{\psi(K_{i + j})}{\psi(K_{i})}$, omitting the numerator when $i + j > R$. The product of ratios is at least one by cancellation. For $i + j \leq R$, grouping by $a - d'$ gives the following upper bounds at $\left| K_{i} \right| = 0,1,2$ respectively:
 \[
@@ -304,7 +306,9 @@ We show that the probability of a cyclotomic factor of degree at least four is $
 \]
 using $\left| {1 - p + pe^{2\pi it}} \right|^{B} \leq \exp(-Bs\sin^{2}(\pi t))$. Choose $c_{1}$ so the base is at most $\frac{1}{2}$. Extract four powers and sum the remaining geometric bound with multiplicity at most $2d^{2}$.
 
-For $c_1m<d\le n$, first exclude the event that either interior count is below eight. Its probability is $O(e^{-cm})$, paid once for all orders. Condition on the weight and reveal all but eight uniformly chosen minority positions. The eight remaining positions form a uniform sample without replacement from at least $(n-1)/2$ sites. We follow \cite[proof of Proposition 7]{G}. For a primitive $j$th root $\zeta$, the sum of $\zeta^i$ over the eight sites $i$ must have a prescribed value. If a solution exists, subtract one fixed solution and partition the sixteen signed terms into minimal vanishing sums. By Mann's theorem \cite{M}, within each part all ratios have order dividing the product of primes up to sixteen. Parts meeting the fixed solution thus give boundedly many residues per variable. Each other part has at least two variables and needs one free site. There are only boundedly many partitions. This leaves at most four free sites, each remaining site having $O\left( 1 + \frac{n}{j} \right)$ choices. Dividing by the number of ordered samples gives $O\left( {\min(j,n)}^{-4} \right)$. Summing over $c_{1}m < j \leq 2n^{2}$ costs $O\left( m^{-3} + n^{-2} \right)$.
+For $c_1m<d\le n$, first exclude the event that either interior count is below eight. Its probability is $O(e^{-cm})$, paid once for all orders. Condition on the weight and reveal all but eight uniformly chosen minority positions. The eight remaining positions form a uniform sample without replacement from at least $(n-1)/2$ sites.
+
+For a primitive $j$th root $\zeta$, the sum of $\zeta^i$ over the eight sites $i$ must have a prescribed value. If a solution exists, subtract one fixed solution and partition the sixteen signed terms into minimal vanishing sums. By Mann's theorem \cite{M}, within each part all ratios have order dividing the product of primes up to sixteen. Parts meeting the fixed solution thus give boundedly many residues per variable. Each other part has at least two variables and needs one free site. There are only boundedly many partitions. This leaves at most four free sites, each remaining site having $O\left( 1 + \frac{n}{j} \right)$ choices. Dividing by the number of ordered samples gives $O\left( {\min(j,n)}^{-4} \right)$. Summing over $c_{1}m < j \leq 2n^{2}$ costs $O\left( m^{-3} + n^{-2} \right)$.
 
 More generally the same argument gives $O_{a}\left( v^{-a/2} \right)$ for degrees at least any fixed integer $a \geq 1$. Extract $a$ powers in the first range and reserve $2a + 4$ sites in the second, giving $O_{a}\left( {\min(j,n)}^{-a - 2} \right)$ per order on the good count event.
 
@@ -338,7 +342,7 @@ Intersections have degree at least three, so contribute $O\left( v^{-3/2} \right
 \appendix
 \section{Parameters for \S~3.1}
 
-The first column gives the range of $1000s$. Divide the entries from $U$ through $\tau$ by $10^{7}$ and the last column by $10^{6}$. The \href{https://lucablanchi.it/ai-math/checks/bernoulli/verify.py}{Python verifier} checks \eqref{eq:4}--\eqref{eq:6} and the prefix estimates in \S~3.3. Run \texttt{python3 anc/verify.py} from the extracted source archive or \texttt{python3 verify.py} in the \href{https://lucablanchi.it/ai-math/checks/biased-random-binary-polynomials-proof.zip}{standalone package} (\href{https://github.com/LucaBlanchi/lucablanchi.it/blob/a6118fdf9db9d2b44f2d2faed93d311bbc5f5d55/public/ai-math/checks/biased-random-binary-polynomials-proof.zip}{archived copy}). As a check, after solving \eqref{eq:4} and \eqref{eq:5} for $T$ and including $1+V^2$, the smallest slack is about $1.54\cdot10^{-7}$ in the fifth row.
+The first column gives the range of $1000s$. Divide columns $U$ through $\tau$ by $10^7$ and $T$ by $10^6$. The \href{https://lucablanchi.it/ai-math/checks/bernoulli/verify.py}{Python verifier} checks \eqref{eq:4}--\eqref{eq:6} and the prefix estimates in \S~3.3. Run \texttt{python3 anc/verify.py} from the extracted source archive or \texttt{python3 verify.py} in the \href{https://lucablanchi.it/ai-math/checks/biased-random-binary-polynomials-proof.zip}{standalone package} (\href{https://github.com/LucaBlanchi/lucablanchi.it/blob/a6118fdf9db9d2b44f2d2faed93d311bbc5f5d55/public/ai-math/checks/biased-random-binary-polynomials-proof.zip}{archived copy}). As a check, after solving \eqref{eq:4} and \eqref{eq:5} for $T$ and including $1+V^2$, the smallest slack is about $1.54\cdot10^{-7}$ in the fifth row.
 
 \begin{center}
 \footnotesize\setlength{\tabcolsep}{2.3pt}
@@ -364,13 +368,13 @@ $1000s$ & $U$ & $V$ & $y$ & $z$ & $w$ & $x$ & $\tau$ & $T$ \\
 
 \bibitem[D]{D} E. Dobrowolski, On a question of Lehmer and the number of irreducible factors of a polynomial, \emph{Acta Arith.} \textbf{34} (1979), 391--401.
 
-\bibitem[FK]{FK} M. Filaseta and A. Kalogirou, \href{https://arxiv.org/abs/2508.12242}{On the irreducibility of the non-cyclotomic part of most 0,1-polynomials with few terms}, \emph{Integers} \textbf{26A} (2026), A10.
+\bibitem[FK]{FK} M. Filaseta and A. Kalogirou, \href{https://arxiv.org/abs/2508.12242}{On the irreducibility of the non-cyclotomic part of most (0,1)-polynomials with few terms}, \emph{Integers} \textbf{26A} (2026), A10.
 
-\bibitem[G]{G} L. Blanchi, \href{https://lucablanchi.it/ai-math/simple-ramification-random-polynomials.html}{Simple ramification and Galois groups of random polynomials}, preprint, 14 December 2026.
+\bibitem[JOH]{JOH} K. Jaganathan, S. Oymak and B. Hassibi, \href{https://arxiv.org/abs/1311.2745}{Sparse phase retrieval: uniqueness guarantees and recovery algorithms}, \emph{IEEE Trans. Signal Process.} \textbf{65} (2017), 2402--2410.
 
 \bibitem[K]{K} C. Kogler, \href{https://arxiv.org/abs/2609.26771v2}{The Odlyzko--Poonen conjecture on irreducibility of random polynomials}, arXiv:2609.26771v2 (2026).
 
-\bibitem[L]{L} L. Blanchi, \href{https://lucablanchi.it/ai-math/irreducibility-random-littlewood-polynomials.html}{Irreducibility of random Littlewood polynomials}, preprint, 14 December 2026.
+\bibitem[L]{L} L. Blanchi, \href{https://hexagonmath.org/2612.02151v1}{Irreducibility of random Littlewood polynomials}, Hexagon 2612.02151v1 (2026).
 
 \bibitem[M]{M} H. B. Mann, \href{https://doi.org/10.1112/S0025579300005210}{On linear relations between roots of unity}, \emph{Mathematika} \textbf{12} (1965), 107--117.
 

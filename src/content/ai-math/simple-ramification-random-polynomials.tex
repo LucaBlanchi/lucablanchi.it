@@ -21,14 +21,14 @@
 \begin{document}
 \title[Galois groups of random polynomials]{Simple Ramification and Galois Groups of Random Polynomials}
 \author{Luca Blanchi}
-\date{December 14, 2026}
+\date{December 16, 2026}
 \subjclass[2020]{Primary 11R32; Secondary 11C08, 60C05}
 \keywords{random polynomials, Galois groups, simple ramification, square classes}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-A random monic polynomial of degree $n$ with constant term one and independent Bernoulli$(p)$ interior coefficients has Galois group $S_n$ with probability tending to one if and only if $v=np(1-p)\to\infty$. As $v\to\infty$ the failure probability is $O(1/\log v)$. The same upper bound holds for a uniform choice of $k$ interior ones with $p=k/(n-1)$. The general bound uses the extended Riemann hypothesis for Dedekind zeta functions to count orbits on roots and on ordered pairs of roots.
+Let $P$ be monic of degree $n$ with constant term one and independent Bernoulli$(p)$ interior coefficients. Using the extended Riemann hypothesis for Dedekind zeta functions, we show that the Galois group is $S_n$ with probability tending to one if and only if $v=np(1-p)\to\infty$. As $v\to\infty$ the failure probability is $O(1/\log v)$. The same bound holds for a uniform choice of $k$ interior ones with $p=k/(n-1)$. In prime degree both bounds hold without this hypothesis.
 
-Independently of this hypothesis, we study primes dividing the discriminant exactly once. Allow the independent interior coefficients to have a common integer distribution varying with $n$. If the smaller expected count $h$ of two fixed distinct values tends to infinity, we prove a central limit theorem for the number of such primes up to $z$ whenever $z\to\infty$ and $z\le h^{1/90}$. We also bound the probability of any prescribed discriminant square class.
+The proof combines a count of Galois orbits with a sieve for primes dividing the discriminant exactly once. The sieve is unconditional. Allow any fixed nonzero integer constant term and let the independent interior coefficients have a common law on $\mathbb Z$ varying with $n$. Write $h$ for the smaller expected count of two fixed distinct values. If $h\to\infty$, we bound the probability of any given discriminant square class by $O(1/\log h)$ and prove a central limit theorem for the number of such primes up to $z$ whenever $z\to\infty$ and $z\le h^{1/90}$.
 \end{abstract}
 \maketitle
 
@@ -41,14 +41,14 @@ How sparse can a random binary polynomial be and still have the full symmetric g
 We write $G=S_n$ when $P$ has $n$ distinct roots and $G$ acts on them as the full symmetric group.
 
 \begin{theorem}\label{th:1}
-Suppose $a_{0} = 1$ and the $\xi_{j}$ are independent Bernoulli$(p)$ variables, where $p = p_{n}$. Then
+Assume the extended Riemann hypothesis (ERH) for Dedekind zeta functions. Suppose $a_{0} = 1$ and the $\xi_{j}$ are independent Bernoulli$(p)$ variables, where $p = p_{n}$. Then
 \[
   \mathbb{P}(G = S_{n}) \to 1\quad \Leftrightarrow \quad v = np(1 - p) \to \infty.
 \]
 As $v \to \infty$ we have $\mathbb{P}(G \neq S_{n}) \ll 1/\log v$ with an absolute implied constant. For a uniform binary word of weight $k$ on the $N$ interior positions, the same upper bound holds with $p=k/N$ as $v\to\infty$.
 \end{theorem}
 
-For the general upper bound we use the extended Riemann hypothesis (ERH) in Lemma~\ref{th:6}, both for irreducibility and for double transitivity. A doubly transitive group containing a transposition contains every transposition. We obtain one from an odd prime dividing $\Delta$ exactly once. This part of the proof works for a wider class of coefficient laws. In particular, we need no fixed positive lower bound on their entropy.
+Necessity is elementary. For sufficiency we use ERH in Lemma~\ref{th:6} to establish irreducibility and double transitivity with high probability. In prime degree we can dispense with ERH altogether (Corollary~\ref{th:8}). A doubly transitive group containing a transposition contains every transposition. We obtain one from an odd prime dividing $\Delta$ exactly once. This part of the proof works for a wider class of coefficient laws. In particular, we need no fixed positive lower bound on their entropy.
 
 \begin{theorem}\label{th:2}
 Let $a_{0}$ be a fixed nonzero integer. Let the $\xi_{j}$ be independent with common law $\mu = \mu_{n}$ on $\mathbb{Z}$. For fixed distinct integers $u,w$ suppose $h = N\min(\mu(u),\mu(w)) \to \infty$. For $z \to \infty$, $z \leq h^{1/90}$, put $T_{z} = \sum_{q \leq z}\mathbf{1}_{v_{q}(\Delta) = 1}$, summing over primes with $v_{q}(0) = \infty$. Then
@@ -70,9 +70,11 @@ Conversely, given the number $k$ of interior ones the word is uniform. At fixed 
 
 Kogler \cite{K} proved the Odlyzko--Poonen conjecture on irreducibility for $p = 1/2$. For varying $p$, the first two terms of the reducibility probability are given in \cite{B}. For a fixed number of terms, Schinzel's theorem as presented by Filaseta and Kalogirou \cite{FK} gives irreducibility of the noncyclotomic part for almost all choices of the exponents, including the leading exponent. Here the degree is prescribed and the number of occurrences of the rarer symbol may tend to infinity arbitrarily slowly.
 
-Breuillard and Varjú \cite[Theorem 2]{BV} obtained the alternating group as a subgroup on the irreducible noncyclotomic part under ERH. For Bernoulli coefficients one may take their parameter $\tau = p(1 - p)$, giving the range $v \geq Cn^{3/4}$ for sufficiently large $C$. Blachar, Breuillard and Kozma \cite[Theorem 1.1]{BBK} used simple ramification to bound the probability of a square discriminant by $O\left( 1/\log n \right)$ for bounded coefficients of Rényi entropy $- \log\sum_{a}{\mu(a)}^{2} > 12$. Here Theorem~\ref{th:2} fixes the constant term, allows the interior law to vary without an entropy threshold and treats all nonzero square classes uniformly.
+Breuillard and Varjú \cite[Theorem 2]{BV} obtained the alternating group as a subgroup on the irreducible noncyclotomic part under ERH. For Bernoulli coefficients one may take their parameter $\tau = p(1 - p)$, giving the range $v \geq Cn^{3/4}$ for sufficiently large $C$.
 
-We prove Theorem~\ref{th:2} in \S\S~2--3. The main difficulty at fixed weight is that $P(1) = k + 2$ is deterministic. We look for a double root away from 1 and test the derivative at 1 separately. In \S\S~4--5 we count Galois orbits on individual roots and on ordered pairs. The only use of ERH is in Lemma~\ref{th:6}, for fields generated by at most two roots of $P$. For this input we refer to the preprint and Lean formalization in \cite{OAI}. Theorem~\ref{th:2} and the two cases at the end of Section~5 are independent of this input.
+For independent uniform nonleading coefficients in $[-L,L]\cap\mathbb Z$, Bary-Soroker and Goldgraber \cite[Theorem 1.1]{BG} proved that the Galois group is $S_n$ with high probability as $L\to\infty$, uniformly in $n$. For a fixed interior law, Blachar, Breuillard and Kozma \cite[Theorem 1.1]{BBK} used simple ramification to bound the probability of a square discriminant by $O\left( 1/\log n \right)$ for bounded coefficients of Rényi entropy $- \log\sum_{a}{\mu(a)}^{2} > 12$. Their theorem allows a separate law for the constant term. No binary law meets the entropy condition. We fix a nonzero constant term and replace the entropy condition by divergence of two expected counts. Theorem~\ref{th:2} also treats all square classes uniformly and gives a normal limit for the prime count.
+
+We prove Theorem~\ref{th:2} in \S\S~2--3. The main difficulty at fixed weight is that $P(1) = k + 2$ is deterministic. We look for a double root away from 1 and test the derivative at 1 separately. In \S\S~4--5 we count Galois orbits on individual roots and on ordered pairs. The only use of ERH is in Lemma~\ref{th:6}, for fields generated by at most two roots of $P$. For this input we refer to the preprint and Lean formalization in \cite{OAI}. Theorem~\ref{th:2} and both cases in \S~5.3 are independent of this input.
 
 \section{Local estimates}
 
@@ -84,7 +86,7 @@ We call a prime $5 \leq q \leq z$ \emph{admissible} if it does not divide $a_0(u
 Put $D = \left\lfloor z^{6} \right\rfloor$. At each admissible prime $q$, the probability that $P$ modulo $q$ has a repeated irreducible factor of degree greater than $D$ is $O\left( z^{-3} \right)$.
 \end{lemma}
 
-\begin{proof} We leave two positions random, one in each of the exponent classes 0 and 1 modulo $q$. The derivative depends on the second position alone once the other coefficients are fixed.
+\begin{proof} We leave two positions random, one in each of the exponent classes 0 and 1 modulo $q$. Over $\mathbb F_q$ the derivative then depends only on the second position.
 
 For independent coefficients choose a most frequent residue $a$ modulo $q$, of mass at least $1/q$, and a different residue $b$ among $u,w$, of mass at least $h/N$. In the two classes reveal the positions occupied by either $a$ or $b$ and their separate counts. Reveal all other coefficients. Except with probability $O\left( \exp(-cn/q^{2}) + \exp(-ch/q) \right)$, each class contains $\gg n/q^{2}$ copies of $a$ and at least one $b$, by binomial concentration.
 
@@ -194,6 +196,8 @@ To estimate $H$, select each sieving prime independently with probability $g(q)$
 \]
 By Mertens' estimates, $\mathbb{E}\log V \leq \log z + O(1)$ and the product is bounded below by a positive constant times $\log z/\log(2t)$. Markov's inequality gives $\mathbb{P}(V \leq R) \geq 1/2$ for large $z$, proving \eqref{eq:4}.
 
+A direct union bound over the exceptional events would give only $O(1)$. Instead we sieve above the largest exceptional prime, retaining the factor $w$ in \eqref{eq:4}.
+
 Call $q$ bad if $B_{q}$ occurs. If no $E_{q}$ occurs at a good prime, either there is no bad prime or there is a largest $q$ with $B_{q}$ and no success above it. Apply \eqref{eq:4} first with $t = 1$, then with $t = q$ to each condition in \eqref{eq:3}. By Lemma~\ref{th:3} the total probability is
 \[
   \ll \frac{1}{\log z} + \sum_{q \leq z}\left( \frac{\log(2q)}{q^{2}\log z} + z^{-3} \right) \ll \frac{1}{\log z}.
@@ -251,7 +255,7 @@ For $h > \sqrt{N}$ choose sites independently with probability $t = h/N$ and con
 Fourier inversion in the count and division by the binomial mass at its mean cost a factor $O\left( \sqrt{h} \right)$. Thus every nontrivial Fourier coefficient is $O\left( n^{-60} \right)$. Normalized inversion on ${\mathbb{F}_{q}}^{a}$ proves the lemma.
 \end{proof}
 
-\begin{lemma}\label{th:6}
+\begin{lemma}[ERH]\label{th:6}
 For each polynomial $P$ in the fixed-weight binary model, the average of $Z_{a}(q)$ over primes in $[Y,2Y]$ is at least $\left( 1 - O\left( n^{-2} \right) \right)R_{a}$.
 \end{lemma}
 
@@ -278,7 +282,7 @@ By Lemma~\ref{th:5}, $\mathbb{E}Z_{a}(q) \leq 1 + O\left( q^{a}n^{-60} \right) \
 
 \subsection{Irreducibility at fixed weight}
 
-\begin{proposition}\label{th:7}
+\begin{proposition}[ERH]\label{th:7}
 Except with probability $O\left( h^{-1/2} \right)$, $P$ is irreducible and noncyclotomic.
 \end{proposition}
 
@@ -294,7 +298,7 @@ Write $d = \varphi(m) \leq n$ for $m > 1$. We have $m \leq 2d^{2}$ by the produc
 \]
 using $\left| {1 - p + pe^{2\pi ix}} \right|^{b} \leq \exp(-cbp(1 - p)x^{2})$ for $|x| \leq 1/2$ and periodicity. Conditioning costs $O\left( \sqrt{h} \right)$. Choose $c_{0}$ so the base is at most $1/2$. Keeping two powers of the base gives $O\left( D2^{-D}/\sqrt{h} \right)$ per order, summable since at most $2d^{2}$ orders have totient $d$.
 
-For $d > c_{0}h$ expose all but eight rare positions as in Lemma~\ref{th:5}. At least $N/2$ sites remain. For a primitive $m$th root $\zeta$, the eight powers of $\zeta$ must have a prescribed sum. Subtract a fixed solution if one exists and partition the sixteen signed terms into minimal vanishing sums. By Mann's theorem \cite{M}, within each part the order of every quotient divides the product of the primes up to sixteen. In a part meeting the fixed solution each variable therefore has boundedly many possible residues modulo $m$. In any other part choose one site freely. There are at most four such parts, each containing at least two variables.
+For $d>c_0h$, order the $h$ minority positions uniformly at random and expose the first $h-8$. The last eight form a uniform sample without replacement from the remaining $N-h+8\ge N/2$ sites. For a primitive $m$th root $\zeta$, the eight powers of $\zeta$ must have a prescribed sum. Subtract a fixed solution if one exists and partition the sixteen signed terms into minimal vanishing sums. By Mann's theorem \cite{M}, within each part the order of every quotient divides the product of the primes up to sixteen. In a part meeting the fixed solution each variable therefore has boundedly many possible residues modulo $m$. In any other part choose one site freely. There are at most four such parts, each containing at least two variables.
 
 Each constrained site has $O(1 + n/m)$ choices. There are only boundedly many partitions, so division by the number of ordered samples gives $O\left( {\min(m,n)}^{-4} \right)$. Summing over $c_{0}h < m \leq 2n^{2}$ costs $O\left( h^{-3} + n^{-2} \right)$.
 \end{proof}
@@ -315,9 +319,21 @@ By \eqref{eq:5}, $\mathbb{P}(G \neq S_{n}) \leq 2\mathbb{P}(A^{c}) + O\left( n^{
 
 \subsection{Two cases independent of ERH}
 
-In both cases we consider independent coefficients with fixed $0<p<1$. The estimate in \cite[Theorem 1]{B} gives irreducibility with probability $1 - O_{p}\left( n^{-1/2} \right)$ without ERH. If $n$ is prime, transitivity implies primitivity. Join the two letters interchanged by each conjugate of a transposition. The components form a block system, so the graph is connected and its edge transpositions generate $S_{n}$. Theorem~\ref{th:2} therefore gives the bound in Theorem~\ref{th:1} along prime degrees.
+\begin{corollary}\label{th:8}
+Let $n$ tend to infinity through primes. In either binary model of Theorem~\ref{th:1}, if $v\to\infty$, then unconditionally
+\[
+  \mathbb P(G\ne S_n)\ll 1/\log v
+\]
+with an absolute implied constant.
+\end{corollary}
 
-For arbitrary degrees suppose $1 - 1/\sqrt{2} < p < 1/\sqrt{2}$. In the notation of Bary-Soroker, Koukoulopoulos and Kozma \cite[Proposition 2.3]{BKK}, take their modulus $P=2$, $s = 1$ and choose $\gamma > 1/2$ so close to $1/2$ that
+\begin{proof}
+By \cite[Theorems 1 and 7]{B}, the probability of reducibility is $O(v^{-1/2})$ in either model. Put $h=N\min(p,1-p)$, so $h=\min(k,N-k)$ at fixed weight and $h\asymp v$ in both models. Taking $z=h^{1/90}$ in Theorem~\ref{th:2} gives a transposition except with probability $O(1/\log v)$.
+
+When $P$ is irreducible and $G$ contains a transposition, join the two roots interchanged by each conjugate of the transposition. Transitivity makes all connected components the same size. This size divides the prime $n$ and is at least two, so the graph is connected. Its edge transpositions generate $S_n$.
+\end{proof}
+
+\emph{Arbitrary degrees.} Take independent coefficients with fixed bias $1 - 1/\sqrt{2} < p < 1/\sqrt{2}$. In the notation of Bary-Soroker, Koukoulopoulos and Kozma \cite[Proposition 2.3]{BKK}, take their modulus $P=2$, $s = 1$ and choose $\gamma > 1/2$ so close to $1/2$ that
 \[
   1 + \left| {1 - 2p} \right| < 2^{1 - \gamma}.
 \]
@@ -330,6 +346,8 @@ The left side is the sum of the absolute Fourier coefficients modulo two for eac
 
 \bibitem[BBK]{BBK} G. Blachar, E. Breuillard and G. Kozma. \href{https://arxiv.org/abs/2609.40123}{Galois groups of random polynomials of large degree}. arXiv:2609.40123 (2026).
 
+\bibitem[BG]{BG} L. Bary-Soroker and N. Goldgraber. \href{https://doi.org/10.1112/blms.70008}{Full Galois groups of polynomials with slowly growing coefficients}. \emph{Bull. Lond. Math. Soc.} \textbf{57} (2025), 941--955.
+
 \bibitem[BKK]{BKK} L. Bary-Soroker, D. Koukoulopoulos and G. Kozma. \href{https://arxiv.org/abs/2007.14567}{Irreducibility of random polynomials: general measures}. \emph{Invent. Math.} \textbf{233} (2023), 1041--1120.
 
 \bibitem[BV]{BV} E. Breuillard and P. P. Varjú. \href{https://arxiv.org/abs/1810.13360}{Irreducibility of random polynomials of large degree}. \emph{Acta Math.} \textbf{223} (2019), 195--249.
@@ -338,7 +356,7 @@ The left side is the sum of the absolute Fourier coefficients modulo two for eac
 
 \bibitem[Bo]{Bo} J. Bourgain. \href{https://doi.org/10.1016/j.crma.2004.06.013}{Mordell type exponential sum estimates in fields of prime order}. \emph{C. R. Math. Acad. Sci. Paris} \textbf{339} (2004), 321--325.
 
-\bibitem[FK]{FK} M. Filaseta and A. Kalogirou. \href{https://arxiv.org/abs/2508.12242}{On the irreducibility of the non-cyclotomic part of most 0,1-polynomials with few terms}. \emph{Integers} \textbf{26A} (2026), A10.
+\bibitem[FK]{FK} M. Filaseta and A. Kalogirou. \href{https://arxiv.org/abs/2508.12242}{On the irreducibility of the non-cyclotomic part of most (0,1)-polynomials with few terms}. \emph{Integers} \textbf{26A} (2026), A10.
 
 \bibitem[K]{K} C. Kogler. \href{https://arxiv.org/abs/2609.26771v2}{The Odlyzko--Poonen conjecture on irreducibility of random polynomials}. arXiv:2609.26771v2 (2026).
 
