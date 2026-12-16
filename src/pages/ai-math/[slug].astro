@@ -22,7 +22,7 @@ const verifierHref = hasProof ? null : html.match(/href="(\/ai-math\/checks\/[^"
 <BaseLayout title={title} description={abstract} currentPath={href} bodyClass="paper-surface">
   <main class="shell article-shell">
     <article class="paper">
-      <a class="section-back-link" href="/ai-math.html">← AI Math</a>
+      <a class="section-back-link" href={`/ai-math.html#${Astro.params.slug}`}>← AI Math</a>
       <header>
         <div class="article-meta">
           <time datetime={date}>{formatDraftDate(date)}</time>

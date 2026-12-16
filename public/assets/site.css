@@ -658,7 +658,64 @@ textarea:focus {
 .paper pre { overflow-x: auto; padding: .75em; background: var(--bg); }
 .paper pre code { background: transparent; padding: 0; color: inherit; }
 
-.paper-list { display: grid; max-width: 47.5rem; gap: .75rem; }
+.paper-index .site-header, .paper-topics { max-width: 47.5rem; }
+.topic-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-bottom: .65rem;
+  font-size: .92rem;
+  color: var(--muted);
+}
+.topic-tools button {
+  background: none;
+  border: 0;
+  padding: .4rem 0;
+  color: var(--blue);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.topic-tools button:hover { text-decoration: underline; }
+.paper-topic { border-top: 1px solid var(--line); }
+.paper-topic:last-child { border-bottom: 1px solid var(--line); }
+.paper-topic summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  padding: 1.05rem .25rem;
+  cursor: pointer;
+}
+.paper-topic summary::-webkit-details-marker { display: none; }
+.paper-topic summary::after {
+  content: "";
+  width: .48rem;
+  height: .48rem;
+  flex: none;
+  border: solid var(--blue);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.paper-topic[open] summary::after { transform: rotate(225deg) translate(-1px, -1px); }
+.paper-topic summary:is(:hover, :focus-visible) { color: var(--blue); }
+.paper-topic h2 {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: clamp(1.05rem, 3vw, 1.2rem);
+  line-height: 1.3;
+  margin: 0;
+}
+.paper-topic h2 span {
+  color: var(--muted);
+  font-size: .95rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.paper-list { display: grid; gap: .75rem; padding-bottom: 1.25rem; }
 .paper-list-item {
   scroll-margin-top: 6rem;
   display: grid;
@@ -671,7 +728,7 @@ textarea:focus {
 }
 .paper-list-item:is(:hover, :focus-visible) { border-color: var(--blue); }
 .paper-list-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-.paper-list-item h2 { font-size: 1.15rem; margin: 0; }
+.paper-list-item h3 { font-size: 1.15rem; margin: 0; }
 .paper-list-item time { color: var(--green); font-size: .9rem; }
 .paper-list-item p { color: var(--muted); font-size: .98rem; margin: 0; }
 

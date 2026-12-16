@@ -1,0 +1,59 @@
+import { papers } from "./papers";
+
+const topics: Record<string, string[]> = {
+  "Random polynomials and Galois theory": [
+    "irreducibility-random-littlewood-polynomials",
+    "biased-random-binary-polynomials",
+    "simple-ramification-random-polynomials",
+    "galois-groups-projective-root-symmetries",
+  ],
+  "Integer matrices": [
+    "prescribed-characteristic-polynomial",
+    "reducible-integer-matrices",
+  ],
+  "Quantum queries and proof complexity": [
+    "quantum-query-bounds",
+    "quantum-adaptivity-parallelism",
+    "quantum-parity-composition",
+    "weakly-unbounded-quantum-queries",
+    "radical-rule-polynomial-calculus",
+  ],
+  "Topology and group invariants": [
+    "alexander-quandle-colorings",
+    "l2-torsion-polytopes",
+    "non-normal-towers-p-adic-approximation",
+    "p-adic-betti-numbers",
+    "simplicial-volume-fixed-fundamental-group",
+    "simplicial-volumes-projective-lens-spaces",
+  ],
+  "Group growth and stability": [
+    "baumslag-solitar-stability",
+    "lef-growth-wreath-products",
+    "subgroup-growth-virtually-free-groups",
+  ],
+  "Algebraic reconstruction": [
+    "finite-homomorphism-tests-subgroup-profiles",
+    "homomorphism-counting-pushouts",
+    "joint-word-distributions",
+  ],
+  "Number theory and combinatorics": [
+    "ordered-factorizations",
+    "derived-sets-addition-chain-defects",
+    "largest-classes-tropical-matrix-identities",
+  ],
+  "Spectral theory": ["dirichlet-eigenvalues"],
+  "Information theory": ["countable-catalysts"],
+};
+
+// Keep new papers visible before they are assigned a topic.
+const groups = new Map<string, typeof papers>();
+for (const title of Object.keys(topics)) groups.set(title, []);
+groups.set("Other topics", []);
+
+for (const paper of papers) {
+  const title = Object.keys(topics).find(key => topics[key].includes(paper.slug));
+  groups.get(title ?? "Other topics")!.push(paper);
+}
+
+export const paperTopics = Array.from(groups, ([title, articles]) => ({ title, articles }))
+  .filter(topic => topic.articles.length);

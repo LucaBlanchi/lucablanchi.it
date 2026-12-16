@@ -2,29 +2,60 @@
 import LeanBadge from "../components/LeanBadge.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { aiNotice, papers } from "../data/papers";
+import { paperTopics } from "../data/paperTopics";
 import { formatDraftDate } from "../data/drafts";
 ---
 
 <BaseLayout title="AI Math" description="Mathematical research articles written with AI." currentPath="/ai-math.html">
-  <main class="shell article-shell">
+  <main class="shell article-shell paper-index">
     <header class="site-header">
       <h1>AI Math</h1>
       <p>Mathematical research written with AI.</p>
       <aside class="ai-disclosure"><strong>AI disclosure.</strong> {aiNotice}</aside>
     </header>
     {papers.length ? (
-      <section class="paper-list" aria-label="Research articles">
-        {papers.map((paper) => (
-          <a class="paper-list-item" href={paper.href} id={paper.slug}>
-            <div class="paper-list-meta">
-              <time datetime={paper.date}>{formatDraftDate(paper.date)}</time>
-              {paper.leanHref && <LeanBadge formalization={paper.formalization} scope={paper.leanScope} />}
+      <section class="paper-topics" aria-label="Research articles">
+        <div class="topic-tools">
+          <span>{papers.length} articles across {paperTopics.length} topics</span>
+          <button type="button" hidden>Expand all</button>
+        </div>
+        {paperTopics.map(({ title, articles }) => (
+          <details class="paper-topic">
+            <summary>
+              <h2>{title} <span>{articles.length}</span></h2>
+            </summary>
+            <div class="paper-list">
+              {articles.map((paper) => (
+                <a class="paper-list-item" href={paper.href} id={paper.slug}>
+                  <div class="paper-list-meta">
+                    <time datetime={paper.date}>{formatDraftDate(paper.date)}</time>
+                    {paper.leanHref && <LeanBadge formalization={paper.formalization} scope={paper.leanScope} />}
+                  </div>
+                  <h3>{paper.title}</h3>
+                  <div set:html={paper.abstractHtml} />
+                </a>
+              ))}
             </div>
-            <h2>{paper.title}</h2>
-            <div set:html={paper.abstractHtml} />
-          </a>
+          </details>
         ))}
       </section>
     ) : <p>No articles published yet.</p>}
   </main>
 </BaseLayout>
+
+<script>
+  const topics = Array.from(document.querySelectorAll<HTMLDetailsElement>(".paper-topic"));
+  const button = document.querySelector<HTMLButtonElement>(".topic-tools button");
+  if (button) {
+    const allOpen = () => topics.every(topic => topic.open);
+    const update = () => { button.textContent = allOpen() ? "Collapse all" : "Expand all"; };
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const open = !allOpen();
+      for (const topic of topics) topic.open = open;
+      update();
+    });
+    for (const topic of topics) topic.addEventListener("toggle", update);
+    update();
+  }
+</script>
