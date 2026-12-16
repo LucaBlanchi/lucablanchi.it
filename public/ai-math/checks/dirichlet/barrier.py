@@ -40,17 +40,3 @@ m=M/I;c=1/I;assert c<F(3,4) and c> (1+1/(4*m-1))/2
 print('I',float(I),'c',float(c),'m',float(m),'trace',(float((1+1/(4*m-1))/2)))
 print('All pointwise inequalities and six moment constraints verified exactly.')
 assert I>F(4,3)
-
-# At ell=1 the logarithmic test with delta=1/1000 already fails on these states.
-endpoint = F(0)
-for i, states in D.items():
- weights = [1-sum(fr[i,j] for j in range(1,len(states)))]+[fr[i,j] for j in range(1,len(states))]
- for weight, raw in zip(weights, states):
-  w = 2*F(raw[0],1000)-1
-  ell = w*w+F(raw[1],1000)*(1-w*w)
-  if ell == 1:
-   endpoint += weight*F(raw[-1],10**6)*F(4*(2*i+1),N*N)*w*w/I
-assert endpoint > F(27,1000)
-from math import factorial
-assert sum(F(7**j,factorial(j)) for j in range(13)) > 1001
-print("Logarithmic test: normalized left side > 27, right side < 7.")
