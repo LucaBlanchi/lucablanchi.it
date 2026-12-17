@@ -6,7 +6,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Realisation of L²-Torsion Polytopes in Low Dimensions}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Realization of L²-Torsion Polytopes in Low Dimensions}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
@@ -23,14 +23,14 @@
 \newcommand{\Nw}{\operatorname{Newt}}
 \newcommand{\Wh}{\operatorname{Wh}}
 \begin{document}
-\title[Realisation of torsion polytopes]{Realisation of $L^2$-Torsion Polytopes in Low Dimensions}
+\title[Realization of torsion polytopes]{Realization of $L^2$-Torsion Polytopes in Low Dimensions}
 \author{Luca Blanchi}
 \date{December 16, 2026}
 \subjclass[2020]{Primary 57Q10; Secondary 57R65, 20F06}
 \keywords{universal \(L^2\)-torsion, integral polytopes, Fox derivatives, small cancellation, handle attachments}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $P$ be a virtual integral polytope in $\mathbb R^n$, with $n\ge1$, and let $\overline P$ denote its reflection in the origin. For $d=4,5,6$ we realise $P+(-1)^{d+1}\overline P$ as the $L^2$-torsion polytope of a closed smooth spin $d$-manifold, answering the integral version of Question 6.11(2) of Friedl, Lück and Tillmann. For fixed $n$ and $d$ the integral homology is independent of $P$, and at most $4n+12$ handles suffice. For $d\ge6$ we can also fix the fundamental group. The key step in dimensions four and five is to prescribe the Newton polytope of a Fox derivative by varying one relator in a presentation complex.
+Let $P$ be a virtual integral polytope in $\mathbb R^n$, with $n\ge1$, and let $\overline P$ denote its reflection in the origin. For every $d\ge4$, we realize $P+(-1)^{d+1}\overline P$ as the $L^2$-torsion polytope of a closed smooth spin $d$-manifold. This answers the integral version of a question of Friedl, Lück and Tillmann in dimensions four, five and six. For fixed $n$ and $d$, the integral homology can be chosen independently of $P$, and $4n+12$ handles suffice. In dimensions at least six, the fundamental group can also be fixed. The construction in dimensions four and five rests on prescribing the Newton polytope of a Fox derivative by varying a single relator.
 \end{abstract}
 \maketitle
 
@@ -38,7 +38,7 @@ Let $P$ be a virtual integral polytope in $\mathbb R^n$, with $n\ge1$, and let $
 
 For a free abelian group $H$ of finite rank, let $\PP^{\Wh}_{\Z}(H)$ be the Grothendieck group of integral polytopes in $H\otimes\R$ under Minkowski addition, modulo translations by elements of $H$. Write $\overline P$ for reflection in the origin. This involution differs from taking the additive inverse $-P$ in the group.
 
-Friedl, Lück and Tillmann \cite[Lemma 6.10]{FLT} realised every
+Friedl, Lück and Tillmann \cite[Lemma 6.10]{FLT} realized every
 \[
  P+(-1)^{d+1}\overline P
 \]
@@ -59,11 +59,11 @@ The manifold admits a decomposition with at most $4n+12$ handles and
 where $B_j=0$ otherwise. For $d\ge6$ one can take $\pi_1(M)=F_{n-1}\times\Z$, with $F_{n-1}$ free of rank $n-1$.
 \end{theorem}
 
-The construction of Friedl and Lück \cite[Lemmas 2.8 and 2.9]{FL} prescribes torsion by attaching cells in degrees two and three, embeds the resulting complex in Euclidean space and doubles a regular neighbourhood. Embedding a three-complex by general position requires ambient dimension at least seven. In dimension six, existence alone already follows by taking the boundary of their regular neighbourhood $N$ in $\R^7$. They prove that $\partial N$ is $L^2$-acyclic. The relative handles have index at least four, so the boundary has the same fundamental group as $N$. Additivity and duality give $\PP(\partial N)=\PP(N)-\overline{\PP(N)}$.
+The construction of Friedl and Lück \cite[Lemmas 2.8 and 2.9]{FL} prescribes torsion by attaching cells in degrees two and three, embeds the resulting complex in Euclidean space and doubles a regular neighborhood. Embedding a three-complex by general position requires ambient dimension at least seven. In dimension six, existence alone already follows by taking the boundary of their regular neighborhood $N$ in $\R^7$. They prove that $\partial N$ is $L^2$-acyclic. The relative handles have index at least four, so the boundary has the same fundamental group as $N$. Additivity and duality give $\PP(\partial N)=\PP(N)-\overline{\PP(N)}$.
 
 To reach dimensions four and five and control the homology and number of handles throughout, we construct the two halves of the double directly. The bound counts handles independently of the complexity of their attaching maps.
 
-In dimension four we need a two-dimensional spine. We add a generator $y$ and a relator consisting of conjugates of $y^{\pm1}$ with total exponent one. In the Fox derivative with respect to $y$, the conjugating elements specify the exponents in the abelianisation. Varying their lifts allows us to impose small cancellation while keeping the exponents fixed. This produces the positive polytope term. In dimension five a pair of handles supplies a negative term. In dimension six the sign in the doubling formula lets us work with the negative term alone.
+In dimension four we need a two-dimensional spine. We add a generator $y$ and a relator consisting of conjugates of $y^{\pm1}$ with total exponent one. In the Fox derivative with respect to $y$, the conjugating elements specify the exponents in the abelianization. Varying their lifts allows us to impose small cancellation while keeping the exponents fixed. This produces the positive polytope term. In dimension five a pair of handles supplies a negative term. In dimension six the sign in the doubling formula lets us work with the negative term alone.
 
 \section{Torsion and doubling}
 
@@ -78,7 +78,7 @@ Here one collects coefficients of equal group elements before projecting the sup
 \]
 as in \cite[Section 2.2]{FLT}.
 
-We use cellular bases from chosen lifts and orientations, with chains written as left modules and matrices acting on the right. For a connected finite complex $X$ with a homomorphism $\pi_1(X)\to G$, write $\PP(X;G)$ for the image of the negative torsion of its acyclic based complex over $\D(G)$. We omit $G$ for the identity homomorphism. With the convention of \cite[Section 3]{FL}, a two-term differential $f$ from degree $k+1$ to degree $k$ contributes $(-1)^{k+1}\Nw(f)$. Thus a circle mapping to $g\ne1$ contributes $-[0,[g]]$. We use additivity and induction as in \cite[Theorem 2.5]{FL} and \cite[Propositions 2.3 and 2.4]{FLT}. When $\Wh(G)=0$, homotopy equivalences of finite complexes with fundamental group $G$ preserve the invariant.
+We use cellular bases from chosen lifts and orientations, with chains written as left modules and matrices acting on the right. Let $X$ be a connected finite complex equipped with a homomorphism $\pi_1(X)\to G$. Whenever the induced based complex over $\D(G)$ is acyclic, write $\PP(X;G)$ for the image of its negative torsion. We omit $G$ for the identity homomorphism. With the convention of \cite[Section 3]{FL}, a two-term differential $f$ from degree $k+1$ to degree $k$ contributes $(-1)^{k+1}\Nw(f)$. Thus a circle mapping to $g\ne1$ contributes $-[0,[g]]$. We use additivity and induction as in \cite[Theorem 2.5]{FL} and \cite[Propositions 2.3 and 2.4]{FLT}. When $\Wh(G)=0$, homotopy equivalences of finite complexes with fundamental group $G$ preserve the invariant.
 
 Let $W$ be a compact connected oriented $d$-manifold built with handles of indices at most $d-2$. In the dual decomposition relative to the boundary all indices are at least two. Hence $\partial W$ is connected and $\pi_1(\partial W)\to G=\pi_1(W)$ is onto. In the double $DW$ the pushout of the two identical surjections is $G$ itself.
 
@@ -117,11 +117,11 @@ Its complex $E$ is a graph of circles and cylinders with a maximal tree collapse
  A/\langle z\rangle=C_2*C_3*F_{n-1}.
 \]
 
-The character $\lambda:A\to\Z$ with values $3,2,0$ on $a,b,x_i$ respectively is injective on the vertex stabilisers of the Bass--Serre tree. A nontrivial finitely generated subgroup either meets a vertex stabiliser nontrivially, in which case $\lambda$ has infinite cyclic image on it, or acts freely on the tree and is free. This proves local indicability. The diagonal action on the tree times the cubical line, using $\lambda$ on the line, is proper by local finiteness of the tree and discreteness of translations on each stabiliser. It is cocompact since the quotient graph is finite and $z$ fixes the tree and translates the line by six.
+The character $\lambda:A\to\Z$ with values $3,2,0$ on $a,b,x_i$ respectively is injective on the vertex stabilizers of the Bass--Serre tree. A nontrivial finitely generated subgroup either meets a vertex stabilizer nontrivially, in which case $\lambda$ has infinite cyclic image on it, or acts freely on the tree and is free. This proves local indicability. The diagonal action on the tree times the cubical line, using $\lambda$ on the line, is proper by local finiteness of the tree and discreteness of translations on each stabilizer. It is cocompact since the quotient graph is finite and $z$ fixes the tree and translates the line by six.
 
 We use two consequences throughout. Locally indicable groups are torsion-free and satisfy the strong Atiyah conjecture \cite[Theorem 1.1]{JL}. For a torsion-free group acting properly and cocompactly on a finite-dimensional CAT(0) cube complex the Whitehead group vanishes by the K-theoretic Farrell--Jones theorem \cite{W}.
 
-The ordinary two-cell boundary matrix has just one nonzero column, the primitive vector $(2,-3,0,\ldots,0)$. Thus $H_j(E;\Z)=B_j$. Write $[a]=3t$, $[b]=2t$ and use $t,[x_1],\ldots,[x_{n-1}]$ as basis. With $I=[0,t]$, the two vertex circles contribute $-3I,-2I$ and each edge circle contributes $-6I$. All are acyclic over $\D(A)$, so $E$ is $L^2$-acyclic and
+With integral coefficients the two-cell for $a^2=b^3$ has boundary $(2,-3,0,\ldots,0)$, a primitive vector. All other two-cells have zero boundary. Thus $H_j(E;\Z)=B_j$. Write $[a]=3t$, $[b]=2t$ and use $t,[x_1],\ldots,[x_{n-1}]$ as basis. With $I=[0,t]$, the two vertex circles contribute $-3I,-2I$ and each edge circle contributes $-6I$. All are acyclic over $\D(A)$, so $E$ is $L^2$-acyclic and
 \[
  \PP(E)=-3I-2I+6nI=(6n-5)I=:S.
 \]
@@ -135,7 +135,7 @@ Choose lifts $w_i\in A$ of $v_i$. Set $c=[a,b]$ and, for a positive integer $L$,
  r=\prod_{i=1}^{\ell}g_i y^{\varepsilon_i}g_i^{-1}\in A*\langle y\rangle,
  \qquad G=(A*\langle y\rangle)/\langle\!\langle r\rangle\!\rangle .
 \]
-Killing $y$ gives a retraction onto $A$. In particular $A$ embeds, and the inclusion induces an isomorphism on abelianisations since the exponent sum of $y$ is one.
+Killing $y$ gives a retraction onto $A$. In particular $A$ embeds, and the inclusion induces an isomorphism on abelianizations since the exponent sum of $y$ is one.
 
 \emph{Small cancellation.} With cyclic indices put $h_i=g_i^{-1}g_{i+1}$. In $A/\langle z\rangle$ the image of $c$ is cyclically reduced of syllable length four. If $D$ is the largest syllable length of the images of the $w_i$, the length of the image of $h_i$ differs from $4L|2^{i+1}-2^i|$ by at most $2D$, using $2$ in place of $2^{\ell+1}$ at the last step. The gaps
 \[
@@ -162,7 +162,7 @@ We have one defining relator before symmetrization. By Martin and Steenbock \cit
 Each summand projects to $v_i$ since $[y]=0$ and $c$ is a commutator. Equal group elements have the same projected coordinate and thus the same sign. In fact the augmentation is one and even the abelianized derivative has support exactly the vertex set. Thus $q\ne0$ and $\Nw(q)=R$. The relative complex is acyclic over $\D(G)$ and contributes $R$. Induction gives $\PP(E;G)=S$, proving the lemma.
 \end{proof}
 
-\section{Realising a group-ring element by handles}
+\section{Realizing a group-ring element by handles}
 
 \begin{lemma}\label{handles}
 Let $W$ be a compact connected smooth spin $d$-manifold with connected boundary and suppose $\pi_1(\partial W)\to G=\pi_1(W)$ is onto. Suppose $k=2$ and $d\ge5$, or $k=3$ and $d\ge7$. Given $0\ne q\in\Z G$, one can attach a $k$-handle and a $(k+1)$-handle to obtain a spin manifold $W'$ with unchanged fundamental group and relative cellular complex
