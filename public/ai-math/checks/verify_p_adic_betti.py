@@ -1,4 +1,4 @@
-"""Finite checks for Integrality of p-Adic Betti Numbers for Analytic Completions.
+"""Finite checks for Realization and Integrality of p-Adic Betti Numbers.
 
 Run python3 verify_p_adic_betti.py (Python 3.9+, standard library).
 Tests small quotients and identities only. The analytic, geometric and
