@@ -18,7 +18,8 @@ const topics: Record<string, string[]> = {
     "weakly-unbounded-quantum-queries",
     "radical-rule-polynomial-calculus",
   ],
-  "Realisation of topological invariants": [
+  "Realization and complexity of mathematical invariants": [
+    "planar-block-gluing-entropies",
     "l2-torsion-polytopes",
     "non-normal-towers-p-adic-approximation",
     "p-adic-betti-numbers",

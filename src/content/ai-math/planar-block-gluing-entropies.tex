@@ -1,0 +1,404 @@
+% date: 2026-12-17
+% subject: math.DS
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={The Entropy Spectrum of Planar Block Gluing Shifts of Finite Type}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\loc}{\mathrm{loc}}
+\begin{document}
+\title[Entropies of planar block gluing shifts]{The Entropy Spectrum of Planar Block Gluing Shifts of Finite Type}
+\author{Luca Blanchi}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 37B40; Secondary 37B10, 37B50, 68Q05}
+\keywords{multidimensional shifts of finite type, block gluing, topological entropy, Wang tiles, factor maps}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We characterize the entropies of planar block gluing shifts of finite type in terms of rectangular arrays allowed by two arbitrary binary adjacency matrices. The formula yields approximations to error $1/t$ in time $2^{O(t)}$ and space $O(t)$ simultaneously. Every nonnegative real approximable to error $2^{-b}$ with time-space product $O(4^b/b^D)$ for an absolute constant $D$ occurs. The construction encodes computations in a tiling and bounds the discrepancy of a symbol count by the perimeter of each locally legal rectangle. At each such positive entropy we obtain infinitely many pairwise incomparable systems under factor maps.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A nonempty subshift is \emph{block gluing} if some integer $g\ge0$ allows any two occurring rectangular patterns at $\ell^\infty$ distance greater than $g$ to occur together in their prescribed positions. Rectangles are finite and axis-parallel. Which entropies occur for such shifts of finite type (SFTs) on $\Z^2$ \cite[Question 1]{G}? Write $\HH$ for this set and use natural logarithms unless otherwise indicated.
+
+Without the gluing condition the spectrum consists of all nonnegative right recursively enumerable reals \cite{HM}. A linearly growing gap still permits this spectrum \cite{GS}. For a constant gap Pavlov and Schraudner \cite[Theorem 1.4]{PS} proved computability in time $2^{O(t^2)}$ at error $1/t$. See also \cite[Introduction]{ST}.
+
+The link between counting and realization is a bound on local patterns. We show that every entropy in $\HH$ has a presentation in which the log count of locally legal patterns on each rectangle differs from entropy times area by at most a constant times perimeter. Conversely, this bound lets us apply the extension of Pavlov and Schraudner to both independent rectangles and computations on a grid.
+
+For positive integers $q,s$ and binary $q\times q$ matrices $H,V$, let $Z_{m,n}$ count arrays on $\{1,\ldots,q\}$ of width $m$ and height $n$ whose adjacent pairs to the right and upwards are allowed by $H$ and $V$, respectively. No extension beyond the rectangle is required. Put
+\[
+ F_s(H,V)=\sup_{m,n\ge1}\frac{\log\max(1,Z_{m,n})}{(m+s)(n+s)}
+\]
+and let $F_{s,N}$ restrict both lengths to at most $N$.
+
+\begin{theorem}\label{formula}
+The spectrum and the truncation bounds are given by
+\[
+ \HH=\{F_s(H,V):q,s\ge1,\ H,V\in\{0,1\}^{q\times q}\},
+ \qquad F_{s,N}\le F_s\le (1+s/N)^2 F_{s,N}.
+\]
+Each member can be approximated to error $1/t$ in deterministic time $2^{O(t)}$ and space $O(t)$ simultaneously, uniformly given the parameters, with constants depending on them.
+\end{theorem}
+
+This gives a computable enumeration with repetitions. Even two zero matrices give $(\log q)/(1+s)^2$, from one site. Sections 2--4 prove Theorem~\ref{formula} independently of the tiling construction.
+
+Pavlov and Schraudner \cite[Theorem 1.7 and Remark 5.13]{PS} realize entropies under a continued fraction condition in dimensions at least three. In the plane we give a sufficient condition in terms of the time $T(b)$ and space $S(b)$ needed to approximate $h$ to error $2^{-b}$. Each resource includes an additive $b$ (Section 6).
+
+\begin{theorem}\label{real}
+There are absolute positive integers $D,C$ with the following properties.
+\begin{enumerate}
+\item Every $h\ge0$ admitting an algorithm with $T(b)S(b)=O(4^b/b^D)$ belongs to $\HH$.
+\item Some $h_*\in\HH$, $h_*>0$, satisfies $T(b)S(b)>4^b/b^C$ infinitely often for every approximation algorithm.
+\end{enumerate}
+\end{theorem}
+
+In particular, time $O(2^{\gamma b})$ with $\gamma<1$ suffices for realization. The lower bound concerns a single entropy. We leave open whether the continued fraction condition suffices in the plane.
+
+A block gluing subshift factors onto every full shift of strictly smaller entropy \cite{BPS}. At equality Boyle and Schraudner \cite[Theorem 2.1]{BS} gave counterexamples for SFTs in dimensions at least two, and Pavlov and Schraudner \cite[Theorem 1.9]{PS} obtained block gluing examples in dimensions at least three. We extend their prime divisor argument to maps between systems built over different zero-entropy bases.
+
+\begin{theorem}\label{factors}
+For each positive $h$ in part (1) of Theorem~\ref{real} and for $h_*$ in part (2), there are planar block gluing SFTs $X_M$ of entropy $h$, one for each integer $M\ge e^h$, such that a factor map $X_M\to X_N$ requires every prime divisor of $N$ to divide $M$. If $h=\log L$ for an integer $L$, we may take $X_L$ to be the full $L$-shift.
+\end{theorem}
+
+Taking distinct primes gives an infinite antichain. For any integer $L\ge2$, the number $\log L$ is polynomial-time approximable in $b$ by the logarithm series, so $X_{L+1}$ gives the planar counterexample at entropy $\log L$.
+
+\section{A common extension lemma}
+
+Write $\LL_{m,n}(W)$ for occurring rectangular patterns and $\LL^{\loc}_{m,n}(W)$ for those containing no defining forbidden pattern entirely inside the rectangle. The latter depend on the presentation. By subadditivity, $h(W)$ is the infimum of $(mn)^{-1}\log|\LL_{m,n}(W)|$ and its limit as both sides tend to infinity.
+
+Both constructions will produce an SFT $W$ of entropy $h>0$ with
+\begin{equation}\label{per}
+ \log|\LL^{\loc}_{m,n}(W)|\le hmn+A(m+n).
+\end{equation}
+We give the planar extension argument of \cite[Theorem 5.11 and Remark 5.12]{PS}, keeping track of maximal measures as in \cite[Proposition 6.2]{PS}.
+
+\begin{lemma}\label{upgrade}
+Under \eqref{per}, $W$ embeds in a planar block gluing SFT of entropy $h$ whose measures of maximal entropy are all supported on the embedded copy of $W$.
+\end{lemma}
+\begin{proof}
+Regard sites as unit square faces. Record the occupied edges of each face, agreeing on shared edges. At each vertex allow no occupied edges, two opposite edges, three edges or four edges. Components of faces connected across vacant edges are rectangles, possibly infinite. Indeed two perpendicular vacant edges force all four edges at the vertex to be vacant. Thus perpendicular steps can be interchanged along a path. Sorting and cancelling backtracks gives every monotone shortest path between the endpoints. This also excludes occupied edges between adjacent faces of the same component.
+
+Choose an integer $s$ larger than the maximum diameter of the forbidden patterns. Give each face signs $(a,b)\in\{-1,0,1\}^2$. In each component $a$ is constant vertically and nondecreasing to the right, and $b$ constant horizontally and nondecreasing upwards. These are pair rules across vacant edges. An occupied vertical edge forces $a=1$ on the $s$ faces immediately to its left and $a=-1$ on the $s$ faces to its right. Impose the corresponding rule for $b$ below and above occupied horizontal edges. Parallel occupied edges in a row or column are therefore separated by at least $2s$ faces.
+
+Exactly the faces with both signs zero carry a symbol of $W$. Apply the rules of $W$ whenever the whole support carries such symbols. These ordinary faces form a rectangle within each component, separated from its finite sides by at least $s$ faces. The resulting SFT $X_s$ contains $W$ with all signs zero and all edges vacant.
+
+\emph{Gluing.} Keep a point through column zero, including the vertical edges at its right cut. In columns $1,\ldots,2s$ extend the occupied horizontal edges of the original column 1 straight across, with no internal vertical edges, and put a full vertical line on the right. At the old cut the incident edges are unchanged. At the new cut there are two vertical edges and possibly a leftward edge.
+
+Copy $b$ from column 1 across the strip. In each band between horizontal edges the left cut is entirely occupied or entirely vacant by the vertex rule. In the vacant case the component crosses the cut and $a$ in column zero is constant along the band. If this sign is zero or positive put $a=1$ throughout the band. Otherwise, and also for an occupied cut, put $a=-1$ on the first $s$ columns and $a=1$ on the last $s$. This preserves even the margins of edges strictly to the left of the cut, since a margin reaching past column zero forces $a=-1$ there.
+
+Reflect this procedure for a right half-plane, reversing the horizontal signs in the prescription. Leave $2s$ columns between the two new vertical lines with no horizontal edges, $b=0$, and $a=-1$ then $1$ on equal halves. No new ordinary faces occur. This joins half-planes through columns 0 and $6s+1$. For a wider gap retain more of one point. Interchanging axes in the construction gives horizontal gluing as well, since the ordinary symbols on each retained side are unchanged.
+
+\emph{Counting.} In an occurring square of $n$ by $n$ faces let $q$ count occupied edges including exterior ones. Every connected component of occupied edges meets the boundary. Otherwise a vertex maximizing the sum of its coordinates in that component would have neither an upward nor a rightward edge, contrary to the vertex rule. Mark boundary roots and traverse a spanning tree from each root, listing incident edges at each visited vertex. This uses $O(n+q)$ bits. The sum of the perimeters of the face rectangles cut out by the square is at most $4n+2q$. Recording the two sign sequences on each rectangle thus costs another $O(n+q)$ bits. There are at most $\exp(C_0n+C_1q)$ choices, independently of $s$.
+
+For ordinary rectangles of dimensions $w_i,l_i$ inside the square, \eqref{per} bounds the log count of fillings by $\sum_i(hw_il_i+A(w_i+l_i))$. Choose an integer $d$ with $2dh\ge A$ and take $s>d$. Enlarging each rectangle by $d$ on all sides absorbs this bound into $h$ times the enlarged area. The enlargements lie in distinct global components. To the right of each counted vertical edge reserve $s-d$ faces in its row, and above each horizontal edge reserve $s-d$ faces in its column. They miss the enlargements by the sign margins. At most two reservations overlap at a face. Hence
+\[
+ \sum_i(w_i+2d)(l_i+2d)+(s-d)q/2\le(n+2s)^2.
+\]
+Fix $s$ so that $\kappa=h(s-d)/2-C_1>0$. At fixed $q$ the log count is at most $hn^2+O(n)-\kappa q$. Summing over $q\le2n(n+1)$ gives $h(X_s)=h$.
+
+For an invariant measure $\mu$, conditioning on $q$ costs $O(\log n)$ entropy. Dividing by $n^2$ gives $h_\mu\le h-\kappa\rho$, where $\rho$ is the sum of the probabilities that a given face has its right or its top edge occupied, counted separately. A maximal measure therefore sees no occupied edges. Each sign sequence is almost surely constant, since there are at most two strict increases and their probabilities are translation invariant. The eight nonordinary constant configurations have zero entropy, so positive mass on them would give entropy at most $\mu(W)h<h$.
+\end{proof}
+
+\section{Local counts and the spectrum}
+
+For a block gluing shift $X$ of gap $g$,
+\begin{equation}\label{pack}
+ h(X)mn\le\log|\LL_{m,n}(X)|\le h(X)(m+g)(n+g).
+\end{equation}
+For the upper bound pack arbitrary occurring rectangles with $g$ intervening sites in both directions. Glue along each row first, then glue the resulting rows and let both numbers of copies tend to infinity. The lower bound is subadditivity. To use \eqref{pack} for local counts we need the following extension.
+
+\begin{proposition}\label{lift}
+Let $X$ be a nearest-neighbor planar block gluing SFT, defined by allowed letters and pairs in the coordinate directions. From its rules and a gap one can construct a nearest-neighbor SFT $Y$ and a one-block factor $\pi:Y\to X$ such that
+\[
+ \pi(\LL^{\loc}_{m,n}(Y))=\LL_{m,n}(X).
+\]
+Each fiber of this finite map has size at most $C_1^m C_2^n$.
+\end{proposition}
+\begin{proof}
+Put $p=g+1$. Every entire column occurring in $X$ occurs in a horizontally $p$-periodic point. Glue two copies of a finite segment at displacement $p$ and pass to a limit as the segments exhaust the column. The strip between the identical columns, omitting one endpoint, repeats by the nearest-neighbor rules. The same holds for rows. In particular the set $R$ of entire rows is presented by a finite graph whose vertices are vertically cyclically admissible $p$-tuples, with edges for horizontal compatibility in every coordinate and labels given by entry zero. For soficity of axial subdynamics see \cite{S}.
+
+\emph{Column choices.} At each site choose a horizontally cyclically admissible tuple $c$ of length $p$ with $c_0$ the given symbol. Consecutive tuples up a column must be vertically compatible in every position. Each decorated column thus supplies its own periodic continuation. To bound the number of choices, label each directed edge $c\to c'$ of this column graph by $c_0$ and order the edges.
+
+At height $j$ with input $a_j$ store a set $F_j$ of vertices and a vertex $v_j\in F_j$. Require
+\[
+ F_j=\{v:\text{some edge from }v\text{ labeled }a_j\text{ ends in }F_{j+1}\}.
+\]
+Take the first such edge from $v_j$, ending at $v_{j+1}$, with tuple $v_j$. Store both sets and the edge at the site, matching consecutive records. Given the finite input, the set above the interval determines all sets backwards, and the bottom vertex then determines the path forwards. This costs a bounded number of choices per column.
+
+For a global input take $F_j$ to consist of vertices admitting the prescribed infinite input from $j$ onwards. These sets are nonempty and satisfy the recursion. Follow the selected edges starting arbitrarily far down and use compactness to obtain a bi-infinite path.
+
+\emph{Row tests.} Complete a finite decorated row word on the left by the periodic row of its first tuple and on the right by that of its last tuple, aligning position zero with each endpoint. Call the word bad if the completed row is outside $R$.
+
+Bad words form a regular language. For each endpoint tuple, adjoining a phase modulo $p$ to the row graph gives the possible entrance states from the left periodic past by reachability from a cycle. Reversing the graph gives exit states for the right future. Test the original word between these sets, reading the endpoints exactly once. Finite control remembers the endpoint tuples, so complementation gives the assertion.
+
+Use a deterministic automaton recognizing words with no bad factor. Retain reachable accepting states and transitions between them, recording the before and after states at each site. A finite path has no bad factor, since a word reaching its initial state can be prepended. Conversely every bi-infinite row with no bad factor admits states by compactness, as each finite subword can be read from the initial state. Given the decorated input, only the starting state on each row remains to be chosen.
+
+\emph{Extension.} Keep the original rules as well. In a point of $X$ any allowed global column choices pass the row tests. Indeed, for any interval of columns paste the periodic points of the two endpoints outside that interval. The joining columns agree, giving a point of $X$.
+
+Conversely, attach the periodic continuations at both ends of a locally admissible decorated rectangle. Vertical compatibility gives a legal horizontally infinite strip. Its entire top and bottom rows belong to $R$ by the tests on the full width. Attach the upper and lower halves of points realizing these rows. This works even at height or width one. The two choice bounds give the fiber estimate.
+\end{proof}
+
+\subsection{Proof of the formula in Theorem~\ref{formula}}
+A higher-block recoding puts any planar SFT in nearest-neighbor form, increasing a gap by at most a constant. For $h=h(X)>0$, take the matrices of $Y$ in Proposition~\ref{lift}. By \eqref{pack},
+\[
+ hmn\le\log Z_{m,n}\le hmn+A(m+n).
+\]
+Choose $s$ with $hs\ge A$. All quotients are at most $h$ and those on squares tend to $h$. A one-symbol full shift represents zero.
+
+Conversely, given $H,V,s$, write $a=F_s(H,V)$. Take bits $u_i$ copied along columns and $v_j$ along rows. In each sequence separate successive runs of ones by at least $s$ zeros, forbidding $10^k1$ for $1\le k<s$. At $(i,j)$ put a letter from $\{1,\dots,q\}$ if $u_iv_j=1$ and a blank otherwise. Check $H,V$ only between adjacent letters. This defines an SFT $W$.
+
+In a locally legal $M$ by $N$ rectangle let $m_i,n_j$ be the positive run lengths. Since $\sum_i(m_i+s)\le M+s$ and $\sum_j(n_j+s)\le N+s$, the log count for any fixed masks admitting a filling is at most
+\[
+ \sum_{i,j}a(m_i+s)(n_j+s)\le a(M+s)(N+s).
+\]
+There are at most $2^{M+N}$ masks. Conversely, repeat $1^m0^s$ and $1^n0^s$ and fill all rectangles independently whenever $Z_{m,n}>0$. This gives entropy at least $\log Z_{m,n}/((m+s)(n+s))$. Thus $h(W)=a$ and \eqref{per} holds. Apply Lemma~\ref{upgrade} for $a>0$, and use a singleton otherwise.
+
+Finally partition each side into pieces of length $N$ and at most one shorter piece. Restriction gives
+\[
+ \log\max(1,Z_{m,n})\le F_{s,N}(m+s\lceil m/N\rceil)(n+s\lceil n/N\rceil).
+\]
+Since $m+s\lceil m/N\rceil\le(m+s)(1+s/N)$ this proves the truncation bound.
+
+\begin{corollary}\label{squares}
+The spectrum is unchanged if the supremum uses only squares. It also equals the set of limits of $m^{-2}\log Z_{m,m}$ over pairs with positive square counts satisfying $Z_{m,m}^4\le K^m Z_{2m,2m}$ for some integer $K$ and every $m$.
+\end{corollary}
+\begin{proof}
+The preceding extension gives both representations. An attained square supremum $\log L/b$ is realized by making one column in every $b$ carry $L$ choices per site with a periodic phase, then applying Lemma~\ref{upgrade} if positive. The local count is at most $bL^{\lceil m/b\rceil n}$.
+
+For an unattained supremum, arbitrarily large legal squares exist, so the SFT is nonempty. For any nonempty SFT the local square rates converge to its entropy $h$. Indeed, for fixed $k$, every locally legal $k$-square admitting a sufficiently wide legal collar occurs globally by compactness and finiteness. Tile the interior beyond this margin by $k$-squares and then take the infimum over $k$. The reverse bound follows by inclusion. Thus the unattained supremum equals $h$ and $\log Z_{m,m}\le h(m+s)^2$.
+
+Under the doubling hypothesis the rates $a_m=m^{-2}\log Z_{m,m}$ satisfy $0\le a_m-a_{2m}\le(\log K)/(4m)$. Summing gives $a_m-h\le(\log K)/(2m)$. In both cases the square error is linear in the side. The Euclidean algorithm dissects an $m$ by $n$ rectangle into squares whose side lengths sum to $m+n-\gcd(m,n)$ by the division recurrence. Multiplying their bounds gives \eqref{per}.
+\end{proof}
+
+\section{Computing the entropy}
+
+\subsection{Linear space}
+To finish Theorem~\ref{formula}, take $N$ a sufficiently large constant multiple of $t$, since $F_{s,N}\le\log q$. Assume $q\ge2$. Exact counts may have quadratically many bits.
+
+Condition on a middle row and column. For each assignment check edges within this cross and to previously fixed neighbors. Multiply the four remaining rectangle counts with the induced boundary conditions and sum over compatible assignments. An empty rectangle contributes one. If the longer side is $r$, each child has longer side at most $\lfloor r/2\rfloor$. There are at most $q^{2r}$ assignments. With polynomial work per assignment the time is $2^{O(N)}$, since the lengths on a branch sum to at most $2N$ and the polynomial overheads multiply to $2^{O(\log^2(N+1))}$.
+
+Keep zero exact. At size $r$ round positive products and sums down to
+\[
+ p_r=2r\lceil\log_2 q\rceil+4\lceil\log_2(N+1)\rceil+12
+\]
+significant binary digits. Exponents cost $O(\log(N+1))$ bits since positive values lie between one and $q^{N^2}$. Products can be formed before rounding. Before adding two positive operands, order them as $x\ge y$ and write $2^e\le x<2^{e+1}$. If $y<2^{e+1-p_r}$, return $x$: it is already a multiple of this spacing, so this gives the sum rounded down to $p_r$ digits. Otherwise the exponents differ by at most $p_r-1$, and aligning the mantissas and rounding the sum takes $O(p_r)$ bits.
+
+Each rounding loses at most $2^{1-p_r}$ in relative value. Logarithmic losses add under multiplication and are bounded by the largest summand loss under addition. With at most five local operations per assignment, the maximal log loss satisfies
+\[
+ E_r\le4E_{\lfloor r/2\rfloor}+5q^{2r}2^{2-p_r},\qquad E_0=0.
+\]
+Thus $E_r=O(r^2/(N+1)^4)$. A depth-first traversal stores boundaries, crosses and a bounded number of partial results per level in $O(N+\log^2(N+1))$ bits. To take logarithms rescale to $[1,2]$, retaining sufficiently many $O(\log(N+1))$ leading bits. Use $O(\log(N+1))$ terms of the series in $(x-1)/(x+1)$ there and for $\log 2$. Rational arithmetic gives error $O(N^{-2})$ even after multiplying by the exponent, in space polynomial in $\log(N+1)$. Keep only the largest quotient so far. Increasing the constant in $N$ gives total error at most $1/t$.
+
+\subsection{Two consequences}
+An approximate counting argument in the spirit of Stockmeyer \cite{Stock} gives polynomial time in $t$ with a $\Sigma_2^P$ oracle. Indeed the mask construction gives local square counts with normalized log error at most $A'/m$ for explicit $A'$. Encode legal squares uniquely by a nonempty polynomial-time decidable set $S\subseteq\{0,1\}^L$, $L=O(m^2)$.
+
+Ask whether $L+1$ binary linear maps to $\{0,1\}^k$ exist such that each $x\in S$ is isolated by some map. Failure for fixed maps is witnessed by $x$ and one other colliding element per map. If $|S|\le2^{k-1}$, a random binary matrix fails for a fixed $x$ with probability at most $1/2$, so independent choices work by a union bound. Conversely success implies $|S|\le(L+1)2^k$. For the least successful $0\le k\le L$ we get $2^{k-2}<|S|\le(L+1)2^k$. Thus $k\log 2$ gives log error $O(\log(L+1))$, negligible after normalization with $m$ a large constant multiple of $t$. In particular, a superpolynomial lower bound in $t$ for any member implies $\mathrm P\ne\mathrm{NP}$.
+
+The earlier $2^{O(t^2)}$ necessary condition is insufficient. Enumerate pairs of machines and positive clock constants $(A_i,c_i)$ with $c_i\le i$, decodable in polynomial time in $i$. Construct $x=1+\sum_{i\ge1}d_i4^{-i}$ with $d_i\in\{0,2\}$. Run $A_i$ at $t_i=8\cdot4^i$ for $2^{c_i t_i}$ steps. The two possible continuation intervals have gap $(4/3)4^{-i}$. Choose one missing the closed ball of radius $1/t_i$ about the rational output, choosing either on failure. Thus $x\notin\HH$ by Theorem~\ref{formula}. Computing through $\lceil\log_4 t\rceil$ suffices for error $1/t$ and takes $2^{O(t\log(t+1))}$ time including simulation and rational arithmetic. With clocks $2^{t_i}$ and every machine repeated infinitely often the same construction gives a $2^{O(t)}$-time real outside polynomial time. Hence sufficiency of $2^{O(t)}$ time would also imply $\mathrm P\ne\mathrm{NP}$.
+
+\section{Prescribing a frequency on finite rectangles}
+
+Durand, Romashchenko and Shen \cite[Theorem 7]{DRS} realized every computable density by tiles. For \eqref{per} we need a rate of convergence and a bound on the number of patterns, both valid without global extendibility.
+
+Consider acyclic Boolean circuits with fixed inputs drawn on square grids, one for each sufficiently large $b$. Each site has polynomially many gates and ports in $b$, and intersite wires join nearest neighbors. Wires can cross. A uniform algorithm gives the side length and, from $b$ and a site's coordinates, its gates, constants, connections and output labels in polynomial time in $b$. The algorithm also gives the output length from $b$. Each output index labels exactly one gate. The resulting polynomially many bits give a rational $r_b$ by uniform polynomial-time processing. We call this a grid description.
+
+\begin{proposition}\label{freq}
+Fix a bound on the polynomial degrees in a grid description. For all sufficiently large $d$ depending only on this bound, suppose $\alpha\in[0,1]$ has approximations $|r_b-\alpha|\le2^{-b}$ with such a description of side at most $2^b/b^d$. There are a nonempty planar SFT $Z$, a symbol map $u$ to $\{0,1\}$ and a constant $A$ such that for every $n$ by $m$ rectangle $R$ and every $P\in\LL^{\loc}_{R}(Z)$,
+\begin{equation}\label{freqbound}
+ \log|\LL^{\loc}_{R}(Z)|\le A(n+m),\qquad
+ \left|\sum_{x\in R}u(P_x)-\alpha nm\right|\le A(n+m).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The marked bits will be constant on columns. We first explain why one accurate interval of columns in each large rectangle suffices. We then construct the intervals and count the local patterns.
+
+\emph{Transferring the estimate.} Write $u_i$ for the column bits. Add bits $v_j$ constant on rows and a field $c_{i,j}\in\{-1,0\}$ satisfying on unit squares
+\begin{equation}\label{transfer}
+ c_{i+1,j}-c_{i,j+1}=u_i-v_j.
+\end{equation}
+The intended configuration has $U(t)=\lfloor t\alpha\rfloor$, both bit sequences equal to the increments of $U$, and $c_{i,j}=U(i)+U(j)-U(i+j)$. This satisfies the rule. For fixed $u$, recording $v$ and one value of $c$ on each diagonal $i+j=\mathrm{const}$ costs $O(n+m)$ bits and determines both layers.
+
+On any subrectangle $I\times J$, sum \eqref{transfer} omitting the last row and column. The two translated sums on the left cancel except on the boundary. Restoring the omitted terms gives
+\begin{equation}\label{means}
+ \left|\frac{1}{|I|}\sum_{i\in I}u_i-\frac{1}{|J|}\sum_{j\in J}v_j\right|
+ \le 2\left(\frac1{|I|}+\frac1{|J|}\right).
+\end{equation}
+Indeed the uncancelled positive and negative sums each have at most $|I|+|J|$ terms in $\{-1,0\}$. Restoring the omitted sites costs at most another $|I|+|J|$. The estimate also holds for a single row or column. Thus a subinterval of length comparable to $\min(n,m)$ with bounded count discrepancy controls the whole rectangle by comparing both horizontal means with the same vertical mean.
+
+\emph{Scales.} Use the variable zoom simulation of \cite[Sections 2, 3 and 5]{DRS}. A rank-$k$ tile represents a square of ground side $S_k$, with
+\[
+ e_0=0,\quad e_1\ \text{large},\quad e_{k+1}=\lceil3e_k/2\rceil\ (k\ge1),
+ \qquad S_k=2^{e_k},\quad N_k=S_{k+1}/S_k.
+\]
+Coordinates modulo $N_k$ partition each rank into parents of side $N_k$. At rank $k\ge2$ handle the precisions
+\[
+ B_{k-1}<b\le B_k,\qquad B_k=2^{\lfloor\delta e_k\rfloor}
+\]
+for a small positive rational $\delta$. Ignore $b\le B_1$. For each assigned $b$ add independent coordinates modulo $L_b=2^{b-e_k}$ increasing across the entire rank plane, including parent boundaries. Their squares have ground side $2^b$. Since $e_k\le 2\log_2 b/\delta$ for large $e_1$, taking $d>2/\delta$ makes the circuit fit in $L_b$ sites per side. Pad the rest with zeros.
+
+\emph{Counts.} Each tile carries $0\le a\le S_k$, equal on vertical neighbors, starting with $a=u_i$ at rank zero. Within a parent require a common $p\le S_{k+1}$ and partial sums $P,Q$ constant vertically inside the parent. At horizontal coordinate $i$ require
+\[
+ 0\le P\le Q\le p,\quad Q-P=a,\quad P=0\ (i=0),\quad Q=p\ (i=N_k-1).
+\]
+Match $Q$ to the next $P$ within the row. The parent must have $a=p$. Inductively $a$ counts marked ground columns throughout a complete tile.
+
+On each precision grid check the gates and match the signals between sites. Copy the full list of designated output bits at every site, matching on every adjacency. Compare each output gate with its entry. These copies never supply gate inputs. On a complete precision square the circuit therefore forces the list by acyclicity. Sum $a$ along each row of this square, starting at zero, with partial sums bounded by $2^b$. At the right endpoint require the final sum $A_b$ to satisfy
+\[
+ |A_b-2^b r_b|\le2,
+\]
+processing the copied list locally. Use a polynomial clock and reject malformed reports. Even when the square crosses many parents, neither signals nor sums reset at parent boundaries.
+
+\emph{The local predicate.} We give the implementation because two features of the fixed point construction matter here. A complete block must certify a legal parent without help from adjacent blocks, and its simulation must introduce no choices once the parent colors are known.
+
+A rank-$k$ tile is a quadruple of binary edge colors. Neighbors match on their common edge. A single program checks one quadruple at a specified rank. Its first tests concern the counts and grids just described. Display each coordinate with incoming and outgoing values on opposite edges, matching it unchanged in the perpendicular direction. Display $a$ on top and bottom. Within a parent, left and right edges carry $(p,P)$ and $(p,Q)$ respectively, and top and bottom edges carry $(p,P,Q)$. Use separators on the outer edges of the parent for these partial sums. At least one of the top and bottom edges is internal, so even a corner child knows $p,P,Q$.
+
+Use separate fields for the precision grids. Only their own square boundaries interrupt their sums and circuit wires. Each shared edge lists the signals traveling in both directions in fixed order. The predicate evaluates the gates at its site in local topological order from the incoming bits, and checks the outgoing bits and any designated outputs. All unused fields are zero, including any spare bits on the boundary. This description uses only the four colors, including on the perimeter of a finite patch.
+
+\emph{Encoding a parent.} Inside a block of $N_k$ by $N_k$ children, reserve one extra bit at each of a consecutive set of positions on each outer side for the corresponding parent color. Opposite sides use identical positions. Each rank-$k$ color starts with the self-delimiting prefix $1^k0$. The verifier checks that the four prefixes agree and that each string has the prescribed length $\ell_k$ for this rank. The ground rules require rank zero. Within a block the children compute the positions of the parent bits from $k$ alone, before reading them. Each child assigned a prefix bit checks it against the corresponding bit of $1^{k+1}0$, including the terminator. Every child carrying a bit of the top count $a$ compares it to that bit of its own $p$. As $p$ is shared throughout the block, the encoded count agrees with the sum in each child row.
+
+The four strings are routed to disjoint intervals on the initial row of a deterministic computation. Here is one layout. Put the computation box near the center with the initial row at its bottom. Number the positions along each side starting at the left or bottom. Use the same interval near the first quarter of each side for the boundary bits. Assign each input bit a distinct horizontal lane below the box and a distinct destination column in the box. For the north and south strings run vertically to the assigned lane, horizontally to the destination column, then vertically to the input. For the west and east strings take the lanes to be the rows of the boundary bits themselves, then turn upwards at the destinations. Use separate tracks for the four sides and for horizontal and vertical segments. A crossing copies both bits independently. Each segment and turn is determined by interval tests and translations of coordinates. A route from the north can thus cross the computation box without reading or changing the tableau.
+
+\emph{Checking the program.} Use the read-only program track of \cite[Section 2]{DRS}. Fix a universal machine with a local transition rule independent of its program. Its input consists of the four strings with delimiters, and the program can read its own text, including its length. The initial head position, blanks and exterior tape symbols are prescribed. Horizontal overlaps of adjacent triples of tape cells, including head information, give one consistent row. The left and right edges carry the two overlapping pairs, with fixed exterior symbols at the ends. Above the initial row the bottom edge supplies the central cell. On the initial row the bottom edge carries a separator on the tableau track. The local rule reconstructs the central cell from the arriving input bit on its separate track, the program text or the prescribed delimiter or blank, according to position. It checks this cell, including the initial head information, against the horizontal record. Below the last row each triple determines the next central cell on the top edge by the universal transition rule. On the last row use a top separator and check acceptance inside the box. Forbid leaving the box. On acceptance return the head to the origin and freeze in a distinguished state required there on the last row. Off the designated paths and tableau put blank simulation fields.
+
+More explicitly, when checking a rank-$k$ tile the program performs the field tests above and uses its coordinates modulo $N_k$ to test the portion of the routes and tableau at that single site. At a program position it reads the corresponding bit of its own text and compares it with the proposed symbol. At a transition it checks just the local update of the fixed machine. Neither test runs the rank-$(k+1)$ verifier. The comparison uses a variable index into the read-only track, so the program need not contain a literal copy of itself. Use its actual text for the rank-zero tests, enumerating all accepted ground quadruples.
+
+\emph{Resource bounds.} To distinguish the size of the input from the time allowed to read it, pad each rank-$k$ color to a fixed polynomial length $\ell_k$ in $B_k+e_{k+1}+1$. The degree is chosen to accommodate at most $B_k$ lists of signals, counters, coordinates and output bits of polynomial length. Simulation tracks add bounded width besides the coordinates and rank. The rank prefix costs $k+1=O(e_{k+1})$ bits. Put the count immediately after it on the top and bottom. In testing a child one can calculate $\ell_{k+1}$ and the relevant offsets in binary, with $O(e_{k+1}+1)$ bits, without scanning a parent color. The program inspects only one site of each circuit. Evaluating the uniform descriptions, checking all local fields and processing the output lists therefore take polynomial time in $B_k+e_{k+1}+1$, including universal machine overhead.
+
+The degrees can be fixed before choosing $\delta,d,e_1$. Computing the scales requires integer arithmetic on their binary descriptions. The constants $\delta,d,e_1$ can be stored in binary, and a fixed power $b^d$ takes $O_d(1)$ multiplications on $O_d(\log(b+1))$ bits. The routing tests use the same arithmetic on coordinates. Thus for a fixed sufficiently large integer $c$, choose rational $\delta>0$ with $c\delta<1/4$, then $d>2/\delta$ and finally $e_1$ sufficiently large. For $k\ge1$ put
+\[
+ R_k=2^{\lceil c\delta e_k\rceil}.
+\]
+Both $\ell_k$ and the running time on any rank-$k$ input are at most $R_k$, since $B_k=2^{\lfloor\delta e_k\rfloor}$ and $e_{k+1}=O(e_k)$. In making this choice the constant $c$ enters the layout only through arithmetic on the exponent of $R_k$. Rank zero has fixed finite cost $R_0$.
+
+Use a box of side $16R_k$ for a rank-$k$ test inside its $N_{k-1}$ by $N_{k-1}$ array of children. The input, fixed program, work tape and return to the origin fit, and $N_{k-1}\ge2^{e_k/3-1}$ leaves room for the routes and unused sites. Increasing $e_1$ makes these inequalities hold from rank one onwards.
+
+\emph{Decoding and refinement.} Induct on the rank in a locally legal ground rectangle. At rank zero each tile passes the program by definition. If the children pass, a complete block contains all four strings, their paths and the full tableau. Its initial program is correct by the children's comparisons. Determinism and the final state imply that the encoded parent passes the same program at the next rank. This argument uses only edges stored by the children, even along an exposed side. Shared edges give matching colors between complete parents. Thus a false program or a false acceptance at any finite rank would already violate a lower-rank test.
+
+Conversely, an accepted parent fixes the strings, their routes and the unique accepting computation in its children. The children's other fields have to be supplied separately. The only cross-checks on the encoded data are the rank and the comparison of $p$ with the parent count. We next supply consistent data for these tests.
+
+\emph{Existence.} Use the increments of $U$ on the ground plane and aligned nested parent grids. At all ranks prescribe counts by actual sums. Choose phases for the precision grids on each rank plane and fill them by the true computations and sums. Every interval of length $2^b$ has discrepancy at most one, so the endpoint tests pass. These assignments specify the extra fields consistently at all ranks.
+
+For arbitrarily large $K$, choose one rank-$K$ position away from the boundary, routes and computation zone of its prospective parent. With its prescribed fields and blank simulation tracks this is an accepted tile. Refine successively, supplying the deterministic simulation of each accepted parent and the prescribed extra fields on the corresponding rank plane. Neighboring simulations match by parent adjacency, and the count comparisons hold by construction. At the ground level add \eqref{transfer} as above. This gives arbitrarily large locally legal squares, hence a point by compactness.
+
+\emph{Incomplete boundaries.} In a locally legal ground rectangle the complete tiles at each rank form a rectangle. Stop at the last nonempty rank $K$. Record $u$ and the coordinate offsets through rank $K$, costing $O(n+e_{K+1})$ bits by telescoping the logarithms of the zoom factors. Here $S_K\le\min(n,m)$. Indeed, discarding the partial rows and columns of parents leaves exactly the aligned complete blocks. Repeating does not accumulate extra losses at rank $k$: the origins form a single grid modulo $S_k$, and any aligned $S_k$-square inside the rectangle contains all its children. Each complete tile now has a known $a$ by summing $u$ on its ground interval.
+
+At each nonempty rank record the phases and copied outputs once per precision, the left incoming row sums and the incoming circuit signals on the exterior of the complete-tile rectangle. These data cost $O(R_k(n+m)/S_k)$ bits. The restriction of an acyclic circuit to any subset is acyclic. With all external inputs supplied, even a fragment cut off from its outputs has uniquely determined internal signals. Its copied list was recorded separately.
+
+Record the full colors of children outside complete parents as well. The rank-$k$ rectangle has sides at most $n/S_k,m/S_k$. Its children outside complete parents lie in four strips of width at most $N_k$, costing $O(R_k N_k(n+m)/S_k)$ bits. This includes the last rank: if no complete parent fits, one direction has fewer than $2N_k$ sites. Working down from rank $K$, recover all other simulation tracks from the parent colors, and $p,P,Q$ from the child counts. Since $e_{k+1}-2e_k\le1-e_k/2$,
+\[
+ \sum_{k\ge0}R_k N_k/S_k\le R_0 N_0+4\sum_{k\ge1}2^{-e_k/4}<\infty .
+\]
+This proves the count bound in \eqref{freqbound}, including the diagonal layer.
+
+Finally let $r=\min(n,m)$ and take the largest $b$ with $2^b\le r/4$. Bounded $r$ can be absorbed in the constant, so assume $b>B_1$. At its assigned rank $k$, incomplete tiles remove less than $2S_k$ in each direction. The remaining lengths are at least $2\cdot2^b$, so they contain a whole precision square regardless of phase. On its horizontal interval $I$ the endpoint test and the approximation of $\alpha$ give $|\sum_{i\in I}u_i-\alpha 2^b|\le 2+2^b|r_b-\alpha|\le3$. Here $|I|=2^b>r/8$. Apply \eqref{means} there with the full vertical interval, then on the original rectangle. The horizontal mean differs from $\alpha$ by $O(1/r)$, proving \eqref{freqbound}.
+\end{proof}
+
+\section{Computations in a square}
+
+We use deterministic multitape Turing machines with a fixed number of one-sided tapes. Input $b\ge1$ is in binary. The output is a signed binary integer $z$ in canonical form with an end marker, starting at the left end of a designated tape, with $|2^{-b}z-h|\le2^{-b}$. Let $T(b)$ be $b$ plus the number of steps and $S(b)$ be $b$ plus the largest head displacement on any tape, including input and output. Heads start at the left end, so $b\le S\le T$.
+
+To apply Proposition~\ref{freq} we need a circuit for $h/\log M$ whenever $0<h\le\log M$. A computation of duration $T$ on tapes of length $S$ occupies area of order $TS$. We fold it into a square without knowing either resource bound separately.
+
+\subsection{Trying several tape lengths}
+At precision $\beta$ put
+\[
+ m=\max(0,\beta-J\lceil\log_2(\beta+1)\rceil),\qquad
+ P=2^{2m},\qquad L=16\cdot2^m
+\]
+for a fixed integer $J$. For each dyadic width $w=1,2,4,\dots,2^m$ run the same program for at most $2P/w$ steps with $w$ cells per tape. Reject if the input does not fit, a head leaves the allotted space or the deadline passes without a halt. Check the output format with a length bound $\beta+c_0$ including sign and delimiter. Freeze a halted computation. All successful trials agree. If $TS\le P$, then $S\le\sqrt P$ and the least such width at least $S$ satisfies $w<2S$. The initial input fits since its length is at most $\beta$. The deadline is sufficient since $2P/w\ge P/S\ge T$. This trial succeeds provided the output has the specified length.
+
+Use separate tracks for the widths in one square of side $L$. For a given width divide the middle $L/2$ rows into $L/w$ vertical strips of width $w$. One row of a strip holds one configuration, storing the tapes together at each position. Time runs alternately up and down, reversing the cell order in alternate strips. At a turn match columns at equal distance $r=0,\ldots,w-1$ from the dividing line by going out $r+1$ rows, across and back. The paths are nested and fit in the reserved $L/4$ rows. Simultaneous turns on the same side use disjoint pairs of strips.
+
+There are $L^2/(2w)=128P/w$ configuration rows, enough for initialization, transitions and a final scan. In a row collect the symbols at the heads by a directed scan, then broadcast the transition by a reverse scan on separate wires. Exchange head flags locally with neighbors. These scans increase depth but use polynomially many gates per site. The last scan collects the bounded output and success flag. Use fixed padding for unused positions. Each trial has fixed output positions, with zeros for unused bits. The time order, scan order and directed copies at turns give an acyclic circuit.
+
+Strip number, parity, time index and position on a turn follow by arithmetic on $O(\beta+1)$ bits. Even for a varying explicit program of length $O(\beta+1)$ with $O(\beta+1)$ tapes, a gate description takes polynomial time. Each scan carries one symbol and flag per tape, and a transition can be selected by comparison with the listed entries. We use explicit tape and transition lists. The degrees are independent of $J$ and of the program. In particular $J$ enters the layout only through the arithmetic for $m$; the number of widths is at most $\beta+1$.
+
+\subsection{The sufficient condition}
+Choose $d$ as in Proposition~\ref{freq}, allowing the polynomial number of parallel copies and the arithmetic below. Take $J>d+2$ and $D>2J$. Use $\beta=b+c_1$ for a fixed sufficiently large $c_1$. Since
+\[
+ P\ge 4^\beta/(4^J(\beta+1)^{2J}),
+\]
+the assumed product bound implies $TS\le P$ eventually. Choose $c_0$ for the fixed $h$. The square side is $O(2^b/b^J)$. Divide the first successful result, interpreted as a dyadic, by $\log M$. For fixed $M$, the series in $(M-1)/(M+1)$ takes $O_M(\beta+1)$ terms for error $2^{-\beta}$ and uses polynomial-time rational arithmetic. Round the quotient to $\beta$ fractional places. Since $\log M\ge\log 2$ and $h\le\log M$, the error is at most a constant times $2^{-\beta}$, hence at most $2^{-b}$ by choice of $c_1$.
+
+\subsection{A hard entropy}
+Enumerate deterministic programs $A_i$, $i\ge2$, each infinitely often, with description length $O(i)$ and polynomial decoding time in $i$. For example, take the binary expansion of the exponent of two in $i$, remove the leading one if present and interpret malformed codes as a nonhalting program. Put
+\[
+ h_*=\sum_{i\ge1}d_i4^{-i},\qquad d_1=2,\qquad d_i\in\{0,2\}.
+\]
+Try $A_i$ at $\beta_i=2i+3$ by the construction above with $c_0=5$. On failure put $d_i=0$. Otherwise let $y$ be the reported dyadic. On the circle of circumference four choose the smaller $d\in\{0,2\}$ for which $4^i y$ has distance greater than $1/8$ from $[d,d+2/3]$, and put $d_i=d$. The two arcs are separated by gaps of length $4/3$.
+
+Earlier digits contribute a multiple of four to $4^ih_*$ and later ones at most $2/3$. Thus a successful report has $|y-h_*|>2^{-\beta_i}$. A correct algorithm has output within the length bound since $1/2\le h_*\le2/3$. It must use product greater than $P$ at every occurrence. Taking $C=2J+1$ gives the asserted lower bound for all sufficiently large occurrences.
+
+The tests are bounded simulations of fixed programs with no access to the digits. Even if a program attempts to compute this same sequence, the circuit still has a fixed finite depth. Each digit can therefore be computed independently. For precision $b$ run the trials for $2\le i\le\lceil(b+c_1)/2\rceil$ on separate tracks of one square. Since $\beta_i\le b+c_1+4$ and $2^\beta/(\beta+1)^J$ is eventually increasing, the largest side is $O(2^b/b^J)$. The number of tracks and local description time remain polynomial in $b$. The omitted tail is at most $(2/3)2^{-(b+c_1)}$. Compute the digits from the reports and divide the partial sum by $\log M$ as before. The operations involve polynomially many numbers of polynomial bit length with degrees independent of $J,d$. This gives the required grid description even though no fast sequential approximation of $h_*$ was assumed.
+
+\begin{proof}[Proof of Theorem~\ref{real}]
+Use a singleton for zero. Otherwise fix $M$ with $\log M\ge h$, where $h$ satisfies part (1) or equals $h_*$. Apply Proposition~\ref{freq} to $\alpha=h/\log M$. In the resulting $Z$ replace each marked symbol by $M$ independent copies, imposing only the rules on the underlying symbols. The new SFT $W_M$ satisfies
+\[
+ \log|\LL^{\loc}_{n,m}(W_M)|\le \alpha nm\log M+O(n+m)
+\]
+by \eqref{freqbound}. For any configuration of $Z$, independent choices on the marked sites give at least $M^{\alpha n^2-O(n)}$ occurring squares. Thus $h(W_M)=h$. Lemma~\ref{upgrade} gives the required $X_M$.
+\end{proof}
+
+\section{Factors at equal entropy}
+
+We need the equality case of a conditional entropy bound. Let $(A,B)$ be a shift-invariant finite-alphabet process on $\Z^2$ with $h(B)=0$. Given $B$, suppose $A_v$ takes values in a prescribed set of size $m(B_v)$. If
+\[
+ h(A,B)=\mathbb E\log m(B_0),
+\]
+then given the entire $B$ the variables $A_v$ are independent and uniform on those sets.
+
+Indeed, for each square $F$ we have $H(A_F\mid B)\le |F|\mathbb E\log m(B_0)$. Strict inequality would persist with some deficit $\eta>0$ upon conditioning on $B_D$ for a sufficiently large finite $D\supset F$, by convergence of conditional entropies. Tile a large square by translates of $F$ up to a negligible boundary. Adjoin the $B$ variables on the square enlarged by a fixed margin covering all corresponding translates of $D$. They cost sublinear entropy in the area. Conditional subadditivity would give $h(A,B)\le\mathbb E\log m(B_0)-\eta/|F|$. Thus equality holds for every square. The uniform law on its conditional product set is the unique maximizer, proving the assertion by a countable intersection.
+
+\begin{proof}[Proof of Theorem~\ref{factors}]
+Use the systems of Theorem~\ref{real}. When $\log M=h$ take $X_M=W_M$ to be the full shift over a one-point base with all sites marked. Given a factor $\phi:X_M\to X_N$, lift a maximal measure of $X_N$ to an invariant measure of $X_M$. Maximal measures exist by upper semicontinuity of the entropy of finite-alphabet subshifts. For the lift, approximate the measure by finite atomic measures, lift their atoms, take a weak limit and average over squares along a convergent subsequence. Equality of entropies forces the lift to be maximal. Lemma~\ref{upgrade} places both processes on $W_M,W_N$ respectively.
+
+Write $U,V$ for the respective underlying processes and $A,A'$ for the copy labels, using a single value at unmarked sites. Integrating \eqref{freqbound} and passing to large squares gives marking probabilities $h/\log M$ and $h/\log N$. Both bases have entropy zero, so their joint process $B=(U,V)$ does too. Consequently
+\[
+ h(A,B)=h(A,U)=h=h(A',V)=h(A',B).
+\]
+Indeed adjoining either base increases entropy by at most its own entropy. The expected logarithm of the number of available labels is $h$ on each side. Applying the equality case to both processes over $B$ gives the respective uniform product laws conditional on the same pair of bases.
+
+Let $D$ be a finite input window for $\phi$ at the origin. On a set of bases of positive probability the origin is marked in $V$. Fix such a pair for which both conditional laws hold and the output is given almost surely by the coordinate rule. If $k$ sites of $D$ are marked in $U$, there are $M^k$ equiprobable input assignments there. Each output label has probability $1/N$ and is a function of this assignment with the bases fixed. Hence $N\mid M^k$.
+\end{proof}
+
+\begin{thebibliography}{DRS}
+\raggedright
+\bibitem[BPS]{BPS} M. Boyle, R. Pavlov and M. Schraudner, \href{https://math.umd.edu/~mboyle/papers/bpspaper_tams.pdf}{Multidimensional sofic shifts without separation and their factors}, \emph{Trans. Amer. Math. Soc.} \textbf{362} (2010), 4617--4653.
+
+\bibitem[BS]{BS} M. Boyle and M. Schraudner, \href{https://math.umd.edu/~mboyle/papers/f7may07.pdf}{$\Z^d$ shifts of finite type without equal entropy full shift factors}, \emph{J. Difference Equ. Appl.} \textbf{15} (2009), 47--52.
+
+\bibitem[DRS]{DRS} B. Durand, A. Romashchenko and A. Shen, \href{https://arxiv.org/abs/0910.2415}{Fixed-point tile sets and their applications}, \emph{J. Comput. System Sci.} \textbf{78} (2012), 731--764.
+
+\bibitem[G]{G} S. Gangloff, \href{https://sfgangloff.github.io/files_pdf/these.pdf}{Algorithmic complexity of growth-type invariants of SFT under dynamical constraints and principles of information processing under these constraints}, Ph.D. thesis, Aix-Marseille Université, 2018.
+
+\bibitem[GS]{GS} S. Gangloff and M. Sablik, \href{https://arxiv.org/abs/1706.01627}{Quantified block gluing, aperiodicity and entropy of multidimensional SFT}, arXiv:1706.01627.
+
+\bibitem[HM]{HM} M. Hochman and T. Meyerovitch, A characterization of the entropies of multidimensional shifts of finite type, \emph{Ann. of Math.} (2) \textbf{171} (2010), 2011--2038.
+
+\bibitem[PS]{PS} R. Pavlov and M. Schraudner, \href{https://doi.org/10.1007/s11854-015-0014-4}{Entropies realizable by block gluing $\Z^d$ shifts of finite type}, \emph{J. Anal. Math.} \textbf{126} (2015), 113--174.
+
+\bibitem[S]{S} M. H. Schraudner, One-dimensional projective subdynamics of uniformly mixing $\Z^d$ shifts of finite type, \emph{Ergodic Theory Dynam. Systems} \textbf{35} (2015), 1962--1999.
+
+\bibitem[ST]{ST} V. Salo and I. Törmä, \href{https://arxiv.org/abs/2605.31237}{Two block gluing constructions}, arXiv:2605.31237, 2026.
+
+\bibitem[St]{Stock} L. Stockmeyer, On approximation algorithms for \#P, \emph{SIAM J. Comput.} \textbf{14} (1985), 849--861.
+\end{thebibliography}
+\end{document}
