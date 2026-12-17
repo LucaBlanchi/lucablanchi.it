@@ -30,13 +30,15 @@
 \keywords{multidimensional shifts of finite type, block gluing, topological entropy, Wang tiles, factor maps}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We characterize the entropies of planar block gluing shifts of finite type by a supremum over finite rectangles with two arbitrary binary adjacency matrices. Truncating the supremum gives approximations to error $1/t$ in time $2^{O(t)}$ and space $O(t)$ simultaneously. Conversely, every nonnegative real approximable to error $2^{-b}$ with time-space product $O(4^b/b^D)$ for an absolute constant $D$ occurs. We also construct an entropy for which every algorithm exceeds $4^b/b^C$ infinitely often, for an absolute constant $C$. The construction encodes computations in a tiling with a symbol count accurate to within a constant times the perimeter on every locally legal rectangle. For each positive entropy obtained by this construction we give infinitely many pairwise incomparable systems under factor maps.
+We characterize the real numbers that occur as topological entropies of block gluing shifts of finite type on the plane. Our characterization uses counts of rectangular patterns defined by two arbitrary binary adjacency matrices. It yields an approximation algorithm with error $1/t$ running in time $2^{O(t)}$ and space $O(t)$ simultaneously.
+
+We also prove that every nonnegative real approximable to error $2^{-b}$ with time-space product $O(4^b/b^D)$ occurs, for an absolute constant $D$. We construct an entropy for which every approximation algorithm has time-space product exceeding $4^b/b^C$ infinitely often, for an absolute constant $C$. Both constructions use a tiling in which the number of marked sites differs from the prescribed density times the area by at most a constant times the perimeter, even on rectangles that do not extend to the plane. Each positive entropy obtained by these constructions admits infinitely many pairwise incomparable realizations under factor maps.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 
-A nonempty subshift is \emph{block gluing} if some integer $g\ge0$ allows any two occurring rectangular patterns at $\ell^\infty$ distance greater than $g$ to occur together in their prescribed positions. Rectangles are finite and axis-parallel. Which entropies occur for such shifts of finite type (SFTs) on $\Z^2$ \cite[Question 1]{G}? Write $\HH$ for this set and use natural logarithms unless otherwise indicated.
+A nonempty subshift is \emph{block gluing} if some integer $g\ge0$ allows any two occurring rectangular patterns at $\ell^\infty$ distance greater than $g$ to occur together in their prescribed positions. Rectangles are finite and axis-parallel. Which entropies occur for such shifts of finite type (SFTs) on $\Z^2$ \cite[Question 1, p.~19]{G}? Write $\HH$ for this set and use natural logarithms unless otherwise indicated.
 
 Without the gluing condition the spectrum consists of all nonnegative right recursively enumerable reals \cite{HM}. A linearly growing gap still permits this spectrum \cite{GS}. For a constant gap Pavlov and Schraudner \cite[Theorem 1.4]{PS} proved computability in time $2^{O(t^2)}$ at error $1/t$. See also \cite[Introduction]{ST}.
 
@@ -389,7 +391,7 @@ Let $D$ be a finite input window for $\phi$ at the origin. On a set of bases of 
 
 \bibitem[DRS]{DRS} B. Durand, A. Romashchenko and A. Shen, \href{https://arxiv.org/abs/0910.2415}{Fixed-point tile sets and their applications}, \emph{J. Comput. System Sci.} \textbf{78} (2012), 731--764.
 
-\bibitem[G]{G} S. Gangloff, \href{https://sfgangloff.github.io/files_pdf/these.pdf}{Algorithmic complexity of growth-type invariants of SFT under dynamical constraints and principles of information processing under these constraints}, Ph.D. thesis, Aix-Marseille Université, 2018.
+\bibitem[G]{G} S. Gangloff, \href{https://theses.fr/2018AIXM0231}{Algorithmic complexity of growth-type invariants of SFT under dynamical constraints and principles of information processing under these constraints}, Ph.D. thesis, Aix-Marseille Université, 2018.
 
 \bibitem[GS]{GS} S. Gangloff and M. Sablik, \href{https://doi.org/10.1007/s11854-021-0172-5}{Quantified block gluing for multidimensional subshifts of finite type: aperiodicity and entropy}, \emph{J. Anal. Math.} \textbf{144} (2021), 21--118.
 
