@@ -6,31 +6,33 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Finite Homomorphism Tests and Subgroup Profiles of Abelian-by-Finite Groups}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Finite Homomorphism Tests for Group Extensions and Subgroup Profiles of p-Groups}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
-\setlength{\textwidth}{386pt}
+\setlength{\textwidth}{400pt}
 \setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
 \setlength{\evensidemargin}{\oddsidemargin}
 \setlength{\emergencystretch}{1.5em}
 \begin{document}
-\title[Finite homomorphism tests]{Finite Homomorphism Tests and Subgroup Profiles of Abelian-by-Finite Groups}
+\title[Finite homomorphism tests]{Finite Homomorphism Tests for Group Extensions and Subgroup Profiles of $p$-Groups}
 \author{Luca Blanchi}
 \date{December 14, 2026}
-\subjclass[2020]{Primary 20K01; Secondary 20E07}
+\subjclass[2020]{Primary 20E22; Secondary 20D15, 20E07}
 \keywords{Homomorphism counts, finite groups, subgroup profiles}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Fix a finite group $Q$ and a positive integer $m$. We determine when finitely many homomorphism counts distinguish all extensions of $Q$ by finite abelian groups of exponent dividing $m$. For each prime $p$ dividing $m$, the Sylow $p$-subgroups of $Q$ must be cyclic and must be trivial if $p^2$ divides $m$. This criterion holds for tests in either direction and for mixtures of the two. For every prime $p$ we construct arbitrarily large families of non-isomorphic $p$-groups with the same proper subgroup and quotient data, including the sizes of conjugacy classes of subgroups. This answers the ordinary sibling question of Eick and Schanze and gives a logarithmic lower bound for the subgroup profile problem of Gowers for groups of order a power of two.
+Fix a finite group $Q$ and a positive integer $m$. We show that finitely many homomorphism counts distinguish all finite extensions of $Q$ by abelian groups of exponent dividing $m$ if and only if the Sylow $p$-subgroups of $Q$ are cyclic for every prime $p$ dividing $m$ and trivial whenever $p^2$ divides $m$. The criterion is the same whether we count maps from test groups, to test groups, or in both directions. For each fixed prime $p$, as $n\to\infty$ we construct at least $(1-o(1))p^n/(n(p-1))$ pairwise non-isomorphic groups of order $p^{2n+1}$. Their proper subgroups and quotients match up to isomorphism with multiplicity, and the subgroup matching preserves conjugacy in both directions. This answers the question of Eick and Schanze on ordinary siblings and gives a logarithmic lower bound for the subgroup profile problem of Gowers at every order $2^\ell$ with $\ell\geq 7$.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 
-Write \(h(G,H) = \left| {\operatorname{Hom}(G,H)} \right|\). A finite group \(G\) is determined up to isomorphism by the numbers \(h(T,G)\) for all finite groups \(T\), or by the numbers \(h(G,T)\). Indeed, partitioning maps by kernel recovers injection counts in the first case, and partitioning by image recovers surjection counts in the second. Following Ceres, Costoya and Viruel \cite[Definition 4.13]{ref1}, we call the groups \(T\) used in these two tests a left and a right test family, respectively.
+Write \(h(G,H)=|\operatorname{Hom}(G,H)|\). A finite group \(G\) is determined up to isomorphism by the counts \(h(T,G)\) as \(T\) ranges over all finite groups, or by the counts \(h(G,T)\). Partitioning maps by kernel recovers injection counts in the first case, and partitioning by image recovers surjection counts in the second.
 
-When does a fixed finite list of tests suffice for an infinite class? Let \(\mathcal{E}_{m}(Q)\) consist of the finite groups with an abelian normal subgroup of exponent dividing \(m\) and quotient isomorphic to \(Q\). We consider abstract group isomorphism, with no choice of kernel or quotient map specified.
+When does a finite list suffice? A \emph{left test family} for a class \(\mathcal D\) of finite groups is a set of finite groups \(T\) such that the counts \(h(T,G)\) distinguish the isomorphism classes in \(\mathcal D\). A \emph{right test family} uses \(h(G,T)\) instead (cf. Ceres, Costoya and Viruel \cite[Definition 4.13]{ref1}).
+
+Let \(\mathcal{E}_{m}(Q)\) consist of the finite groups with an abelian normal subgroup of exponent dividing \(m\) and quotient isomorphic to \(Q\). We consider abstract group isomorphism, with no choice of kernel or quotient map specified.
 
 \noindent\textbf{Theorem 1.} Let \(Q\) be finite and \(m \geq 1\). The following are equivalent.
 
@@ -66,9 +68,11 @@ The \(k\)-profile of a group counts its subgroups of each isomorphism type gener
 
 \emph{Proof.} For \(\ell = 2n + 1\) and \(n \geq 3\), Theorem 2 gives at least two groups (there are at least two monic irreducible binary polynomials of degree \(n\)). Their Frattini quotients have dimension \(n + 1\) by (4) below. All subgroups generated by at most \(n\) elements are proper, so their \(n\)-profiles agree.
 
-Equivalently, one can match ordered \(n\)-tuples with exactly the same word relations. For each matched pair of subgroups transport the generating tuples by any isomorphism. This preserves distinctness if required. Conversely the relations determine the marked group generated by a tuple, and each copy of a given group contributes the same number of generating tuples.
+Match all ordered \(n\)-tuples, allowing repetitions, by transporting the generating tuples of each subgroup to those of its partner by an isomorphism. This preserves every word relation. Conversely, the relations determine the isomorphism type of the generated subgroup, and each copy of that type contributes the same number of generating \(n\)-tuples. Thus a matching of all tuples preserving their relations gives equality of profiles.
 
-For \(\ell = 2n + 2\) take the direct product of each group with \(\mathrm{C}_{2}\). Keep the second coordinates of the tuples unchanged. A word vanishes in the product precisely when it vanishes in both coordinates, so the profiles still agree. The products remain non-isomorphic since the positive factor \(h\left( T,\mathrm{C}_{2} \right)\) cancels from every left count. Finally every group of order \(2^{\ell}\) is generated by at most \(\ell\) elements. \qed
+For \(\ell=2n+2\) take the direct product of each group with \(\mathrm C_2\). Match the first coordinates as above and keep the second coordinates unchanged. A word vanishes in the product exactly when it vanishes in both factors. In both cases the matching restricts to the tuples of distinct elements considered by Gowers, since the relations \(x_i x_j^{-1}=1\) detect repeated entries.
+
+The direct products remain non-isomorphic since the positive factor \(h\left( T,\mathrm{C}_{2} \right)\) cancels from every left count. Finally every group of order \(2^{\ell}\) is generated by at most \(\ell\) elements. \qed
 
 \section{Finite tests}
 
@@ -151,9 +155,9 @@ In (3) the system matrix is \(B \otimes I + pD \otimes {\tilde{A}}_{f}\) over \(
 \[
   V_{f} = \operatorname{Ind}_{P}^{Q}M_{f},\quad W_{f} = V_{f} \oplus \left( k\lbrack Q\rbrack \right)^{c},\quad G_{f} = W_{f} \rtimes Q,
 \]
-where \(p^{c} > |Q|\). These groups belong to \(\mathcal{E}_{m}(Q)\). In coset coordinates, any fixed system over the group ring of \(Q\) on \(V_{f}\) becomes a fixed system over that of \(P\) on \(M_{f}\). The same holds for the duals. The regular summands contribute a fixed factor.
+where \(p^{c} > |Q|\). These groups belong to \(\mathcal{E}_{m}(Q)\). In coset coordinates, a system over \(\mathbb Z[Q]\) in \(r\) unknowns in \(V_f\) becomes a system over \(\mathbb Z[P]\) in \(r[Q:P]\) unknowns in \(M_f\). The same holds for the duals. The regular summands contribute a fixed factor.
 
-For fixed \(T\), formula (1) now gives identical counts \(h\left( T,G_{f} \right)\) for all sufficiently large common degrees \(n\), since the crossed homomorphism equations are linear. For \(h\left( G_{f},T \right)\), the inversion in Lemma 4 reduces the problem to counting \(Q\)-maps \(W_{f} \rightarrow B\) for fixed finite abelian \(Q\)-modules \(B\). By finite abelian duality these correspond to \(Q\)-maps \(B^{\vee} \rightarrow W_{f}^{\vee}\). A finite presentation of \(B^{\vee}\) gives a fixed linear system, so Lemma 6 applies again.
+For fixed \(T\), formula (1) now gives identical counts \(h\left( T,G_{f} \right)\) for all sufficiently large common degrees \(n\), since the crossed homomorphism equations are linear. For \(h\left( G_{f},T \right)\), the inversion in Lemma 4 reduces the problem to counting \(Q\)-maps \(W_{f} \rightarrow B\) for fixed finite abelian \(Q\)-modules \(B\). On taking duals into \(\mathbb Q/\mathbb Z\), these correspond to \(Q\)-maps \(B^{\vee} \rightarrow W_{f}^{\vee}\). A finite \(\mathbb Z[Q]\)-presentation of \(B^{\vee}\) gives a fixed linear system, so Lemma 6 applies again.
 
 We check that the number of abstract isomorphism types tends to infinity. In (2) the common fixed space is the second summand. From the quotient to this space the two action differences induce \(I,A_{f}\). In (3) multiplication by \(p\) and the action difference induce \(I,A_{f}\) from \(M_{f}/pM_{f}\) to \(pM_{f}\). Thus an isomorphism forces similarity of the matrices, hence equality of the polynomials. An idempotent endomorphism induces on both layers the same idempotent commuting with \(A_{f}\). The centralizer of \(A_{f}\) is the field \(k\left\lbrack A_{f} \right\rbrack\), so the induced idempotent is zero or one. An endomorphism zero on both layers has square zero. Applying this to the idempotent or its complement proves indecomposability.
 
@@ -237,7 +241,7 @@ A. Ceres, C. Costoya and A. Viruel. \href{https://arxiv.org/abs/2506.01501}{Hom-
 D. G. Higman. Indecomposable representations at characteristic \(p\). \emph{Duke Math. J.} \textbf{21} (1954), 377--381.
 
 \bibitem{ref3}
-B. Eick and H. Schanze. \href{https://arxiv.org/pdf/2603.09363}{The group identification problem for \(p\)-groups of small order}. \emph{Groups Complex. Cryptol.} \textbf{18} (2026), no. 2, 3:1--3:13.
+B. Eick and H. Schanze. \href{https://doi.org/10.46298/jgcc.2026.18.2.17698}{The group identification problem for \(p\)-groups of small order}. \emph{Groups Complex. Cryptol.} \textbf{18} (2026), no. 2, 3:1--3:13.
 
 \bibitem{ref4}
 J. B. Wilson. \href{https://doi.org/10.4086/toc.2019.v015a019}{The threshold for subgroup profiles to agree is logarithmic}. \emph{Theory Comput.} \textbf{15} (2019), no. 19, 1--25.

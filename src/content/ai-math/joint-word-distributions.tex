@@ -22,7 +22,7 @@
 \keywords{Word maps, joint distributions, finite groups}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-For each positive integer $r$, we characterize the information contained in the probabilities that $r$ words evaluated on the same random inputs all equal the identity. These probabilities determine, and are determined by, the multiplicities of the quotients admitting a faithful complex representation with at most $r$ irreducible constituents. Each additional equation distinguishes some groups that all smaller systems fail to distinguish. The full joint distributions of triples of words determine every finite group. We construct arbitrarily large families of non-isomorphic groups of class two and exponent $p$ with identical joint distributions for every pair of words.
+How many words on common random inputs are needed to determine a finite group? If we record only the probability that all the words equal the identity, no fixed number suffices. For every $r\geq 1$, some groups can be distinguished by $r+1$ equations but not by $r$. Using character expansions, we show that the probabilities for $r$ equations encode exactly the multiplicities of those quotients that admit a faithful complex representation with at most $r$ irreducible constituents. For groups of order $N$, it suffices to use at most $\tau(N)-1$ variables, where $\tau(N)$ counts the positive divisors of $N$. Three words suffice if we retain the full joint distribution. To show that two do not suffice, we construct arbitrarily large families of pairwise non-isomorphic groups of class two and exponent $p$. Between any two groups in a family there is a single bijection preserving the joint law of every pair of words.
 \end{abstract}
 \maketitle
 
@@ -57,9 +57,11 @@ Now retain the full joint law of \(\mathbf{w}(\mathbf{g})\). Say that \(G,H\) ha
 \]
 pairwise non-isomorphic groups of order \(p^{n + 3}\) with the same two-word distributions. Each has class two and exponent \(p\), and its centre equals its derived subgroup and has order \(p^{3}\).
 
-The dimension three is sharp. For groups of class two and exponent \(p\) with derived subgroup of dimension at most two, the order and the probabilities for pairs of products of commutators suffice (§3). In Theorem B every pair of independent scalar forms of the commutator map spans a pencil of the same type. To handle words with nonzero linear parts we also match all the radical lines by one permutation.
+The dimension three in Theorem B is sharp. For groups of class two and exponent \(p\) with derived subgroup of dimension at most two, the order and the probabilities for pairs of products of commutators determine the group (§3). In Theorem B every pair of independent scalar forms of the commutator map spans a pencil of the same type. To handle words with nonzero linear parts we also match all the radical lines by one permutation.
 
-Cocke and Ho \cite[§4]{ref1} asked what can be recovered from the set of distributions of individual words in a fixed number of variables. Here the words are labelled and share their inputs. Levy \cite{ref2} computed fibres of individual words for groups of class two and exponent \(p\). Lewis and Wilson \cite{ref3} constructed large families with identical character tables. Singh \cite{ref4} studies joint measures with the tuple fixed and the finite target varying.
+Cocke and Ho \cite[§4]{ref1} asked what the set of distributions of individual words in a fixed number of variables determines. Taking marginals in Theorem B gives identical sets for every number of variables. For individual words, examples already follow by applying Levy \cite[Corollaries 3.1 and 3.2]{ref2} to groups with identical character tables \cite{ref3}, \cite[§6.1]{ref8}. Indeed, in class two and exponent \(p\), a nonzero linear part gives the uniform law. Otherwise a change of variables reduces the word to a product of commutators on disjoint pairs, with the number of pairs equal to half the rank of its alternating matrix. The character table determines the resulting law, and corresponding classes have equal sizes.
+
+Theorem B matches the words themselves and retains their dependence through the common inputs. Singh \cite{ref4} studies joint measures with the tuple fixed and the finite target varying.
 
 \section{Which quotients do the probabilities determine?}
 
@@ -79,7 +81,7 @@ Multiply \(r\) copies and group the tuples by their common kernel \(L\). They ar
 \]
 where \(Q\) runs over isomorphism types. Taking all words trivial gives \(N^{r} = \sum_{Q}q_{G}(Q)c_{r}(Q)\). This proves sufficiency, including recovery of the order.
 
-For the converse fix groups of common order \(N\). For each \(s\) let \(U_{s}\) be the quotient of \(F_{s}\) by the intersection of the kernels of all homomorphisms to \(G\) or \(H\). This is a finite group. Regard \(P_{G}\) as a function on \(U_{s}^{r}\). For each input tuple, evaluation gives an epimorphism \(\pi:U_{s} \rightarrow K\) onto the subgroup \(K \leq G\) it generates. Its contribution to \(N^{s}P_{G}\) is
+For the converse we separate the contributions of generating tuples from those of tuples in proper subgroups. Fix groups of common order \(N\). For each \(s\) let \(U_{s}\) be the quotient of \(F_{s}\) by the intersection of the kernels of all homomorphisms to \(G\) or \(H\). This is a finite group. Regard \(P_{G}\) as a function on \(U_{s}^{r}\). For each input tuple, evaluation gives an epimorphism \(\pi:U_{s} \rightarrow K\) onto the subgroup \(K \leq G\) it generates. Its contribution to \(N^{s}P_{G}\) is
 \[
   \prod_{i}\mathbf{1}_{\pi(w_{i}) = 1} = \frac{1}{|K|^{r}}\sum_{\boldsymbol{\chi} \in {\operatorname{Irr}(K)}^{r}}\prod_{i}\chi_{i}(1)\left( \chi_{i} \circ \pi \right)\left( w_{i} \right).
 \]
@@ -102,7 +104,7 @@ The value at \(s = 0\) is one for the trivial quotient and zero otherwise, by th
 
 \subsection{The number of equations}
 
-By the theorem of Žmud' \cite[Theorem 2.24]{ref6}, \(Q \in \mathcal{Q}_{r}\) precisely when its socle is generated as a normal subgroup by at most \(r\) elements. For a finite \(p\)-group the socle consists of the central elements of order dividing \(p\), since every nontrivial normal subgroup meets the centre. Thus the criterion is that the centre have rank at most \(r\).
+By the theorem of Žmud' \cite[Corollary 2.25]{ref6}, \(Q \in \mathcal{Q}_{r}\) precisely when its socle is generated as a normal subgroup by at most \(r\) elements. For a finite \(p\)-group the socle consists of the central elements of order dividing \(p\), since every nontrivial normal subgroup meets the centre. Thus the criterion is that the centre have rank at most \(r\).
 
 \noindent\textbf{Corollary 1.} For every \(r \geq 1\) there are two finite groups with equal probabilities for all systems of \(r\) equations and unequal probabilities for some system of \(r + 1\) equations.
 
@@ -221,8 +223,8 @@ Take \(V = \mathbb{F}_{3}^{7}\). Let \(E_{ij}\) have entries \(1, - 1\) at \((i,
 \]
 The strictly upper triangular entries of the alternating matrices \(C_{1},C_{2}\), in lexicographic order of \((i,j)\), are
 
-{[} \(C_{1}\) \texttt{200022110222020200001}\\
-\(C_{2}\) \texttt{210202020212012222200} {]}
+\noindent \(C_{1}\) \texttt{200022110222020200001}\\
+\(C_{2}\) \texttt{210202020212012222200}
 
 For each triple \(\left( A,B,C_{i} \right)\) take the map with these coordinate matrices. At all thirteen points \(\lbrack x:y:z\rbrack \in \mathbb{P}^{2}\left( \mathbb{F}_{3} \right)\) the matrix \(xA + yB + zC_{i}\) has rank six. On each of the thirteen projective lines the four corresponding radical lines span a space of dimension four.
 
@@ -252,7 +254,7 @@ V. A. Bovdi, T. G. Gerasimova, M. A. Salim and V. V. Sergeichuk. \href{https://d
 B. Steinberg. \href{https://arxiv.org/abs/2201.09129}{Extensions of theorems of Gaschütz, Žmud' and Rhodes on faithful representations}. arXiv:2201.09129 (2022).
 
 \bibitem{ref7}
-L. Blanchi. \href{https://lucablanchi.it/ai-math/finite-homomorphism-tests-subgroup-profiles}{Finite homomorphism tests and subgroup profiles of abelian-by-finite groups}. Preprint (2026).
+L. Blanchi. \href{https://lucablanchi.it/ai-math/finite-homomorphism-tests-subgroup-profiles}{Finite homomorphism tests for group extensions and subgroup profiles of \(p\)-groups}. Preprint (2026).
 
 \bibitem{ref8}
 J. B. Wilson. \href{https://theoryofcomputing.org/articles/v015a019/}{The threshold for subgroup profiles to agree is logarithmic}. \emph{Theory Comput.} \textbf{15} (2019), no. 19, 1--25.
