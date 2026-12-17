@@ -37,6 +37,7 @@ const topics: Record<string, string[]> = {
     "finite-homomorphism-tests-subgroup-profiles",
     "homomorphism-counting-pushouts",
     "joint-word-distributions",
+    "strong-siblings-finite-p-groups",
   ],
   "Number theory and combinatorics": [
     "ordered-factorizations",
