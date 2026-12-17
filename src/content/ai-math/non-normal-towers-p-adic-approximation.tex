@@ -22,7 +22,7 @@
 \keywords{p-adic approximation, non-normal towers, homology}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-For compact $p$-adic analytic completions, Kionke's approximation theorem for $p$-adic Betti numbers and torsion holds along arbitrary open subgroups tending to the identity. We give sharp congruences in terms of the power filtration of a uniform subgroup. In contrast, for a single finite aspherical two-complex and its full pro-$p$ completion, the possible simultaneous limits of the second rational Betti number and the order of the prime-to-$p$ torsion in first homology fill $\mathbb Z_p\times(1+p\mathbb Z_p)$. This holds even for towers in which every subgroup has index $p$ in an open normal subgroup tending to the identity.
+For compact $p$-adic analytic completions, Kionke's approximation theorem for $p$-adic Betti numbers and torsion holds along arbitrary open subgroups tending to the identity. We give sharp congruences in terms of the power filtration of a uniform subgroup and a sufficient condition for approximation in general virtually pro-$p$ groups, formulated in terms of fixed points on finite transitive sets. In contrast, for a single finite aspherical two-complex and its full pro-$p$ completion, the possible simultaneous limits of the second rational Betti number and the order of the prime-to-$p$ torsion in first homology fill $\mathbb Z_p\times(1+p\mathbb Z_p)$. This holds even for towers in which every subgroup has index $p$ in an open normal subgroup tending to the identity.
 \end{abstract}
 \maketitle
 
@@ -46,19 +46,21 @@ v_{p}\left( b_{j}\left( H;{\mathbb{F}}_{\ell} \right) - \beta_{j}\left( {\mathbb
 \]
 where \(\ell \neq p\) is prime and \(\operatorname{ord}\) denotes multiplicative order. All three bounds are sharp already for \(G = {\mathbb{Z}}_{p}\).
 
+For the Frattini series of a uniform group, the divisibility argument in Kionke's proof of Theorem 7.7 \cite[Proposition 7.6 and §7.7]{ref1} already gives the rational bound and a bound of the form \(d+1-c_{\ell,p}\) over finite fields. For arbitrary \(H\subseteq U_d\) a simple module may have a proper nonzero space of \(H\)-invariants. A cyclic action controls its codimension and also gives the torsion congruence.
+
 The last bound tends to infinity for fixed \(\ell\), since the prime-to-\(p\) part of the order divides \(p - 1\) and \(\ell\) has infinite order in \({\mathbb{Z}}_{p}^{\times}\). Extension of the coefficient field leaves ranks unchanged.
 
 \noindent\textbf{Theorem 2.} For each prime \(p\) there is a finite aspherical two-complex \(X\) with residually \(p\) fundamental group \(\Gamma\) such that, for the canonical embedding into its pro-\(p\) completion, the normal limits are \(\left( \beta_{2}({\mathbb{Q}}),\tau_{2} \right) = (0,1)\). The set of limits of \(\left( b_{2}\left( H_{i};{\mathbb{Q}} \right),T_{2}\left( H_{i} \right) \right)\) over descending chains of open subgroups with trivial intersection is exactly
 \[
   {\mathbb{Z}}_{p} \times \left( 1 + p{\mathbb{Z}}_{p} \right).
 \]
-Every pair is attained with \(H_{i}\) non-normal of index \(p\) in an open normal subgroup \(N_{i}\) tending to the identity.
+Every pair is attained with \(H_{i}\) non-normal in \(G\) and of index \(p\) in an open normal subgroup \(N_{i}\) tending to the identity.
 
-In particular, each nonidentity element eventually fixes no coset of \(H_{i}\), since it eventually lies outside \(N_{i}\). Even this strengthening of the usual Farber condition does not suffice.
+In particular, each nonidentity element eventually fixes no coset of \(H_{i}\), since it eventually lies outside \(N_{i}\). Even this strengthening of the usual Farber condition does not suffice. Section 3 gives a sufficient condition answering \cite[§1.6.4]{ref1}. It is also necessary if one requires approximation for every admissible discrete \(G\)-set.
 
 \section{A cyclic action at the last nontrivial level}
 
-For uniform \(U\), every element of \(U_{i}\) is a \(p^{i}\)-th power and \(\left\lbrack U_{i},U_{j} \right\rbrack \subseteq U_{i + j + 1}\) by the lower \(p\)-series description \cite[Theorem 3.6]{ref2}. These properties hold at two as well.
+For uniform \(U\), every element of \(U_{i}\) is a \(p^{i}\)-th power and \(\left\lbrack U_{i},U_{j} \right\rbrack \subseteq U_{i + j + 1}\) by the lower \(p\)-series description \cite[Theorem 3.6]{ref2}. Indeed \(U_i=P_{i+1}\) in the lower \(p\)-series and \([P_a,P_b]\subseteq P_{a+b}\). These properties hold at two as well.
 
 \noindent\textbf{Lemma.} For any finite continuous \(U\)-set \(\Omega\) and \(H \subseteq U_{d}\),
 \[
@@ -82,9 +84,9 @@ Indeed reduce by Maschke's theorem to a simple module, with \(t > d\) as above. 
 
 For rational coefficients take a torus wedged with a circle and map to \({\mathbb{Z}}_{p}\) by the circle alone. The cover at depth \(d\) contains \(p^{d}\) tori, each contributing one to \(b_{2}\), whose limit is zero.
 
-For \({\mathbb{F}}_{\ell}\) and a given \(d\), lift the companion matrix of one irreducible factor of the \(p^{d + 1}\)-st cyclotomic polynomial modulo \(\ell\) to an integral matrix. Realize it on the second homology of a bouquet of two-spheres by a self-map. Take its mapping torus with the projection onto \({\mathbb{Z}} \subset {\mathbb{Z}}_{p}\). By the Wang sequence the second Betti number at depth \(n\) is the nullity of the \(p^{n}\)-th power of the matrix minus the identity. It vanishes at \(d\) and equals the factor degree at every greater depth.
+Over \({\mathbb{F}}_{\ell}\) the example depends on the prescribed depth \(d\). Lift the companion matrix of one irreducible factor of the \(p^{d + 1}\)-st cyclotomic polynomial modulo \(\ell\) to an integral matrix. Realize it on the second homology of a bouquet of two-spheres by a self-map. Take its mapping torus with the projection onto \({\mathbb{Z}} \subset {\mathbb{Z}}_{p}\). By the Wang sequence the second Betti number at depth \(n\) is the nullity of the \(p^{n}\)-th power of the matrix minus the identity. It vanishes at \(d\) and equals the factor degree at every greater depth.
 
-For torsion take the mapping torus of the circle map of degree \(A\), with the same projection. Suppose \(c = v_{p}(A - 1) \geq 1\), with \(c \geq 2\) at two. Abelianization and lifting the exponent give
+For torsion take the mapping torus of the circle map of integer degree \(A>1\), with the same projection. Suppose \(c = v_{p}(A - 1) \geq 1\), with \(c \geq 2\) at two. Abelianization and lifting the exponent give
 \[
   \begin{gathered}
     T_{2}\left( U_{n} \right) = t_{n}(A) := \left( A^{p^{n}} - 1 \right)/p^{n + c},\\
@@ -127,13 +129,13 @@ For a subgroup of \(p\)-power index in \(B_{A}\) projecting to \(p^{k}{\mathbb{Z
 
 For normal open \(N\) there are \(m_{B} = \left\lbrack G:N\overline{B} \right\rbrack\) components above a wedge factor with group \(B\), all isomorphic. These counts tend to infinity through powers of \(p\), since a different factor surjects onto \(\mathbb{Z}\) and hence gives a dense map to \({\mathbb{Z}}_{p}\) killing \(B\). For a mapping torus, \(k\) also tends to infinity by its own stable-letter projection. The cover is a graph of spaces with the components as vertex spaces and trivial edge groups. Their second Betti numbers add and their first homology torsion orders multiply. Thus the rational second Betti number is the torus count, tending to zero in \({\mathbb{Z}}_{p}\). Each torsion contribution \(t_{k}(A)^{m_{B_{A}}}\) tends to one since \(t_{k}(A)\) tends to a principal unit.
 
-Fix \(i \geq 1\). Choose \(N_{i}\) open normal inside \(H_{i - 1}\), starting with \(H_{0} = G\), and inside the \(i\)-th member of a descending neighbourhood base. Take it small enough that every \(m_{B} > p^{i}\) and both \(t_{k}(A),t_{k + 1}(A)\) agree with \(u_{A}\) modulo \(p^{i}\). On \(r_{B}\) of the components of each type choose a character onto \({\mathbb{Z}}/p{\mathbb{Z}}\), using the stable-letter projection divided by \(p^{k}\) for mapping tori. Use zero on the others. These choices extend independently by the free product decomposition of the covering group.
+Fix \(i \geq 1\). Choose \(N_{i}\) open normal inside \(H_{i - 1}\), starting with \(H_{0} = G\), and inside the \(i\)-th member of a descending neighbourhood base. Take it small enough that every \(m_{B} > p^{i}\) and both \(t_{k}(A),t_{k + 1}(A)\) agree with \(u_{A}\) modulo \(p^{i}\). On \(r_{B}\) of the components of each type choose a character onto \({\mathbb{Z}}/p{\mathbb{Z}}\), using the stable-letter projection divided by \(p^{k}\) for mapping tori. Use zero on the others. The covering group is the free product of the component groups and a free group from the underlying graph. Extend the characters independently, taking zero on this free factor.
 
 The character extends continuously to \(N_{i}\). Indeed its kernel in the discrete covering group has index \(p\) there. Its core in \(\Gamma\) still has \(p\)-power index, since the finitely many conjugates are normal of index \(p\) in that same normal covering group. The resulting kernel \(H_{i}\) in \(N_{i}\) defines a cyclic cover of degree \(p\). A component with zero character splits into \(p\) copies, while a nonzero character gives one connected lift and increases \(k\) by one for a mapping torus. Thus the new counts and torsion contributions are
 \[
   e_{B} = pm_{B} - (p - 1)r_{B},\quad t_{k}(A)^{p\left( m_{B} - r_{B} \right)}t_{k + 1}(A)^{r_{B}} \equiv u_{A}^{e_{B}}\operatorname{mod}p^{i}.
 \]
-Taking \(1 \leq r_{B} \leq p^{i}\) gives every residue of \(e_{B}\) modulo \(p^{i}\). Both kinds of lifts occur, so \(H_{i}\) is not normal in \(G\). Choose the torus count and the unit exponents independently to attain the desired pair modulo \(p^{i}\), since principal units raised to \(p^{i}\) are one at this precision. This works even for targets varying with \(i\).
+Taking \(1 \leq r_{B} \leq p^{i}\) gives every residue of \(e_{B}\) modulo \(p^{i}\). For each factor both kinds of lifts occur, whereas a normal cover would have isomorphic components over that factor by deck transitivity. Thus \(H_{i}\) is not normal in \(G\). Choose the torus count and the unit exponents independently to attain the desired pair modulo \(p^{i}\), since principal units raised to \(p^{i}\) are one at this precision. This works even for targets varying with \(i\).
 
 Conversely, for any open \(H\) transfer from a deeper normal cover gives \(T_{2}(H) \equiv 1\operatorname{mod}p\) by counting orbits of a finite \(p\)-group on the torsion upstairs and using the normal limit. This proves exactness. \qed
 

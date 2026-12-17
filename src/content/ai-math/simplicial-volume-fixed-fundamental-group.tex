@@ -32,7 +32,7 @@
 \keywords{simplicial volume, bounded cohomology, stable commutator length, graphs of groups}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-In every dimension at least four there is a fixed fundamental group for which the simplicial volumes of closed oriented manifolds are dense in $[0,\infty)$. The group can be chosen linear with a finite classifying space. This answers a question of Löh. In dimension four we compute entire spectra, including one consisting of the numbers $48|m+n\tau|$ with $m,n$ integral and $\tau=(\sqrt5-1)/2$, and another in which every positive value is transcendental. The construction uses commuting elements with incommensurable rotation numbers to compute the homology seminorm of a graph of groups. It also gives negative answers to both rationality questions of Frigerio and Sisto in degree two.
+In every dimension at least four there is a fixed fundamental group for which the simplicial volumes of closed oriented manifolds are dense in $[0,\infty)$. The group can be chosen linear with a finite classifying space. This answers a question of Löh. In dimension four we compute entire spectra, including one consisting of the numbers $48|m+n\tau|$ with $m,n$ integral and $\tau=(\sqrt5-1)/2$, and another in which every positive value is transcendental. The construction uses commuting elements with rationally independent translation numbers to compute the homology seminorm of a graph of groups. It also gives negative answers to both rationality questions of Frigerio and Sisto in degree two.
 \end{abstract}
 \maketitle
 
@@ -46,7 +46,7 @@ For every $d\ge4$ there is a complex linear group $\Gamma$ with a finite classif
 
 With varying fundamental group, the spectrum in dimension four contains all nonnegative rationals \cite{HL}, a dense set of transcendental numbers \cite{HT} and algebraic irrational numbers \cite{FL}. In particular, Fournier-Facio and Lodha \cite[Section 7]{FL} realised the numbers $48|m+n\tau|$ individually, where $\tau=(\sqrt5-1)/2$. We obtain precisely this set as the spectrum of one group.
 
-The distinction can be seen in the doubling construction of Heuer and Löh \cite[Corollary 6.16]{HL}. Doubling along a cyclic subgroup encodes the stable commutator length of a single element. Instead, take two commuting elements $a,b$ and double along the free abelian group they generate. When both lie in the commutator subgroup, the Mayer--Vietoris boundary of a two-class can be any $a^mb^n$. In the examples below the seminorm of the class is four times the absolute rotation number of this element. Thus one can vary the two integers while keeping the group fixed.
+The distinction can be seen in the doubling construction of Heuer and Löh \cite[Corollary 6.16]{HL}. Doubling along a cyclic subgroup encodes the stable commutator length of a single element. Instead, take two commuting elements $a,b$ and double along the free abelian group they generate. When both lie in the commutator subgroup, the Mayer--Vietoris boundary of a two-class can be any $a^mb^n$. In the examples below the seminorm of the class is four times the absolute value of the translation number of this element. Thus one can vary the two integers while keeping the group fixed.
 
 \subsection{Exact spectra}
 Besides $\Z[\tau]$ we use the following additive subgroups of $\R$. Choose distinct primes $p_1,\ldots,p_k$ congruent to $1$ modulo $4$, with $k\ge1$, and Gaussian primes $\pi_j$ of norm $p_j$. Put
@@ -98,7 +98,7 @@ where the sum runs over the nonabelian vertices.
 \end{lemma}
 
 \begin{proof}
-Exactness gives $a_v\in[G_v,G_v]$ and shows that classes with the same boundary have equal seminorm. Represent $n\alpha$ by a surface and cut it transversely along the middle sections of the edge cylinders. Discard spheres. An innermost inessential cut circle maps trivially in the edge group by injectivity. Fill it in the middle section and push the disk to the other side. Asphericity justifies the replacement relative to the boundary. Repeating this leaves only pieces of nonpositive Euler characteristic.
+For a single vertex without edges the assertion is the hypothesis. Otherwise exactness gives $a_v\in[G_v,G_v]$ and shows that classes with the same boundary have equal seminorm. Represent $n\alpha$ by a surface and cut it transversely along the middle sections of the edge cylinders. Discard spheres. An innermost inessential cut circle maps trivially in the edge group by injectivity. Fill it in the middle section and push the disk to the other side. Asphericity justifies the replacement relative to the boundary. Repeating this leaves only pieces of nonpositive Euler characteristic.
 
 On a piece $S$ at $v$ with oriented boundary elements $b_j$, cutting into pairs of pants gives
 \[
@@ -125,7 +125,7 @@ For the converse, represent $\alpha$ by a map of a connected oriented surface to
 
 \section{Rotation numbers and matrix spectra}
 
-We use the translation number $\rho(f)=\lim_{n\to\infty}f^n(0)/n$ on lifts of orientation-preserving circle homeomorphisms. It is a continuous homogeneous quasimorphism of defect at most one \cite{C}. On the universal cover of $\SL_2(\R)$ we use the action on the projective line, so rotation through angle $\pi$ has a lift of translation number one.
+We use the translation number $\rho(f)=\lim_{n\to\infty}f^n(0)/n$ on lifts of orientation-preserving circle homeomorphisms. It is a continuous homogeneous quasimorphism of defect at most one \cite{C}. On the universal cover of $\SL_2(\R)$ we use the action on the projective line, so rotation through angle $\pi$ has a lift of translation number one. The kernel over $\SL_2(\R)$ therefore translates by $2\Z$. We always use real translation numbers, before reduction modulo one.
 
 \begin{lemma}\label{vertices}
 For each $L$ in Theorem~\ref{matrix} there are a group $G$ of type $F_\infty$ with finite abelianization and an integer $K>0$ such that
@@ -144,18 +144,20 @@ By \cite[Corollary 5.35 and Example 5.36]{CF}, the real bounded cohomology ring 
 
 \emph{Arithmetic groups.} Set $S=\{2,3,p_1,\ldots,p_k\}$, $R=\Z[S^{-1}]$, $Q=\SL_2(R)$, and let $E$ be its preimage in the universal covering group. The kernel is infinite cyclic. By Borel--Serre \cite{BS}, $Q$ is of type $F_\infty$, hence so is $E$ by the circle fibration. Every element of $Q$ is a product of at most nine elementary matrices \cite[Theorem 1.1]{MRS}. Conjugation by $\operatorname{diag}(2,1/2)$ multiplies the upper unipotent parameter by four, and the inverse does the same for lower unipotents. As $3$ is a unit, every elementary matrix is a commutator.
 
-Thus $Q$ is perfect. A nonzero power of the central generator lies in $[E,E]$ by the finite abelianization of the lift of $\SL_2(\Z[1/2])$ \cite[Theorem D]{HT}. Hence $G=[E,E]$ has finite index and projects onto $Q$. Since $E$ is the product of $G$ and the central kernel, $G$ itself is perfect.
+Thus $Q$ is perfect. The same commutator identities lift continuously from the identity, so the canonical elementary lifts belong to $[E,E]$. Each fixes a point and has translation number zero. Let $x,y$ be the canonical lifts of the upper and lower unipotents with parameters $3,-3$, respectively. Their product projects to a matrix of trace $-7$. On a lift of a real eigenline it acts by an odd integer translation, since the eigenvalue is negative. The defect bound gives $|\rho(xy)|=1$.
+
+Write the projection of $(xy)^9$ as a product of at most nine elementary matrices. The product of their canonical lifts has absolute translation number at most eight. It therefore differs from $(xy)^9$ by a nontrivial central element in $[E,E]$. Hence $G=[E,E]$ has finite index and projects onto $Q$. Since $E$ is the product of $G$ and the central kernel, $G$ itself is perfect.
 
 We treat $G$ and its finite-index variant together. Let $P$ be $Q$ or the kernel of reduction modulo seven in $Q$, let $H$ be its preimage in $G$, and put $C=\ker(H\to P)$. The latter choice of $P$ is torsion-free since a finite-order element has integral trace in $[-2,2]$ congruent to two modulo seven and hence is the identity. Here $7\notin S$. In this case $BP$ has finite CW type \cite{BS}, and so does the circle bundle $BH$.
 
 Both choices of $P$ are irreducible lattices in
-$\SL_2(\R)\times\prod_{p\in S}\SL_2(\Q_p)$. Indeed passing to finite index preserves density of the projections to proper subproducts since these have no proper finite-index subgroups, being generated by divisible unipotent groups. By Burger--Monod \cite[Corollaries 24 and 33]{BuM}, $P$ has finite abelianization and $H_b^2(P;\R)$ is spanned by the bounded Euler class. Also $H_b^4(P;\R)=0$. Indeed the proof of \cite[Corollary 4]{BM} applies to either irreducible lattice, identifying bounded cohomology in degrees below $2|S|+2$ with continuous bounded cohomology of $\SL_2(\R)$, which vanishes in degree four \cite{HO}.
+$\SL_2(\R)\times\prod_{p\in S}\SL_2(\Q_p)$. Indeed passing to finite index preserves density of the projections to proper subproducts since these have no proper finite-index subgroups, being generated by divisible unipotent groups. By Burger--Monod \cite[Corollary 24 and proof of Corollary 33]{BuM}, $P$ has finite abelianization and $H_b^2(P;\R)$ is spanned by the bounded Euler class. Also $H_b^4(P;\R)=0$. Indeed the proof of \cite[Corollary 4]{BM} applies to either irreducible lattice, identifying bounded cohomology in degrees below $2|S|+2$ with continuous bounded cohomology of $\SL_2(\R)$, which vanishes in degree four \cite{HO}.
 
-The extension $G\to Q$ has nonzero real extension class by the five-term sequence and perfectness. Restriction to $P$ is injective by transfer, so the five-term sequence gives $H_1(H;\R)=0$. Thus $H$ has finite abelianization. Pullback to $H$ preserves bounded cohomology and kills the ordinary Euler class. This proves the two seminorm assertions. The coboundary of $\rho$ represents the pulled-back bounded Euler class up to sign. The defect of $\rho$ is one on $H$: this holds on the full covering group by the rotation formula on the lift of $\SL_2(\Z[1/2])$ \cite[Example 1.2]{HT} and Bavard duality, and $H$ is dense. Indeed $Q$ is dense by elementary matrices, so $E$ is dense, and a connected group has no proper closed subgroup of finite index. As $H$ has no nonzero real characters, every homogeneous quasimorphism is a multiple of $\rho$ by the exact sequence for quasimorphisms \cite{C}. Bavard duality gives the claimed equality.
+The extension $G\to Q$ has nonzero real extension class by the five-term sequence and perfectness. Restriction to $P$ is injective by transfer, so the five-term sequence gives $H_1(H;\R)=0$. Thus $H$ has finite abelianization. Pullback to $H$ preserves bounded cohomology and kills the ordinary Euler class. This proves the two seminorm assertions. The coboundary of $\rho$ represents the pulled-back bounded Euler class up to sign. The defect is one on $H$ by the example $x,y$ above, continuity and density. Indeed $Q$ is dense by elementary matrices, so $E$ is dense, and a connected group has no proper closed subgroup of finite index. As $H$ has no nonzero real characters, every homogeneous quasimorphism is a multiple of $\rho$ by the exact sequence for quasimorphisms \cite{C}. Bavard duality gives the claimed equality.
 
 The matrices of rotation by $\arg(\pi_j/\overline{\pi_j})$ have entries in $R$. Their lifts of translation number $\theta_j$ and the lift of rotation by $\pi$ of translation number one commute in the lifted rotation subgroup $\R$. Taking common powers puts them in $[H,H]$ and yields $KL$. A nontrivial canonical unipotent lift has translation number zero and some positive power belongs to $[H,H]$.
 
-Finally take $H=G$. The canonical elementary lifts are commutators in $E$, hence in $G$, by the same conjugation identities, which lift continuously from the identity. Each has translation number zero. Every element differs from a product of at most nine of them by a central power. The product has bounded translation number by the defect inequality, so for $|\rho|\le B$ only finitely many central corrections occur. All lie in the perfect group $G$, proving the uniform bound.
+Finally take $H=G$. The canonical elementary lifts are commutators in $G$ since $E$ is generated by $G$ and its central kernel. Every element differs from a product of at most nine of them by a central power. The product has bounded translation number by the defect inequality, so for $|\rho|\le B$ only finitely many central corrections occur. All lie in the perfect group $G$, proving the uniform bound.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{matrix}]
@@ -224,7 +226,7 @@ Double a relative cycle with reversed sign on the other copy. This gives an abso
 
 For both pairs the maps from relative to absolute bounded cohomology in degree two are isometric isomorphisms by amenability of the boundary components \cite[Theorem 1.2]{BB}. The absolute pullback is an isometric isomorphism by amenability of $C$. Duality gives equality of the seminorms, and applying it to the difference of two lifts proves the assertion about signs.
 
-Represent a relative integral class downstairs by a surface, obtained by gluing an integral relative cycle. Puncture any closed component after homotoping a disk to a point of a boundary space. The circle fibration over $BP$ restricts over each $BT_e$ to the corresponding fibration for $B_e$. Its pullback to each punctured or bordered surface has a section since absolute second cohomology vanishes. No boundary lift is prescribed, so this gives an integral relative lift. The product version follows by the same argument since the extra factor is amenable, the boundary product has trivial extra coordinate and commutator lengths are unchanged.
+Represent a relative integral class downstairs by a surface, obtained by gluing an integral relative cycle. Puncture any closed component after homotoping a disk to a point of a boundary space. The circle fibration over $BP$ restricts over each $BT_e$ to the corresponding fibration for $B_e$. Its pullback to each punctured or bordered surface has a section since absolute second cohomology vanishes. No boundary lift is prescribed, so this gives an integral relative lift. The product version follows by the same argument since the extra factor is amenable, the extra boundary coordinates sum to zero and commutator lengths are unchanged.
 \end{proof}
 
 We use two consequences for graphs of spaces with amenable edge groups. First, if the fourth bounded cohomology of every vertex vanishes, the fourth homology seminorm of the graph vanishes. Indeed take the disjoint union of the middle sections of the edge cylinders as relative subspace. By \cite[Theorem 1.2]{BB} bounded classes lift to relative classes and their restrictions to the vertex pairs are zero. Ordinary relative cohomology splits over these pairs by excision. Naturality makes the absolute comparison map zero.
@@ -238,7 +240,13 @@ Put $D'=P*_T P$. To embed it in $\SL_2(\mathbb C)$, diagonalize the quarter turn
 \]
 Indeed each conjugated $h_j$ must contribute its upper-right entry. The normal form theorem and specialization at a transcendental complex number give faithfulness.
 
-For an integral two-class let $s_1,s_2$ be the signed rotation values of its two relative components. Lemma~\ref{rel} gives
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $k=1$. The group $D'$ has a finite classifying space by the graph construction. For $s\in U$ choose $b\in B\cap[H,H]$ with $\rho(b)=s$. Bound $b$ in $H$ and double the resulting surface along its boundary. Project the class from $H*_B H$ to a class $\alpha$ in $D'$. Upstairs the seminorm is $4|s|$ by Lemma~\ref{cut}. Downstairs the two relative classes each have seminorm $2|s|$ by Lemma~\ref{rel}. Cutting gives the reverse inequality to functoriality, so $\|\alpha\|_1=4|s|$.
+
+As $U$ contains two numbers of irrational ratio, these seminorms take arbitrarily small positive values. Let $N$ be a closed oriented hyperbolic $(d-2)$-manifold. The group $D'\times\pi_1(N)$ is linear of type $F$. The cross-product inequality gives arbitrarily small seminorms for $\alpha\times[N]$, and bounded classes detecting the factors have cup product detecting the product. Thus the seminorms remain positive. The surface and surgery argument of \eqref{pass} realizes all positive integral multiples, which gives density.
+\end{proof}
+
+We now compute the whole spectrum in dimension four for arbitrary $k$. For an integral two-class let $s_1,s_2$ be the signed rotation values of its two relative components. Lemma~\ref{rel} gives
 \[
  \|\alpha\|_1=2(|s_1|+|s_2|),\qquad
  (s_1,s_2)\in U^2,\quad s_1+s_2\in\kappa\Z.
@@ -248,7 +256,7 @@ Indeed the two lifted boundaries multiply into $C\cap[H,H]$, and their projectio
  \SV_{D'\times\pi_1(\Sigma)}(4)
  =\{12(|s|+|\kappa n-s|):s\in U,\ n\in\Z\}.
 \]
-This is dense by taking $n=0$. Its rational values are exactly $12\kappa\Z_{\ge0}$ and every other value is transcendental by Baker's theorem and $U\cap\Q=\kappa\Z$. The comparison image is spanned by the two independent functionals $s_1,s_2$. On pairs $(s,-s)$ any rational class must vanish, since $U$ contains two elements of irrational ratio. Thus its rational classes span just the line of $s_1+s_2$.
+This is dense by taking $n=0$. Its rational values are exactly $12\kappa\Z_{\ge0}$ and every other value is transcendental by Baker's theorem and $U\cap\Q=\kappa\Z$. Over $\R$ the seminorm formula extends by homogeneity and continuity. By duality the comparison image is the annihilator of the seminorm kernel, so it is spanned by the two independent functionals $s_1,s_2$. On pairs $(s,-s)$ any rational class must vanish, since $U$ contains two elements of irrational ratio. Thus its rational classes span just the line of $s_1+s_2$.
 
 \subsection{A single irrational line}
 To obtain the first assertion of Theorem~\ref{rat}, let $\sigma$ exchange the factors of $D'$ and conjugate each by $\operatorname{diag}(1,-1)$. This preserves $P$ and inverts $T$. Set $J=D'\rtimes_\sigma\langle t\rangle$ with $t$ of infinite order. Its index-two subgroup $D'\times\langle t^2\rangle$ is linear, so induction gives a faithful finite-dimensional representation of $J$. Eliminating the second copy of $P$ gives
@@ -266,10 +274,6 @@ Indeed every such $b$ bounds in $H$ and every element of $2T$ is a single commut
 \[
  \SV_{J\times\pi_1(\Sigma)}(4)=\{12|w|:w\in W\}.
 \]
-
-\begin{proof}[Proof of Theorem~\ref{main}]
-The preceding group works in dimension four. In dimension $d>4$ replace $\Sigma$ by a closed oriented hyperbolic $(d-2)$-manifold $N$. The product group remains linear of type $F$. Integral two-classes $\alpha$ in $J$ of arbitrarily small positive seminorm give classes $\alpha\times[N]$ of arbitrarily small seminorm by the cross-product inequality. Their seminorm is positive because the cup product of bounded classes detecting the two factors detects the product. All positive integral multiples are realised by the same surface and surgery argument as in \eqref{pass}. These multiples are dense as the step tends to zero.
-\end{proof}
 
 \section{Weakly bounded classes}
 
@@ -315,7 +319,7 @@ All projections have infinite order by independence. At $V$ send the $4s$ genera
 
 The only boundary constraints are that the coordinates in each column agree, say with value $x_j$. At row $i$ the actual boundary lifts differ from the prescribed powers by central elements whose product lies in $C\cap[H,H]$. Thus the signed rotation is $2K(Mx)_i+\kappa y_i$ for some integer $y_i$. Conversely all choices occur by multiplying one lift per row by a central element of rotation $\kappa y_i$, bounding in $H$ and projecting. The opposite loops at $V$ bound a planar surface. By \eqref{relative} and the gluing argument of Section~5 the seminorm is twice the sum of the absolute row rotations. The fourth seminorm vanishes as in Section~5, hence \eqref{pass} gives the formula for $\Gamma=D_M\times\pi_1(\Sigma)$ with $a=2K/\kappa$.
 
-To prove residual finiteness we first separate any cyclic edge image in $P$ by congruence quotients. An element outside $T$ fails to commute with the quarter turn in $Q$, detectable modulo some integer prime to $S$. On $T$, Chevalley's theorem \cite[Theorem 1]{Ch} in $\Q(i)$ gives for each $m>0$ a congruence kernel contained in $mT$, with modulus prime to $S$. This suffices since subgroups of finitely generated abelian groups are separable. Applied to the cyclic edge image itself the theorem also makes its order divisible by any prescribed integer in a finite quotient.
+To prove residual finiteness we first separate any cyclic edge image in $P$ by congruence quotients. An element outside $T$ fails to commute with the quarter turn in $Q$, detectable modulo some integer prime to $S$. Write $V_S$ for the $S$-unit group of $\Q(i)$. For any subgroup $A\le V_S$ and $m>0$, Smith normal form gives $n$ with $A\cap nV_S\subseteq mA$ in additive notation, for instance by taking $n$ divisible by $m$ times the exponent of the torsion of $V_S/A$. Chevalley's theorem \cite[Theorem 1]{Ch}, in the form of \cite[Theorem 3.1]{AF}, gives a congruence kernel contained in $nV_S$ with integer modulus prime to $S$. For $A=T$ this suffices since subgroups of finitely generated abelian groups are separable. Applied to the cyclic edge image itself the theorem also makes its order divisible by any prescribed integer in a finite quotient.
 
 Fix a reduced word. Preserve the finitely many non-memberships in edge images required by the normal form theorem, or nontriviality for a vertex word. First choose a finite quotient $V_0$ preserving the conditions at $V$. At each row choose a product of congruence quotients preserving the row conditions and making each edge order $m_e$ divisible by the exponent of $V_0$. Replace $V_0$ by the finite group
 \[
@@ -329,6 +333,8 @@ Finally simultaneous approximation modulo $\Z^s$ of multiples of a column with a
 \clearpage
 \begin{thebibliography}{99}
 \raggedright
+\bibitem{AF} R. Alperin and B. Farb, \href{https://math.uchicago.edu/~farb/papers/separable.pdf}{Separability of solvable subgroups in linear groups}, preprint, 2004.
+
 \bibitem{B} A. Baker, \emph{Transcendental Number Theory}, Cambridge University Press, 1975.
 
 \bibitem{BS} A. Borel and J.-P. Serre, Cohomologie d'immeubles et de groupes S-arithmétiques, \emph{Topology} \textbf{15} (1976), 211--232.
