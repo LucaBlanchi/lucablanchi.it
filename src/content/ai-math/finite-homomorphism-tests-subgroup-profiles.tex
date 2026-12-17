@@ -22,7 +22,7 @@
 \keywords{Homomorphism counts, finite groups, subgroup profiles}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Fix a finite group $Q$ and a positive integer $m$. Finite extensions of $Q$ by abelian groups of exponent dividing $m$ can be distinguished by finitely many homomorphism counts exactly when $(\mathbb Z/m\mathbb Z)[Q]$ has finite representation type. Equivalently, the Sylow $p$-subgroups of $Q$ must be cyclic for $p\mid m$ and trivial for $p^2\mid m$. This criterion is independent of the direction of the maps, but the minimum test order can depend on it. For each $n\ge6$ we construct two groups of order $N=2^{2n+2}$ whose smallest distinguishing tests have order $N/8$ for maps into the groups and $N$ for maps out of them. For each fixed prime $p$ we also construct at least $(1-o(1))p^n/(n(p-1))$ pairwise non-isomorphic groups of order $p^{2n+1}$ with matching proper subgroup and quotient types, including multiplicities and subgroup conjugacy. This answers the ordinary sibling question of Eick and Schanze and gives a logarithmic lower bound for Gowers's subgroup profile problem at every order $2^\ell$ with $\ell\ge7$.
+Fix a finite group $Q$ and a positive integer $m$. We show that finitely many homomorphism counts distinguish all finite extensions of $Q$ by abelian groups of exponent dividing $m$ if and only if $(\mathbb Z/m\mathbb Z)[Q]$ has finite representation type. The criterion is the same in either direction, but the smallest distinguishing tests can differ in size. For every $n\ge6$ we construct two groups of order $N=2^{2n+2}$ for which the minimum test order is $N/8$ for maps into the groups and $N$ for maps out of them. For every prime $p$, a related construction gives arbitrarily large tuples of ordinary siblings among finite $p$-groups, answering a question of Eick and Schanze.
 \end{abstract}
 \maketitle
 
@@ -49,7 +49,7 @@ Let \(\mathcal{E}_{m}(Q)\) consist of the finite groups with an abelian normal s
   The ring \((\mathbb Z/m\mathbb Z)[Q]\) has finite representation type, meaning that its finite indecomposable modules form finitely many isomorphism classes.
 \end{enumerate}
 
-For \(m=p\) the equivalence of 4 and 5 is Higman's criterion \cite{ref2}. In the positive cases the extension class is supported on a summand of bounded order. In the negative cases every finite list of tests admits arbitrarily large families of pairwise non-isomorphic split extensions of the same order with identical test counts. In §3 we bound the size of a Sylow \(p\)-subgroup of any distinguishing test. For every \(n\ge6\), §3.2 gives two groups of order \(N=2^{2n+2}\) with minimum test orders \(N/8\) on the left and \(N\) on the right.
+For \(m=p\) the equivalence of 4 and 5 is Higman's criterion \cite{ref2}. In the positive cases the extension class is supported on a summand of bounded order. In the negative cases every finite list of tests admits arbitrarily large families of pairwise non-isomorphic split extensions of the same order with identical test counts. The proof uses additivity of the logarithms of the individual factors in the counts. In §3.1 we construct explicit families and give lower bounds on the orders of Sylow \(p\)-subgroups of distinguishing tests. For every \(n\ge6\), §3.2 gives two groups of order \(N=2^{2n+2}\) with minimum test orders \(N/8\) on the left and \(N\) on the right.
 
 Take \(m = p^{2}\) and \(Q = \mathrm{C}_{p}\). In this case we can match all proper subgroups and quotients simultaneously, even for groups whose orders are arbitrarily large. In particular every test group of smaller order gives equal counts in both directions, by partitioning maps by image or by kernel. In the terminology of Eick and Schanze \cite[§1.1]{ref3}, a \emph{sibling tuple} consists of pairwise non-isomorphic groups whose nontrivial proper subgroups can be matched by isomorphism type, preserving conjugacy in both directions and matching the Frattini subgroup and the terms of the upper and lower central series. The proper quotients, counted once per nontrivial normal subgroup, must also agree up to isomorphism with multiplicity.
 
@@ -124,13 +124,31 @@ where \(\widetilde J\) is any lift. The indicated actions satisfy the relations 
 
 In (2) take the second summand, the common fixed space, and in (3) take \(pM\), where \(M\) denotes the module. From the quotient to this submodule the two generator differences in (2), or multiplication by \(p\) and the generator difference in (3), induce \(I,J\). Thus any idempotent module endomorphism induces on both layers the same idempotent commuting with \(J\). The centraliser \(k[J]\cong K_f\) is a field, so this idempotent is zero or one. An endomorphism zero on both layers has square zero. Applying this to the idempotent or its complement proves indecomposability for every such \(n\). \qed
 
-\noindent\textbf{Proof of Theorem 1, sufficiency.} Suppose that the kernel modules have only finitely many indecomposable types. Choose a set-theoretic section \(s:Q\to G\) with \(s(1)=1\) and decompose the kernel \(A\) into indecomposables. Among copies of any one type \(U\), the coordinates of the factor set
+\noindent\textbf{Proof of Theorem 1.} Suppose that the kernel modules have only finitely many indecomposable types. Choose a set-theoretic section \(s:Q\to G\) with \(s(1)=1\) and decompose the kernel \(A\) into indecomposables. Among copies of any one type \(U\), the coordinates of the factor set
 \[
  (x,y)\longmapsto s(x)s(y)s(xy)^{-1}
 \]
-are functions \(Q^2\to U\). Subtracting the first occurrence of each function from its repetitions is a module automorphism in coordinates. Thus \(A=A_0\oplus A_1\) with all factor values in a summand \(A_0\) of bounded order. Then \(D=A_0s(Q)\) is a subgroup and \(G=A_1\rtimes D\), with action through \(Q\). There are only finitely many possibilities for \(D\to Q\) up to isomorphism. Lemma 4 gives finite tests in either direction. \qed
+are functions \(Q^2\to U\). Subtracting the first occurrence of each function from its repetitions is a module automorphism in coordinates. Thus \(A=A_0\oplus A_1\) with all factor values in a summand \(A_0\) of bounded order. Then \(D=A_0s(Q)\) is a subgroup and \(G=A_1\rtimes D\), with action through \(Q\). There are only finitely many possibilities for \(D\to Q\) up to isomorphism. Lemma 4 gives finite tests in either direction.
 
-Fix \(p\) and \(n\ge2\) and retain the notation of Lemma 5.
+Conversely, suppose infinitely many indecomposables occur. For some \(p\mid m\) there are indecomposable \(p\)-primary modules of arbitrarily large order, since only finitely many module structures occur at bounded order. Fix a finite list of test groups and allow both directions. For each \(p\)-primary \((\mathbb Z/m\mathbb Z)[Q]\)-module \(M\), record \(\log_p|M|\) and the numbers
+\[
+ \log_p|Z^1(T,M_\rho)|,\qquad
+ \log_p|\operatorname{Hom}_Q(M,B)|
+\]
+for all choices in Lemma 4 with \(D=Q\) and \(T\) on the list. Both groups being counted are abelian \(p\)-groups and both constructions take direct sums to products. We thus obtain a finite vector of integers additive under direct sums. Equality of vectors implies equality of all the prescribed counts for \(M\rtimes Q\) by Lemma 4.
+
+Choose more such indecomposables of distinct orders than there are coordinates. Clear denominators in a nontrivial rational dependence among their vectors. The order coordinate forces both signs. Separating signs gives nonzero modules \(X,Y\) with equal vectors and disjoint sets of indecomposable summand orders. For any positive integer \(r\) put
+\[
+ W_i=X^i\oplus Y^{r-i}\oplus\mathbb F_p[Q]^c,\qquad
+ 0\le i\le r,\quad p^c>|Q|.
+\]
+By additivity the \(W_i\) have equal vectors, so the groups \(W_i\rtimes Q\) have the same order and test counts.
+
+An abelian subgroup projecting nontrivially to \(Q\) has intersection with \(W_i\) contained in the fixed space of a nonidentity element of \(Q\). Its order is at most \(|Q|p^{-c}|W_i|<|W_i|\), since each regular copy loses at least one dimension. Thus \(W_i\) is the unique abelian subgroup of its order. A group isomorphism would identify the kernels up to a twist by an automorphism of \(Q\). Twisting preserves the regular module up to isomorphism and preserves the orders of indecomposables. Cancel the regular summands by Krull--Schmidt. The multiplicity of any summand order occurring in \(X\) now determines \(i\). No finite list suffices. \qed
+
+\subsection{Quantitative bounds for distinguishing tests}
+
+We now use the modules in Lemma 5 to construct families that agree simultaneously on all tests with a small Sylow \(p\)-subgroup. The parameter is the degree \(n\ge2\) of the irreducible polynomial \(f\).
 
 \noindent\textbf{Lemma 6.} For \(r < n\), the number of tuples \(\left( v_{1},\cdots,v_{r} \right) \in K_{f}^{r}\) with any prescribed space of \(k\)-linear relations among
 \[
@@ -140,8 +158,6 @@ is independent of \(f\). The same holds for the transpose.
 
 \emph{Proof.} Requiring all relations in a given subspace of \(k^{2r}\) amounts to \((C + \alpha D)v = 0\) over \(K_{f}\), for matrices \(C,D\) over \(k\) with \(r\) columns. Every minor of \(C + xD\) has degree at most \(r\), so specialization preserves its rank over \(k(x)\). Invert on the subspace lattice to count exact relation spaces. A matrix is similar to its transpose. \qed
 
-
-\subsection{How small a test can distinguish the extensions?}
 
 Suppose condition 4 fails at \(p\). Write \(D=C_p^2\) in (2) and \(D=C_p\) in (3), and fix the surjection \(P\to D\). For the module \(M_f\) of Lemma 5 choose \(c\) with \(p^c>|Q|\) and put
 \[
@@ -161,9 +177,9 @@ isomorphism classes. For a finite test group \(T\) put \(v=v_p(|T|)\). The count
  D=C_2^2 & v<2n-1 & v<2n+2
 \end{array}
 \]
-Since \(I_p(n)\sim p^n/n\), this proves the remaining implication of Theorem 1. The count bounds also hold for \(H_f\), by taking \(P=Q=D\) and \(c=0\) in the counting argument. We show below that the exceptional binary bound is sharp.
+Thus the number of types grows exponentially in \(n\), since \(I_p(n)\sim p^n/n\). The count bounds also hold for \(H_f\), by taking \(P=Q=D\) and \(c=0\) in the counting argument. We show below that the exceptional binary bound is sharp.
 
-\emph{Isomorphism types.} An abelian subgroup projecting nontrivially to \(Q\) intersects \(W_f\) in the fixed space of a nonidentity element or a subgroup thereof. Each regular copy loses at least one dimension, so this subgroup has order at most \(|Q|p^{-c}|W_f|<|W_f|\). Thus any isomorphism identifies the kernels up to a twist by an automorphism of \(Q\). The regular summands are invariant under twisting and cancel by Krull--Schmidt. Restriction of \(V_f\) to \(P\) contains \(M_f\) as a summand. The two maps on the layers in Lemma 5 recover \(A_f\) up to similarity, so distinct \(f\) give distinct indecomposables. By Krull--Schmidt and the order of \(V_f\), at most \([Q:P]\) distinct \(M_g\) occur as summands of its restriction.
+\emph{Isomorphism types.} As in the proof of Theorem 1, the regular summands make \(W_f\) the unique abelian subgroup of its order. Cancelling them leaves \(V_f\) determined up to a twist by \(\operatorname{Aut} Q\). Restriction of \(V_f\) to \(P\) contains \(M_f\) as a summand. The two maps on the layers in Lemma 5 recover \(A_f\) up to similarity, so distinct \(f\) give distinct indecomposables. By Krull--Schmidt and the order of \(V_f\), at most \([Q:P]\) distinct \(M_g\) occur as summands of its restriction.
 
 \emph{Maps out of the extensions.} We first match the proper submodules of \(M_f\) by isomorphism type. Call the two layers in Lemma 5 the top and the bottom, both identified with \(E=k^n\). A proper submodule projects onto a proper subspace \(W\) of the top, since a full projection forces the entire bottom. Match \(W\) using Lemma 6, which gives a linear isomorphism \(S:E\to E\) with \(SA_f|_W=A_g S|_W\). Indeed, the relations on a basis and its images determine their joint orbit under \(\operatorname{GL}(E)\). Group relation spaces by change of basis and divide by the number of ordered bases per subspace. Acting by \(S\) on both layers in (2), or lifting \(S\) modulo \(p^2\) in (3), intertwines the actions on the full inverse image of \(W\). This matches all submodules projecting onto \(W\). The argument applies to the character duals as well: the action differences become negative transposes, with the layers exchanged in (2). Dualising therefore matches proper quotients.
 
