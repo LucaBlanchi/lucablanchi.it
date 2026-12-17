@@ -25,7 +25,7 @@
 \keywords{Finite $p$-groups, strong siblings, Brauer pairs, subgroup conjugacy, alternating matrix pencils}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-For every prime $p$ we construct arbitrarily large families of pairwise non-isomorphic finite $p$-groups with the same proper subgroups and quotients up to isomorphism and multiplicity. The subgroup matching preserves conjugacy in both directions, and the complex character tables agree with all power maps. This answers the question of Eick and Schanze on strong siblings. For $n\geq 3$ coprime to $p(p^2-1)$ our construction gives exactly $p^{n-3}$ isomorphism types of order $p^{4n+4}$. We lift a fixed irreducible polynomial over the field of $p$ elements to the integers modulo $p^2$. The Pfaffian of the commutator pencil determines the isomorphism type, although changing the lift leaves every maximal subgroup unchanged up to isomorphism.
+For every prime $p$ we construct arbitrarily large families of pairwise non-isomorphic finite $p$-groups with the same proper subgroups and quotients up to isomorphism and multiplicity. The subgroup matching preserves conjugacy in both directions, and the complex character tables agree with all power maps. This answers the question of Eick and Schanze on strong siblings, including the case $p=2$. For odd primes we also deduce existence from earlier work of Lewis and Wilson. For $n\geq 3$ coprime to $p(p^2-1)$ our construction gives exactly $p^{n-3}$ isomorphism types of order $p^{4n+4}$. We lift a fixed irreducible polynomial over the field of $p$ elements to the integers modulo $p^2$. The Pfaffian of the commutator pencil determines the isomorphism type, although changing the lift leaves every maximal subgroup unchanged up to isomorphism.
 \end{abstract}
 \maketitle
 
@@ -45,7 +45,7 @@ members. If the denominator is one, the construction gives exactly \(p^{n-3}\) i
 
 Taking arbitrarily large primes \(n\) gives the asserted unboundedness. For instance, \(p=2\) and \(n=5\) give four strong siblings of order \(2^{24}\).
 
-Nenciu \cite{NT} constructed Brauer tuples of arbitrary length. For odd primes, Lewis and Wilson \cite{LW} obtained large Brauer tuples from quotients of Heisenberg groups. Wilson \cite[Theorem 1.5 and §6.1]{W} obtained such families with identical multisets of proper subgroup and quotient types. To match conjugacy as well, one must account for the sizes of the conjugacy classes of subgroups. The semidirect products in \cite[Theorem 2]{F} give siblings for every prime, but their character tables with power maps distinguish them \cite[Proposition 8]{F}.
+Nenciu \cite{NT} constructed arbitrarily large Brauer tuples. For odd primes we deduce the strong sibling property for the Heisenberg quotients of Lewis and Wilson \cite{LW,W} by counting normalisers inside maximal subgroups (§6). The semidirect products of \cite[Theorem 2]{F} give siblings for every prime, but their character tables with power maps distinguish them \cite[Proposition 8]{F}.
 
 There is a particular obstruction at \(2\). For the Heisenberg quotients over finite fields considered in \cite[§6.1 of the preprint]{LW}, the square map recovers the quadratic map defining the group (see also \cite{NV}). We work over \(\mathbb Z/p^2\mathbb Z\). At \(p=2\), changing the lift can alter the central coordinate of a square by an element of \(2Z\), where \(Z\) is the centre. Whenever this happens, conjugation accounts for the change. The main step is to remove the change in the group law on each maximal subgroup while fixing the Frattini subgroup pointwise.
 
@@ -155,17 +155,17 @@ For the remaining proper subgroups \(U\) fix
 \[
  W=UP/P,\qquad B=U\cap Z.
 \]
-We have \(W\ne0\) since \(U\not\le P\), and \(W\ne V/pV\) by the Frattini property. If \(B=Z\), all such \(U\) are normal. Apply Lemma~\ref{local} to any hyperplane containing \(W\). The isomorphism fixes \(Z\) and induces the identity modulo \(P\), so it matches exactly the subgroups with data \(W,B\).
+Both data are invariant under conjugacy. We have \(W\ne0\) since \(U\not\le P\), and \(W\ne V/pV\) by the Frattini property. If \(B=Z\), all such \(U\) are normal. Apply Lemma~\ref{local} to any hyperplane containing \(W\). The isomorphism fixes \(Z\) and induces the identity modulo \(P\), so it matches exactly the subgroups with data \(W,B\).
 
 Suppose \(B<Z\). We can choose a single maximal subgroup containing the full normaliser of every \(U\) with these data. Indeed, \(B+pZ<Z\) by the Frattini property in \(Z\). Take a nonzero functional \(\lambda\) on \(Z/pZ\) killing the image of \(B\), and fix \(0\ne w\in W\). If \(g\) normalises \(U\) and \(u\in U\) lifts \(w\), then \([u,g]\in B\). Thus the image of \(g\) lies in
 \[
  \{v\in V/pV:\lambda(\overline{B}_C(w,v))=0\},
 \]
-where \(\overline{B}_C\) denotes the reduced commutator. This is a hyperplane by nonsingularity, independent of the lift and of \(U\) with the given data.
+where \(\overline{B}_C\) denotes the reduced commutator. By nonsingularity this is a hyperplane, independent of the lift and of \(U\) with the given data. It contains \(W\) since \(U\le N_{G_C}(U)\).
 
 The isomorphism of Lemma~\ref{local} for this hyperplane matches all subgroups with data \(W,B\) in both directions. Their full normalisers lie in the respective maximal subgroups, so their normaliser orders agree. This gives equal counts by subgroup type and class size. Dividing by the class size gives equal numbers of whole classes. Pair these classes and choose any bijection within each pair. The subgroups already matched inside \(P\) include all the required terms of the two central series.
 
-Finally let \(N\) be a nontrivial normal subgroup. If \(pZ\leq N\), the laws agree modulo \(pZ\) and the identical kernel gives the same quotient. Otherwise \(N\leq Z\) by \eqref{images}, and \(N\cap pZ\) is a line. Identify \(pZ\) with \(k^2\) by \(pa\mapsto\bar a\), and take a nonzero row \((a,b)\) annihilating the line. Set
+Finally let \(N\) be a nontrivial normal subgroup. If \(pZ\leq N\), the laws agree modulo \(pZ\) and the identical kernel gives the same quotient. Otherwise \(N\leq Z\) by \eqref{images}, and \(N\cap pZ\) is a line, since every nonzero subgroup of \(Z\) contains an element of order \(p\). Identify \(pZ\) with \(k^2\) by \(pa\mapsto\bar a\), and take a nonzero row \((a,b)\) annihilating the line. Set
 \[
  T=-(aI+bA)^{-1}bD.
 \]
@@ -187,14 +187,24 @@ In the product of the class sums for \((v,z)\) and \((w,u)\), the first coordina
 \]
 occurs with multiplicity \(|I_v\cap I_w|\). The coset is unchanged by a change of lift. Indeed, if either vector is outside \(pV\) the sum of the two subgroups is \(Z\), and otherwise the cocycle vanishes.
 
-Thus the class sums identify the centres of the complex group algebras as algebras. Their primitive idempotents correspond. In the idempotent belonging to \(\chi\) the coefficient at \(g\) is \(\chi(1)\overline{\chi(g)}/|G_C|\). Taking \(g=1\) recovers the degree, and the remaining coefficients recover all character values.
+The induced algebra isomorphism of the centres of the complex group algebras matches primitive idempotents. In the idempotent for \(\chi\), the coefficient of \(g\) is \(\chi(1)\overline{\chi(g)}/|G_C|\). At \(g=1\) this gives the degree, hence we recover all character values.
 
-For every integer \(m\),
-\[
- (v,z)^m=\left(mv,mz+\binom{m}{2}c_C(v,v)\right).
-\]
-Changing the lift alters the second coordinate by an element of \(pZ\) which vanishes for \(v\in pV\). If \(mv\ne0\), then \(pZ\leq I_{mv}\). If \(v\notin pV\) and \(mv=0\), then \(p^2\mid m\), so \(p\mid\binom m2\) even at \(p=2\). The change is then zero. Hence the class correspondence preserves every power map.
+For \(m\in\mathbb Z\) the power \((v,z)^m\) has first coordinate \(mv\) and second coordinate \(mz+\binom{m}{2}c_C(v,v)\). The latter changes by an element of \(pZ\), zero for \(v\in pV\). If \(mv\ne0\), then \(I_{mv}\) contains \(pZ\). Otherwise, for \(v\notin pV\), we have \(p^2\mid m\), hence \(p\mid\binom m2\) even at \(p=2\). Thus every power map is preserved.
 \end{proof}
+
+\section{The odd-prime case from Wilson's construction}
+
+Fix an odd prime \(p\). For primes \(e>3\), quotienting the Heisenberg group over \(\mathbb F_{p^e}\) by subgroups of index \(p^2\) in its centre gives at least \(p^{e-3}/e\) isomorphism types with identical multisets of proper subgroup and quotient types \cite[Theorem 1.5]{W}. The character tables agree with all power maps \cite[Corollary 5.3(v) of the preprint]{LW}. It remains to match subgroup conjugacy.
+
+For each quotient \(G\), the determinant against a nonzero vector is surjective, so \(Z=Z(G)=G'=\Phi(G)\) has order \(p^2\) and \([x,G]=Z\) for \(x\notin Z\). Thus \(U\) is normal precisely when \(U\le Z\) or \(Z\le U\). Also \(\Phi(M)=M'=Z\) for every maximal subgroup \(M\). Indeed, each nonzero functional on \(Z\) gives a nondegenerate alternating form on \(G/Z\) via the commutator, and the hyperplane \(M/Z\) has dimension \(2e-1>e\), so cannot be totally isotropic.
+
+Fix the type of \(1<U<G\) and \(c=\log_p[G:UZ]\ge1\). Let \(x_b\) count such subgroups with \([G:N_G(U)]=p^b\), where \(0\le b\le c\) since \(UZ\le N_G(U)\). Put \(L_i=(p^i-1)/(p-1)\). Each \(U\) lies in \(L_c\) maximal subgroups. Inside each such \(M\) we recognise \(c\) from \([M:U\Phi(M)]=p^{c-1}\) and normality in \(G\) by comparability with \(\Phi(M)\). Thus the multiset of maximal subgroup types determines \(L_c x_0\).
+
+For the same type and \(c\), let \(y_j\) count pairs \(U\le M\) with \(M\) maximal and \([M:N_M(U)]=p^j\). Of the \(L_c\) maximal subgroups through \(U\), exactly \(L_b\) contain \(N_G(U)\), giving \(j=b-1\). The others give \(j=b\) since \(MN_G(U)=G\). Hence
+\[
+ y_j=(L_c-L_j)x_j+L_{j+1}x_{j+1}\qquad(0\le j<c).
+\]
+The maximal subgroup types determine the \(y_j\), so we recover all \(x_b\) successively. Pair the \(x_b/p^b\) conjugacy classes and match their members arbitrarily, reserving \(Z\) for its counterpart. This matches the Frattini subgroups and both central series, as required.
 
 \begin{thebibliography}{99}
 \bibitem{ES}
