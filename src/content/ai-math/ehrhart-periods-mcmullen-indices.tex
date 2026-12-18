@@ -34,7 +34,7 @@
 \keywords{Ehrhart quasi-polynomial, period sequence, period collapse, rational polytope}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Every sequence of positive integers ending in $1$ occurs as the sequence of minimum periods of the Ehrhart coefficients of a full-dimensional convex rational polytope. We characterize the McMullen indices that can occur with each sequence. The usual divisibility conditions and equality of the period and index in codimension one suffice. In particular, the least possible denominator is the least common multiple of the periods. We construct the polytope by attaching caps with integral bases to a lattice polytope. Some collections of caps change the indices while contributing only a polynomial to the lattice point count.
+Every sequence of positive integers ending in $1$ occurs as the sequence of minimum periods of the Ehrhart coefficients of a full-dimensional convex rational polytope. We characterize the McMullen indices that can occur with each sequence. The usual divisibility conditions and equality of the period and index in codimension one suffice even for polytopes symmetric about the origin. In particular, the least possible denominator is the least common multiple of the periods. We construct the polytope by attaching caps with integral bases to a lattice polytope. Some collections of caps change the indices while contributing only a polynomial to the lattice point count.
 \end{abstract}
 \maketitle
 
@@ -58,6 +58,7 @@ One can moreover arrange that, for some $Q\in\Q[n]$,
 \begin{equation}\label{form}
  L_P(n)=Q(n)-\sum_{j=0}^{d-1}n^j\left\{\frac n{p_j}\right\}.
 \end{equation}
+The same pairs of sequences occur with $P=-P$, in which case we can arrange \eqref{form} with the sum multiplied by two.
 \end{theorem}
 
 McAllister and Moriarity \cite[Theorem 1.4]{MM} settled the period-sequence question for polygons. In higher dimensions Beck, Sam and Woods \cite[Theorem 2]{BSW} constructed simplices with prescribed distinct periods forming a divisibility chain. McAllister and Rochais \cite{MR} studied sequences with a single nonconstant coefficient. McAllister \cite[Theorems 1.1 and 1.2]{M} realized $(p_0,p_1,1,\ldots,1)$ by convex polytopes and arbitrary sequences ending in $1$ by polytopal balls without requiring convexity.
@@ -83,7 +84,7 @@ For $d\ge2$ and any finite nonempty list of caps $K_s$ of degrees $j_s$ and para
  L_P\equiv\sum_s L_{K_s},\qquad
  m_k(P)=\lcm_{s:\,j_s\ge k} q_s\quad(0\le k\le d),
 \]
-where the empty least common multiple is $1$.
+where the empty least common multiple is $1$. Alternatively one can take $P=-P$ with the same indices and $L_P\equiv 2\sum_s L_{K_s}$.
 \end{lemma}
 \begin{proof}
 Number the caps from $1$ to $b$. Put $v_t=(t,t^2,0,\ldots,0)$ for $0\le t\le b$, reserving $v_0$ for an auxiliary point. The primitive row $\ell_s=(-2s,1,0,\ldots,0)$ satisfies $\ell_s(v_t-v_s)=(t-s)^2$.
@@ -111,6 +112,12 @@ The caps are pairwise disjoint. The core $P_0=P\cap\bigcap_s\{h_s\ge N_s\}$ cont
 Integral affine unimodular maps preserve counts and indices, giving the first assertion.
 
 Each $T_s$ minimizes $h_s$ on $P$ and hence supplies faces of index $q_s$ in dimensions $0$ through $j_s$. Let $F$ be a face contained in no top. If it has an integral vertex its index is one. Otherwise its vertices must belong to at least two different tops $T_s,T_t$. The segment joining two such vertices crosses $B_s$. Although $B_s$ may be an internal section, a functional exposing $F$ restricts to a functional on $B_s$ with maximizing face $F\cap B_s$. This nonempty face contains an integral vertex of $B_s$, so $\iota(F)=1$ in this case too.
+
+For the symmetric version replace $v_t$ by $(t,t^2-H,0,\ldots,0)$ with $H=b^2+1$ and include the negatives of all placed pieces and of the auxiliary point. The original differences are unchanged, and
+\[
+ \ell_s(-v_t-v_s)=2H+2s^2-(t-s)^2>0\qquad(0\le t\le b),
+\]
+even for $t=s$. Thus we can choose $M_s$ to send these additional directions into the same open recession cone, then choose $L$ as before. At the opposite cap use the local map $x\mapsto V_s(-x-Lv_s)$. By reflection the separation holds there too. The core and face arguments apply to the doubled list, so each count occurs twice and the least common multiples are unchanged.
 \end{proof}
 
 \section{The periodic contribution of a cap}
@@ -200,13 +207,15 @@ The mean over a period is zero, so $\Phi_q(X)(n)=(q-1)/(2q)-\{n/q\}$.
 \end{proof}
 
 \begin{proof}[Proof of sufficiency in Theorem~\ref{main}]
-For $d=1$ take $[0,1/p_0]$ since $m_0=p_0$. Suppose $d\ge2$. For every $i$ with $p_i>1$ use the first list in Proposition~\ref{isolate} with parameter $p_i$ and maximum degree $i$. For each $i\le d-2$ with $m_i>1$ add the second list with parameter $m_i$ and maximum degree $i$. Apply Lemma~\ref{assembly} once to all the caps, using the unit cube if the list is empty.
+For $d=1$ take $[0,1/p_0]$ since $m_0=p_0$. Suppose $d\ge2$. For every $i$ with $p_i>1$ use the first list in Proposition~\ref{isolate} with parameter $p_i$ and maximum degree $i$. For each $i\le d-2$ with $m_i>1$ add the second list with parameter $m_i$ and maximum degree $i$. Apply Lemma~\ref{assembly} once to all the caps, using $[-1,1]^d$ if the list is empty.
 
 This gives \eqref{form}, including $n=0$ by quasi-polynomiality. Each $\{n/p_i\}$ has least period $p_i$ since its zeros are precisely the multiples of $p_i$. A list of maximum degree $i$ contributes its parameter to the least common multiple for $m_k(P)$ exactly when $k\le i$. Hence for $k<d$,
 \[
  m_k(P)=\lcm\big(\{p_i:k\le i<d\}\cup\{m_i:k\le i\le d-2\}\big).
 \]
 Every entry divides $m_k$ by \eqref{conditions}, and $m_k$ itself occurs, as $p_{d-1}$ when $k=d-1$.
+
+For symmetry use $[-1/p_0,1/p_0]$ in dimension one and the symmetric assembly in higher dimensions. Doubling a periodic function preserves its least period.
 \end{proof}
 
 \begin{corollary}\label{least}
@@ -231,7 +240,7 @@ The polygon has 17 vertices and
 \[
  L_P(n)=78088n^2+\frac{65}{6}n+1-n\{n/2\}-\{n/3\}.
 \]
-The \href{https://lucablanchi.it/ai-math/checks/verify_ehrhart.py}{Python verifier} constructs this hull, computes the indices and counts lattice points directly by columns for $1\le n\le36$. Three values per residue class modulo 12 determine the quadratic constituents.
+The \href{https://lucablanchi.it/ai-math/checks/verify_ehrhart.py}{Python verifier} constructs this hull, computes the indices and counts lattice points directly by columns for $1\le n\le36$. It also checks the symmetric hull $S=\conv((P-w)\cup(w-P))$ for $w=(0,6000)$. This has the same indices and $L_S(n)=2L_P(n)+1020000n^2-1$. Three values per residue class modulo 12 determine the quadratic constituents.
 
 Run \texttt{python3 anc/verify\_ehrhart.py} from the extracted source archive with Python 3.10 or later. The script also checks Lemma~\ref{filter} for 584 caps in dimensions two through five with $2\le q\le7$, identifying equal extension weights at $q=2$. It evaluates $\Phi_q(X^k)$ by taking the mean-zero periodic antidifference of $\Phi_q(X^{k-1})$. For each cap it tests polynomiality of the residual on $(d+1)q$ consecutive inputs, enough since the denominator divides $q$.
 
