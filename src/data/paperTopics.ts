@@ -20,6 +20,7 @@ const topics: Record<string, string[]> = {
   ],
   "Realization of Mathematical Invariants": [
     "cheeger-constants-random-walk-speeds",
+    "sofic-measure-entropy",
     "planar-block-gluing-entropies",
     "l2-torsion-polytopes",
     "non-normal-towers-p-adic-approximation",
