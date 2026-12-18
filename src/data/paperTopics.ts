@@ -49,7 +49,7 @@ const topics: Record<string, string[]> = {
     "derived-sets-addition-chain-defects",
     "largest-classes-tropical-matrix-identities",
   ],
-  "Spectral theory": ["dirichlet-eigenvalues"],
+  "Spectral theory": ["transverse-dirichlet-bounds", "dirichlet-eigenvalues"],
   "Information theory": ["countable-catalysts"],
 };
 
