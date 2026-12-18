@@ -242,7 +242,7 @@ The polygon has 17 vertices and
 \]
 The \href{https://lucablanchi.it/ai-math/checks/verify_ehrhart.py}{Python verifier} constructs this hull, computes the indices and counts lattice points directly by columns for $1\le n\le36$. It also checks the symmetric hull $S=\conv((P-w)\cup(w-P))$ for $w=(0,6000)$. This has the same indices and $L_S(n)=2L_P(n)+1020000n^2-1$. Three values per residue class modulo 12 determine the quadratic constituents.
 
-Run \texttt{python3 anc/verify\_ehrhart.py} from the extracted source archive with Python 3.10 or later. The script also checks Lemma~\ref{filter} for 584 caps in dimensions two through five with $2\le q\le7$, identifying equal extension weights at $q=2$. It evaluates $\Phi_q(X^k)$ by taking the mean-zero periodic antidifference of $\Phi_q(X^{k-1})$. For each cap it tests polynomiality of the residual on $(d+1)q$ consecutive inputs, enough since the denominator divides $q$.
+Run \texttt{python3 verify\_ehrhart.py} from the directory containing the script. Python 3.10 or later is required. The script also checks Lemma~\ref{filter} for 584 caps in dimensions two through five with $2\le q\le7$, identifying equal extension weights at $q=2$. It evaluates $\Phi_q(X^k)$ by taking the mean-zero periodic antidifference of $\Phi_q(X^{k-1})$. For each cap it tests polynomiality of the residual on $(d+1)q$ consecutive inputs, enough since the denominator divides $q$.
 
 In dimension three it also checks a cancellation for $2\le q\le30$. Take $A,C$ in degree one. Their sum $g=2U(U+V-1)$ satisfies $\rho(g)=0$ and $\rho(2\mathcal D g)=4q(X^3-X^2)$. Thus $4q$ copies of $B$ extended with weight one in degree zero cancel the residual.
 
