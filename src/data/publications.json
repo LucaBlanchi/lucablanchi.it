@@ -1,6 +1,33 @@
 {
+  "alexander-quandle-colorings": {
+    "hexagon": "https://hexagonmath.org/abs/2612.02829v2"
+  },
+  "baumslag-solitar-stability": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03020v1"
+  },
   "biased-random-binary-polynomials": {
     "hexagon": "https://hexagonmath.org/abs/2612.02896v1"
+  },
+  "cheeger-constants-random-walk-speeds": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03720v1"
+  },
+  "countable-catalysts": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03051v1"
+  },
+  "derived-sets-addition-chain-defects": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03038v1"
+  },
+  "dirichlet-eigenvalues": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03012v1"
+  },
+  "finite-homomorphism-tests-subgroup-profiles": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03179v1"
+  },
+  "galois-groups-projective-root-symmetries": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03094v1"
+  },
+  "homomorphism-counting-pushouts": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03139v1"
   },
   "irreducibility-random-littlewood-polynomials": {
     "hexagon": "https://hexagonmath.org/abs/2612.02151v1",
@@ -9,12 +36,29 @@
       "commit": "6ae8a05265497c20e02f1e38893f5a912b90247b"
     }
   },
-  "quantum-query-bounds": {
-    "hexagon": "https://hexagonmath.org/abs/2612.02306v1",
-    "lean": {
-      "project": "quantum-query-bounds",
-      "commit": "6ae8a05265497c20e02f1e38893f5a912b90247b"
-    }
+  "joint-word-distributions": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03211v1"
+  },
+  "l2-torsion-polytopes": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03372v1"
+  },
+  "largest-classes-tropical-matrix-identities": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03042v1"
+  },
+  "lef-growth-wreath-products": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03127v1"
+  },
+  "non-normal-towers-p-adic-approximation": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03378v1"
+  },
+  "ordered-factorizations": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03008v1"
+  },
+  "p-adic-betti-numbers": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03370v1"
+  },
+  "planar-block-gluing-entropies": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03383v1"
   },
   "prescribed-characteristic-polynomial": {
     "hexagon": "https://hexagonmath.org/abs/2612.02606v1",
@@ -23,6 +67,22 @@
       "commit": "f310d8cff71a13f13b4c36d9e30309a052d55553"
     }
   },
+  "quantum-adaptivity-parallelism": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03078v1"
+  },
+  "quantum-parity-composition": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03026v1"
+  },
+  "quantum-query-bounds": {
+    "hexagon": "https://hexagonmath.org/abs/2612.02306v1",
+    "lean": {
+      "project": "quantum-query-bounds",
+      "commit": "6ae8a05265497c20e02f1e38893f5a912b90247b"
+    }
+  },
+  "radical-rule-polynomial-calculus": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03018v1"
+  },
   "reducible-integer-matrices": {
     "hexagon": "https://hexagonmath.org/abs/2612.02648v1",
     "lean": {
@@ -30,5 +90,26 @@
       "commit": "c48eacade13c3901a1010acc58654679f5a340cb",
       "companion": "prescribed-characteristic-polynomial"
     }
+  },
+  "simple-ramification-random-polynomials": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03001v1"
+  },
+  "simplicial-volume-fixed-fundamental-group": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03371v1"
+  },
+  "simplicial-volumes-projective-lens-spaces": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03086v1"
+  },
+  "sofic-measure-entropy": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03763v1"
+  },
+  "strong-siblings-finite-p-groups": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03210v1"
+  },
+  "subgroup-growth-virtually-free-groups": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03052v1"
+  },
+  "weakly-unbounded-quantum-queries": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03050v1"
   }
 }
