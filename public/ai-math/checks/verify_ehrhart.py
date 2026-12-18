@@ -1,7 +1,18 @@
 #!/usr/bin/env python3
 """Finite checks for Ehrhart Periods and McMullen Indices of Rational Polytopes.
 
-Run with Python 3.10+ and no dependencies. The checks use exact arithmetic.
+Run python3 verify_ehrhart.py from the directory containing this file
+(anc/ in the source ZIP). Requires Python 3.10+ and no third-party packages.
+
+The polygon counts use three points per residue class modulo 12. For the
+584 caps (dimensions 2 through 5, q = 2 through 7), compare direct slice
+counts with the roots-of-unity filter on (d+1)q consecutive inputs. This
+suffices since the residual has degree at most d and period dividing q.
+Compute Phi_q(X^k) by taking the mean-zero periodic antidifference of
+Phi_q(X^(k-1)). For q = 2 the two extension weights coincide, so only
+one is tested. The three-dimensional cancellation uses q = 2 through 30.
+
+All checks use exact arithmetic.
 They test the formulas on the stated finite families, not the general theorem.
 """
 from collections import defaultdict

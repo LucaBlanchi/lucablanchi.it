@@ -34,7 +34,7 @@
 \keywords{Ehrhart quasi-polynomial, period sequence, period collapse, rational polytope}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Answering a question of McAllister and Rochais, we show that every sequence of positive integers ending in $1$ is the Ehrhart period sequence of a convex rational polytope. We characterize the compatible McMullen indices. The known divisibility conditions and equality of period and index in codimension one suffice even for polytopes symmetric about the origin. The least possible denominator is the least common multiple of the periods. We vary the indices while preserving the periods by attaching caps whose periodic contributions cancel.
+We answer the convex case of a question of McAllister and Rochais. Every sequence of positive integers ending in $1$ occurs as the sequence of least periods of the Ehrhart coefficients of a convex rational polytope. We also characterize the McMullen indices compatible with a prescribed period sequence. The known divisibility conditions and equality of period and index in codimension one suffice even for polytopes symmetric about the origin. In particular, the least possible denominator is the least common multiple of the prescribed periods. The construction uses caps whose periodic contributions cancel while their faces retain the prescribed indices.
 \end{abstract}
 \maketitle
 
@@ -46,7 +46,7 @@ For a full-dimensional convex rational polytope $P\subset\R^d$ write
 \]
 By Ehrhart's theorem the functions $c_j$ are periodic. Let $p_j(P)$ be the least positive period of $c_j$, and let $m_j(P)$ be the least positive integer $s$ such that $\aff(sF)$ meets $\Z^d$ for every $j$-face $F$ of $P$. Thus $m_0(P)$ is the denominator of $P$.
 
-Which period sequences occur, and which indices are compatible with them? Write $\{x\}=x-\lfloor x\rfloor$.
+McAllister and Rochais \cite[Section 1]{MR} asked which period sequences occur. We require convexity and ask in addition which index sequences can occur with a given period sequence. Write $\{x\}=x-\lfloor x\rfloor$.
 
 \begin{theorem}\label{main}
 Let $d\ge1$. Positive integers $p_0,\ldots,p_d$ and $m_0,\ldots,m_d$ occur as the periods and indices of a full-dimensional convex rational polytope in $\R^d$ if and only if
@@ -65,7 +65,7 @@ McAllister and Moriarity \cite[Theorem 1.4]{MM} settled the period-sequence ques
 
 For necessity, write $\aff F=x+V$ and let $\iota(F)$ be the positive generator of $\{s\in\Z:sx\in\Z^d+V\}$. Then $m_j(P)$ is the least common multiple of the $\iota(F)$ over $j$-faces. If $F\subseteq F'$ then $\iota(F')\mid\iota(F)$, giving the chain in \eqref{conditions}. Full dimension and the constant leading coefficient give $m_d=p_d=1$. The remaining assertions follow from McMullen \cite[Theorem 6]{McM} and Beck, Sam and Woods \cite[Theorem 3]{BSW}.
 
-Following \cite[Sections 3--5]{M}, we write $f\equiv g$ if $f-g$ agrees with a rational polynomial on the positive integers. The corresponding coefficients of equivalent quasi-polynomials differ by constants, by comparison on each residue class modulo a common period. We use McAllister's idea of cancelling periodic contributions from pieces joined along integral faces. To preserve convexity we place the pieces by unimodular shears. We then construct pieces whose contributions cancel in every degree while their faces retain prescribed indices.
+Following \cite[Sections 3--5]{M}, we write $f\equiv g$ if $f-g$ agrees with a rational polynomial on the positive integers. The corresponding coefficients of equivalent quasi-polynomials differ by constants, by comparison on each residue class modulo a common period. McAllister \cite[Sections 4--5]{M} isolated the periodic part of a single coefficient by cancellation and joined the resulting pieces along integral faces. To keep the union convex we use unimodular shears to place caps around an integral core. A cap of degree $j$ contributes no periodic terms above degree $j$. We prescribe its contribution in degree $j$ and cancel the unwanted terms in descending order using caps of lower degree. We can also cancel every periodic term while retaining faces of a given index.
 
 \section{Assembling caps}
 
@@ -122,7 +122,7 @@ even for $t=s$. Thus we can choose $M_s$ to send these additional directions int
 
 \section{The periodic contribution of a cap}
 
-For a cap of degree $j$ built from the cones below, the Ehrhart coefficients above degree $j$ are constant. We use a roots-of-unity filter to compute the periodic part of each coefficient from the transverse cone. We can then add caps of smaller degree to cancel the lower-degree contributions without affecting the period in degree $j$.
+We compute the periodic part of the lattice point count from the generating function of the transverse cone. The key to cancellation is that different cones can give opposite contributions in the same degree.
 
 \subsection{Transverse cones}
 Write $A_C(h)=\#\{y\in\Z^{r-1}:(y,h)\in C\}$ for integers $h\ge0$ and $G_C(t)=\sum_{h\ge0} A_C(h)t^h$. Let $H_b=(1-t^b)^{-1}$ and $H=H_1$. We will write $G_C=g_C(H,H_a)$ and use the substitution $\rho(g)=g(X,1-X)$.
@@ -208,6 +208,8 @@ Proceed downwards from $k=i-1$ to $0$. The current formal coefficient $R_k$ from
 The mean over a period is zero, so $\Phi_q(X)(n)=(q-1)/(2q)-\{n/q\}$.
 \end{proof}
 
+For example, in dimension three the degree-one caps $A,C$ give $g=2U(U+V-1)$, so $\rho(g)=0$ and $\rho(2\mathcal D g)=4q(X^3-X^2)$. Adding $4q$ degree-zero copies of $B$ extended with weight one cancels this last term.
+
 \begin{proof}[Proof of sufficiency in Theorem~\ref{main}]
 For $d=1$ take $[0,1/p_0]$ since $m_0=p_0$. Suppose $d\ge2$. For every $i$ with $p_i>1$ use the first list in Proposition~\ref{isolate} with parameter $p_i$ and maximum degree $i$. For each $i\le d-2$ with $m_i>1$ add the second list with parameter $m_i$ and maximum degree $i$. Apply Lemma~\ref{assembly} once to all the caps, using $[-1,1]^d$ if the list is empty.
 
@@ -227,6 +229,8 @@ Every period sequence ending in $p_d=1$ is realizable with the simultaneous mini
 These lower bounds follow from \eqref{conditions} and satisfy it. For $d\ge2$ we may replace $m_0$ alone by any multiple.
 \end{proof}
 
+McAllister and Woods \cite[Theorem 2.2]{MW} realized every denominator divisible by a prescribed minimum period of the whole quasi-polynomial in dimension at least two. Corollary~\ref{least} allows us to fix the least period of each coefficient separately.
+
 In particular a divisibility chain $1=m_d\mid m_{d-1}\mid\cdots\mid m_0$ occurs with polynomial lattice point count exactly when $m_{d-1}=1$, by taking all $p_i=1$.
 
 \section{A polygon of nonminimal denominator}
@@ -242,11 +246,9 @@ The polygon has 17 vertices and
 \[
  L_P(n)=78088n^2+\frac{65}{6}n+1-n\{n/2\}-\{n/3\}.
 \]
-The \href{https://lucablanchi.it/ai-math/checks/verify_ehrhart.py}{Python verifier} constructs this hull, computes the indices and counts lattice points directly by columns for $1\le n\le36$. It also checks the symmetric hull $S=\conv((P-w)\cup(w-P))$ for $w=(0,6000)$. This has the same indices and $L_S(n)=2L_P(n)+1020000n^2-1$. Three values per residue class modulo 12 determine the quadratic constituents.
+The symmetric hull $S=\conv((P-w)\cup(w-P))$ for $w=(0,6000)$ has the same indices and satisfies $L_S(n)=2L_P(n)+1020000n^2-1$.
 
-Run \texttt{python3 verify\_ehrhart.py} from the directory containing the script. Python 3.10 or later is required. The script also checks Lemma~\ref{filter} for 584 caps in dimensions two through five with $2\le q\le7$, identifying equal extension weights at $q=2$. It evaluates $\Phi_q(X^k)$ by taking the mean-zero periodic antidifference of $\Phi_q(X^{k-1})$. For each cap it tests polynomiality of the residual on $(d+1)q$ consecutive inputs, enough since the denominator divides $q$.
-
-In dimension three it also checks a cancellation for $2\le q\le30$. Take $A,C$ in degree one. Their sum $g=2U(U+V-1)$ satisfies $\rho(g)=0$ and $\rho(2\mathcal D g)=4q(X^3-X^2)$. Thus $4q$ copies of $B$ extended with weight one in degree zero cancel the residual.
+The \href{https://lucablanchi.it/ai-math/checks/verify_ehrhart.py}{Python verifier} constructs both hulls, computes their indices and counts lattice points by columns for $1\le n\le36$. Three values per residue class modulo $12$ determine the quadratic constituents. The script also checks Lemma~\ref{filter} on 584 caps in dimensions two through five.
 
 \begin{thebibliography}{BSW}
 \raggedright
@@ -257,6 +259,8 @@ In dimension three it also checks a cancellation for $2\le q\le30$. Take $A,C$ i
 \bibitem[MM]{MM} T. B. McAllister and M. Moriarity, \href{https://arxiv.org/abs/1509.03680}{Ehrhart quasi-period collapse in rational polygons}, J. Combin. Theory Ser. A \textbf{150} (2017), 377--385.
 
 \bibitem[MR]{MR} T. B. McAllister and H. O. Rochais, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v25i1p64}{Periods of Ehrhart coefficients of rational polytopes}, Electron. J. Combin. \textbf{25} (2018), P1.64.
+
+\bibitem[MW]{MW} T. B. McAllister and K. M. Woods, \href{https://doi.org/10.1016/j.jcta.2004.08.006}{The minimum period of the Ehrhart quasi-polynomial of a rational polytope}, J. Combin. Theory Ser. A \textbf{109} (2005), 345--352.
 
 \bibitem[McM]{McM} P. McMullen, \href{https://doi.org/10.1007/BF01226481}{Lattice invariant valuations on rational polytopes}, Arch. Math. (Basel) \textbf{31} (1978), 509--516.
 \end{thebibliography}
