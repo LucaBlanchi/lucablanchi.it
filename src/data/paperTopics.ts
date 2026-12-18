@@ -19,6 +19,7 @@ const topics: Record<string, string[]> = {
     "radical-rule-polynomial-calculus",
   ],
   "Realization of Mathematical Invariants": [
+    "spectral-multiplicities-ergodic-transformations",
     "cheeger-constants-random-walk-speeds",
     "sofic-measure-entropy",
     "planar-block-gluing-entropies",
