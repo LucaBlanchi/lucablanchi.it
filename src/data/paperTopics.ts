@@ -18,7 +18,7 @@ const topics: Record<string, string[]> = {
     "weakly-unbounded-quantum-queries",
     "radical-rule-polynomial-calculus",
   ],
-  "Realization and complexity of mathematical invariants": [
+  "Realization of Mathematical Invariants": [
     "cheeger-constants-random-walk-speeds",
     "planar-block-gluing-entropies",
     "l2-torsion-polytopes",
