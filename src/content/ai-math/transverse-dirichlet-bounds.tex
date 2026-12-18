@@ -26,7 +26,7 @@
 \keywords{Dirichlet eigenvalues, P\'olya's conjecture, Fourier multipliers, eigenvalue counting function}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-For every open set $\Omega$ of finite positive area in the plane, we prove that its Dirichlet eigenvalues satisfy $\lambda_k(\Omega)\ge 0.9522395\cdot 4\pi k/|\Omega|$ for all $k\ge1$. We count eigenvalues by following the transverse Fourier coefficients of a function along one coordinate. The positive part of a quadratic multiplier gives the coefficient $\pi/(2\sqrt{3})$ in the plane and an explicit bound in every dimension. The larger planar coefficient comes from a computer-assisted estimate on each transverse section. Using the sine modes of an enclosing rectangle, we prove the strict Pólya inequality for a rectangle with finitely many disjoint interior rectangular holes parallel to its sides whose widths sum to less than $1/81$ of its width.
+For every open set $\Omega$ of finite positive area in the plane, we prove that its Dirichlet eigenvalues satisfy $\lambda_k(\Omega)\ge 0.9522395\cdot 4\pi k/|\Omega|$ for all $k\ge1$. We count eigenvalues by following the transverse Fourier coefficients of a function along one coordinate. The positive part of a quadratic multiplier gives the coefficient $\pi/(2\sqrt{3})$ in the plane and an explicit bound in every dimension. The larger planar coefficient comes from a computer-assisted estimate on each transverse section. Using the sine modes of an enclosing rectangle, we prove the strict Pólya inequality for a rectangle with finitely many disjoint interior rectangular holes parallel to its sides whose widths sum to at most $1/30$ of its width.
 \end{abstract}
 \maketitle
 
@@ -80,18 +80,17 @@ The following coefficients $C_d$ satisfy $\lambda_k\ge C_d\Lambda_k$ for every $
 \]
 \end{theorem}
 
-Section~\ref{tests} reduces the proof to inequalities for finite matrices and a function of one real variable. The appendix describes their verification. A test on two intervals also shows that no single nonnegative multiplier satisfying our section inequality can yield the sharp planar coefficient.
+Section~\ref{tests} reduces the proof to inequalities for finite matrices and a function of one real variable. The appendix describes their verification. A test on two intervals also shows that for a single nonnegative multiplier satisfying our section inequality the planar coefficient $1/(4b)$ is strictly below $2500/2507=0.9972078\ldots$ (Proposition~\ref{barrier}).
 
 For a second application of the phase count we use the geometry of the domain. In a rectangle with rectangular holes we can follow the same sine coefficients from one end of the rectangle to the other. The gain over the Weyl term for the full rectangle then compensates for the cost of crossing the holes, provided their total width is small enough.
 
 \begin{theorem}\label{holes}
-Remove finitely many pairwise disjoint closed rectangles of widths $w_j$ and heights $h_j$ from the interior of $(0,L)\times(0,H)$, with all sides parallel to the axes. For $tH>\pi$ the remaining domain satisfies
+Remove finitely many pairwise disjoint closed rectangles of widths $w_j$ and heights $h_j$ from the interior of $(0,L)\times(0,H)$, with all sides parallel to the axes. For $x>\pi$ put $d(x)=\max\{1/3,1/2-\sqrt{2\pi/x}/6\}$. For $tH>\pi$ the count $N_\Omega(E)=\#\{k:\lambda_k\le E\}$ satisfies
 \[
  \pi N_\Omega(t^2)\le\frac{t^2|\Omega|}{4}
- -\frac{tL}{3}+t\sum_j w_j\min\{27,t h_j/4\},
- \qquad N_\Omega(E)=\#\{k:\lambda_k\le E\}.
+ -tL\,d(tH)+t\sum_j w_j\min\{13.2,t h_j/4\}.
 \]
-Consequently $\lambda_k>4\pi k/|\Omega|$ for every $k$ if $\sum_j w_j<L/81$. The axes may be interchanged.
+Consequently $\lambda_k>4\pi k/|\Omega|$ for every $k$ if $\sum_j w_j\le L/30$. The axes may be interchanged.
 \end{theorem}
 
 The width condition is independent of the heights and separation of the holes. The proof in Section~\ref{geometry} uses only the counting lemma and estimates on sine series.
@@ -272,7 +271,7 @@ where multiplication is compressed to the low modes. For functions on the domain
 There is a real symmetric $G\ge K$ such that
 \[
  Q(u)\le W^TGW\quad(u\in H^1_0(S)),\qquad
- \operatorname{tr}(G-K)\le 24.5r.
+ \operatorname{tr}(G-K)\le 11.34r.
 \]
 \end{lemma}
 
@@ -296,7 +295,7 @@ The columns of $X$ are square summable since $\psi_j\in H^1_0(0,H)$. Testing aga
 \begin{equation}\label{cancel}
  V^T W=X^T z.
 \end{equation}
-Indeed $\int(u'\psi_j'-u\psi_j)=0$ since $u$ vanishes on the gap, and expansion in the box sines gives the identity. The identity holds for all gaps at once. On a subspace of the low gap modes where $X$ has small norm, it bounds the corresponding projection of $V^TW$ by a small multiple of $\|z\|$. To use this for $A^TW$ we must estimate the difference between $A$ and $V$ and control the directions on which $X$ is large.
+Indeed $\int(u'\psi_j'-u\psi_j)=0$ since $u$ vanishes on the gap, and expansion in the box sines gives the identity. We will use the high-mode energy $\|z\|^2$ to pay for $\|A^TW\|^2$ one singular direction of $X$ at a time.
 
 \subsection{Estimates near the threshold}
 
@@ -304,10 +303,10 @@ We first set aside the frequencies closest to one. For the estimates alone omit 
 \begin{equation}\label{est}
 \begin{aligned}
  A_0-V_0&=J+Y,\qquad \operatorname{rank}J\le2r,\qquad
- \|Y\|_{\mathrm{HS}}^2\le2.28r,\\
- \|A_0-U_0 C^{1/2}\|_{\mathrm{HS}}^2&\le 2r/3,\qquad
- \|X_0 C^{1/2}\|_{\mathrm{HS}}^2\le2.55r,\\
- \|A_1\|_{\mathrm{HS}}^2&\le4.55r .
+ \|Y\|_{\mathrm{HS}}^2\le1.13r,\\
+ \|A_0-U_0 C^{1/2}\|_{\mathrm{HS}}^2&\le r/3,\qquad
+ \|X_0 C^{1/2}\|_{\mathrm{HS}}^2\le1.28r,\\
+ \|A_1\|_{\mathrm{HS}}^2&\le1.28r .
 \end{aligned}
 \end{equation}
 
@@ -330,90 +329,92 @@ Take these terms as $J$ and $Y$, respectively. Also
 \]
 Both identities remain valid at equal frequencies.
 
-For frequencies below one write $b=\sqrt{1-p^2}$ and $c=\sqrt{1-q^2}$. Each nonnegative majorant increases towards one from below and decreases away from one above threshold in each variable. Associate to each retained frequency the next mesh interval towards one. The omitted indices ensure these intervals stay on the same side of one. Hence summation with weight $1/(Hg)$ costs at most $1/\pi^2$ times integration.
+We sum separately over even and odd $j$ in each gap. In fact
+\[
+ D_{ij}=\frac{2q_j}{\sqrt{Hg}}\big((-1)^j\sin(p_i(a+g))-\sin(p_i a)\big).
+\]
+For fixed $i$ the two squared parenthetical factors sum to at most four. The functions of $q$ multiplying them below are convex on the relevant side of one. Thus for each parity we can bound the sum by the integral divided by $2\pi/g$, using the disjoint intervals of radius $\pi/g$ centred at the retained $q_j$. Omitting the nearest frequency on either side keeps these intervals on that side. This gives a factor $8/\pi^2$ after summing in $p$ by rectangles of width $\pi/H$ towards one, since the bounds used for that sum increase towards one. Throughout, $b=\sqrt{1-p^2}$ and $c=\sqrt{1-q^2}$ for frequencies below one. Convexity on $0<q<1$ follows by taking products of nonnegative increasing convex functions, using the concavity of $c$.
 
 For $Y$ the bound per gap is
 \[
- \frac{16}{\pi^2}\int_0^1\frac{dp}{b}\int_0^1\frac{q^2\,dq}{(b+c)^2}
- \le\frac8\pi(2\log 2-1/2)<2.28.
+ \frac8{\pi^2}\int_0^1\frac{dp}{b}\int_0^1\frac{q^2\,dq}{(b+c)^2}
+ \le\frac4\pi(2\log 2-1/2)<1.13.
 \]
 Indeed the inner integral is at most $\int_0^1 c\,dc/(b+c)^2=\log(1/b)+\log(1+b)-1/(1+b)$. The last two terms sum to at most $\log 2-1/2$, and the integral of $\log(1/b)$ against $dp/b$ is $(\pi/2)\log 2$ by the double-angle formula.
 
 For $A_0-U_0 C^{1/2}$ the squared denominator is at least $16(bc)^{3/2}$. The bound per gap is therefore
 \[
- \frac1{\pi^2}\int_0^1\frac{dp}{b^{3/2}}\int_0^1\frac{q^2\,dq}{c^{3/2}}\le\frac23.
+ \frac1{2\pi^2}\int_0^1\frac{dp}{b^{3/2}}\int_0^1\frac{q^2\,dq}{c^{3/2}}\le\frac13.
 \]
 The first integral is at most $\pi$ by $p=\sin\theta$ and $\cos\theta\ge1-2\theta/\pi$. The second is two thirds of the first by integration of the derivative of $q(1-q^2)^{1/4}$.
 
 For $X_0 C^{1/2}$ use $(p^2-1)/(p^2-q^2)^2\le1/(p^2-q^2)$. The bound is
 \[
- \frac{16}{\pi^2}\int_0^1\frac{q^2}{c}\int_1^\infty\frac{dp}{p^2-q^2}\,dq
- =\frac{16}{\pi^2}\int_0^1\frac{q\operatorname{arctanh}q}{c}\,dq
- =\frac8\pi<2.55
+ \frac8{\pi^2}\int_0^1\frac{q^2}{c}\int_1^\infty\frac{dp}{p^2-q^2}\,dq
+ =\frac8{\pi^2}\int_0^1\frac{q\operatorname{arctanh}q}{c}\,dq
+ =\frac4\pi<1.28
 \]
-by integration by parts. Finally for $A_1$ use
+by integration by parts. Finally for $A_1$, $q/(q^2-p^2)$ is the average of $(q-p)^{-1}$ and $(q+p)^{-1}$, so its square is convex for $q>1$. Integrating in $q$ first gives
 \[
- \frac{bq^2}{(q^2-p^2)^2}\le\frac{1+p^2/b}{q^2-p^2},
- \qquad 0<p<1<q.
+ b\int_1^\infty\frac{q^2\,dq}{(q^2-p^2)^2}
+ =\frac1{2b}+\frac{b}{2p}\operatorname{arctanh}p\le\frac1b .
 \]
-Integration in $q$ gives the factor $\operatorname{arctanh}(p)/p$. Its integral over $(0,1)$ is $\pi^2/8$ by summing the odd reciprocal squares. The term with $p^2/b$ contributes $\pi/2$ as above. Multiplication by $16/\pi^2$ gives less than $4.55$, proving \eqref{est}.
+This gives the same bound $4/\pi$ and proves \eqref{est}.
 
 \subsection{Using the high modes}
 
 \begin{proof}[Proof of Lemma~\ref{gap}]
-For $r=0$ take $G=B$. Suppose $r\ge1$.
-
-\emph{Choosing the subspace.}
-We retain directions on which $X_0$ is small and the boundary term $J$ vanishes. Put $\alpha=0.55$. Let $P$ project onto the spectral subspace of $X_0^T X_0$ through $\alpha$. Within its range impose $Jv=0$ and require the omitted high row of $X$ to vanish on $v$, extending the column vector by zeros. Write $D$ for the orthogonal projection onto this intersection. Thus $\operatorname{rank}(P-D)\le2r+1$. Extend $D$ by zero on omitted low columns. By \eqref{cancel},
+For $r=0$ take $G=B$. Otherwise let $V_*,X_*$ retain all rows but only the low gap columns retained in $V_0,X_0$. For $\epsilon>0$ put
 \[
- \|DV^T W\|^2\le\alpha\|z\|^2.
+ T=AA^T-V_*(X_*^TX_*+\epsilon I)^{-1}V_*^T,\qquad G=K+T_+ .
 \]
-\emph{Constructing the common bound.}
-Since $B=K+AA^T$, the form inequality follows with $G=K+T_+$, where $T_+$ is the positive part of $T=AA^T-\alpha^{-1}VDV^T$.
+Here $T_+$ denotes the positive part. By \eqref{cancel} the subtracted form on $W$ is at most $\|z\|^2$, so $G$ gives the required form bound.
 
-\emph{Estimating the positive trace.}
-Since $T\le I$, compressing away the last low row costs at most one in positive trace by interlacing. Each omitted gap column of $A$ has squared norm at most one, costing at most $2r$ in total. The high columns left over cost at most $4.55r$ by \eqref{est}.
+We estimate $\operatorname{tr}T_+$ for small $\epsilon$. Since $T\le I$, compression to a subspace of codimension $m$ costs at most $m$ by interlacing. Omit the last low box row and compress to $\ker J^T$, at cost at most $1+2r$. Replacing $X_*$ by $X_0$ in the inverse changes the form by rank at most one, since only one row is removed. Compress to the kernel of this change at cost at most one more. On the resulting subspace $V_0^Tw=A_0^Tw-Y^Tw$.
 
-For the remaining low gap columns split the identity as $(I-P)+(P-D)+D$. The middle projection costs at most $2r+1$ since $\|A_0\|\le1$. On the range of $I-P$ the eigenvalues of $X_0^TX_0$ exceed $\alpha$. Here we use the weighted estimates in \eqref{est} to obtain
+The omitted gap columns of $A$ cost at most $2r$ in trace since $\|A\|\le1$, and the remaining high columns cost at most $1.28r$ by \eqref{est}. For the low columns use an orthonormal eigenbasis of $M=X_0^TX_0+\epsilon I$. In a direction with eigenvalue $s$, let $a,y$ be the coordinates of $A_0^Tw,Y^Tw$. Then
 \[
- \|A_0(I-P)\|_{\mathrm{HS}}
- \le \sqrt{2r/3}+\sqrt{2.55r/\alpha}.
+ a^2-(a-y)^2/s\le y^2+\min(s,1)a^2.
 \]
-Indeed $\|U_0\|\le1$ and $I-P\le X_0^TX_0/\alpha$, so taking the trace against $C$ gives the second term.
+For $s\le1$ expand $a^2-y^2=2a(a-y)-(a-y)^2$ and use $2a(a-y)\le s a^2+(a-y)^2/s$. For $s>1$ drop the subtraction.
 
-On the range of $D$ we can use the subtraction in $T$. Apply
+Thus with $P=\min(M,I)$ by spectral calculus, the low columns cost at most
+$\|Y\|_{\mathrm{HS}}^2+\|A_0P^{1/2}\|_{\mathrm{HS}}^2$.
+Indeed we have bounded the compressed form by a positive matrix, whose trace bounds the sum of the positive eigenvalues of the form. Since $P\le I$, $P\le M$ and $\|U_0\|\le1$,
 \[
- \|a\|^2-\alpha^{-1}\|v\|^2\le(1-\alpha)^{-1}\|a-v\|^2
+ \|A_0P^{1/2}\|_{\mathrm{HS}}
+ \le\|A_0-U_0 C^{1/2}\|_{\mathrm{HS}}+\sqrt{\operatorname{tr}(CM)}
+ \le\sqrt{r/3}+\sqrt{1.28r+\epsilon\operatorname{tr}C}.
 \]
-with $a=DA_0^T w$, $v=DV_0^T w$ on the compressed space. Since $JD=0$, this costs at most $2.28r/(1-\alpha)$. Positive traces are subadditive by $\operatorname{tr}T_+=\max_{0\le M\le I}\operatorname{tr}(MT)$. Adding the bounds gives
+Adding the bounds gives
 \[
- \frac{\operatorname{tr}T_+}{r}\le
- 6+4.55+\left(\sqrt{2/3}+\sqrt{2.55/\alpha}\right)^2
- +\frac{2.28}{1-\alpha}<24.5 .
+ \limsup_{\epsilon\downarrow0}\frac{\operatorname{tr}T_+}{r}
+ \le 6+1.28+1.13+\left(\sqrt{1/3}+\sqrt{1.28}\right)^2<11.34 .
 \]
 \end{proof}
 
 \subsection{The trace on a section}
 
 \begin{proof}[Proof of Theorem~\ref{holes}]
-Suppose $H>\pi$. We first estimate the saving for the full rectangle, then subtract the contribution of each gap. Write $\operatorname{tr}B=H/4-d_0$. We use $1/3\le d_0\le1$. The lower bound is due to Liu and Zhang \cite[Lemma 3.2]{lz}. For completeness, put $R=H/\pi$ and $f(x)=\sqrt{1-x^2/R^2}$. Right rectangles give the upper bound. Lower trapezoids up to $\lfloor R\rfloor$ and the remaining integral, at least $2s f(\lfloor R\rfloor)/3$ for $s=R-\lfloor R\rfloor$ by factoring $R^2-x^2$, give
+Suppose $H>\pi$. We first estimate the saving for the full rectangle, then subtract the contribution of each gap. Write $\operatorname{tr}B=H/4-d_0$. We use $d(H)\le d_0\le1$. The bound $d_0\ge1/3$ is due to Liu and Zhang \cite[Lemma 3.2]{lz}. For completeness, put $R=H/\pi$ and $f(x)=\sqrt{1-x^2/R^2}$. Right rectangles give the upper bound. Lower trapezoids up to $\lfloor R\rfloor$ and the remaining integral, at least $2s f(\lfloor R\rfloor)/3$ for $s=R-\lfloor R\rfloor$ by factoring $R^2-x^2$, give
 \[
  d_0\ge 1/2-(1/2-2s/3)f(\lfloor R\rfloor)
  \ge1/2-\sqrt2/(6\sqrt R).
 \]
 For the last inequality maximize $(1/2-2s/3)\sqrt{2s}$ where positive. This suffices for $R\ge2$. For $1\le R\le2$ the convex function $\pi R/4-\sqrt{1-R^{-2}}$ has tangent at $1.27$ exceeding $0.37$ at both endpoints.
 
-The diagonal kernel of $B$ is $H^{-1}\sum_i b_i(1-\cos(2\pi i y/H))$. Its integral over any gap of length $g$ is at least $g/4-1-(\pi+1)/\pi$. Indeed $g d_0/H\le1$, and
+The diagonal kernel of $B$ is $H^{-1}\sum_i b_i(1-\cos(2\pi i y/H))$. Its constant term integrates over $S$ to $|S|/4-d_0|S|/H$. To bound the cosine terms on the gaps we use
 \[
  \left|\sum_i b_i\sin(i\theta)/i\right|\le\pi+1 .
 \]
-By symmetry take $0<\theta\le\pi$. Bound each of the first $\lfloor\pi/\theta\rfloor$ terms by $\theta$. Abel summation on the remainder gives at most one since consecutive geometric sums have modulus at most $1/\sin(\theta/2)\le\pi/\theta$. Evaluating the primitive at both ends proves the claim. Subtracting these gap integrals from $\operatorname{tr}B$ and using Lemma~\ref{gap} yields
+By symmetry take $0<\theta\le\pi$. Bound each of the first $\lfloor\pi/\theta\rfloor$ terms by $\theta$. Abel summation on the remainder gives at most one since consecutive geometric sums have modulus at most $1/\sin(\theta/2)\le\pi/\theta$. Evaluating the primitive at the two ends of each gap costs at most $(\pi+1)/\pi$ per gap. Since $d_0|S|/H\ge d(H)(1-r)$ and $d(H)\le1/2$, Lemma~\ref{gap} gives
 \[
- \operatorname{tr}G\le |S|/4-1/3+27r .
+ \operatorname{tr}G\le |S|/4-d(H)+(11.34+1+1/\pi+1/2)r
+ \le |S|/4-d(H)+13.2r .
 \]
-The spectral subspace through one satisfies $\int\|\partial_xu\|^2\,dx\le\int Q(u)\,dx$ with section norms. Hence $W=0$ along the path forces $\partial_x u=0$ and $u=0$. Lemma~\ref{phase} now gives $\pi N_\Omega(1)\le|\Omega|/4-L/3+27\sum_j w_j$ in scaled units, since $\int r\,dx=\sum_j w_j$.
+The spectral subspace through one satisfies $\int\|\partial_xu\|^2\,dx\le\int Q(u)\,dx$ with section norms. Hence $W=0$ along the path forces $\partial_x u=0$ and $u=0$. Lemma~\ref{phase} now gives $\pi N_\Omega(1)\le|\Omega|/4-Ld(H)+13.2\sum_j w_j$ in scaled units, since $\int r\,dx=\sum_j w_j$.
 
-Filling any hole increases the count by domain monotonicity and replaces $27w_j$ in the upper bound by $w_jh_j/4$. Choose separately for each hole and undo the dilation. If $tH\le\pi$ in the original dimensions even the enclosing rectangle has no eigenvalue through $t^2$. This proves both assertions.
+Filling a hole replaces its cost by $w_jh_j/4$ by domain monotonicity. Choose the smaller cost for each hole and undo the dilation. For $x=tH>\pi$ we have $\min\{13.2,x/4\}<30d(x)$, using $d(x)\ge1/3$ for $x<40$, $d(x)>0.43$ for $40\le x<50$ and $d(x)>0.44$ for $x\ge50$. This proves strictness under the width condition. For $tH\le\pi$ even the enclosing rectangle has no eigenvalue through $t^2$.
 \end{proof}
 
 
