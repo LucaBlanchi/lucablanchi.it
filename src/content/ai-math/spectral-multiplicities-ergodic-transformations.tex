@@ -6,7 +6,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Spectral Multiplicities of Weakly Mixing Transformations}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Spectral Multiplicity Sets of Weakly Mixing Transformations}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
@@ -26,42 +26,46 @@
 \newcommand{\FF}{\mathcal F}
 \DeclareMathOperator{\lcm}{lcm}
 \begin{document}
-\title{Spectral Multiplicities of Weakly Mixing Transformations}
+\title{Spectral Multiplicity Sets of Weakly Mixing Transformations}
 \author{Luca Blanchi}
 \date{December 18, 2026}
 \subjclass[2020]{Primary 37A30; Secondary 37A15}
 \keywords{spectral multiplicity, Koopman operator, weak mixing, rigidity, factors}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Every nonempty subset of the positive integers occurs as the set of spectral multiplicities of a rigid weakly mixing probability-preserving transformation on mean-zero functions. All these transformations can be taken as factors of a single rigid weakly mixing transformation. Adjoining a Bernoulli shift gives the sets containing infinite multiplicity. The construction combines a cyclic permutation of $m$ lattice coordinates with an action on the characters of a compact abelian group. On a character orbit of length $r$ the resulting multiplicity is the least common multiple of $m$ and $r$. Passing to factors then allows us to prescribe the multiplicities independently.
+We construct a rigid weakly mixing probability-preserving transformation whose factors realize every nonempty subset of $\{1,2,\ldots\}\cup\{\infty\}$ as the set of spectral multiplicities on the orthogonal complement of the constants. The construction couples a cyclic permutation of $m$ lattice coordinates with an action on the characters of a compact abelian group. On a character orbit of length $r$, the multiplicity is the least common multiple of $m$ and $r$. When $m$ divides $r$, each character contributes a single dimension, and we prescribe the multiplicities by selecting characters. A countable Cartesian power adds infinite multiplicity while preserving rigidity and all the finite multiplicities.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 
-Let $T$ be an automorphism of a standard nonatomic probability space $(X,\mu)$. Write $\MM(T)$ for the set of values taken by the spectral multiplicity function of $U_T f=f\circ T^{-1}$ on $L^2_0(X,\mu)=L^2(X,\mu)\ominus\mathbb C$ on sets of positive maximal spectral measure. Thus $\infty$ occurs only if the fibers are infinite-dimensional on a set of positive measure. We consider the spectral multiplicity problem for ergodic transformations \cite[Problem (Pr1)]{survey}.
+Which sets can occur as the spectral multiplicities of an ergodic probability-preserving transformation \cite[Problem (Pr1)]{survey}? For example, Ryzhikov's product construction gives $\{3,4,12\}$ \cite{R1}. Can one realize $\{3,4\}$ alone? Katok and Lemańczyk \cite[Section 6.1]{KL} list this and $\{3,5\}$ among the simplest unresolved cases. Ryzhikov \cite[Q3]{R3} asks more generally about $\{m,m+1\}$ for $m>2$. We answer the realization question for arbitrary sets.
+
+Let $T$ be an automorphism of a standard nonatomic probability space $(X,\mu)$. Write $\MM(T)$ for the essential range of the spectral multiplicity function of the Koopman operator $U_T f=f\circ T^{-1}$ on $L^2_0(X,\mu)=L^2(X,\mu)\ominus\mathbb C$. Write $\N=\{1,2,\ldots\}$. We give $\N\cup\{\infty\}$ the discrete topology, so each value must occur on a set of positive maximal spectral measure. We call $T$ rigid if $U_T^{n_j}\to I$ strongly for some sequence $n_j\to\infty$.
 
 \begin{theorem}\label{main}
-Every nonempty $E\subseteq\N\cup\{\infty\}$ is $\MM(T)$ for a weakly mixing probability-preserving transformation $T$. If $E\subseteq\N=\{1,2,\ldots\}$, one can take $T$ rigid.
+There is a rigid weakly mixing probability-preserving transformation such that for every nonempty $E\subseteq\N\cup\{\infty\}$ it has a factor $T_E$ with $\MM(T_E)=E$.
 \end{theorem}
 
-Ageev \cite{Ageev} solved the homogeneous spectrum problem. Danilenko realized $mE$ whenever $1\in E\subseteq\N$ \cite[Theorem 4.1]{D1} and obtained mixing realizations for all subsets of $\N$ containing $1$ or $2$ \cite{D2}. These families miss even $\{3,4\}$ and $\{3,5\}$, singled out in \cite[Section 6.1]{KL} and \cite[Section 10]{survey}. Ryzhikov \cite[Q3]{R3} also asks about $\{m,m+1\}$ for $m>2$. The case of infinite multiplicity is different. Ryzhikov \cite[Theorem 1]{R} realized all sets containing $\infty$ by mixing Gaussian automorphisms. For infinite invariant measure an unrestricted realization theorem is due to Danilenko and Ryzhikov \cite{DR}.
+Ageev \cite{Ageev} solved the homogeneous spectrum problem. Danilenko realized $mE$ whenever $1\in E\subseteq\N$ \cite[Theorem 4.1]{D1} and obtained mixing realizations for all subsets of $\N$ containing $1$ or $2$ \cite{D2}. Ryzhikov \cite{R1} and Solomko \cite[Theorem 0.1]{S} realized sets of the form $\{\prod_{i\in I}p_i:I\text{ finite and nonempty}\}$ for sequences of positive integers $(p_i)$. For sets containing $\infty$, Ryzhikov \cite[Theorem 1]{R} obtained both mixing Gaussian realizations and nonmixing realizations with singular spectrum. For infinite invariant measure an unrestricted realization theorem is due to Danilenko and Ryzhikov \cite{DR}.
 
-We prove a simultaneous version. A transformation is rigid if $U_T^{n_j}\to I$ strongly for some sequence $n_j\to\infty$.
+For sets sharing a finite multiplicity, we can also preserve inclusions.
 
 \begin{theorem}\label{factors}
-For each $m\ge1$ there is a rigid weakly mixing transformation $T_m$ with factors $\FF_E$ indexed by $m\in E\subseteq\N$ such that
+For each $m\in\N$ there is a rigid weakly mixing transformation $S_m$ with factors $\FF_E$ indexed by $m\in E\subseteq\N\cup\{\infty\}$ such that
 \[
- \MM(T_m|_{\FF_E})=E,\qquad E\subseteq F\ \Longrightarrow\ \FF_E\subseteq\FF_F.
+ \MM(S_m|_{\FF_E})=E,\qquad E\subseteq F\ \Longrightarrow\ \FF_E\subseteq\FF_F.
 \]
-The $T_m$ can be chosen with a common rigidity sequence. In particular a single rigid weakly mixing transformation has factors realizing every nonempty subset of $\N$, and a single weakly mixing transformation has factors realizing every nonempty subset of $\N\cup\{\infty\}$.
+The $S_m$ can be chosen with a common rigidity sequence.
 \end{theorem}
 
-In compact group extensions, multiplicities arise by counting the characters in an orbit that are trivial on a chosen subgroup. Starting with homogeneous multiplicity $m$ can multiply all these counts by $m$. We instead let one group element act both on the characters and on the $m$ lattice coordinates in the generic action method of Ageev \cite{Ageev} and Danilenko \cite[Section 1]{D1}. We use Ryzhikov's choice of the lattice action \cite{R1}, as in \cite[Remark 5.3]{survey}. The resulting period on an orbit of length $r$ is $\lcm(m,r)$. When $m$ divides $r$, each character then occurs only once per spectral fiber. The key step is to bound the multiplicity separately on each orbit, using a different induced action for each bound.
+In compact group extensions, multiplicities arise by counting the characters in an orbit that are trivial on a chosen subgroup. Starting with homogeneous multiplicity $m$ can multiply all these counts by $m$. We instead let one group element act both on the characters and on the $m$ lattice coordinates in the generic action method of Ageev \cite{Ageev} and Danilenko \cite[Section 1]{D1}. We use Ryzhikov's choice of the lattice action \cite{R1}, as in \cite[Remark 5.3]{survey}. The resulting period on an orbit of length $r$ is $\lcm(m,r)$. When $m$ divides $r$, each character then occurs only once per spectral fiber. For instance, with $m=3$ we can arrange that every nontrivial orbit meeting the chosen subgroup has length $12$ and meets it in four characters. Retaining these characters gives multiplicity $4$, while the trivial character gives $3$.
+
+The main difficulty is the upper bound. An induced action giving the right bound for one orbit may have much higher multiplicity on another. We construct a separate action for each orbit and use a Baire category argument to obtain all the bounds simultaneously. The reverse inequality then follows from the lengths of the joint orbits in each spectral fiber.
 
 \section{The auxiliary group}
 
-Fix $m$ and enumerate $\N\setminus\{m\}$ as $(e_i)_{i\ge1}$. Put $\ell_0=m$ and $\ell_i=e_i\ell_{i-1}$. Choose distinct primes $p_i$ with $p_i\nmid\ell_i$. Let $V_i$ be the additive group of a finite field of characteristic $p_i$ containing an element $a_i$ of order $e_i$. Such a field exists since $p_i$ is prime to $e_i$. On $B_i=V_i^{\ell_{i-1}}$ define
+Fix $m$. We first arrange that a subgroup of the character group meets the nontrivial orbits in the prescribed numbers of points. Enumerate $\N\setminus\{m\}$ as $(e_i)_{i\ge1}$. Put $\ell_0=m$ and $\ell_i=e_i\ell_{i-1}$. Choose distinct primes $p_i$ with $p_i\nmid\ell_i$. Let $V_i$ be the additive group of a finite field of characteristic $p_i$ containing an element $a_i$ of order $e_i$. Such a field exists since $p_i$ is prime to $e_i$. On $B_i=V_i^{\ell_{i-1}}$ define
 \[
  v_i(x_1,\ldots,x_s)=(a_ix_s,x_1,\ldots,x_{s-1}),\qquad s=\ell_{i-1}.
 \]
@@ -94,7 +98,7 @@ Inflation identifies $\AAc(G_j)$, with its pointwise topology, with the subspace
 
 Let $F\subset G$ be the compact set on which we wish to approximate the action. Each $A_i'$ has only finitely many translates by $F$, since the image of $F$ in $G_j$ is finite. Let $Y_j$ be the $N_j$-invariant factor. Identify $Y_j\times[0,1]$ with $X$ by a measure isomorphism matching the finite partitions generated by the $A_i'$ and these translates. This is possible since both spaces are nonatomic and corresponding atoms have equal measures. Transport the quotient action, trivial on the interval, to $X$. It agrees with $\alpha$ on the images of the $A_i'$ under every $f\in F$, giving the desired approximation.
 
-By Foreman and Weiss \cite[p.~287, Claim 19 and the preceding paragraph]{FW}, the conjugacy class of any free ergodic $G_j$-action is dense in $\AAc(G_j)$. Consequently a conjugacy-invariant $G_\delta$ condition on $\AAc(G)$ is residual if it holds for one inflated free ergodic $G_j$-action for each sufficiently large $j$. Different conditions may use different actions.
+By Foreman and Weiss \cite[p.~287, Claim 19 and the preceding paragraph]{FW}, the conjugacy class of any free ergodic $G_j$-action is dense in $\AAc(G_j)$. Consequently a conjugacy-invariant $G_\delta$ condition on $\AAc(G)$ is residual if it holds for one inflated free ergodic $G_j$-action for each sufficiently large $j$. Indeed, the closure of the condition contains each of these subspaces and hence the whole space. The inflated actions need not be free as $G$-actions.
 
 \subsection{Spectral conditions}
 On $\HH=L^2_0(X,\mu)$ the character projections for $K$ are
@@ -108,7 +112,7 @@ We record two $G_\delta$ conditions for a unitary $U$ and varying reducing proje
 \[
  \sum_{a=1}^d p_{ia}(U)Ph_{j_a}
 \]
-with common indices $j_a$ and Laurent polynomials with rational complex coefficients. The spectral theorem gives $d$ cyclic generators when the bound holds. Conversely, if the bound fails, choose $d+1$ orthonormal measurable sections over a set of positive finite spectral measure and extend them by zero. The sum of their squared distances to any pointwise span of $d$ vectors is at least one on that set. Thus simultaneous arbitrary approximation is impossible. The countable approximation tests are open since inversion is strongly continuous on unitaries.
+with common indices $j_a$ and Laurent polynomials with rational complex coefficients. When the bound holds, the spectral theorem gives a generating family of at most $d$ vectors. First approximate the list by polynomial combinations of these generators, then approximate the generators by $Ph_{j_a}$ with the polynomials fixed. Conversely, if the bound fails, choose $d+1$ orthonormal measurable sections over a set of positive finite spectral measure and extend them by zero. The sum of their squared distances to any pointwise span of $d$ vectors is at least one on that set. Thus simultaneous arbitrary approximation is impossible. The countable approximation tests are open since inversion is strongly continuous on unitaries.
 
 Second, mutual singularity of the maximal spectral types on $P\HH$ and $Q\HH$ is a $G_\delta$ condition. For $(h_i)_{i\ge1}$ dense in the unit ball use the representative $\nu_P=\sum_i 2^{-i}\sigma_{Ph_i}$, where $\sigma_f$ is the scalar spectral measure for $U$. It varies weakly continuously by its Fourier coefficients and the uniform tail bound. Singularity is equivalent to
 \[
@@ -147,10 +151,12 @@ Give $Y\times J$ product measure with uniform second coordinate and let $L$ act 
 \[
  (u,q)(y,x)=(q\cdot y,u(qxq^{-1})).
 \]
-This action is free by freeness on $Y$ and regularity of the $J$-action. It is ergodic since the $J$-invariant factor is the ergodic $Q$-system $Y$. Induce to $G_j$, obtaining a free ergodic action on $d$ copies of $Y\times J$ with equal weights. On each copy $J$ acts through a conjugate of itself, hence transitively on the second coordinate. The $J$-invariant subspace of the full $L^2$ is thus a sum of $d$ copies of $L^2(Y)$. Centrality makes $g$ act by the same rotation on each. As $\HH_{\OO}$ is contained in this subspace, its multiplicity is at most $d$.
+This action is free by freeness on $Y$ and regularity of the $J$-action. It is ergodic since the $J$-invariant factor is the ergodic $Q$-system $Y$. Induce to $G_j$, obtaining a free ergodic action on $d$ copies of $Y\times J$ with equal weights. To see the action explicitly, write $a c^t=c^{t'}h$ with $0\le t,t'<d$ and $h\in L$. Then $a$ sends copy $t$ to copy $t'$ by the action of $h$. A fixed point requires $t=t'$ and hence a fixed point of $c^{-t}ac^t$ in the original action. Invariant sets are determined by their $L$-invariant section on copy zero.
+
+On each copy $J$ acts through a conjugate of itself, hence transitively on the second coordinate. The $J$-invariant subspace of the full $L^2$ is thus a sum of $d$ copies of $L^2(Y)$. Centrality makes $g$ act by the same rotation on each. As every $\chi\in\OO$ is trivial on $J$, $\HH_{\OO}$ lies in this subspace and its multiplicity is at most $d$.
 
 \emph{Separation of orbits.}
-Instead induce a free translation action of $\Z^m\times K_j$ on a torus with $g$ ergodic, constructed as above. Each $g$-eigenvalue determines a unique torus character. On the copies indexed by powers of $c$, the corresponding eigenlines carry $K_j$-characters obtained from one another by powers of $v$. Thus each eigenvalue belongs to just one orbit space. The point spectra on distinct orbit spaces are disjoint, giving mutual singularity since the spectrum is pure point. This model also gives rigidity of $g$ by recurrence of the torus rotation.
+Instead induce a free translation action of $\Z^m\times K_j$ on a torus with $g$ ergodic, constructed as above. There are now $\ell_j$ copies. On the original torus each $g$-eigenvalue determines a unique torus character. On the copies indexed by powers of $c$, the corresponding eigenlines carry $K_j$-characters obtained from one another by powers of $v$. Indeed, if the eigenline on copy zero has character $\chi$, then $k\in K_j$ acts on copy $t$ by $\chi(c^{-t}kc^t)=(v^t\chi)(k)$. Thus each eigenvalue belongs to just one orbit space. The point spectra on distinct orbit spaces are disjoint, giving mutual singularity since the spectrum is pure point. This model also gives rigidity of $g$ by recurrence of the torus rotation.
 
 \emph{The remaining conditions.}
 In any free $G_j$-action a measurable transversal for the finite group $K_j$ identifies its action with a product of the regular action and a trivial action on a nonatomic space. Every character therefore occurs even after constants are removed. Nonvanishing of $P_{\OO}$ is open in the strong topology.
@@ -168,10 +174,10 @@ In each such fiber simultaneously diagonalize the commuting lattice operators on
 \]
 The operator $U_c$ cyclically permutes the first $m$ entries and applies $v$ to the last. For $2\le i\le m$ the spectral projection of $U_{b_1-b_i}$ at $1$ vanishes on $\HH_{\OO}$ by weak mixing. This projection decomposes into the corresponding fiber projections, so almost surely no label has $z_1=z_i$. Thus the lattice label has period $m$, also when $m=1$.
 
-The combined label has period $d$. Its orbit gives $d$ orthogonal nonzero spaces of equal dimension. The upper bound forces them to be one-dimensional and to exhaust the fiber. Each character of $\OO$ therefore occurs exactly $d/r$ times almost everywhere.
+The label returns precisely when both $m$ and $r$ divide the number of steps. Its period is therefore $d$. Its orbit gives $d$ orthogonal nonzero spaces of equal dimension. The upper bound forces them to be one-dimensional and to exhaust the fiber. Each character of $\OO$ therefore occurs exactly $d/r$ times almost everywhere. In particular these character spaces have the same maximal spectral type for $U_g$.
 
 \begin{proof}[Proof of Theorems~\ref{main} and~\ref{factors}]
-Let $m\in E\subseteq\N$. The annihilator $H_E=D_E^\perp\le K$ defines a factor $\FF_E$ of $T_m$ by taking the $H_E$-invariant sets, since $g$ is central. Its mean-zero space is $\bigoplus_{\chi\in D_E}\HH_\chi$. On the spectral type of each orbit the factor retains precisely
+Let $m\in E\subseteq\N$. The annihilator $H_E=D_E^\perp\le K$ defines a factor $\FF_E$ of $T_m$ by taking the $H_E$-invariant sets, since $g$ is central. We do not need $D_E$ to be $v$-invariant. The mean-zero space of the factor is $\bigoplus_{\chi\in D_E}\HH_\chi$. On the spectral type of each orbit the factor retains precisely
 \begin{equation}\label{formula}
  \frac{\lcm(m,|\OO|)}{|\OO|}\,|\OO\cap D_E|
 \end{equation}
@@ -179,14 +185,35 @@ dimensions almost everywhere. All orbit spaces are nonzero and their maximal spe
 
 The trivial character contributes $m$. Every nonzero orbit meeting $D_E$ contributes some $e_i\in E$ by \eqref{orbit}, and each such $e_i$ occurs by taking a nonzero element of $D_i$. The factor inherits rigidity and weak mixing. It is nontrivial because of the contribution $m$, hence nonatomic by weak mixing. If $E\subseteq F$, then $H_F\subseteq H_E$ and $\FF_E\subseteq\FF_F$.
 
-To synchronize rigidity, take the product of the action spaces of Section 3 over all $m$. In each space the actions for which the central element has pure point spectrum are dense by the second induced model in Proposition~\ref{generic}. For any finite list of coordinates, arbitrarily large common returns to the identity on prescribed test vectors form a dense $G_\delta$ condition. Indeed, approximate the vectors by finite sums of eigenvectors in the pure point models and use recurrence of the joint list of eigenvalues on a finite torus. Intersect these conditions for the first $k$ coordinates and the first $k$ vectors of a dense sequence, for all $k$, together with the residual conditions of Proposition~\ref{generic} in every coordinate. A diagonal choice gives one rigidity sequence. Thus $S=\prod_{m\ge1}T_m$ is rigid and weakly mixing, as is seen on finite-coordinate functions. Each prescribed factor occurs in one coordinate.
+\emph{Common rigidity.} Take the product of the action spaces of Section 3 over all $m$. In each space the actions for which the central element has pure point spectrum are dense by the second induced model in Proposition~\ref{generic}. For any finite list of coordinates, arbitrarily large common returns to the identity on prescribed test vectors form a dense $G_\delta$ condition. Indeed, approximate the vectors by finite sums of eigenvectors in the pure point models and use recurrence of the joint list of eigenvalues on a finite torus. Intersect these conditions for the first $k$ coordinates and the first $k$ vectors of a dense sequence, for all $k$, together with the residual conditions of Proposition~\ref{generic} in every coordinate. A diagonal choice gives one rigidity sequence. Thus $S=\prod_{m\ge1}T_m$ is rigid and weakly mixing, as is seen on finite-coordinate functions. Every nonempty subset of $\N$ is thus realized by a factor of a single coordinate.
 
-Finally the mean-zero spectral type of any rigid transformation is singular with respect to Haar measure. On a nonzero absolutely continuous subspace correlations would tend to zero along a rigidity sequence. A nontrivial Bernoulli shift $R$ has Lebesgue spectrum of countably infinite multiplicity on mean-zero functions. For any of the rigid factors $T$ above, the orthogonal complement of $L^2_0(T)\otimes\mathbb C$ in the mean-zero space of $T\times R$ is $L^2(T)\otimes L^2_0(R)$. It has Lebesgue spectrum of infinite multiplicity, since tensoring a bilateral shift with a unitary again gives a bilateral shift. Hence $\MM(T\times R)=\MM(T)\cup\{\infty\}$. The factor $R$ alone gives $\{\infty\}$, and all the required factors occur in $S\times R$.
+\emph{Adding infinite multiplicity.} Let $(n_j)$ be an increasing rigidity sequence for $S$. By Bergelson, del Junco, Lemańczyk and Rosenblatt \cite[Proposition 2.16 of the preprint]{BDJR}, we can choose an automorphism $R$ of a standard nonatomic probability space and two subsequences $(a_j)$ and $(b_j)$ of $(n_j)$ such that, for $V=U_R|_{L^2_0(R)}$,
+\[
+ V^{a_j}\longrightarrow I\quad\text{strongly},\qquad
+ V^{b_j}\longrightarrow 0\quad\text{weakly}.
+\]
+Indeed, weak convergence of unitaries to the identity implies strong convergence. The second limit excludes eigenvectors of $V$, so $R$ is weakly mixing. Put $W=R^{\N}$, the countable Cartesian power. Then $S\times W$ is weakly mixing and rigid along $(a_j)$.
+
+For any factor $T$ of $S$, let $B_T$ be the restriction of $U_{T\times W}$ to $L^2(T)\otimes L^2_0(W)$. Expanding each copy of $L^2(R)$ into constants and mean-zero functions gives
+\[
+ B_T\simeq\bigoplus_{p\ge1}\bigl(U_T\otimes V^{\otimes p}\bigr)^{\oplus\infty},
+\]
+where $U_T$ acts on all of $L^2(T)$. Each summand occurs countably many times, once for each $p$-element subset of $\N$. Consequently $B_T$ has homogeneous infinite multiplicity, even if the types for different $p$ overlap. Moreover $B_T^{b_j}\to0$ weakly, first on elementary tensors of finite support and then by density.
+
+On the other hand $U_T^{b_j}\to I$ strongly. Any bounded operator $A$ with $AU_T=B_T A$ therefore satisfies
+\[
+ A=\lim_j AU_T^{b_j}=\lim_j B_T^{b_j}A=0
+\]
+in the weak operator topology. By the spectral theorem the maximal spectral types of $U_T$ and $B_T$ are therefore mutually singular, and $\MM(T\times W)=\MM(T)\cup\{\infty\}$.
+
+For each $m$ put $S_m=T_m\times W$. For $m\in E$ use the factor $\FF_{E\cap\N}$ of $T_m$ constructed above and adjoin the whole $W$ coordinate exactly when $\infty\in E$. This preserves inclusions, and $(a_j)$ is a rigidity sequence for every $S_m$. All these factors occur in $S\times W$, and $W$ alone realizes $\{\infty\}$ by taking $T$ trivial.
 \end{proof}
 
-\begin{thebibliography}{DR}
+\begin{thebibliography}{BDJR}
 \raggedright
 \bibitem[A]{Ageev} O. N. Ageev, \href{https://doi.org/10.1007/s00222-004-0422-z}{The homogeneous spectrum problem in ergodic theory}, Invent. Math. \textbf{160} (2005), 417--446.
+
+\bibitem[BDJR]{BDJR} V. Bergelson, A. del Junco, M. Lemańczyk and J. Rosenblatt, \href{https://doi.org/10.1017/etds.2013.5}{Rigidity and non-recurrence along sequences}, Ergodic Theory Dynam. Systems \textbf{34} (2014), 1464--1502. \href{https://arxiv.org/abs/1103.0905}{arXiv:1103.0905}.
 
 \bibitem[D1]{D1} A. I. Danilenko, \href{https://ilt.kharkiv.ua/bvi/structure/depart_e/d25/danilenko/homogen-sp3.pdf}{Explicit solution of Rokhlin's problem on homogeneous spectrum and applications}, Ergodic Theory Dynam. Systems \textbf{26} (2006), 1467--1490.
 
@@ -205,5 +232,7 @@ Finally the mean-zero spectral type of any rigid transformation is singular with
 \bibitem[R2]{R} V. V. Ryzhikov, \href{https://arxiv.org/abs/1406.3321}{On spectral multiplicities of Gaussian actions}, arXiv:1406.3321 (2014).
 
 \bibitem[R3]{R3} V. V. Ryzhikov, \href{https://arxiv.org/abs/2405.03641}{Unsolved problems on joinings, multiple mixing, spectrum, and rank}, arXiv:2405.03641 (2024).
+
+\bibitem[S]{S} A. V. Solomko, \href{https://doi.org/10.4064/sm208-3-3}{New spectral multiplicities for ergodic actions}, Studia Math. \textbf{208} (2012), 229--247.
 \end{thebibliography}
 \end{document}
