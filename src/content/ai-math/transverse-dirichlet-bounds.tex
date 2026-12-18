@@ -1,0 +1,466 @@
+% date: 2026-12-18
+% subject: math.SP
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Lower Bounds for Dirichlet Eigenvalues by Transverse Fourier Multipliers}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Dirichlet eigenvalues and transverse multipliers]{Lower Bounds for Dirichlet Eigenvalues by Transverse Fourier Multipliers}
+\author{Luca Blanchi}
+\date{December 18, 2026}
+\subjclass[2020]{Primary 35P15; Secondary 47A10, 42B15}
+\keywords{Dirichlet eigenvalues, P\'olya's conjecture, Fourier multipliers, eigenvalue counting function}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We give an explicit lower bound for each Dirichlet eigenvalue of an open set of finite volume in $\mathbb R^d$, $d\ge2$. In the plane we obtain $\lambda_k(\Omega)\ge (\pi/(2\sqrt{3}))\,4\pi k/|\Omega|$ by using the positive part of a quadratic Fourier multiplier in one variable. A comparison on each section reduces the eigenvalue count to the total rotation of a finite-dimensional unitary matrix. A computer-assisted choice of multiplier raises the planar coefficient to $0.9522395$. We also prove the strict Dirichlet Pólya inequality for a rectangle with finitely many rectangular holes parallel to its sides if their widths sum to less than $1/81$ of the width of the rectangle.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\Omega\subset\mathbb R^d$ be open, with $0<|\Omega|<\infty$ and $d\ge2$. Write $\lambda_k$ for its Dirichlet eigenvalues in increasing order, with multiplicity, and $\omega_d$ for the volume of the unit ball. Pólya's conjecture \cite{polya} asserts that
+\[
+ \lambda_k\ge \Lambda_k,\qquad
+ \Lambda_k=(2\pi)^2\left(\frac{k}{\omega_d|\Omega|}\right)^{2/d}.
+\]
+Our first bound requires only a one-parameter family of multipliers.
+
+\begin{theorem}\label{analytic}
+For every $k\ge1$,
+\[
+ \lambda_k\ge R_d^{2/d}\Lambda_k,\qquad
+ R_d=\frac{(d+1)\omega_d}{2\sqrt d\,\omega_{d-1}}
+       \left(\frac d{d+1}\right)^{(d+1)/2}.
+\]
+In particular the coefficient is $\pi/(2\sqrt3)=0.906899\ldots$ in dimension two and $(\sqrt3/2)^{2/3}$ in dimension three.
+\end{theorem}
+
+Li and Yau \cite{ly} obtained the coefficient $d/(d+2)$ by estimating the sum of the first $k$ eigenvalues. In Theorem~\ref{analytic} the coefficient exceeds $d/(d+1)$. Indeed log convexity gives $\Gamma(x+1/2)\le\sqrt{x}\,\Gamma(x)$ at $x=(d+1)/2$, whence $R_d\ge\sqrt{\pi/2}\,(d/(d+1))^{d/2}$. Stirling's formula gives
+\[
+ R_d^{2/d}=1-\frac{1+\log(2/\pi)}d+O(d^{-2}).
+\]
+
+Fourier estimates for individual eigenvalues include the work of Wang and Xie \cite{wx} and Uyar \cite{uyar}. Our earlier bound \cite[Theorem 1]{previous} used Fourier data at two spectral cutoffs and gave $0.76451947$ in the plane. Here we fix one energy and separate one spatial coordinate $x$. If the transverse energy deficit on each section can be bounded by the squared norm of a convolution restricted to that section, the diagonal of the kernel bounds the eigenvalue count. The restriction of the output is essential. It makes the integral of the trace proportional to the volume of the domain.
+
+The phase count in Section~\ref{counting} is related to the unitary transport used by Tang and Wang \cite{tw} for simply connected planar domains. Their evolution involves the Dirichlet-to-Neumann map. Our evolution acts on transverse Fourier coefficients and requires no regularity or connectivity of the sections. Section~\ref{mult} completes the proof of Theorem~\ref{analytic}.
+
+\begin{theorem}\label{finite}
+The following coefficients $C_d$ satisfy $\lambda_k\ge C_d\Lambda_k$ for every $k\ge1$.
+\[
+\begin{array}{cc|cc|cc}
+ d&C_d&d&C_d&d&C_d\\ \hline
+ 2&0.9522395&5&0.9298730&8&0.9474543\\
+ 3&0.9224807&6&0.9363484&9&0.9518228\\
+ 4&0.9235841&7&0.9422637&10&0.9555488
+\end{array}
+\]
+\end{theorem}
+
+The improvement comes from testing the function, its derivative and its convolution at several points simultaneously. The finite computations are detailed in the appendix. A pair of intervals shows why a single positive Fourier multiplier satisfying our section inequality cannot give coefficient one in the plane.
+
+For the sharp coefficient we instead use the transverse Dirichlet modes of an enclosing rectangle. The same coefficients are followed across both ends of each hole.
+
+\begin{theorem}\label{holes}
+Remove finitely many pairwise disjoint closed rectangles of widths $w_j$ and heights $h_j$ from the interior of $(0,L)\times(0,H)$, with all sides parallel to the axes. For $tH>\pi$ the remaining domain satisfies
+\[
+ \pi N_\Omega(t^2)\le\frac{t^2|\Omega|}{4}
+ -\frac{tL}{3}+t\sum_j w_j\min\{27,t h_j/4\},
+ \qquad N_\Omega(E)=\#\{k:\lambda_k\le E\}.
+\]
+Consequently $\lambda_k>4\pi k/|\Omega|$ for every $k$ if $\sum_j w_j<L/81$. The axes may be interchanged.
+\end{theorem}
+
+The condition is independent of the number and separation of the holes. The proof of Theorem~\ref{holes} uses only the counting lemma and elementary estimates on sine series.
+
+\section{Counting by unitary evolution}\label{counting}
+
+\begin{lemma}\label{phase}
+Let $G(x)$ be a bounded measurable real symmetric matrix on a finite interval $I$, with $G\ge\epsilon I_r$ for some $\epsilon>0$. On $H^1_0(I;\mathbb R^r)$ the maximal dimension of a subspace on which
+\[
+ \int_I \big(W'{}^T G^{-1}W'-W^T G W\big)\,dx
+\]
+is nonpositive is at most $\pi^{-1}\int_I\operatorname{tr}G\,dx$.
+\end{lemma}
+
+\begin{proof}
+Multiply the potential term by $s^2$. By compactness of the embedding into $L^2$, the dimension in question counts the positive parameters $s\le1$ giving a zero mode, with multiplicity. Indeed these are the inverse square roots of the eigenvalues of the mass form relative to the kinetic form. Write $Z=s^{-1}G^{-1}W'$. The weak equation gives
+\[
+ W'=sGZ,\qquad Z'=-sGW.
+\]
+Thus $Z+iW$ evolves by $U'=isGU$, starting at the identity matrix at the left endpoint. Denote the terminal value by $U_s$. A real initial vector $v$ gives zero terminal $W$ precisely when $U_sv=\overline{U_s}v$, or $U_s^T U_s v=v$. The complex kernel of this last equation is invariant under conjugation, so its complex dimension is the required real multiplicity.
+
+The matrix $U_s$ is unitary and analytic in $s$ by the iterated integral series. Differentiating the evolution yields
+\[
+ -i U_s^*\partial_s U_s=\int_I U(x)^*G(x)U(x)\,dx>0.
+\]
+The same positivity holds for the transpose, since $-i\overline{U_s}\partial_s U_s^T=(-i(\partial_s U_s)U_s^*)^T$, and for $U_s^T U_s$ by the product rule. Consequently all eigenangles of $U_s^TU_s$ increase from zero. More explicitly, on a small spectral arc take a Hermitian logarithm. At a multiple eigenvalue the first derivatives of the angles are the eigenvalues of the generator compressed to its eigenspace, as follows by differentiating on that spectral subspace. They are strictly positive. Each full turn therefore counts one return to the eigenvalue one, including a crossing at $s=1$. The sum of the lifted angles at one is $2\int_I\operatorname{tr}G\,dx$ by the determinant formula. Discarding the fractional turns proves the bound.
+\end{proof}
+
+We will apply the lemma to paths $W$ depending linearly on a Dirichlet spectral subspace. If a positive semidefinite matrix $G$ satisfies
+\[
+ |v^T W'|^2\le (v^T Gv)\,a(x)
+\]
+for all $v$, then $W'{}^T(G+\epsilon I_r)^{-1}W'\le a(x)$ by duality. Thus if $\int_I a\le\int_I W^T G W$ and the map to paths is injective, the same count holds by adding $\epsilon I_r$ and passing to the limit.
+
+
+\section{A transverse multiplier inequality}\label{mult}
+
+Put $n=d-1$ and write points as $(x,y)\in\mathbb R\times\mathbb R^n$. We use $\widehat v(q)=\int e^{-iq\cdot y}v(y)\,dy$. All Dirichlet functions are extended by zero.
+
+\begin{proposition}\label{reduction}
+Let $m$ be even, nonnegative, bounded and integrable on $\mathbb R^n$, let $B$ be the Fourier multiplier with symbol $m$, and put $b=(2\pi)^{-n}\int m$. Suppose that for every bounded open $S\subset\mathbb R^n$,
+\begin{equation}\label{section}
+ Q(v):=\|v\|_2^2-\|\nabla v\|_2^2\le\|1_S Bv\|_2^2
+ \qquad(v\in H^1_0(S)).
+\end{equation}
+Then $\pi N_\Omega(E)\le b|\Omega|E^{d/2}$ for every $E>0$.
+\end{proposition}
+
+\begin{proof}
+First suppose $\Omega\subset I\times Y$ for a bounded interval $I$ and a bounded box $Y$. Dilation reduces the energy to one. For $u$ in the real spectral subspace through one, integration of \eqref{section} over the sections $S_x=\{y:(x,y)\in\Omega\}$ gives
+\[
+ \|\partial_x u\|_2^2\le\int_I Q(u(x,\cdot))\,dx\le\|1_\Omega Bu\|_2^2.
+\]
+Indeed a subsequence of compactly supported smooth approximants converges in transverse $H^1$ for almost every $x$. Also $\|u\|_2\le |I|\|\partial_x u\|_2$.
+
+Approximate the kernel of $B$ uniformly on $Y-Y$ by
+$\sum_j a_j\cos(q_j\cdot(y-y'))$ with $a_j>0$ and $\sum_j a_j=b$. Truncate the measure $m(q)\,dq/(2\pi)^n$, put the omitted mass at zero and partition the remaining compact set finely. Let $F(y)$ have the pairs of entries $\sqrt{a_j}(\cos(q_j\cdot y),\sin(q_j\cdot y))$. The approximating kernel is $F(y)^TF(y')$. Set
+\[
+ W(x)=\int_Y F(y)u(x,y)\,dy,\qquad
+ G(x)=\int_{S_x} F(y)F(y)^T\,dy.
+\]
+In particular $W\in H^1_0(I;\mathbb R^r)$, where $r$ is the length of $F$. The derivative $\partial_x u$ vanishes almost everywhere off $\Omega$ by zero extension. Cauchy--Schwarz gives
+\[
+ |v^T W'|^2\le(v^T Gv)\|\partial_x u(x,\cdot)\|_2^2.
+\]
+The restricted output of the approximation is $F(y)^T W(x)$ on $\Omega$. A uniform kernel error below $\eta/(|I||Y|)$ therefore gives
+\[
+ \int_I W^T G W\,dx\ge(1-\eta)^2\|\partial_x u\|_2^2
+ \quad(0<\eta<1).
+\]
+In particular $W$ determines $u$ on the spectral subspace. Apply Lemma~\ref{phase} with $G/(1-\eta)$, multiplying the derivative bound on the right by $1-\eta$ to compensate. Indeed both the kinetic upper bound and the potential lower bound are then $(1-\eta)\|\partial_x u\|_2^2$. Since $\operatorname{tr}G=b|S_x|$, letting $\eta$ decrease to zero proves the assertion.
+
+On an open set of finite volume the Dirichlet embedding into $L^2$ is compact by local compactness and Hölder's inequality on the tails, using a Sobolev bound in some $L^p$ with $p>2$. Exhaust by intersections with balls. Each eigenvalue decreases to the corresponding eigenvalue of $\Omega$ by the min--max principle and density of compactly supported smooth functions. Passing to the limit in $\lambda_k\ge(\pi k/(b|\Omega|))^{2/d}$ includes the closed endpoint.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{analytic}]
+For $a>0$ take
+\[
+ m(q)=\frac{(1+a^2-|q|^2)_+}{2a}.
+\]
+Parseval's identity and the support of $v$ give
+\[
+ Q(v)+a^2\|v\|_2^2\le 2a\langle v,Bv\rangle
+ \le a^2\|v\|_2^2+\|1_S Bv\|_2^2.
+\]
+Thus \eqref{section} holds. Radial integration gives
+\[
+ b=\frac{\omega_{d-1}(1+a^2)^{(d+1)/2}}{(2\pi)^{d-1}(d+1)a}.
+\]
+This is least at $a=1/\sqrt d$. Substitution in Proposition~\ref{reduction} gives the stated coefficient.
+\end{proof}
+
+\section{Testing several points of a section}\label{tests}
+
+The preceding proof uses the support of $v$ once. To use it at several points, fix a unit vector $e$, a spacing $s>0$ and $N$ points $y+jse$, $0\le j<N$. At each take the triple
+\[
+ z_j=(v,\partial_e v,Bv)(y+jse).
+\]
+At points outside $S$ the first two entries vanish almost everywhere. The last entry is unrestricted.
+
+Let $K$ be a real symmetric $3N$ by $3N$ matrix. For every subset $D$ of the indices require
+\begin{equation}\label{mask}
+ z^*Kz\le\sum_{j\in D}|z_{j,2}|^2
+ \quad\text{if }z_{j,0}=z_{j,1}=0\text{ for }j\notin D.
+\end{equation}
+We number the entries from zero. Choosing $D$ to consist of the points in $S$, integrating in $y$ and dividing by $N$ bounds the integrated left side divided by $N$ by $\|1_S Bv\|_2^2$.
+
+Take a radial symbol $m(r)$, $r=|q|$, and average over uniform $e$. Write $w$ for the first coordinate of a uniform point of the unit sphere in $\mathbb R^n$, using both signs when $n=1$. By Parseval the sufficient frequency test for \eqref{section} is
+\begin{equation}\label{freq}
+ P(r)=r^2-1+N^{-1}\mathbb E[Z^*KZ]\ge0,\quad
+ Z_j=e^{ijsrw}(1,irw,m(r)),\quad r\ge0.
+\end{equation}
+In fact the integral of $P(|q|)|\widehat v(q)|^2$ against $dq/(2\pi)^n$ is the difference between the averaged quadratic form and $Q(v)$.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+The appendix verifies \eqref{mask} and \eqref{freq} for $N=12$ in the plane and $N=6$ otherwise. With $A=n\int_0^\infty m(r)r^{n-1}\,dr$ we have $b=\omega_n A/(2\pi)^n$. Thus the last check,
+\[
+ C_d^d\le\left(\frac{\omega_d}{2\omega_n A}\right)^2,
+\]
+gives the result by Proposition~\ref{reduction}.
+\end{proof}
+
+\subsection{An obstruction on two intervals}
+
+In dimension two equality in the desired counting constant would require $b=1/4$. The following restriction concerns \eqref{section} with one multiplier for all sections.
+
+\begin{proposition}\label{barrier}
+For $n=1$ every multiplier in Proposition~\ref{reduction} has $b>1/4+7/10000$.
+\end{proposition}
+
+\begin{proof}
+Drop the restriction of the output in \eqref{section} and test on $(-R,R)$ with $e^{i\xi y}\phi(y/R)$ for a fixed nonzero $\phi\in C_c^\infty(-1,1)$. Complex tests follow by adding the real and imaginary inequalities. After division by the squared norm, Parseval and the approximate identity with density proportional to $R|\widehat\phi(R(q-\xi))|^2$ give $1-\xi^2\le m(\xi)^2$ at Lebesgue points of $m^2$. Thus $m\ge(1-q^2)_+^{1/2}$ almost everywhere. The excess changes the kernel by at most $\delta=b-1/4$ uniformly.
+
+Take $L=57/10$, $h=23/20$ and the interval $(h/2,h/2+L)$ together with its reflection. On the right interval set $u=(y-h/2)/L$, $z=2u-1$ and
+\[
+ v(y)=p(u)=4u(1-u)(100-16z-71z^2+11z^3+15z^4).
+\]
+Extend evenly. This is a nonnegative Dirichlet test. The semicircle kernel, by termwise integration of the exponential, is
+\[
+ \sum_{j\ge0}\frac{(-1)^j y^{2j}}{4^{j+1}j!(j+1)!}.
+\]
+Let $K_{23}$ be the sum through $j=23$ and $\eta$ the absolute value of term 24 at $2L+h$. Alternating decrease from that term bounds the remainder by $\eta$ on the range of differences. Put
+\[
+ g(u)=L\int_0^1 [K_{23}(L(u-t))+K_{23}(h+L(u+t))]p(t)\,dt .
+\]
+By symmetry and the triangle inequality, \eqref{section} implies
+\[
+ \sqrt{Q(v)/(2L)}\le \|g\|_{L^2(0,1)}+(\eta+\delta)\|v\|_1 .
+\]
+For $\delta=7/10000$ the reverse strict inequality holds. The supplementary calculation integrates the polynomials by $\int_0^1u^j\,du=1/(j+1)$. With $a=Q(v)/(2L)$, $c=\int_0^1g^2$ and $b_0=(\eta+7/10000)\|v\|_1$, it checks $a-c-b_0^2>0$ and $(a-c-b_0^2)^2>4b_0^2 c$.
+\end{proof}
+
+
+\section{Rectangles with holes}\label{geometry}
+
+Scale the domain by $t$ and work at energy one, writing $L,H$ for the scaled dimensions. In each vertical strip between successive vertical sides let $S$ be the occupied part of $(0,H)$ and $F$ its complement, up to endpoints. Write $r$ for the number of gap intervals in $F$. We use the same normalized Dirichlet sines $\phi_i$ of $(0,H)$ in every strip. Put $p_i=i\pi/H$ and
+\[
+ b_i=\sqrt{1-p_i^2}\quad(p_i<1),\qquad
+ k_i=\sqrt{p_i^2-1}\quad(p_i\ge1).
+\]
+Call these the low and high indices respectively. Put $B=\operatorname{diag}(b_i)$ on the low indices. For the sine coefficients $u_i$ of a zero-extended function on a section define
+\[
+ W_i=\sqrt{b_i}\,u_i\quad(p_i<1),\qquad z_i=k_i u_i\quad(p_i\ge1).
+\]
+Then $Q(u)=W^TBW-\|z\|^2$. The path $W$ is continuous across every cut since it always uses the same sines. Let
+\[
+ K=B^{1/2}1_S B^{1/2},
+\]
+where multiplication is compressed to the low modes. For functions on the domain, $|v^T W'|^2\le(v^TKv)\|\partial_x u(x,\cdot)\|^2$ as in Proposition~\ref{reduction}. The problem is to reduce $B$ towards $K$ in the estimate of $Q$.
+
+\begin{lemma}\label{gap}
+There is a real symmetric $G\ge K$ such that
+\[
+ Q(u)\le W^TGW\quad(u\in H^1_0(S)),\qquad
+ \operatorname{tr}(G-K)\le 24.5r.
+\]
+\end{lemma}
+
+We first give the estimates for the change of sine basis. Let $\psi_j$ run over the normalized Dirichlet sines of all gaps, extended by zero. On a gap of length $g$ their frequencies are $q_j=j\pi/g$, with the gap understood in the index. The overlap matrix $U_{ij}=\langle\phi_i,\psi_j\rangle$ is an isometry on the gap coefficients. Define
+\[
+ A_{ij}=\sqrt{b_i}U_{ij}\quad(p_i<1,\ \text{all }j).
+\]
+Thus $AA^T=B-K$. For $q_j<1$ let $c_j=\sqrt{1-q_j^2}$ and set
+\[
+ V_{ij}=b_i^{3/2}U_{ij}/c_j\quad(p_i<1),\qquad
+ X_{ij}=k_i U_{ij}/c_j\quad(p_i\ge1).
+\]
+The columns of $X$ are square summable since $\psi_j\in H^1_0(0,H)$. Testing against $\psi_j$ gives
+\begin{equation}\label{cancel}
+ V^T W=X^T z.
+\end{equation}
+Indeed $\int(u'\psi_j'-u\psi_j)=0$ since $u$ vanishes on the gap, and expansion in the box sines gives the identity. In particular all gaps must share the same high-mode energy $\|z\|^2$.
+
+\subsection{Estimates near the threshold}
+
+For the estimates alone omit the last low and the first high index of the box and do the same in each gap, whenever present. A subscript $0$ denotes the remaining low rows and low columns for $A,U,V$, and the remaining high rows and low columns for $X$. Write $C=\operatorname{diag}(c_j)$ on the remaining low columns. Let $A_1$ have the remaining low rows and remaining high columns. We claim, with the Hilbert--Schmidt norm,
+\begin{equation}\label{est}
+\begin{aligned}
+ A_0-V_0&=J+Y,\qquad \operatorname{rank}J\le2r,\qquad
+ \|Y\|_{\mathrm{HS}}^2\le2.28r,\\
+ \|A_0-U_0 C^{1/2}\|_{\mathrm{HS}}^2&\le 2r/3,\qquad
+ \|X_0 C^{1/2}\|_{\mathrm{HS}}^2\le2.55r,\\
+ \|A_1\|_{\mathrm{HS}}^2&\le4.55r .
+\end{aligned}
+\end{equation}
+
+Fix one gap $(a,a+g)$. Integration by parts gives
+\[
+ (p_i^2-q_j^2)U_{ij}
+ =\phi_i(a+g)\psi_j'(a+g)-\phi_i(a)\psi_j'(a)=D_{ij}.
+\]
+This matrix has rank at most two and $|D_{ij}|\le4q_j/\sqrt{Hg}$. On the low block abbreviate $b=b_i$, $c=c_j$. Then
+\[
+ (A_0-V_0)_{ij}=\frac{D_{ij}}{c\sqrt b}
+                  -\frac{D_{ij}}{\sqrt b(b+c)}.
+\]
+Take these terms as $J$ and $Y$, respectively. Also
+\[
+ |(A_0-U_0 C^{1/2})_{ij}|
+ =\frac{|D_{ij}|}{(b+c)(\sqrt b+\sqrt c)} .
+\]
+Both identities remain valid at equal frequencies.
+
+In the bounds below write $b=\sqrt{1-p^2}$ and $c=\sqrt{1-q^2}$ below threshold. Each nonnegative majorant increases towards one from below and decreases away from one above threshold in each variable. Associate to each retained frequency the next mesh interval towards one. The omitted indices ensure these intervals stay on the same side of one. Hence summation with weight $1/(Hg)$ costs at most $1/\pi^2$ times integration.
+
+For $Y$ the bound per gap is
+\[
+ \frac{16}{\pi^2}\int_0^1\frac{dp}{b}\int_0^1\frac{q^2\,dq}{(b+c)^2}
+ \le\frac8\pi(2\log 2-1/2)<2.28.
+\]
+Indeed the inner integral is at most $\int_0^1 c\,dc/(b+c)^2=\log(1/b)+\log(1+b)-1/(1+b)$. The last two terms sum to at most $\log 2-1/2$, and the integral of $\log(1/b)$ against $dp/b$ is $(\pi/2)\log 2$ by the double-angle formula.
+
+For $A_0-U_0 C^{1/2}$ the squared denominator is at least $16(bc)^{3/2}$. The bound per gap is therefore
+\[
+ \frac1{\pi^2}\int_0^1\frac{dp}{b^{3/2}}\int_0^1\frac{q^2\,dq}{c^{3/2}}\le\frac23.
+\]
+The first integral is at most $\pi$ by $p=\sin\theta$ and $\cos\theta\ge1-2\theta/\pi$. The second is two thirds of the first by integration of the derivative of $q(1-q^2)^{1/4}$.
+
+For $X_0 C^{1/2}$ use $(p^2-1)/(p^2-q^2)^2\le1/(p^2-q^2)$. The bound is
+\[
+ \frac{16}{\pi^2}\int_0^1\frac{q^2}{c}\int_1^\infty\frac{dp}{p^2-q^2}\,dq
+ =\frac{16}{\pi^2}\int_0^1\frac{q\operatorname{arctanh}q}{c}\,dq
+ =\frac8\pi<2.55
+\]
+by integration by parts. Finally for $A_1$ use
+\[
+ \frac{bq^2}{(q^2-p^2)^2}\le\frac{1+p^2/b}{q^2-p^2},
+ \qquad 0<p<1<q.
+\]
+Integration in $q$ gives the factor $\operatorname{arctanh}(p)/p$. Its integral over $(0,1)$ is $\pi^2/8$ by summing the odd reciprocal squares. The term with $p^2/b$ contributes $\pi/2$ as above. Multiplication by $16/\pi^2$ gives less than $4.55$, proving \eqref{est}.
+
+\subsection{Using the high modes}
+
+\begin{proof}[Proof of Lemma~\ref{gap}]
+For $r=0$ take $G=B$. Otherwise put $\alpha=0.55$. Let $P$ project onto the spectral subspace of $X_0^T X_0$ through $\alpha$. Within its range impose $Jv=0$ and require the omitted high row of $X$ to vanish on $v$, extending the column vector by zeros. Write $D$ for the orthogonal projection onto this intersection. Thus $\operatorname{rank}(P-D)\le2r+1$. Extend $D$ by zero on omitted low columns. By \eqref{cancel},
+\[
+ \|DV^T W\|^2\le\alpha\|z\|^2.
+\]
+Since $B=K+AA^T$, the form inequality follows with $G=K+T_+$, where $T_+$ is the positive part of $T=AA^T-\alpha^{-1}VDV^T$.
+
+Since $T\le I$, compressing away the last low row costs at most one in positive trace by interlacing. Each omitted gap column of $A$ has squared norm at most one, costing at most $2r$ in total. The high columns left over cost at most $4.55r$ by \eqref{est}. For the remaining columns split the identity as $(I-P)+(P-D)+D$. The middle projection costs at most $2r+1$ since $\|A_0\|\le1$. For the first,
+\[
+ \|A_0(I-P)\|_{\mathrm{HS}}
+ \le \sqrt{2r/3}+\sqrt{2.55r/\alpha}.
+\]
+Indeed $\|U_0\|\le1$ and $I-P\le X_0^TX_0/\alpha$, so taking the trace against $C$ gives the second term. For the last projection use
+\[
+ \|a\|^2-\alpha^{-1}\|v\|^2\le(1-\alpha)^{-1}\|a-v\|^2
+\]
+with $a=DA_0^T w$, $v=DV_0^T w$ on the compressed space. Since $JD=0$, this costs at most $2.28r/(1-\alpha)$. Positive traces are subadditive by $\operatorname{tr}T_+=\max_{0\le M\le I}\operatorname{tr}(MT)$. Adding the bounds gives
+\[
+ \frac{\operatorname{tr}T_+}{r}\le
+ 6+4.55+\left(\sqrt{2/3}+\sqrt{2.55/\alpha}\right)^2
+ +\frac{2.28}{1-\alpha}<24.5 .
+\]
+\end{proof}
+
+\subsection{The trace on a section}
+
+\begin{proof}[Proof of Theorem~\ref{holes}]
+Suppose $H>\pi$. Write $\operatorname{tr}B=H/4-d_0$. We use $1/3\le d_0\le1$. The lower bound is due to Liu and Zhang \cite[Lemma 3.2]{lz}. For completeness, put $R=H/\pi$ and $f(x)=\sqrt{1-x^2/R^2}$. Right rectangles give the upper bound. Lower trapezoids up to $\lfloor R\rfloor$ and the remaining integral, at least $2s f(\lfloor R\rfloor)/3$ for $s=R-\lfloor R\rfloor$ by factoring $R^2-x^2$, give
+\[
+ d_0\ge 1/2-(1/2-2s/3)f(\lfloor R\rfloor)
+ \ge1/2-\sqrt2/(6\sqrt R).
+\]
+For the last inequality maximize $(1/2-2s/3)\sqrt{2s}$ where positive. This suffices for $R\ge2$. For $1\le R\le2$ the convex function $\pi R/4-\sqrt{1-R^{-2}}$ has tangent at $1.27$ exceeding $0.37$ at both endpoints.
+
+The diagonal kernel of $B$ is $H^{-1}\sum_i b_i(1-\cos(2\pi i y/H))$. Its integral over any gap of length $g$ is at least $g/4-1-(\pi+1)/\pi$. Indeed $g d_0/H\le1$, and
+\[
+ \left|\sum_i b_i\sin(i\theta)/i\right|\le\pi+1 .
+\]
+By symmetry take $0<\theta\le\pi$. Bound each of the first $\lfloor\pi/\theta\rfloor$ terms by $\theta$. Abel summation on the remainder gives at most one since consecutive geometric sums have modulus at most $1/\sin(\theta/2)\le\pi/\theta$. Evaluating the primitive at both ends proves the claim. Subtracting these gap integrals from $\operatorname{tr}B$ and using Lemma~\ref{gap} yields
+\[
+ \operatorname{tr}G\le |S|/4-1/3+27r .
+\]
+The spectral subspace through one satisfies $\int\|\partial_xu\|^2\,dx\le\int Q(u)\,dx$ with section norms. Hence $W=0$ along the path forces $\partial_x u=0$ and $u=0$. Lemma~\ref{phase} now gives $\pi N_\Omega(1)\le|\Omega|/4-L/3+27\sum_j w_j$ in scaled units, since $\int r\,dx=\sum_j w_j$.
+
+Filling any hole increases the count by domain monotonicity and replaces $27w_j$ in the upper bound by $w_jh_j/4$. Choose separately for each hole and undo the dilation. If $tH\le\pi$ in the original dimensions even the enclosing rectangle has no eigenvalue through $t^2$. This proves both assertions.
+\end{proof}
+
+
+\appendix
+\section{Verification of the multiplier bounds}
+
+Run \href{https://lucablanchi.it/ai-math/checks/transverse/verify.py}{\texttt{python3 verify.py}} with assertions enabled in the extracted \href{https://lucablanchi.it/ai-math/checks/transverse-dirichlet-bounds-proof.zip}{verification archive} or in the \texttt{anc/} directory of the source archive. The only other files needed are the \href{https://lucablanchi.it/ai-math/checks/transverse/matrices.json}{nine matrices} and the \href{https://lucablanchi.it/ai-math/checks/transverse/obstruction.py}{two-interval calculation}. The checks use integer and rational arithmetic. The displayed decimal slopes are diagnostic only.
+
+\subsection{Data and quadratic forms}
+
+Each record gives $n$, the spacing $s$ as the field \texttt{s} divided by $100$ and by \texttt{den} (default one), and $10^9 K$. For each of the $2^N$ choices in \eqref{mask}, delete the forced zero coordinates from the difference of the right and left matrices. The verifier checks positive definiteness by fraction-free elimination. At a pivot $p$ it replaces a trailing entry $a_{ij}$ by $(pa_{ij}-a_{ki}a_{kj})/p_{\mathrm{prev}}$, with initial divisor one. The bordered minor identity gives the leading principal minors as successive pivots.
+
+Write $K_{ij}$ for the three by three blocks. For $0\le l<N$ set
+\[
+ H=\frac{2-1_{\{l=0\}}}{N}\sum_{i=0}^{N-l-1} K_{i,i+l}.
+\]
+Use the six coefficients
+\[
+ (x,y,z,a,b,c)=(H_{00},H_{11},H_{10}-H_{01},
+ H_{02}+H_{20},H_{12}-H_{21},H_{22}).
+\]
+With $t=lsr$ the contribution to \eqref{freq} at lag $l$ is
+\[
+ (x+am+cm^2)\mathbb E\cos(tw)
+ +yr^2\mathbb E[w^2\cos(tw)]
+ +(z+bm)r\mathbb E[w\sin(tw)] .
+\]
+In particular the signs of both sine terms follow from conjugating the derivative in the first factor.
+
+\subsection{Angular integrals}
+
+Start with $T_0=1$ and put $T_{j+1}=-t^2T_j/((2j+2)(2j+n))$. The even moment ratio of $w$ is $(2j+1)/(2j+n)$ by the beta integral, also valid for $n=1$. The three expectations above have respective series terms
+\[
+ T_j,\qquad \frac{2j+1}{2j+n}T_j,\qquad \frac{t}{2j+n}T_j .
+\]
+For $p=\lceil t\rceil\le6600$ use $F=3p+48$ terms. Taylor's inequality through degree $2F-1$ gives error at most $t^{2F}/(2F)!\le(e/6)^{2F}<10^{-30}$.
+
+At scale $D=10^{\lfloor p/2\rfloor+45}$ each fixed-point division introduces error at most $1/D$. A recurrence error propagates over $k$ further steps by a factor at most $t^{2k}/(2k)!$. Thus the total error before final conversion is bounded by $F((p+1)e^p+1)/D<10^{-34}$, using $e<\sqrt{10}$ and $p\le6600$. At scale $10^{22}$ the error per expectation is below two units. Since $N\le12$, the six coefficients have modulus at most $400$ and $0\le m\le2$, subtracting $10^7(1+r^2)$ units covers all these errors.
+
+\subsection{Interpolation and the tail}
+
+The symbol is linear between nodes $i/8000$ up to $1.36$, then zero. Node heights are multiples of $10^{-8}$ chosen by bisection where necessary. The verifier checks the inequalities at the chosen heights, the zero endpoint and the bounds $|m|\le M=2$, $|m'|\le L=6$. For the six amplitudes the following rows bound the absolute derivatives of orders zero through two divided by $1+r^2$ on each segment.
+\[
+\begin{array}{c|rrrrrr}
+ &1&r^2&r&m&rm&m^2\\ \hline
+ 0&1&1&1&M&M&M^2\\
+ 1&0&2&1&L&L+M&2ML\\
+ 2&0&2&0&0&2L&2L^2
+\end{array}
+\]
+Angular derivatives of order $j$ cost at most $(ls)^j$. The product rule thus gives a bound $|P''(r)|\le J(1+r^2)$ on each segment. On $[u,v]$ the check requires slack at both ends of at least $J(1+v^2)(v-u)^2/8$, the linear interpolation error. Between $1.36$ and the integer cutoff $Q$ the same test uses $M=L=0$ and recursive subdivision.
+
+For $r\ge Q$ only the coefficients $x,y,z$ remain. In dimension $n=1$ the quadratic oscillation is $\sum_l y_l T_l(\cos(sr))$, now with Chebyshev polynomials $T_l$. The minimum over a mesh of width $10^{-4}$ in $[-1,1]$ is reduced by $\sum_l l^2|y_l|/20000$ using $\|T_l'\|_\infty\le l^2$. For $n>1$ bound $|\mathbb E[w^2\cos(tw)]|$ by $1/n$ or the following smaller bounds when available.
+
+For $n=2$ the arcsine mass outside $[-0.98,0.98]$ is below $0.14$ since $\cos(0.07\pi)<0.98$. On that interval $w^2/(\pi\sqrt{1-w^2})$, extended by zero, has total variation $4(0.98)^2/(\pi\sqrt{1-0.98^2})<7$. Integration by parts gives $0.14+7/t$. For $3\le n\le9$ the density is $c_n(1-w^2)^{(n-3)/2}$ with $c_n\le4$ by normalization. After multiplication by $w^2$ there is one peak on each half, so the variation including endpoint jumps is at most $16$, giving $16/t$.
+
+After division by $r^2$ the bounds on the remaining losses $(1+\sum_l |x_l|)/r^2+\sum_l|z_l|/r$ decrease. Thus a check at $Q$ suffices. Finally the program integrates the affine pieces against $nr^{n-1}$ exactly and uses $\omega_d/\omega_{d-1}=\frac{d-1}{d}\,\omega_{d-2}/\omega_{d-3}$ for $d\ge3$, starting with $2$ in dimension one and $\pi/2$ in dimension two. Machin's formula and alternating series give the lower bound for $\pi$.
+
+\begin{thebibliography}{9}
+
+\bibitem{previous}
+L. Blanchi, Universal lower bounds for Dirichlet eigenvalues and rigidity of spectral clusters, \href{https://hexagonmath.org/2612.03012v1}{Hexagon 2612.03012v1} (2026).
+
+\bibitem{ly}
+P. Li and S.-T. Yau, On the Schrödinger equation and the eigenvalue problem, \emph{Comm. Math. Phys.} \textbf{88} (1983), 309--318.
+
+\bibitem{lz}
+K. Liu and L. Zhang, Pólya inequalities on thin planar networks, \href{https://arxiv.org/abs/2611.19186}{arXiv:2611.19186} (2026).
+
+\bibitem{polya}
+G. Pólya, On the eigenvalues of vibrating membranes, \emph{Proc. London Math. Soc.} (3) \textbf{11} (1961), 419--433.
+
+\bibitem{tw}
+Q. Tang and Z. Wang, Strict Dirichlet Pólya inequality for simply connected planar domains, \href{https://arxiv.org/abs/2610.13139}{arXiv:2610.13139} (2026).
+
+\bibitem{uyar}
+A. Uyar, Universal lower bounds for individual Dirichlet eigenvalues from signed Fourier moments, weighted coordinate identities, and Fourier Gram matrices, \href{https://doi.org/10.5281/zenodo.24852141}{Zenodo} (2026).
+
+\bibitem{wx}
+Y. Wang and H. Xie, Improved Berezin--Li--Yau bounds for Dirichlet eigenvalues via Fourier coupling and frequency concentration, \href{https://arxiv.org/abs/2611.01741v2}{arXiv:2611.01741v2} (2026).
+
+\end{thebibliography}
+\end{document}
+
