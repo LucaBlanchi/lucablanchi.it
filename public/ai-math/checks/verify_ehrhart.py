@@ -138,7 +138,15 @@ def check_polygon():
             for u in ends:
                 points.append((15*s+u-k, 180*s*s+24*s*(u-k)+k))
     vertices = hull(points)
-    check(len(vertices) == 17, vertices)
+    check_hull(vertices, 17, 78088, 1)
+    shifted = [(x, y-6000) for x, y in vertices]
+    symmetric = hull(shifted + [(-x, -y) for x, y in shifted])
+    check(set(symmetric) == {(-x, -y) for x, y in symmetric}, "symmetry")
+    check_hull(symmetric, 34, 1176176, 2)
+
+
+def check_hull(vertices, size, area, copies):
+    check(len(vertices) == size, vertices)
     denom = lcm(*(x.denominator for point in vertices for x in point))
     area2, lines = 0, []
     for (x, y), (a, b) in zip(vertices, vertices[1:]+vertices[:1]):
@@ -148,7 +156,7 @@ def check_polygon():
         lines.append((slope, intercept, a > x))
     # Multiply y - slope*x by the slope denominator for a primitive normal.
     index = lcm(*((m.denominator*c).denominator for m, c, _ in lines))
-    check((area2, denom, index) == (156176, 12, 2), (area2, denom, index))
+    check((area2, denom, index) == (2*area, 12, 2), (area2, denom, index))
 
     # Slice the final convex hull directly, with no cap-counting identities.
     for n in range(1, 37):
@@ -158,9 +166,9 @@ def check_polygon():
                      for m, c, lower in lines if lower)
             hi = min(m*x+n*c for m, c, lower in lines if not lower)
             total += max(0, floor(hi)-ceil(lo)+1)
-        expected = 78088*n*n + Q(65, 6)*n + 1 - n*Q(n % 2, 2) - Q(n % 3, 3)
+        expected = area*n*n + 1 + copies*(Q(65, 6)*n - n*Q(n % 2, 2) - Q(n % 3, 3))
         check(total == expected, (n, total, expected))
-    print("Polygon: 17 vertices, area 78088, indices (12, 2, 1), 36 counts passed")
+    print(f"Polygon: {size} vertices, area {area}, indices (12, 2, 1), 36 counts passed")
 
 
 if __name__ == "__main__":
