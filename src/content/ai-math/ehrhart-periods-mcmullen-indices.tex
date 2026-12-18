@@ -34,7 +34,7 @@
 \keywords{Ehrhart quasi-polynomial, period sequence, period collapse, rational polytope}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Every sequence of positive integers ending in $1$ occurs as the sequence of minimum periods of the Ehrhart coefficients of a full-dimensional convex rational polytope. We characterize the McMullen indices that can occur with each sequence. The usual divisibility conditions and equality of the period and index in codimension one suffice even for polytopes symmetric about the origin. In particular, the least possible denominator is the least common multiple of the periods. We construct the polytope by attaching caps with integral bases to a lattice polytope. Some collections of caps change the indices while contributing only a polynomial to the lattice point count.
+Answering a question of McAllister and Rochais, we show that every sequence of positive integers ending in $1$ is the Ehrhart period sequence of a convex rational polytope. We characterize the compatible McMullen indices. The known divisibility conditions and equality of period and index in codimension one suffice even for polytopes symmetric about the origin. The least possible denominator is the least common multiple of the periods. We vary the indices while preserving the periods by attaching caps whose periodic contributions cancel.
 \end{abstract}
 \maketitle
 
@@ -121,6 +121,8 @@ even for $t=s$. Thus we can choose $M_s$ to send these additional directions int
 \end{proof}
 
 \section{The periodic contribution of a cap}
+
+For a cap of degree $j$ built from the cones below, the Ehrhart coefficients above degree $j$ are constant. We use a roots-of-unity filter to compute the periodic part of each coefficient from the transverse cone. We can then add caps of smaller degree to cancel the lower-degree contributions without affecting the period in degree $j$.
 
 \subsection{Transverse cones}
 Write $A_C(h)=\#\{y\in\Z^{r-1}:(y,h)\in C\}$ for integers $h\ge0$ and $G_C(t)=\sum_{h\ge0} A_C(h)t^h$. Let $H_b=(1-t^b)^{-1}$ and $H=H_1$. We will write $G_C=g_C(H,H_a)$ and use the substitution $\rho(g)=g(X,1-X)$.
