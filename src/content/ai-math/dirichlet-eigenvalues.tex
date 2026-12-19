@@ -23,7 +23,7 @@
 \keywords{Dirichlet eigenvalues, P\'olya's conjecture, spectral stability}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We improve the universal lower bounds for individual Dirichlet eigenvalues of open sets of finite positive volume in dimensions two through ten. In dimensions two and three, respectively, we obtain $0.76451947$ and $0.80118481$ times the Weyl approximation. The proof couples Fourier currents at two spectral cutoffs and uses exact rational arithmetic. In every dimension $d\ge 2$ we also determine the sharp limiting volume per eigenvalue when the mean of the first $k$ eigenvalues approaches the $k$th. After normalization, near minimizers approach disjoint unions of congruent balls in relative measure, and their counting functions divided by $k$ converge to that of a single ball at its continuity points.
+By coupling Fourier currents at two spectral cutoffs, we obtain universal lower bounds for individual Dirichlet eigenvalues in dimensions two through ten. In dimensions two and three the coefficients relative to the Weyl approximation are $0.76451947$ and $0.80118481$, respectively. In every dimension $d\ge2$ we determine the sharp limiting volume per eigenvalue when, after scaling to $\lambda_k=1$, the mean of the first $k$ eigenvalues tends to one. A union of $k$ disjoint congruent balls attains the bound. Near minimizers approach disjoint unions of congruent balls in relative measure. Their normalized counting functions and heat traces converge to those of a single ball at continuity points and positive times, respectively.
 \end{abstract}
 \maketitle
 
@@ -60,6 +60,8 @@ d & \text{Uyar} & c_d\\ \hline
 Write \(m_k=(\lambda_1+\cdots+\lambda_k)/(k\lambda_k)\). In the plane Speciel \cite[Theorem 1]{ref6} proved \(A\lambda_k/(4\pi k)\ge 2m_k/(4m_k-1)\ge 2/3\). Wang and Xie \cite[Theorem 4.1 and Remark 4.3]{ref7} obtained a variational bound with planar trial value \(0.681188\). Uyar \cite[Proposition 3.1]{ref17} improved their optimized bound strictly in every dimension by retaining a signed Fourier moment. We use the transition measures, divided differences and Fourier Gram matrices of his stronger bound \cite[Theorem 1.1]{ref17}.
 
 Our starting point is that a pair of eigenfunctions with energies \(X<z<Y\) contributes to the Fourier current at energy \(z\) with multiplier \(1-2(z-X)/(Y-X)\). A pair crossing two cuts contributes to both currents. Their joint Gram matrix retains the product of the two multipliers, which separate estimates would lose. We use the cuts \(0.9\lambda_k\) and \(\lambda_k\), together with differential identities for weighted Fourier sums. Sections 2--4 give the proof and the rational calculation of the constants.
+
+The universal bounds in Theorem~\ref{thm:individual} were subsequently improved in \cite{ref18} by a different method based on transverse Fourier multipliers, yielding the planar coefficient $0.9522395$.
 
 We next consider the regime in which the first \(k\) eigenvalues nearly coincide. Dilate to \(\lambda_{k} = 1\) and let \(B\) be the ball whose first Dirichlet eigenvalue equals one. Its radius and volume are \(r_{d} = j_{d/2 - 1,1}\) and \(V_{d} = \omega_{d}r_{d}^{d}\), where \(j_{\nu,1}\) is the first positive zero of \(J_{\nu}\). A disjoint union of \(k\) copies of \(B\) has all its first \(k\) eigenvalues equal to one. We show that this example gives the sharp limiting volume per eigenvalue and characterize near equality.
 
@@ -533,5 +535,8 @@ A. de Villeroché, Quantitative stability control of the full spectrum of the Di
 
 \bibitem{ref17}
 \href{https://doi.org/10.5281/zenodo.24852141}{A. Uyar, Universal Lower Bounds for Individual Dirichlet Eigenvalues from Signed Fourier Moments, Weighted Coordinate Identities, and Fourier Gram Matrices (2026).}
+
+\bibitem{ref18}
+L. Blanchi, Lower bounds for Dirichlet eigenvalues by transverse Fourier multipliers, \href{https://hexagonmath.org/2612.03994v1}{Hexagon 2612.03994v1} (2026).
 \end{thebibliography}
 \end{document}
