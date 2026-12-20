@@ -34,7 +34,7 @@ We study two ways of approximating a Gaussian distribution by a measure on $n$ p
  \frac{1-q}{(1-q^2)^{1/4}}(\pi n)^{1/4}q^n,\qquad
  q=\frac{\sqrt{1+2S}-1}{\sqrt{1+2S}+1}.
 \]
-For the real Gaussian channel at signal-to-noise ratio $S$, the loss in capacity from restricting the input to $n$ points is asymptotic to $\tfrac12\sqrt{(1-q^2)\pi n}\,q^{2n}$ nats. This determines the exponent left open by Ma, Wu and Yang. We also obtain sharp asymptotics for Gaussian mixture approximation in a class of $f$-divergences including squared Hellinger distance. These estimates follow from the behavior of Hermite coefficients near degree $2n$. Positive quadrature weights suffice. Optimizing the scale of the Gauss--Hermite nodes keeps the limiting error ratio below $1.05$.
+For the real Gaussian channel at signal-to-noise ratio $S$, the loss in capacity from restricting the input to $n$ points is asymptotic to $\tfrac12\sqrt{(1-q^2)\pi n}\,q^{2n}$ nats. We determine the Kullback--Leibler approximation exponent left open by Ma, Wu and Yang and obtain sharp asymptotics for a class of $f$-divergences including squared Hellinger distance. These estimates follow from the behavior of Hermite coefficients near degree $2n$. Positive quadrature weights suffice. Optimally scaled Gauss--Hermite nodes give a limiting quadrature error ratio below $1.05$ relative to the optimum.
 \end{abstract}
 \maketitle
 
@@ -108,7 +108,7 @@ Then
 \[
  \inf_X D_\psi(f_X\Vert g)\sim a_\psi\sqrt{(1-q^2)\pi n}\,q^{2n}.
 \]
-All infima are over laws on at most $n$ points. The same asymptotics hold if we impose $\mathbb E X^2=S$. Without the global upper bound in \eqref{generator}, the lower bound with coefficient $a_\psi$ still holds.
+All infima are over laws on at most $n$ points. The same asymptotics hold if we impose $\mathbb E X^2=S$. For convex $\psi$ the lower bound with coefficient $a_\psi$ still holds without the global upper bound in \eqref{generator}.
 \end{theorem}
 
 For squared Hellinger distance $\int(\sqrt f-\sqrt g)^2$ the coefficient is $1/4$, compared with $1/2$ for relative entropy and $1$ for $\chi^2$. Local behavior alone does not suffice. For $\psi(u)=u^{-b}-1+b(u-1)$ with $bS>1$, every finite mixture gives infinite divergence, since $\log(f_X/g)=-Sz^2/(2(1+S))+O_X(|z|)$ in the tails.
@@ -385,7 +385,7 @@ For each fixed $k$,
 Indeed, $R_j=\sqrt{j/n}\,h_{j-1}(2\sqrt n)/h_j(2\sqrt n)$ satisfies $R_0=0$ and $R_j=(j/n)/(2-R_{j-1})$, whence $0\le R_j\le1$ for $j\le n$. For $j=n-O(1)$, iterating from zero as a lower bound $M$ steps earlier gives $\liminf R_j\ge M/(M+1)$ by the limiting map $x\mapsto1/(2-x)$. Let $M\to\infty$ and use products and parity. Thus at the endpoints $H_{n,\tau}/h_n\to P(\pm\tau)$ uniformly. Initially the zeros of $h_n$ are the eigenvalues of its symmetric tridiagonal Jacobi matrix with off-diagonal entries $\sqrt j$, $1\le j<n$. They are simple by irreducibility and lie in $(-2\sqrt n,2\sqrt n)$ by the row sums. No root can cross an endpoint or collide along the path.
 
 \emph{Weights.}
-Set $g_j(x)=\int(h_j(y)-h_j(x))/(y-x)\,d\gamma(y)$. The same recurrence holds for $j\ge1$ with $g_0=0$, $g_1=1$, so $g_n h_{n-1}-g_{n-1}h_n=1/\sqrt n$. The backward reduction to two consecutive indices applies to $g_j$ as well for $n>K+1$. Integrating the Lagrange basis at a zero $y_\nu$ of $H_n$ gives, with $\tau=1$,
+Set $g_j(x)=\int(h_j(y)-h_j(x))/(y-x)\,d\gamma(y)$. The same recurrence holds for $j\ge1$ with $g_0=0$, $g_1=1$, so $g_n h_{n-1}-g_{n-1}h_n=1/\sqrt n$. For $n>K+1$ the backward recurrence at $\tau=1$ gives $\sum_{k=0}^K p_k g_{n-k}(x)=A(x/\sqrt n)g_n(x)+B(x/\sqrt n)g_{n-1}(x)$. Integrating the Lagrange basis at a zero $y_\nu$ of $H_n$ gives
 \[
  v_\nu=\left.\frac{A g_n+B g_{n-1}}{H'_n}\right|_{y_\nu}
  =-\frac{1}{c\sqrt n\,H'_n(y_\nu)} .
@@ -531,7 +531,7 @@ By \eqref{bad} and \eqref{local}, the part of $\int_I F(f-g)$ with $|f/g-1|>\del
 \]
 
 \subsection{The upper bound and the power constraint}
-Choose inputs approaching the infimum in \eqref{chisquare} in relative error and set $V=(f_X/g-1)/\epsilon_n$. Then $\|V\|_g\to1$. By \eqref{output} and Corollary~\ref{truncated}, $\liminf\|\Pi_n V\|_g\ge1$, so $\|V-\Pi_n V\|_g\to0$. The same corollary shows that the coefficient vectors of $V$ shifted by $2n$ form a relatively compact set in $\ell^2(\Z)$. Their tails are uniformly small. Each fixed coefficient before shifting lies in the left tail after shifting, so it tends to zero. Since $\|V\|_g$ is bounded, $V$ tends weakly to zero in $L^2(g)$. In particular, $z^2\in L^2(g)$ gives
+Choose inputs approaching the infimum in \eqref{chisquare} in relative error and set $V=(f_X/g-1)/\epsilon_n$. Then $\|V\|_g\to1$. By \eqref{output} and Corollary~\ref{truncated}, $\liminf\|\Pi_n V\|_g\ge1$, so $\|V-\Pi_n V\|_g\to0$. The same corollary gives relative compactness in $\ell^2(\Z)$ of the shifted coefficients $(-b_{2n+j}/T_n)_{j\in\Z}$ of $V$. Thus their tails are uniformly small. Each fixed coefficient before shifting lies in the left tail after shifting, so it tends to zero. Since $\|V\|_g$ is bounded, $V$ tends weakly to zero in $L^2(g)$. In particular, $z^2\in L^2(g)$ gives
 \[
  \mathbb E X^2-S=\int z^2(f_X-g)\,dz
  =\epsilon_n\langle V,z^2\rangle_g=o(\epsilon_n).
@@ -649,7 +649,7 @@ using $\pi>3.141$. This completes the proof of Theorem~\ref{gh}.
 
 \bibitem[G]{G} B. Gauthier, \href{https://doi.org/10.1007/s11117-024-01041-8}{Kernel embedding of measures and low-rank approximation of integral operators}, Positivity \textbf{28} (2024), article 29.
 
-\bibitem[GRR]{GRR} M. Gnewuch, K. Ritter and R. R\"u\ss mann, \href{https://doi.org/10.1090/mcom/4191}{Multi- and infinite-variate integration and $L^2$-approximation on Hilbert spaces with Gaussian kernels}, Math. Comp. Theorem numbering follows \href{https://arxiv.org/abs/2412.05368v2}{arXiv:2412.05368v2}.
+\bibitem[GRR]{GRR} M. Gnewuch, K. Ritter and R. R\"u\ss mann, \href{https://doi.org/10.1090/mcom/4191}{Multi- and infinite-variate integration and $L^2$-approximation on Hilbert spaces with Gaussian kernels}, Math. Comp., online (2026). Theorem numbers as in \href{https://arxiv.org/abs/2412.05368v2}{arXiv:2412.05368v2}.
 
 \bibitem[KOG]{KOG} T. Karvonen, C. J. Oates and M. Girolami, \href{https://doi.org/10.1090/mcom/3659}{Integration in reproducing kernel Hilbert spaces of Gaussian kernels}, Math. Comp. \textbf{90} (2021), 2209--2233.
 
