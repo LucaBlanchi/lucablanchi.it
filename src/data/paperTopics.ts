@@ -49,6 +49,7 @@ const topics: Record<string, string[]> = {
     "derived-sets-addition-chain-defects",
     "largest-classes-tropical-matrix-identities",
   ],
+  "Numerical analysis": ["optimal-gaussian-kernel-quadrature"],
   "Spectral theory": ["eccentric-annuli", "transverse-dirichlet-bounds", "dirichlet-eigenvalues"],
   "Information theory": ["countable-catalysts"],
 };

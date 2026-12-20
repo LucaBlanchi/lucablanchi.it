@@ -1,0 +1,666 @@
+% date: 2026-12-20
+% subject: math.NA
+% cross-list: math.CA cs.IT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Gaussian Kernel Quadrature and the Capacity of Finite Constellations}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\title[Gaussian kernel quadrature and finite constellations]{Gaussian Kernel Quadrature and the Capacity of Finite Constellations}
+\author{Luca Blanchi}
+\date{December 20, 2026}
+\subjclass[2020]{Primary 65D32, 94A24; Secondary 41A55, 33C45}
+\keywords{Gaussian kernel quadrature, Gauss--Hermite nodes, Gaussian location mixtures, finite constellations, Gaussian channel capacity}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We study two ways of approximating a Gaussian distribution by a measure on $n$ points. For the standard normal measure and the kernel $\exp(-S(x-y)^2/2)$ with fixed $S>0$, the minimal worst-case quadrature error is asymptotic to
+\[
+ \frac{1-q}{(1-q^2)^{1/4}}(\pi n)^{1/4}q^n,\qquad
+ q=\frac{\sqrt{1+2S}-1}{\sqrt{1+2S}+1}.
+\]
+For the real Gaussian channel at signal-to-noise ratio $S$, the loss in capacity from restricting the input to $n$ points is asymptotic to $\tfrac12\sqrt{(1-q^2)\pi n}\,q^{2n}$ nats. This determines the exponent left open by Ma, Wu and Yang. We also obtain sharp asymptotics for Gaussian mixture approximation in a class of $f$-divergences including squared Hellinger distance. These estimates follow from the behavior of Hermite coefficients near degree $2n$. Positive quadrature weights suffice. Optimizing the scale of the Gauss--Hermite nodes keeps the limiting error ratio below $1.05$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How accurately can a Gaussian distribution be approximated by a measure on $n$ points? Quadrature tests the two measures against functions in a Gaussian kernel space. In a Gaussian channel we compare their densities after adding noise. An exact identity links the two problems through the chi-squared divergence of the output from a Gaussian law.
+
+Fix $S=\ell^{-2}>0$, the signal-to-noise ratio of the channel and the inverse squared length scale of the kernel. Write
+\[
+ \rho=\sqrt{1+2S},\qquad q=\frac{\rho-1}{\rho+1},\qquad T_n=(\pi n)^{1/4}q^n .
+\]
+
+\subsection{Optimal quadrature}
+Let $\gamma$ be standard normal measure on $\R$ and $\mathcal H_\ell$ the real reproducing kernel Hilbert space with kernel
+\[
+ k_\ell(x,y)=\exp\bigl(-(x-y)^2/(2\ell^2)\bigr).
+\]
+For $Af=\sum_{\nu=1}^n w_\nu f(x_\nu)$ write
+\[
+ e_\ell(A)=\sup_{\|f\|_{\mathcal H_\ell}\le1}\left|\int f\,d\gamma-Af\right|,
+ \qquad e_n=\inf_A e_\ell(A).
+\]
+The nodes are distinct and real. The weights are real and need not sum to one. Write $e_n^+$ for the infimum with all weights strictly positive.
+
+Gauss--Hermite quadrature in these spaces was studied by Kuo and Wo\'zniakowski \cite{KW}. Karvonen, Oates and Girolami \cite[Theorems 2.5 and 2.7]{KOG} obtained an exponential upper bound for every length scale by rescaling the nodes. Gnewuch, Ritter and R\"u\ss mann \cite[Theorem 4.6]{GRR} improved the lower bound by transferring estimates from Hermite spaces. In our notation their bounds are
+\[
+ c_\ell\left(\frac{1}{2(1+\ell^2)}\right)^{2n}(n+1)^{-2}
+ \le e_n\le C_\ell\left(\frac{1}{1+\ell^2}\right)^n n^{-1/4}.
+\]
+These bounds have different exponential bases. The spectrum of $k_{\sqrt{2}\ell}$ gives the correct base by a short argument, but leaves a polynomial gap (Section~\ref{rate}). We determine the power of $n$ and the leading constant.
+
+\begin{theorem}\label{optimal}
+As $n\to\infty$,
+\[
+ e_n\sim e_n^+\sim C_qT_n,\qquad C_q=\frac{1-q}{(1-q^2)^{1/4}} .
+\]
+\end{theorem}
+
+\subsection{Finite constellations}
+Let $Z$ be standard normal and independent of $X$. For fixed $S>0$ write $g$ for the density of $N(0,1+S)$ and $f_X$ for the density of $X+Z$. As $X$ ranges over laws on at most $n$ real points, $f_X$ ranges over mixtures of at most $n$ translates of the standard normal density. We use natural logarithms and write
+\[
+ D(f\Vert g)=\int f\log(f/g),\qquad \chi^2(f\Vert g)=\int (f/g-1)^2g .
+\]
+The real Gaussian channel has capacity $C(S)=\tfrac12\log(1+S)$ in nats. With the above restriction on the support of $X$, its capacity is
+\[
+ C_n(S)=\sup_{\mathbb E X^2\le S} I(X;X+Z).
+\]
+Wu and Verd\'u \cite{WV} studied the convergence of $C_n(S)$ using Gauss--Hermite quadrature. Ma, Wu and Yang \cite{MWY} corrected an earlier lower bound and showed that the exponential rate of approximation in relative entropy is of order $1/\sqrt S$ for large $S$. They left the exact exponent open \cite[Sec.~1.2]{MWY}.
+
+For each $n$, the change of variables in Section~\ref{mixtures} gives
+\begin{equation}\label{chisquare}
+ \inf_X\chi^2(f_X\Vert g)=\frac{\rho(e_n^+)^2}{1-\rho(e_n^+)^2},
+\end{equation}
+where $X$ has at most $n$ support points. A small mass far in the tails can make $\chi^2$ large while barely affecting relative entropy. Yet the optimal errors for several of the losses studied in \cite{MWY} differ asymptotically only by their quadratic coefficients at one.
+
+Write $D_\psi(f\Vert g)=\int g\,\psi(f/g)$ for the $f$-divergence with convex generator $\psi$ on $(0,\infty)$. We take $\psi(1)=0$. Subtracting a multiple of $u-1$ does not change the divergence.
+
+\begin{theorem}\label{capacity}
+As $n\to\infty$,
+\[
+ C(S)-C_n(S)\sim\inf_X D(f_X\Vert g)
+ \sim\tfrac12\inf_X\chi^2(f_X\Vert g)
+ \sim\tfrac12\sqrt{(1-q^2)\pi n}\,q^{2n}.
+\]
+More generally, suppose that for some $a_\psi>0$,
+\begin{equation}\label{generator}
+ \psi(1+w)\sim a_\psi w^2\quad(w\to0),\qquad
+ 0\le\psi(u)\le C(u-1)^2\quad(u>0).
+\end{equation}
+Then
+\[
+ \inf_X D_\psi(f_X\Vert g)\sim a_\psi\sqrt{(1-q^2)\pi n}\,q^{2n}.
+\]
+All infima are over laws on at most $n$ points. The same asymptotics hold if we impose $\mathbb E X^2=S$. Without the global upper bound in \eqref{generator}, the lower bound with coefficient $a_\psi$ still holds.
+\end{theorem}
+
+For squared Hellinger distance $\int(\sqrt f-\sqrt g)^2$ the coefficient is $1/4$, compared with $1/2$ for relative entropy and $1$ for $\chi^2$. Local behavior alone does not suffice. For $\psi(u)=u^{-b}-1+b(u-1)$ with $bS>1$, every finite mixture gives infinite divergence, since $\log(f_X/g)=-Sz^2/(2(1+S))+O_X(|z|)$ in the tails.
+
+The power constraint matters at finite $n$. Integrating $\log g$ gives
+\begin{equation}\label{power}
+ C(S)-I(X;X+Z)=D(f_X\Vert g)+\frac{S-\mathbb E X^2}{2(1+S)} .
+\end{equation}
+Any feasible input can be translated to attain $\mathbb E X^2=S$ without changing its mutual information or support size. Thus $C(S)-C_n(S)$ equals the infimum of $D(f_X\Vert g)$ subject to $\mathbb E X^2=S$. This constraint is needed in the identity in \cite[Eq.~(3) of the arXiv version, v2]{MWY}. With the unrestricted infimum of their Eq.~(1), $X=0$ already gives $D(f_X\Vert g)<C(S)-C_1(S)$.
+
+\subsection{The efficiency of Gauss--Hermite nodes}
+Write $h_j=\mathrm{He}_j/\sqrt{j!}$ for the orthonormal probabilists' Hermite polynomials and $a=\sqrt\rho$. Asymptotic optimality determines the shape of the nodal polynomial. If $e_\ell(A_n)/e_n\to1$, expand the monic polynomial with zeros $ax_\nu$ in the basis $h_n,\ldots,h_0$. After normalization to unit length and extension by zeros, the coefficients converge in $\ell^2$ to the normalized Taylor coefficients of $P_*$ in \eqref{star} (Section~\ref{lower}).
+
+How close can one come to the optimum using only Gauss--Hermite nodes? Write $\xi_\nu$ for the zeros of $h_n$ and $\omega_\nu$ for their Gauss--Hermite weights for $\gamma$. Let $g_n,g_n^+$ be the corresponding infima when the nodes are restricted to
+\begin{equation}\label{aff}
+ ax_\nu=s\xi_\nu+t,\qquad s>0,\quad t\in\R .
+\end{equation}
+Both parameters and all weights may vary with $n$. Karvonen and S\"arkk\"a \cite[Theorems 2.2 and 3.2]{KS} studied nodes scaled using the kernel eigenfunctions and gave an exponential estimate under a condition on the weights. Here we optimize over the entire family \eqref{aff}.
+
+\begin{theorem}\label{gh}
+For $0<q<1$ define
+\[
+ J_q(\lambda)=\frac{1}{2\pi}\int_0^{2\pi}
+ |1-qe^{i\theta}|\,e^{\lambda\cos\theta}\,d\theta,\qquad
+ R(q)=\sqrt{\min_{\lambda\in\R}J_q(\lambda)}.
+\]
+Then
+\[
+ \frac{g_n}{e_n},\ \frac{g_n^+}{e_n}\ \longrightarrow\ R(q).
+\]
+The minimizer $\lambda_q$ is unique and positive. Every sequence attaining this limiting ratio satisfies
+\[
+ \sqrt n\,t\longrightarrow0,\qquad n(1-s^2)\longrightarrow
+ D_q=\frac{\lambda_q}{q^{-1}-q}.
+\]
+One such sequence has $t=0$, $s^2=1-D_q/n$ for large $n$, and
+\begin{equation}\label{weights}
+ w_\nu=\frac{s}{a}\exp\left(\frac{1-s^2/a^2}{2}\xi_\nu^2\right)\omega_\nu .
+\end{equation}
+The function $R$ is strictly increasing, with
+\[
+ 1<R(q)<\sup_{0<u<1}R(u)
+ =\left(\min_{\lambda\in\R}\frac{4e^{-\lambda}}{\pi}
+       \int_0^1 e^{2\lambda x^2}\,dx\right)^{1/2}<1.05 .
+\]
+\end{theorem}
+
+Thus a change of scale of order $1/n$ affects the leading constant. The bound of $5\%$ concerns the limiting ratio at fixed $\ell$ and need not describe the error for a given number of nodes.
+
+\subsection{Outline of the proof}
+The key Hermite coefficients in Section~\ref{hermite} lie near degree $2n$, the first degree beyond Gauss--Hermite exactness. Section~\ref{lower} relates them to the values of one analytic function on two circles. Equality in the lower bound determines this function up to scale. Its Taylor polynomials yield asymptotically optimal rules in Section~\ref{attain}.
+
+The lower bound survives truncation just above degree $2n$. In Section~\ref{mixtures} we discard distant atoms and use the concentration of the remaining low-degree tests to recover the sharp constant for each divergence. For affine images of Hermite zeros the analytic function reduces to the exponential of a quadratic polynomial (Section~\ref{efficiency}).
+
+\section{Hermite expansions}\label{hermite}
+
+Put $r=\sqrt q$. We use $h_{-1}=0$, $h_0=1$ and
+\begin{equation}\label{rec}
+ \sum_{j\ge0} h_j(y)\frac{z^j}{\sqrt{j!}}=e^{yz-z^2/2},\quad
+ h'_j=\sqrt j\,h_{j-1},\quad yh_j=\sqrt{j+1}\,h_{j+1}+\sqrt j\,h_{j-1}.
+\end{equation}
+\subsection{The exponential rate}\label{rate}
+Transform $A$ into the rule $Q$ with
+\begin{equation}\label{change}
+ y_\nu=ax_\nu,\qquad v_\nu=a e^{-(a^2-1)x_\nu^2/2}w_\nu .
+\end{equation}
+This change preserves signs. For $L=\gamma-Q$ put
+\[
+ E_{ij}=L(h_i h_j),\qquad l_N=L(h_N(\sqrt2\,\cdot)),\qquad b_N=r^N l_N .
+\]
+Put $K=k_{\sqrt{2}\ell}$, so $K(x,y)^2=k_\ell(x,y)$. By \cite[Eqs.~(2.3)--(2.5)]{KS}, the integral operator with kernel $K$ on $L^2(\gamma)$ has eigenvalues and orthonormal eigenfunctions
+\[
+ \lambda_j=(1-q)q^j,\qquad
+ \varphi_j(x)=\sqrt a\,e^{-(a^2-1)x^2/4}h_j(ax),\qquad j\ge0.
+\]
+Let $D=\operatorname{diag}(\lambda_j)$ and $V_{\nu j}=\sqrt{\lambda_j}\varphi_j(x_\nu)$. Put $M=V^\top\operatorname{diag}(w_\nu)V$. The Hilbert--Schmidt identity of Gauthier \cite[Corollary 3.1]{G} takes the form
+\[
+ e_\ell(A)^2=\|D-M\|_{\mathrm{HS}}^2
+ =(1-q)^2\sum_{i,j\ge0}q^{i+j}|E_{ij}|^2 .
+\]
+Indeed, the matrix inside the norm has entries $\sqrt{\lambda_i\lambda_j}E_{ij}$ by \eqref{change}. Squaring the kernel expansion gives the identity, with absolute convergence by $K(x,x)=1$. Since $M$ has rank at most $n$, the best rank-$n$ approximation to $D$ gives
+\[
+ e_n\ge\left(\sum_{j\ge n}\lambda_j^2\right)^{1/2}
+ =\frac{(1-q)q^n}{\sqrt{1-q^2}} .
+\]
+
+Take $Q$ to be ordinary Gauss--Hermite quadrature. Then $E_{ij}=0$ for $i+j<2n$. For $0<t<1$, Mehler's formula \cite[Eq.~18.18.28]{DLMF} gives
+\[
+ \sum_{j\ge0}t^j Q(h_j^2)
+ =\frac{Q(\exp(t y^2/(1+t)))}{\sqrt{1-t^2}}\le\frac1{1-t}.
+\]
+Indeed, replacing $Q$ by $\gamma$ gives equality and the Gaussian quadrature remainder is nonnegative for each even monomial. By positivity and Cauchy--Schwarz, for $q<t<1$,
+\[
+ \frac{e_\ell(A)^2}{(1-q)^2}
+ \le(q/t)^{2n}\sum_{i,j\ge0}t^{i+j}|E_{ij}|^2
+ \le(q/t)^{2n}\left(\frac2{1-t^2}+\frac2{(1-t)^2}\right).
+\]
+Taking $t=1-1/n$ for large $n$ gives $e_n^+=O_q(nq^n)$.
+
+\subsection{A rotation of the Hermite expansion}
+To recover the precise polynomial factor we use a one-dimensional expansion of the error. We claim that
+\begin{equation}\label{norm}
+ e_\ell(A)^2=C_q^2\sum_{N\ge0}|b_N|^2 .
+\end{equation}
+Indeed, by Mehler's formula \cite[Eq.~18.18.28]{DLMF} and $\ell^2=(1-q)^2/(2q)$,
+\[
+ k_\ell(x,x')=C_q^2\sum_{N\ge0}q^N\psi_N(x)\psi_N(x'),\qquad
+ \psi_N(x)=a e^{-(a^2-1)x^2/2}h_N(\sqrt2\,ax).
+\]
+The sum of absolute values including the prefactor is at most one by the diagonal identity and Cauchy--Schwarz. Integrating against two copies of $\mu=\gamma-\sum_\nu w_\nu\delta_{x_\nu}$ gives \eqref{norm} by the reproducing property, since $\int\psi_N\,d\mu=l_N$.
+
+The nodal polynomial will give relations among the $E_{ij}$. To express them in terms of $b_N$, rotate the variables by $u=(z+t)/\sqrt2$, $v=(z-t)/\sqrt2$. By \eqref{rec},
+\[
+ \sum_{i,j\ge0} r^{i+j}E_{ij}\frac{z^it^j}{\sqrt{i!j!}}
+ =e^{-qv^2/2}\sum_{N\ge0}b_N\frac{u^N}{\sqrt{N!}} .
+\]
+Let $U^N_{kl}$ be the coefficient of $z^kt^{N-k}/\sqrt{k!(N-k)!}$ in $u^{N-l}v^l/\sqrt{(N-l)!l!}$. The matrix $U^N$ is orthogonal by invariance of the homogeneous kernel $(z\bar z'+t\bar t')^N/N!$. Comparing coefficients gives
+\begin{equation}\label{rot}
+ r^NE_{k,N-k}=\sum_{2m\le N}(-q)^m d_m b_{N-2m}U^N_{k,2m},
+ \qquad d_m=\frac{\sqrt{(2m)!}}{2^m m!}.
+\end{equation}
+
+\begin{lemma}\label{compact}
+Suppose $e_\ell(A_n)=O(C_q T_n)$. Along a subsequence the vectors $(b_{2n+j}/T_n)_{j\in\Z}$ converge weakly in $\ell^2(\Z)$ to $\beta$, with negative degrees set to zero. For fixed integers $i,j$,
+\[
+ E_{n+i,n+j}\to c_{i+j},\qquad r^j c_j=\sum_{m\ge0}q^m d_m^2\beta_{j-2m}.
+\]
+Uniformly for $i,j\ge0$,
+\begin{equation}\label{entry}
+ |E_{ij}|\le C r^{2n-i-j}\left(\frac{n}{i+j+1}\right)^{1/4}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Weak compactness follows from \eqref{norm}. For $q<\lambda<1$,
+\[
+ \sum_{l=0}^N\lambda^l|U^N_{kl}|^2\le C_\lambda(N+1)^{-1/2}.
+\]
+Indeed, this diagonal entry of the substitution $v\mapsto\lambda v$ with $u$ fixed is the coefficient of $z^k$ in
+$(\alpha z+1-\alpha)^k((1-\alpha)z+\alpha)^{N-k}$, where $\alpha=(1+\lambda)/2$. On $z=e^{i\theta}$ its modulus is $[1-(1-\lambda^2)\sin^2(\theta/2)]^{N/2}$. Its mean is $O_\lambda((N+1)^{-1/2})$ by comparison with a Gaussian on $[-\pi,\pi]$.
+Thus Cauchy--Schwarz, $d_m\le1$ and \eqref{norm} bound the tail $m\ge M$ of \eqref{rot}, after division by $r^N$, by
+\[
+ C r^{2n-N}\left(\frac n{N+1}\right)^{1/4}(q/\lambda)^M .
+\]
+Taking $M=0$ gives \eqref{entry}. For $N=2n+i+j$, $k=n+i$, Stirling's formula gives $U^N_{k0}=2^{-N/2}\binom Nk^{1/2}\sim(\pi n)^{-1/4}$. For fixed $m$,
+\[
+ \frac{U^N_{k,2m}}{U^N_{k0}}=
+ \frac{[z^{2m}](1+z)^k(1-z)^{N-k}}{\binom N{2m}^{1/2}}
+ \longrightarrow (-1)^m d_m .
+\]
+Factoring out $(1-z^2)^{\min(k,N-k)}$ leaves a polynomial of bounded degree with constant term one, so the numerator has leading term $(-1)^m(N/2)^m/m!$. The tail bound now permits passage to the limit.
+\end{proof}
+
+\section{The lower bound and its equality case}\label{lower}
+
+For a rule as in Lemma~\ref{compact}, normalize the polynomial vanishing at the transformed nodes by
+\[
+ D_n(y)=\sum_{k=0}^n p_{n,k}h_{n-k}(y),\qquad
+ \sum_{k=0}^n p_{n,k}^2=1,\qquad p_{n,0}>0.
+\]
+We call a subsequential limit of these coefficient vectors in $\ell^2$ a profile and identify it with its power series. All sequences are extended by zeros outside their index sets. Write $dm=d\theta/(2\pi)$ on $\mathbb T=\{w=e^{i\theta}\}$.
+
+\begin{lemma}\label{profile}
+Along a further subsequence the nodal coefficients converge strongly in $\ell^2$ to a unit vector $p$. Put
+\[
+ P(z)=\sum_{k\ge0}p_kz^k,\qquad B(w)=\sum_{j\in\Z}\beta_j w^j .
+\]
+Then $\sum_k |p_k|^2r^{-2k}<\infty$ and
+\begin{equation}\label{boundary}
+ \frac{B(w)P(rw)}{\sqrt{1-qw^2}}=P(1/(rw))\quad\text{in }L^2(dm).
+\end{equation}
+In particular $\|B\|_2\ge1$. Equality requires $P$ to be a positive multiple of
+\begin{equation}\label{star}
+ P_*(z)=\prod_{m=1}^\infty(1-q^{2m}z^2)^{-1/2}.
+\end{equation}
+All square roots of analytic functions here take the value one at zero.
+\end{lemma}
+
+\begin{proof}
+Since $Q(D_n h_{n-k})=0$,
+\[
+ p_{n,k}=\sum_{l=0}^n p_{n,l} E_{n-l,n-k}.
+\]
+In \eqref{entry} the bound is $Cr^{k+l}$ for $l\le n-k$ and $Cn^{1/4}r^{k+l}$ otherwise. Summing by Cauchy--Schwarz gives
+\[
+ |p_{n,k}|\le C(r^k+n^{1/4}r^n)\le C_\eta\eta^k\qquad(r<\eta<1).
+\]
+Coordinatewise extraction thus gives strong convergence. For fixed $j\in\Z$, pass to the limit in $Q(D_n h_{n+j})=0$ using $|E_{n-k,n+j}|\le C_jr^k$. This gives
+\[
+ \sum_{k\ge0}p_k c_{j-k}=p_{-j}.
+\]
+The numbers $r^j c_j$ are the Fourier coefficients of $B(w)/\sqrt{1-qw^2}$ by Lemma~\ref{compact} and the series $\sum d_m^2z^m=(1-z)^{-1/2}$. After multiplication by $r^j$ the last display identifies the coefficients of the left side of \eqref{boundary}. This product belongs to $L^2$ since $P(rw)$ converges absolutely. Parseval gives the claimed summability and hence the outer boundary values in \eqref{boundary}.
+
+Write $M(s)=\int\log|P(sw)|\,dm$. Jensen's formula gives $M(s)\ge M(r)$ for $r<s<1/r$, also when $P(0)=0$ by factoring out the zero. As $s\uparrow1/r$, the radial values converge in $L^2$. The positive parts of their logarithms converge in $L^1$ since $\log^+$ is Lipschitz on $[0,\infty)$. Fatou's lemma for the negative parts along an almost everywhere convergent subsequence gives $M(1/r)\ge M(r)>-\infty$. Taking logarithms in \eqref{boundary} and using $\int\log|1-qw^2|\,dm=0$ yields
+\[
+ \log\|B\|_2\ge\int\log|B|\,dm=M(1/r)-M(r)\ge0 .
+\]
+If $\|B\|_2=1$, strict concavity gives $|B|=1$ almost everywhere.
+
+The product \eqref{star} is analytic and zero-free for $|z|<1/q$ by local uniform convergence of the logarithms. On $\mathbb T$,
+\[
+ |1-qw^2|\left|\frac{P_*(1/(rw))}{P_*(rw)}\right|^2
+ =|1-qw^2|\prod_{m\ge1}\frac{|1-q^{2m+1}w^2|}{|1-q^{2m-1}w^2|}=1 .
+\]
+In the equality case, \eqref{boundary} and the preceding identity give
+\[
+ |H(rw)|=|H(1/(rw))|\quad\text{for almost every }w\in\mathbb T,\qquad H=P/P_* .
+\]
+Since $1/P_*$ is bounded on $|z|\le1/r$, the outer boundary values of $H$ belong to $L^2$. Inversion preserves $dm$, so the squared means of $H$ at the two radii agree. Writing $H(z)=\sum a_kz^k$, Parseval gives
+$\sum_{k\ge1}|a_k|^2(r^{-2k}-r^{2k})=0$.
+Hence $H$ is constant, positive by the normalization.
+\end{proof}
+
+Weak lower semicontinuity in \eqref{norm} now gives
+\begin{equation}\label{lb}
+ \liminf_{n\to\infty} e_n/(C_qT_n)\ge1 .
+\end{equation}
+Indeed, for a finite lower limit take rules within $T_n/n$ of the infimum along a subsequence realizing it. Moreover, whenever $e_\ell(A_n)/(C_q T_n)\to1$, the full sequence of normalized nodal coefficients converges in $\ell^2$ to the coefficients of $P_*$ divided by their $\ell^2$ norm. Every subsequence has a further subsequence with this same limit.
+
+For Section~\ref{mixtures} we need a truncated version.
+
+\begin{corollary}\label{truncated}
+For any integers $m_n$ with $m_n-2n\to\infty$ and any sequence of $n$-node rules,
+\[
+ \liminf_n\frac{1}{T_n^2}\sum_{j=0}^{m_n}|b_j|^2\ge1 .
+\]
+If the full sum divided by $T_n^2$ tends to one, the shifted vectors $(b_{2n+j}/T_n)_{j\in\Z}$ are relatively compact in $\ell^2(\Z)$.
+\end{corollary}
+\begin{proof}
+Along a subsequence realizing a finite lower limit, set $b_j=0$ above $m_n$ for purposes of weak extraction. The rotation \eqref{rot} at degree $N\le m_n$ uses only coefficients through $N$. Thus the proof of Lemma~\ref{compact}, including \eqref{entry}, applies for $i+j\le m_n$ in that estimate. In Lemma~\ref{profile} the bounds for $p_{n,k}$ use degrees at most $2n$, and the identity with $h_{n+j}$ uses at most $2n+j$ for each fixed $j$. All these identities therefore survive along the same subsequence. The weak limit has norm at least one, proving the bound. For the full vectors with norms tending to one, the same lower bound on every weak limit gives strong convergence along each weakly convergent subsequence.
+\end{proof}
+
+\section{Optimal quadrature}\label{attain}
+
+For $P$ nonzero on $|z|=r$ write
+\[
+ \mathcal E(P)=\left\|\sqrt{1-qw^2}\,\frac{P(1/(rw))}{P(rw)}\right\|_{L^2(dm)} .
+\]
+By \eqref{boundary}, a profile $P$ forces a lower bound $\mathcal E(P)$ on the limiting normalized error. To attain it we need strong convergence of the shifted error coefficients as well.
+
+\begin{lemma}\label{poly}
+Let $P(z)=\sum_{k=0}^K p_k z^k$ be real with $p_0=1$ and no zeros in $|z|\le1$. For sufficiently large $n$,
+\[
+ H_n(y)=\sum_{k=0}^K p_k h_{n-k}(y)
+\]
+has $n$ simple real zeros. Interpolatory quadrature for $\gamma$ at these zeros has strictly positive weights. The rule $A_n$ obtained by inverting \eqref{change} satisfies $e_\ell(A_n)/(C_qT_n)\to\mathcal E(P)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Location of the zeros.}
+Replace $p_k$ by $p_k\tau^k$ for $0\le\tau\le1$ and denote the resulting polynomial by $H_{n,\tau}$. Write
+\[
+ H_{n,\tau}(y)=A(u)h_n(y)+B(u)h_{n-1}(y),\qquad u=y/\sqrt n .
+\]
+Here the coefficient pairs for $h_{n-k}$ start with $V_0=(1,0)$ and $V_1=(0,1)$, and satisfy
+\[
+ V_k=\frac{\sqrt n\,uV_{k-1}-\sqrt{n-k+2}\,V_{k-2}}{\sqrt{n-k+1}} .
+\]
+For fixed $K$ they converge coefficientwise to the solutions of $V_k=uV_{k-1}-V_{k-2}$. The limiting pair $A_\tau,B_\tau$ therefore satisfies
+\[
+ A_\tau(z+z^{-1})+z B_\tau(z+z^{-1})=P(\tau z),
+\]
+since the scalar recurrence with initial values $1,z$ gives $z^k$. At $u=2\cos\theta$ it follows that $\Delta=A^2+B^2+uAB$ converges uniformly in $\theta,\tau$ to $|P(\tau e^{i\theta})|^2$, bounded away from zero.
+
+At a zero with $|u|\le2$, write $(h_n,h_{n-1})=c(B,-A)$ with $c\ne0$ since consecutive Hermite polynomials have no common zero. By \eqref{rec}, $h'_{n-1}=yh_{n-1}-\sqrt n\,h_n$, so at this zero
+\begin{equation}\label{simple}
+ H'_{n,\tau}=-c\sqrt n\left(\Delta+\frac{AB'-A'B}{n}\right),
+\end{equation}
+where $A',B'$ denote derivatives in $u$. These are uniformly bounded, hence all such zeros are simple.
+
+For each fixed $k$,
+\begin{equation}\label{end}
+ h_{n-k}(\pm2\sqrt n)/h_n(\pm2\sqrt n)\longrightarrow(\pm1)^k .
+\end{equation}
+Indeed, $R_j=\sqrt{j/n}\,h_{j-1}(2\sqrt n)/h_j(2\sqrt n)$ satisfies $R_0=0$ and $R_j=(j/n)/(2-R_{j-1})$, whence $0\le R_j\le1$ for $j\le n$. For $j=n-O(1)$, iterating from zero as a lower bound $M$ steps earlier gives $\liminf R_j\ge M/(M+1)$ by the limiting map $x\mapsto1/(2-x)$. Let $M\to\infty$ and use products and parity. Thus at the endpoints $H_{n,\tau}/h_n\to P(\pm\tau)$ uniformly. Initially the zeros of $h_n$ are the eigenvalues of its symmetric tridiagonal Jacobi matrix with off-diagonal entries $\sqrt j$, $1\le j<n$. They are simple by irreducibility and lie in $(-2\sqrt n,2\sqrt n)$ by the row sums. No root can cross an endpoint or collide along the path.
+
+\emph{Weights.}
+Set $g_j(x)=\int(h_j(y)-h_j(x))/(y-x)\,d\gamma(y)$. The same recurrence holds for $j\ge1$ with $g_0=0$, $g_1=1$, so $g_n h_{n-1}-g_{n-1}h_n=1/\sqrt n$. The backward reduction to two consecutive indices applies to $g_j$ as well for $n>K+1$. Integrating the Lagrange basis at a zero $y_\nu$ of $H_n$ gives, with $\tau=1$,
+\[
+ v_\nu=\left.\frac{A g_n+B g_{n-1}}{H'_n}\right|_{y_\nu}
+ =-\frac{1}{c\sqrt n\,H'_n(y_\nu)} .
+\]
+By \eqref{simple} and boundedness of $A,B$,
+\begin{equation}\label{positive}
+ v_\nu>0,\qquad v_\nu(h_n(y_\nu)^2+h_{n-1}(y_\nu)^2)\le C/n .
+\end{equation}
+
+\emph{High degrees.}
+Polynomial division gives exactness through degree $2n-K-1$, since $H_n$ is orthogonal to polynomials of degree less than $n-K$. Thus $Q(h_j^2)=1$ for $j<n-K$, and for $n-K\le j<n$ the backward recurrence and \eqref{positive} give $Q(h_j^2)\le C$. For $j\ge n$ and $|y|<2\sqrt n$ put
+\[
+ S_j=h_j(y)^2+\frac{(\sqrt j\,h_{j-1}(y)-yh_j(y)/2)^2}{j-y^2/4}.
+\]
+Substituting $\sqrt{j+1}\,h_{j+1}=yh_j-\sqrt j\,h_{j-1}$ gives
+\[
+ S_{j+1}=h_j(y)^2+\frac{(\sqrt j\,h_{j-1}(y)-yh_j(y)/2)^2}{j+1-y^2/4}\le S_j .
+\] By \eqref{positive},
+$v_\nu h_j(y_\nu)^2\le v_\nu S_n(y_\nu)\le C/(n-y_\nu^2/4)$.
+Logarithmic differentiation gives
+\[
+ \sum_\nu\frac{1}{n-y_\nu^2/4}
+ =\frac1{\sqrt n}\left(\frac{H'_n(2\sqrt n)}{H_n(2\sqrt n)}
+ -\frac{H'_n(-2\sqrt n)}{H_n(-2\sqrt n)}\right)=O(1)
+\]
+by \eqref{rec} and \eqref{end}, after dividing numerator and denominator at each endpoint by $h_n$. Thus $\sup_j Q(h_j^2)\le C$, and positivity gives $|E_{ij}|\le C$ by Cauchy--Schwarz.
+
+Exactness gives $l_N=0$ for $N<2n-K$. Projecting \eqref{rot} onto column zero gives
+\begin{equation}\label{project}
+ |l_N|\le C\sum_{k=0}^N \sqrt{2^{-N}\binom Nk}\le C'(N+1)^{1/4}.
+\end{equation}
+For $N\ge1$ use Cauchy--Schwarz with weight $1+(k-N/2)^2/N$. Its binomial mean is $5/4$ and the sum of its reciprocals is $O(\sqrt N)$. Thus $|b_{2n+j}/T_n|^2\le C q^j(1+|j|)^{1/2}$ for $j\ge-K$. This summable bound gives strong convergence along the subsequences in Lemma~\ref{compact}. The nodal profile is $P$ up to normalization, so \eqref{boundary} determines $B$ uniquely. Its norm is $\mathcal E(P)$ on every such subsequence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{optimal}]
+The Taylor polynomials of $P_*$ converge uniformly on $|z|\le1/r$ since $1/r<1/q$. For all sufficiently high degrees they are zero-free there. Applying Lemma~\ref{poly} to each fixed truncation bounds $\limsup e_n^+/(C_qT_n)$ by its $\mathcal E$ value. These values tend to $\mathcal E(P_*)=1$. Now use \eqref{lb} and $e_n\le e_n^+$.
+\end{proof}
+
+\subsection{Approximation by cosine sums}
+The characteristic function of $N(0,\ell^{-2})$ gives
+\begin{equation}\label{fourier}
+ e_\ell(A)^2=\frac{\ell}{\sqrt{2\pi}}\int_\R
+ \left|e^{-z^2/2}-\sum_\nu w_\nu e^{ix_\nu z}\right|^2
+ e^{-\ell^2 z^2/2}\,dz .
+\end{equation}
+
+\begin{corollary}\label{cosines}
+In $L^2(N(0,\ell^{-2}))$ the best approximation error of $e^{-z^2/2}$ by $\sum_{j=1}^m c_j\cos(t_jz)$ with real amplitudes and positive frequencies is asymptotic to $C_qT_{2m}$. With a free constant term it is asymptotic to $C_qT_{2m+1}$. Positive coefficients suffice in both cases.
+\end{corollary}
+\begin{proof}
+Each cosine uses two exponentials, so \eqref{fourier} gives the lower bounds. The Taylor polynomials used above are even. Hence $H_n$ has parity $n$, and uniqueness of interpolation gives equal weights at opposite nodes. The inverse of \eqref{change} preserves this symmetry. Each pair contributes a cosine of amplitude $2w_\nu$, and for odd $n$ the zero node supplies the constant term.
+\end{proof}
+
+\section{Gaussian mixtures and channel capacity}\label{mixtures}
+
+Put $T=1+S$, $H=(1-q^2)^{1/4}$ and $\epsilon_n=H T_n$. Recall that $\rho=a^2$. We first prove \eqref{chisquare} by expanding the output density ratio in a rescaled Hermite basis.
+
+\subsection{The output expansion}
+Write $\|\cdot\|_g$ for the norm in $L^2(g)$. An orthonormal basis is
+\[
+ F_j(z)=\rho^{1/4} e^{-(\rho-1)z^2/(4T)} h_j(\sqrt{\rho/T}\,z),
+ \qquad j\ge0,
+\]
+since $F_0^2g$ is the density of $N(0,T/\rho)$. For an input value $u$ set
+\[
+ y=u\sqrt{T/(S\rho)},\qquad v(y)=\sqrt{T/\rho}\,e^{-(1-\rho/T)y^2/2}.
+\]
+Then
+\begin{equation}\label{modes}
+ \mathbb E F_j(u+Z)=H v(y)r^j h_j(\sqrt2\,y).
+\end{equation}
+Indeed, writing $\phi_u$ for the density of $N(u,1)$, completing the square gives $F_0\phi_u$ mass $Hv(y)$ and normalized law $N(du,d)$ with $d=2T/(\rho(\rho+1))$. Under this law $\sqrt{\rho/T}\,z$ has mean $\sqrt{2q}\,y$ and variance $1-q$. Now apply \eqref{rec}.
+
+For input probabilities $p_i$ at $u_i$ use the rule $Q=\sum_i p_i v(y_i)\delta_{y_i}$ of Section~\ref{hermite}. For a Gaussian input $N(0,S)$ the law of $y$ weighted by $v$ is $\gamma$ and the output density is $g$. Subtracting in \eqref{modes} gives
+\begin{equation}\label{output}
+ \langle 1-f_X/g,F_j\rangle_g=H b_j .
+\end{equation}
+All these ratios are in $L^2(g)$ since $T>1$. Conversely, any positive rule $Q$ corresponds to input masses of the form $t p_i$ for some $t>0$. By Parseval, \eqref{norm} and $\rho C_q^2=H^2$, the associated rule $A$ satisfies
+\[
+ \rho e_\ell(A)^2=\|1-t f_X/g\|_g^2=(1-t)^2+t^2\chi^2(f_X\Vert g).
+\]
+Minimizing over $t>0$ gives $\chi^2(f_X\Vert g)/(1+\chi^2(f_X\Vert g))$. Taking infima over input laws gives \eqref{chisquare}, since one can pad a rule with arbitrarily small positive weights. Thus $\inf_X\chi^2(f_X\Vert g)\sim\epsilon_n^2$ by Theorem~\ref{optimal}.
+
+\subsection{Localization of the output modes}
+Let $\Pi_n$ project in $L^2(g)$ onto the span of $F_0,\ldots,F_{m_n}$, with $m_n=2n+\lfloor\sqrt n\rfloor$. Choose $R_n>0$ so that $g(R_n)=\epsilon_n^2$ for large $n$, and set $I_n=[-R_n,R_n]$.
+
+\begin{lemma}\label{entropy}
+For some $0<\theta<1$ and $c>0$, uniformly over unit vectors $F$ in this span,
+\begin{equation}\label{local}
+ \epsilon_n\sup_{I_n}|F|+\|\mathbf 1_{\{|z|>\theta R_n\}}F\|_g=O(e^{-cn}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $x=\sqrt{\rho/T}\,z$. By Cauchy--Schwarz and Mehler's formula, for $0<t<1$,
+\[
+ |F(z)|^2\le t^{-m_n}\sum_{j\ge0}t^j F_j(z)^2
+ =\frac{\sqrt\rho\,t^{-m_n}}{\sqrt{1-t^2}}
+ \exp\left[\left(\frac1{2\rho}-\frac{1-t}{2(1+t)}\right)x^2\right].
+\]
+By the definition of $R_n$, $\rho R_n^2/T=4\rho n\log(1/q)+O(\log n)$. Choose $8<B<4\rho\log(1/q)$, possible since $\log((\rho+1)/(\rho-1))>2/\rho$. For $x^2\le Bn$, taking $t=1-1/n$ gives $\epsilon_n|F|=O(\sqrt n\,q^n e^{Bn/(4\rho)})$. For $x^2>Bn$, take $t<1$ fixed so close to one that
+\[
+ 2\log(1/t)<B(1-t)/(2(1+t)).
+\]
+Multiplication by $g$ cancels the term $x^2/(2\rho)$ in the exponent. Thus $F^2g$ has exponentially small supremum and integral on this outer region. Since $g\ge\epsilon_n^2$ on $I_n$, the first estimate follows. For the second choose $\theta<1$ with $4\theta^2\rho\log(1/q)>B$.
+\end{proof}
+
+\subsection{The lower bound for divergences}
+Consider any sequence $f=f_X$ of mixtures with at most $n$ components and $D_\psi(f\Vert g)=O(\epsilon_n^2)$, allowing passage to a subsequence. Write $\epsilon=\epsilon_n$, $R=R_n$, $I=I_n$. For fixed $0<\delta<1$, convexity and the expansion in \eqref{generator} give
+\begin{equation}\label{bad}
+ \int_{\{|f/g-1|>\delta\}}|f-g|=O_\delta(\epsilon^2),
+\end{equation}
+since $\psi(u)/|u-1|$ is bounded below away from zero there. We first show that $f(\pm R)=O(\sqrt n\,\epsilon^2)$. On either interval of radius $n^{-1/2}$ about these endpoints, $g=O(\epsilon^2)$ since $R=O(\sqrt n)$. By \eqref{bad} the integral of $f$ there is $O(\epsilon^2)$. For any $y,h$, summing the translated Gaussian densities gives
+\[
+ f(y+h)+f(y-h)\ge 2e^{-h^2/2}f(y).
+\]
+Integrating in $h$ up to $n^{-1/2}$ proves the endpoint bound.
+
+To control the tails without assuming a bound on $\chi^2$, we select components according to where their contribution to the quadratic norm peaks. For an atom at $u$, the function $\phi_u/\sqrt g$ is proportional to a Gaussian centered at $u/\lambda$, where $\lambda=1-1/(2T)$. Retain precisely the atoms with $|u/\lambda|\le R$ and denote their sum, with original weights, by $f_0$. Then
+\begin{equation}\label{trim}
+ \left\|\frac{f_0-\mathbf 1_I f}{\sqrt g}\right\|_{L^2(dz)}
+ =O(\sqrt n\,\epsilon).
+\end{equation}
+Indeed, for $z>R$ each retained term divided by $\sqrt g$ is bounded by its value at $R$ times $e^{-\lambda(z-R)^2/2}$. The same bound holds on $I$ for the discarded terms centered to the right of $R$. Sum using positivity and $f(R)/\sqrt{g(R)}=O(\sqrt n\,\epsilon)$, and reflect for the left endpoint.
+
+By \eqref{output} and Corollary~\ref{truncated},
+\[
+ (1-o(1))\epsilon\le\|\Pi_n(f_0/g-1)\|_g .
+\]
+Indeed, the output expansion is linear in the atomic weights before subtracting the target, so the retained rule need not have mass one. Pad it with zero weights if necessary. Uniformly over unit vectors $F$ in the range of $\Pi_n$,
+\[
+ \int F(f_0-g)=\int_I F(f-g)+o(\epsilon).
+\]
+On $|z|\le\theta R$ the endpoint estimates give
+\[
+ \left\|\frac{f-f_0}{\sqrt g}\right\|_{L^2([-\theta R,\theta R])}
+ =O(\sqrt{nR}\,\epsilon e^{-\lambda(1-\theta)^2R^2/2})=o(\epsilon).
+\]
+Elsewhere use Cauchy--Schwarz with \eqref{trim} and \eqref{local}, noting also that $\int_{I^c}g=O(\epsilon^2)$.
+
+By \eqref{bad} and \eqref{local}, the part of $\int_I F(f-g)$ with $|f/g-1|>\delta$ is $o(\epsilon)$. On the complement put $a_\delta=\inf_{0<|w|\le\delta}\psi(1+w)/w^2$. Cauchy--Schwarz bounds the remaining integral in absolute value by $\sqrt{D_\psi(f\Vert g)/a_\delta}$. Taking the supremum over $F$ and then letting $\delta\downarrow0$ gives
+\[
+ \liminf_n D_\psi(f_X\Vert g)/\epsilon_n^2\ge a_\psi .
+\]
+
+\subsection{The upper bound and the power constraint}
+Choose inputs approaching the infimum in \eqref{chisquare} in relative error and set $V=(f_X/g-1)/\epsilon_n$. Then $\|V\|_g\to1$. By \eqref{output} and Corollary~\ref{truncated}, $\liminf\|\Pi_n V\|_g\ge1$, so $\|V-\Pi_n V\|_g\to0$. The same corollary shows that the coefficient vectors of $V$ shifted by $2n$ form a relatively compact set in $\ell^2(\Z)$. Their tails are uniformly small. Each fixed coefficient before shifting lies in the left tail after shifting, so it tends to zero. Since $\|V\|_g$ is bounded, $V$ tends weakly to zero in $L^2(g)$. In particular, $z^2\in L^2(g)$ gives
+\[
+ \mathbb E X^2-S=\int z^2(f_X-g)\,dz
+ =\epsilon_n\langle V,z^2\rangle_g=o(\epsilon_n).
+\]
+
+To correct this error, note that the outputs converge in total variation to $g$ by Cauchy--Schwarz. Dividing characteristic functions by that of $Z$ gives weak convergence of the inputs to $N(0,S)$. Hence the two intervals $[0,\sqrt S/2]$ and $[2\sqrt S,3\sqrt S]$ have input probabilities bounded away from zero. Their conditional second moments differ by at least $15S/4$. Transfer mass between the intervals, preserving the conditional probabilities within each, until $\mathbb E X^2=S$. This moves only $o(\epsilon_n)$ mass and adds no atoms. Since $\|\phi_u/g\|_g$ is bounded on compact sets of $u$, the change in $V$ is $o(1)$ in norm.
+
+For the corrected inputs, with $V$ redefined accordingly, we still have $\|V\|_g\to1$ and $\|V-\Pi_n V\|_g\to0$. We claim that for every fixed $\delta>0$,
+\[
+ \int_{|\epsilon_n V|>\delta}V^2g=o(1).
+\]
+Outside $I_n$ this follows from \eqref{local} and the small remainder. Inside, $\epsilon_n\Pi_n V$ tends uniformly to zero, so on the indicated set $|V|\le2|V-\Pi_n V|$ for large $n$. Thus the global bound in \eqref{generator} makes the contribution of this set to $D_\psi$ negligible. On the complement use the expansion at one and let $\delta\downarrow0$. This gives $D_\psi(f_X\Vert g)\sim a_\psi\epsilon_n^2$ for the corrected inputs. Taking $\psi(u)=u\log u-u+1\le(u-1)^2$ and using \eqref{power} proves the assertion about capacity and completes the proof of Theorem~\ref{capacity}.
+
+\section{The efficiency of Gauss--Hermite nodes}\label{efficiency}
+
+We prove Theorem~\ref{gh} by applying the equality analysis of Section~\ref{lower} to the family \eqref{aff}.
+
+\subsection{Which scales can compete?}
+Consider any sequence of rules on \eqref{aff} with $e_\ell(A_n)=O(C_qT_n)$. Write
+\[
+ u_n=-\sqrt n\,t,\qquad \delta_n=n(1-s^2).
+\]
+We first prove that $(u_n,\delta_n)$ stays bounded, regardless of the weights. Up to a constant the nodal polynomial in the $y$ coordinate is $s^n h_n((y-t)/s)$. Substituting $sz$ for $z$ in \eqref{rec} and factoring out $e^{yz-z^2/2}$ gives
+\[
+ \frac{p_{n,k}}{p_{n,0}}
+ =m_{n,k}[z^k]\exp(u_n z+\delta_n z^2/2),\qquad
+ m_{n,k}=\sqrt{\frac{n!}{(n-k)!\,n^k}} .
+\]
+Put $f_{n,k}=p_{n,k}/m_{n,k}$ for $0\le k\le n$, and zero for negative $k$. Differentiation gives
+\[
+ k f_{n,k}=u_n f_{n,k-1}+\delta_n f_{n,k-2}\qquad(1\le k\le n).
+\]
+If the parameter norm tends to infinity on a subsequence, divide by that norm and extract a limiting unit direction $(u,d)$ and a profile by Lemma~\ref{profile}. Since $m_{n,k}\to1$ for fixed $k$, we get $(u+dz)P(z)=0$, a contradiction. This argument does not assume that $p_{n,0}$ stays away from zero.
+
+For a finite limit $(u,d)$ the same recurrence gives $P(z)=p_0\exp(uz+dz^2/2)$ with $p_0\ne0$. Thus the squared limiting lower bound from \eqref{boundary} is
+\begin{equation}\label{cosh}
+ \mathcal E(P)^2=\int_0^{2\pi}|1-qe^{2i\theta}|
+ \exp\bigl(2u(r^{-1}-r)\cos\theta+d(q^{-1}-q)\cos2\theta\bigr)
+ \,\frac{d\theta}{2\pi}.
+\end{equation}
+Pairing $\theta$ with $\theta+\pi$ replaces the first exponential factor by a hyperbolic cosine. The minimum in $u$ is attained only at zero, leaving $J_q(d(q^{-1}-q))$. The latter integral is strictly convex in its argument and tends to infinity at both ends of the real line. Its derivative at zero is negative by pairing opposite values of $\cos\theta$, since $|1-qe^{i\theta}|$ decreases strictly with $\cos\theta$. Taking a subsequence realizing the lower limit and rules within $T_n/n$ of the infimum now gives $\liminf g_n/e_n\ge R(q)$ whenever this lower limit is finite. For any sequence attaining $R(q)$, every parameter limit must minimize \eqref{cosh}, proving both necessary limits.
+
+In particular, for nodes $x_\nu=b\xi_\nu$ with any fixed $b\ne a^{-1}=(1+2/\ell^2)^{-1/4}$, $b>0$, the error divided by $e_n$ tends to infinity even with optimal weights. Indeed, a bounded subsequence would contradict boundedness of $\delta_n$. This applies both to $(1+4/\ell^2)^{-1/4}$ in \cite[Eq.~(2.10), $\alpha=1/\sqrt2$]{KS} and to $\ell/\sqrt{1+\ell^2}$ in \cite[Section 2.2]{KOG}.
+
+In the weighted Fourier problem \eqref{fourier}, Derevianko and Plonka \cite[Eqs.~(1.3)--(1.4), Theorem~3.1]{DP} select frequencies by minimizing a differential residual, then fit the amplitudes by least squares. With their $\sigma=1$ and $\rho=\ell^{-2}$, converting the physicists' Hermite zeros to $\xi_\nu$ gives
+\[
+ b^2=\frac{1+\ell^2}{2+\ell^2},\qquad b^4-a^{-4}=\frac1{(2+\ell^2)^2}>0 .
+\]
+This is also the scale obtained by transferring ordinary Gauss--Hermite nodes via \cite[Remark 4.4]{GRR}. Thus even the best real weights on these nodes give an unbounded error ratio as $n\to\infty$.
+
+\subsection{A uniform bound for the centered rules}
+For $t=0$ use the weights \eqref{weights}. We show, uniformly for $|\delta_n|\le M$ with $M$ fixed, that
+\begin{equation}\label{uniform}
+ \frac{e_\ell(A_n)^2}{C_q^2T_n^2}
+ =J_q(\delta_n(q^{-1}-q))+o(1).
+\end{equation}
+The obstacle is that rescaling destroys polynomial exactness in the transformed coordinates. To control both tails of the error coefficients we estimate their generating sum at two different radii.
+
+In \eqref{change} the resulting rule is
+\[
+ Q_s f=s\sum_\nu\omega_\nu e^{(1-s^2)\xi_\nu^2/2}f(s\xi_\nu).
+\]
+In particular $l_N(s)=(\gamma-Q_s)(h_N(\sqrt2\,\cdot))$ does not depend on $q$. For any fixed $0<p<1$ we claim
+\begin{equation}\label{two}
+ \sum_{N\ge0}p^N|l_N(s)|^2\le C_{p,M}\sqrt n\,p^{2n}.
+\end{equation}
+Let $\ell_p=(1-p)/\sqrt{2p}$ and $a_p=\sqrt{(1+p)/(1-p)}$. Invert \eqref{change} at parameter $p$ and call the resulting rule $A$. Its nodes and weights are
+\[
+ \frac{\xi_\nu}{a'},\qquad
+ \frac{\omega_\nu}{a'}\exp\left((1-1/(a')^2)\xi_\nu^2/2\right),
+ \qquad a'=a_p/s .
+\]
+For large $n$, $a'>1$. Define $p'$ by $a_{p'}=a'$, so $p'=p+O_{p,M}(1/n)$. At parameter $p'$ this very same $A$ transforms to ordinary Gauss--Hermite quadrature. By exactness and \eqref{project} with $P=1$,
+\[
+ e_{\ell_{p'}}(A)^2\le C\sum_{N\ge2n}(p')^N\sqrt{N+1}
+ \le C_{p,M}\sqrt n\,p^{2n}.
+\]
+Here $p'$ stays in a compact subinterval of $(0,1)$ and $(p'/p)^{2n}$ is bounded.
+
+We compare the two errors using \eqref{fourier}. On $|z|\le H\sqrt n$ the ratio of the Gaussian densities for $\ell_p$ and $\ell_{p'}$ is bounded for fixed $H$, since their squared scales differ by $O_{p,M}(1/n)$. Outside this interval the absolute value inside the square is at most $1+e^{2n}$ by $|\xi_\nu|\le2\sqrt n$ and $\sum\omega_\nu=1$. The tail at $\ell_p$ is therefore $O_p(\exp((4-\ell_p^2 H^2/2)n))$. Choose $H$ large enough that $4-\ell_p^2 H^2/2<2\log p$. This proves \eqref{two} by \eqref{norm} at $p$, for either sign of $\delta_n$.
+
+Take $0<p_-<q<p_+<1$. At $N=2n+j\ge0$, \eqref{two} gives
+\[
+ \frac{|b_{2n+j}|^2}{T_n^2}\le C
+ \begin{cases}
+ (q/p_+)^j & j\ge0,\\
+ (q/p_-)^j & j<0 .
+ \end{cases}
+\]
+Hence the shifted vectors are bounded and their tails are uniformly small. On every subsequence on which $\delta_n\to d$, Lemmas~\ref{compact} and~\ref{profile} give a further subsequence with strong convergence and profile proportional to $\exp(dz^2/2)$. Equations \eqref{norm}, \eqref{boundary} and \eqref{cosh} now give the limit $J_q(d(q^{-1}-q))$ for the squared ratio. Compactness of $[-M,M]$ proves \eqref{uniform}. Taking $\delta_n=D_q$ gives the matching upper bound with positive weights.
+
+\subsection{The largest loss}
+For real $v$ and $0<q\le1$,
+\[
+ J_q(qv)=\int_{\mathbb T}|F_v(qw)|^2\,dm,\qquad
+ F_v(z)=\sqrt{1-z}\,e^{vz/2}.
+\]
+The right side increases strictly in $q$ by Parseval, since $F_v$ is nonconstant and continuous up to the boundary. Taking a minimizer at the larger radius proves strict increase also after minimization, and the constant coefficient gives $R(q)>1$. As $q\uparrow1$ the minimizers in $\lambda$ stay bounded by restricting the integrals to $1/4\le\pm\cos\theta\le1/2$ for the two signs. Thus the minima converge to the minimum at $q=1$. Substitution of $x=\cos(\theta/2)$ gives
+\[
+ J_1(\lambda)=\frac{4e^{-\lambda}}{\pi}\int_0^1 e^{2\lambda x^2}\,dx .
+\]
+For a rational upper bound take $v=17/20$. Taylor expansion and a geometric tail estimate give
+\[
+ J_1(v)\le
+ \frac{4}{\pi\sum_{j=0}^7 v^j/j!}
+ \left(\sum_{j=0}^7\frac{(2v)^j}{j!(2j+1)}
+ +\frac{(2v)^8}{8!\cdot17(1-2v/9)}\right)
+ <1.1024<1.05^2 ,
+\]
+using $\pi>3.141$. This completes the proof of Theorem~\ref{gh}.
+
+\begin{thebibliography}{NIST}
+
+\bibitem[DP]{DP} N. Derevianko and G. Plonka, \href{https://doi.org/10.1007/s43670-026-00124-9}{Differential approximation of the Gaussian by short cosine sums with exponential error decay}, Sampl. Theory Signal Process. Data Anal. \textbf{24} (2026), article 6.
+
+\bibitem[G]{G} B. Gauthier, \href{https://doi.org/10.1007/s11117-024-01041-8}{Kernel embedding of measures and low-rank approximation of integral operators}, Positivity \textbf{28} (2024), article 29.
+
+\bibitem[GRR]{GRR} M. Gnewuch, K. Ritter and R. R\"u\ss mann, \href{https://doi.org/10.1090/mcom/4191}{Multi- and infinite-variate integration and $L^2$-approximation on Hilbert spaces with Gaussian kernels}, Math. Comp. Theorem numbering follows \href{https://arxiv.org/abs/2412.05368v2}{arXiv:2412.05368v2}.
+
+\bibitem[KOG]{KOG} T. Karvonen, C. J. Oates and M. Girolami, \href{https://doi.org/10.1090/mcom/3659}{Integration in reproducing kernel Hilbert spaces of Gaussian kernels}, Math. Comp. \textbf{90} (2021), 2209--2233.
+
+\bibitem[KS]{KS} T. Karvonen and S. S\"arkk\"a, \href{https://doi.org/10.1007/s10543-019-00758-3}{Gaussian kernel quadrature at scaled Gauss--Hermite nodes}, BIT Numer. Math. \textbf{59} (2019), 877--902.
+
+\bibitem[KW]{KW} F. Y. Kuo and H. Wo\'zniakowski, \href{https://doi.org/10.1007/s10543-011-0358-9}{Gauss--Hermite quadratures for functions from Hilbert spaces with Gaussian reproducing kernels}, BIT Numer. Math. \textbf{52} (2012), 425--436.
+
+\bibitem[MWY]{MWY} Y. Ma, Y. Wu and P. Yang, \href{https://doi.org/10.1109/TIT.2025.3558841}{On the best approximation by finite Gaussian mixtures}, IEEE Trans. Inform. Theory \textbf{71} (2025), 5469--5492. Equation and section numbers refer to \href{https://arxiv.org/abs/2404.08913v2}{arXiv:2404.08913v2}.
+
+\bibitem[NIST]{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/18.18.E28}{Eq.~18.18.28}.
+
+\bibitem[WV]{WV} Y. Wu and S. Verd\'u, \href{https://doi.org/10.1109/ALLERTON.2010.5706965}{The impact of constellation cardinality on Gaussian channel capacity}, Proc. 48th Annual Allerton Conf. Communication, Control, and Computing (2010), 620--628.
+\end{thebibliography}
+\end{document}
