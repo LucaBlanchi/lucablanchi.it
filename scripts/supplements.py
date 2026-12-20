@@ -21,7 +21,9 @@ def supplements(slug, html, action):
             continue  # Generated below.
         if not path.is_file():
             raise ValueError(f'Missing supplement: {path}')
-        if path.suffix not in ('.py', '.cpp', '.json', '.csv', '.tsv') and not path.name.endswith('.json.gz'):
+        if path.suffix == '.cpp':
+            raise ValueError(f'Hexagon does not accept C++ ancillary files: {path.name}')
+        if path.suffix not in ('.py', '.json', '.csv', '.tsv') and not path.name.endswith('.json.gz'):
             continue
         if path.name in files:
             raise ValueError(f'Duplicate ancillary filename: {path.name}')

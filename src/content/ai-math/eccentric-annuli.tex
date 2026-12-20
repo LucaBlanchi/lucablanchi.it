@@ -26,7 +26,7 @@
 \keywords{Dirichlet eigenvalues, P\'olya's conjecture, eccentric annuli, Bessel functions}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $\Omega$ be the region between two circles, one strictly inside the other, and let $R$ be the outer radius. Writing the Dirichlet eigenvalues as $k_j^2$, we prove that $|\Omega|k_j^2/(4\pi)>j+Rk_j/500$ for every $j\ge1$. The estimate is uniform in the radius and position of the inner circle. The key estimate expresses the effect of displacing the inner circle through a weighted average of phase differences between angular modes of the two disks. The weights are squares of Bessel functions, and their moments control the range of shifts that must be considered. The proof includes finite checks in integer arithmetic.
+Let $\Omega$ be the region between two circles, one strictly inside the other, and let $R$ be the outer radius. We prove that the Dirichlet eigenvalues satisfy $|\Omega|\lambda_j/(4\pi)>j+R\sqrt{\lambda_j}/500$ for every $j\ge1$, uniformly in the radius and position of the inner circle. Displacing the inner circle couples the angular modes of the two disks. We bound the eigenvalue count using a weighted average of $1-\cos\theta$, where $\theta$ is the difference of the scattering phases of a pair of modes. The weights are squares of Bessel functions. Their moments reduce the estimate to a finite range of angular shifts at each frequency. The proof includes finite checks in integer arithmetic.
 \end{abstract}
 \maketitle
 
@@ -48,11 +48,14 @@ Scale the outer radius to one and put $\rho=r/R$, $d=|c|/R$. Write $N(x)$ for th
 \end{equation}
 The qualification on $N$ is necessary for thin annuli. Taking $x=R\sqrt{\lambda_j}$ gives Theorem~\ref{main}.
 
-For a fixed concentric annulus the second term in Weyl's formula is $-(1+\rho)x/2$ \cite{gmww}. The remainder in \eqref{goal} has the same order in $x$, with a smaller coefficient that holds down to the first eigenvalue and even as the circles approach tangency.
+For a fixed concentric annulus the second term in Weyl's formula is $-(1+\rho)x/2$ \cite{gmww}. The correction in \eqref{goal} has the same order in $x$ and holds down to the first eigenvalue, even as the circles approach tangency.
 
-The key estimate is Proposition~\ref{correlation}. Moving the hole couples an inner angular mode $m$ to every outer mode $m+k$. We group these pairs by their difference $k$. For each shift the resulting sum measures the discrepancy between the scattering phases of the two disks and depends only on $x$ and $y$. The displacement enters the bound solely through the weights $J_k(dx)^2$. They sum to one and have second moment $(dx)^2/2<(x-y)^2/2$. Thus a lower bound for the discrepancy over shifts $|k|\le 2(x-y)$ already gives a uniform gain.
+Li \cite[Theorem 1.1]{li} gave an analytic proof for concentric annuli as part of a result on spherical shells. Dai and Sun \cite{ds} proved quantitative inequalities for annular sectors, which have additional radial boundary conditions. For simply connected planar domains, Tang and Wang \cite[Theorem 1.2 and Remark 1.4]{tw} proved the strict inequality and observed that it persists for smooth domains after removal of sufficiently small holes, using the method of Jiang and Lin \cite{jl}. Here the hole can have any radius smaller than the outer radius.
 
-Doron and Frischat \cite{df}, \cite{fd} used the same translation matrix to study tunneling in the eccentric annulus. A related use of unitary eigenphase crossings occurs in the proof of the strict Pólya inequality for simply connected planar domains by Tang and Wang \cite{tw}. They follow the boundary transport for the Helmholtz equation. Here we keep the frequency fixed and vary the outer disk phases to compute the negative index of a Green matrix.
+\emph{The counting argument.}
+Doron and Frischat \cite{df}, \cite[Sec.~III.B]{fd} expressed the scattering matrix of the eccentric annulus as a product of the two circular scattering matrices in translated angular bases. We use this structure to bound the number of eigenvalues. At fixed frequency we vary the outer phases and count crossings of $1$ to compute the negative index of a Green matrix on the inner circle. For comparison, Tang and Wang \cite{tw} follow the eigenphases of a boundary transport as the domain grows. Baur \cite{baur} expresses the Weyl remainder for rectifiable Jordan domains in terms of those phases.
+
+Proposition~\ref{correlation} groups an inner mode $m$ and an outer mode $m+k$ by their difference $k$. For each shift the resulting sum measures the discrepancy between the scattering phases of the two disks and depends only on $x$ and $y$. The displacement enters the bound solely through the weights $J_k(dx)^2$. They sum to one and have second moment $(dx)^2/2<(x-y)^2/2$. Thus a lower bound for the discrepancy over shifts $|k|\le 2(x-y)$ already gives a uniform gain.
 
 For $\rho\ge0.65$ we apply Proposition~\ref{correlation} with the disk phase estimates of \cite[Theorem 5.1]{flps}. For $\rho\le0.65$ extension by zero gives $N(x)\le B(x)-B(y)$, which suffices outside finitely many frequency intervals. On these intervals we exhibit negative directions of the Green matrix directly. Section~\ref{checks} gives the finite checks for both arguments.
 
@@ -93,7 +96,7 @@ The matrix product denotes entrywise sums on finite input spaces. For $d>0$ the 
 Put $D(x)=x^2/4-B(x)$. It suffices to have $D(x)>D(y)+x/500$. We first bound the oscillation of $D$ at high frequencies.
 
 \subsection{The disk remainder}
-For $0\le v<x$ write
+We count the disk modes by rounding their phases down. The main issue is to control the sum of the fractional parts. For $0\le v<x$ write
 \[
  G_x(v)=\frac{\sqrt{x^2-v^2}-v\arccos(v/x)}{\pi},
  \qquad H_x(v)=\frac{3x^2+2v^2}{24\pi(x^2-v^2)^{3/2}} .
@@ -139,7 +142,7 @@ Let $\rho\le0.65$. For $x\ge7500$ the lower bound in Lemma~\ref{disk} exceeds $x
 
 For $2\le x<7500$ use cells $[i,i+h]/F$, $F=2000$, with $h=1,10,40,100$ in the ranges separated by $100,300,1000$. Use the same grid for $y$. At each outer cell take an upper count $n$ at its right endpoint and the running maximum of $4F^2D(y)$ bounded using right endpoints for the quadratic and lower counts at left endpoints, through $0.65(i+h)/F$. If $i^2-4F^2n$ exceeds this maximum plus $16(i+h)$, the comparison suffices. All 11250 remaining cells have $h=1$ and $i<160000$.
 
-Group consecutive inner cells by their lower count $k$. Let $Y$ be the smaller of the group's right endpoint in grid units and $\lceil0.65(i+1)\rceil$. Put
+For each remaining outer cell, group consecutive inner cells by their lower count $k$. Since $0<N(x)\le B(x)-B(y)\le n-k$, only groups with $k<n$ need be considered. Let $Y$ be the smaller of the group's right endpoint in grid units and $\lceil0.65(i+1)\rceil$. Put
 \[
  g=i^2-Y^2-16(i+1)-4F^2(n-k).
 \]
@@ -149,6 +152,8 @@ If the target in \eqref{goal} lies in $(n-k-j-1,n-k-j]$ for an integer $j\ge0$, 
  \rho^2\ge1-\frac{4F^2(n-k-j)+16(i+1)}{i^2}.
 \]
 It suffices to prove $N(x)\le n-k-j-1$. For each triple $(n,k,j)$ take the largest right endpoint $X$ and the smallest resulting lower radius rounded down to a millionth, denoted by $r_0$. The radius bound increases with $i$ since $n-k-j>0$ in every case.
+
+We now replace each family of possible holes by finitely many smaller disks. This lets us apply Lemma~\ref{green} at the single frequency $X$ for the whole family.
 
 Divide $[0,1-r_0]$ into $q$ equal cells. At each midpoint use an auxiliary disk of radius $s=r_0-(1-r_0)/(2q)$. It lies inside every corresponding true hole and strictly inside the outer disk. At frequency $X$ the checks give $B(X)=n$ and $B(Xs)+n_-(Q)\ge k+j+1$ for this auxiliary disk. Lemma~\ref{green} and monotonicity in frequency and domain prove \eqref{goal}. The 144 triples require 1139 midpoint tests.
 
@@ -178,7 +183,11 @@ Let $F(W)$ be the sum of the eigenangles of $W$ measured in turns in $[0,1)$. Th
 \[
  n_-(Q_V)=F(W)-\sum_l\{\alpha_l\}+\sum_m\{\beta_m\}.
 \]
-Replace $\alpha$ by $u\{\alpha\}$ for $0<u\le1$. Initially $Q_V$ is negative definite and $F$ tends to the dimension minus $\sum_m\{\beta_m\}$. Put $D=V^*e^{2\pi i u\{\alpha\}}V$ and $E=e^{2\pi i\beta}$. Then $W=DE^{-1}$ and $Q_V=2i[(I-D)^{-1}-(I-E)^{-1}]$, so $\dim\ker Q_V=\dim\ker(I-W)$. Both the derivative of $Q_V$ and the angle generator $-iW'W^*$ are positive definite. At each crossing both counts drop by the same multiplicity, including at the endpoint. Between crossings $F$ has slope $\sum_l\{\alpha_l\}$ by the determinant. This proves the identity. Since $5v\ge1-\cos(2\pi v)$ on $[0,1]$ by differentiation,
+Replace $\alpha$ by $u\{\alpha\}$ for $0<u\le1$. Initially $Q_V$ is negative definite and $F$ tends to the dimension minus $\sum_m\{\beta_m\}$. Put $D=V^*e^{2\pi i u\{\alpha\}}V$ and $E=e^{2\pi i\beta}$. Then $W=DE^{-1}$ and $Q_V=2i[(I-D)^{-1}-(I-E)^{-1}]$, so $\dim\ker Q_V=\dim\ker(I-W)$.
+
+Both $Q_V'$ and the angular generator $-iW'W^*$ are positive definite. At a multiple crossing of $1$, the angular velocities in radians are the eigenvalues of the compression of $-iW'W^*$ to $\ker(I-W)$, by first-order perturbation of the unitary matrix. Thus every crossing is positive. Each crossing angle contributes zero at the crossing itself, just as a zero eigenvalue of $Q_V$ no longer contributes to $n_-$. Hence $F$ and $n_-$ drop by the same multiplicity, even at $u=1$. Between crossings $F$ has slope $\sum_l\{\alpha_l\}$ by the determinant. This proves the identity.
+
+Since $5v\ge1-\cos(2\pi v)$ on $[0,1]$ by differentiation,
 \[
  5F(W)\ge\operatorname{Re}\operatorname{tr}(I-W)
  =\sum_{l,m}|V_{lm}|^2(1-\cos(2\pi(\alpha_l-\beta_m))).
@@ -186,7 +195,13 @@ Replace $\alpha$ by $u\{\alpha\}$ for $0<u\le1$. Initially $Q_V$ is negative def
 
 Restrict the inner orders to $|m|\le M$. Complete the square truncation $|l|,|m|\le M$ of $U$ to a unitary $V$ of twice the size by singular value decomposition. Use the outer diagonal $Y_l(x)/J_l(x)=-\cot(\pi a_l(x))$ on the retained rows and $-M^2$ on the extra rows. For sufficiently large $M$ all omitted diagonal entries are below $-M^2$. By unitarity the added rows have the same Gram matrix as the omitted rows on the original columns. Thus the original block dominates the form in Lemma~\ref{green} after subtracting the inner diagonal.
 
-Increase every outer diagonal entry by $\epsilon>0$ to make the domination strict. Assign the extra inner diagonal entries $-T$. For large $T$ the complementary block of $Q_V$ is positive and its Schur correction tends to zero. Consequently $n_-(Q_V)\le n_-(Q)$. Apply the finite identity, keeping only original pairs in the nonnegative sum. Let $T\to\infty$ and then $\epsilon\downarrow0$, taking the inverse of $-\cot(\pi v)$ on $(0,1)$. The extra inner turns tend to zero and the extra outer turns sum to at most $(2M+1)/(\pi M^2)$. Now let $M\to\infty$. The retained double sum increases to the stated sum, and adding the fractional turns to the disk counts gives $A(x)$ and $A(y)$.
+Increase every outer diagonal entry by $\epsilon>0$ and assign the extra inner diagonal entries $-T$. At fixed $M,\epsilon$ the complementary block of $Q_V$ is $TI+O_{M,\epsilon}(1)$ and the off-diagonal block is independent of $T$. The Schur complement is therefore bounded below by
+\[
+ Q+\epsilon I-O_{M,\epsilon}(T^{-1})I .
+\]
+For large $T$ the complementary block is positive and the Schur complement dominates $Q$. This gives $n_-(Q_V)\le n_-(Q)$ even when $Q$ has a kernel.
+
+Apply the finite identity and the trace bound, retaining only original pairs in the nonnegative sum. Let $T\to\infty$ and then $\epsilon\downarrow0$, taking the inverse of $-\cot(\pi v)$ on $(0,1)$. The extra inner turns tend to zero and the extra outer turns sum to at most $(2M+1)/(\pi M^2)$. As $M\to\infty$ the retained double sum increases to the stated sum. Substitution in Lemma~\ref{green} adds the fractional turns to the disk counts, giving $A(x)$ and $A(y)$.
 \end{proof}
 
 \section{Large holes}
@@ -222,7 +237,7 @@ Let $t\ge22$ and $0\le k\le1.5t$. Retain $|m+k|<x$ in $C_k$. Replace each interi
 \[
  p(m)=\big(\arccos(\max(-1,\min(1,m/y)))-\arccos((m+k)/x)\big)/\pi .
 \]
-On the overlap the sign of $p'$ is that of $y^2-m^2-x^2+(m+k)^2$. For $k\le t$, $p$ decreases there through zero and increases on both outside pieces. For $k>t$ it is positive on the overlap with at most one minimum, and only the left outside piece remains. The endpoint bounds $k\le y$ and $|k-t|\le t<y$ give $|p|\le1/2$. Thus at most four intervals suffice for constant sign, monotonicity and fixed quarter offsets.
+On the overlap the sign of $p'$ is that of $y^2-m^2-x^2+(m+k)^2$. For $k<t$, $p$ decreases through zero on the overlap and increases on both outside pieces. For $k=t$ it decreases to zero at the right endpoint $m=y$, and only the left outside piece remains. For $k>t$ it is positive on the overlap with at most one minimum, again with only a left outside piece. The endpoint bounds $k\le y$ and $|k-t|\le t<y$ give $|p|\le1/2$. Thus at most four intervals suffice for constant sign, monotonicity and fixed quarter offsets.
 
 Discard $|p|<\epsilon$. On the overlap this removes length at most $2\pi\epsilon xy/t$ since the absolute derivative of arccosine is at least one. Outside, the two end lengths sum to at most $\pi^2\epsilon^2 x$ by $1-\cos(\pi\epsilon)\le\pi^2\epsilon^2/2$. Allow four points for rounding. On each remaining interval the exponential sum has modulus at most $1/(\pi\epsilon)+1/2$. Indeed after conjugation the consecutive differences $\Delta$ in turns are monotone in $[\epsilon,1/2]$. Telescoping with $(1-e^{2\pi i\Delta})^{-1}=(1+i\cot(\pi\Delta))/2$ bounds the endpoints and total variation by $(\csc(\pi\epsilon)+1+\cot(\pi\epsilon))/2$.
 
@@ -267,19 +282,28 @@ The last row bounds $0.155 C_k$ minus the right side of \eqref{excess} from belo
 
 \section{Finite checks and error bounds}\label{checks}
 
-Run \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/verify.py}{\texttt{python3 verify.py}} in the extracted \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli-proof.zip}{verification archive} or in \texttt{anc/} in the source archive. The requirements are Python 3.10 or later, NumPy and a C++17 compiler supporting signed 128-bit integers and the undefined behaviour sanitizer. Keep assertions enabled. The computations use integers, including the matrix tests. We describe how the rounding bounds enter the proof.
+Run \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/verify.py}{\texttt{python3 verify.py}} in the extracted \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli-proof.zip}{verification archive} or in \texttt{anc/} in the source archive. The checks require Python 3.10 or later and NumPy, with assertions enabled. They use only integer arithmetic. We give the error estimates for each step below.
 
 \subsection{Disk counts}
 In \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/rotation.py}{\texttt{rotation.py}} the minimum defining $u$ occurs with one fractional part zero. On bins of width $1/100000$ use its left endpoint value minus $51/100000$, clipped at zero. This follows by shifting the initial term so that the left progression majorizes the given one before taking fractional parts. For the sine use its degree-seven Taylor lower bound at the left endpoint with $\pi$ replaced by $3.14159$.
 
-The disk checks in \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/disk.cpp}{\texttt{disk.cpp}} and \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/ranges.cpp}{\texttt{ranges.cpp}} use the Jacobi matrix on indices $j>m$ with diagonal $2j/x$ and adjacent entries $-1$. Its nonpositive index is $n_m$. Indeed it has compact resolvent, is positive for small $x$ and decreases strictly. The Bessel recurrence gives the square summable solution $J_j(x)$, unique up to scale by the constant discrete Wronskian. Thus its zero crossings occur precisely at $J_m(x)=0$. Eliminating indices above $\lceil x\rceil+32$ subtracts a number in $[0,1]$ from the last diagonal by backwards iteration, since the tail diagonals exceed two. The same pivots work for all suffixes, so each negative pivot at $j$ contributes $2j-1$ with multiplicities.
+To bound the disk counts, \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/disk.py}{\texttt{disk.py}} uses the Jacobi matrix on indices $j>m$ with diagonal $2j/x$ and adjacent entries $-1$. Its nonpositive index is $n_m$. Indeed it has compact resolvent, is positive for small $x$ and decreases strictly. The Bessel recurrence gives the square summable solution $J_j(x)$, unique up to scale by the constant discrete Wronskian. Thus its zero crossings occur precisely at $J_m(x)=0$. Eliminating indices above $\lceil x\rceil+32$ subtracts a number in $[0,1]$ from the last diagonal by backwards iteration, since the tail diagonals exceed two. The same pivots work for all suffixes, so each negative pivot at $j$ contributes $2j-1$ with multiplicities.
 
-Writing $p_j$ for a pivot, elimination gives $p_j=2j/x-1/p_{j+1}$. At scale $2^{40}$ start with the upper tail subtraction for upper counts and zero for lower counts. Flooring the diagonal and truncating the reciprocal each cost less than one unit. Adjusting each pivot by $-2$ for upper counts and $+2$ for lower counts, with one more unit in the same direction at zero, therefore realizes strict diagonal perturbations of the required signs. The running maximum of $4F^2D(y)$ as bounded in Section~\ref{small} is $41771690000$ in grid units. The inner counts are checked to be nondecreasing through the exceptional range $y<55$. The file \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/boxes.py}{\texttt{boxes.py}} groups the resulting triples by integer square roots.
+Writing $p_j$ for a pivot, elimination gives $p_j=2j/x-1/p_{j+1}$. At scale $S=2^{30}$ use a terminal subtraction of $S$ for upper counts and zero for lower counts. At earlier steps the scaled pivot is
+\[
+ \left\lfloor 2jS/x\right\rfloor-
+ \left\lfloor S^2/\widehat p_{j+1}\right\rfloor\ \pm 2 ,
+\]
+where $\widehat p_{j+1}$ is the preceding scaled pivot. Use the minus sign for upper counts and the plus sign for lower counts. If the result vanishes, move one further unit in the same direction. Each floor costs less than one unit, so this is exact elimination with strict diagonal perturbations of the required signs. All operations fit in signed 64 bits. Indeed $j\le7532$, $2jFS<2^{55}$ and the reciprocal term has modulus at most $S^2$.
+
+The running maximum of $4F^2D(y)$ as bounded in Section~\ref{small} is $41771690000$ in grid units. The inner counts are checked to be nondecreasing through the exceptional range $y<55$. The file \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/boxes.py}{\texttt{boxes.py}} groups the resulting triples by integer square roots.
 
 \subsection{Bessel data}
 Both regimes use $P_m(v)=(\pi/2)Y_m(v)-(\log(v/2)+\gamma)J_m(v)$, with Euler's constant $\gamma$. For $m=0,1$ sum the power series for $J_m$ and the same terms multiplied by $-(H_j+H_{j+m})/2$ for $P_m$, where $j$ starts at zero and $H_j$ denotes a harmonic number. Subtract $1/v$ for $P_1$ \cite[10.8.1]{dlmf}. Use the order recurrence thereafter.
 
-At scale $2^{2400}$ each term recurrence costs less than one rounding unit. Over $l$ steps its amplification is at most $(v/2)^{2l}/(l!)^2$, summing to at most $e^v$. For the small holes $0.1\le v\le80$ and the last series index is 600. Harmonic numbers cost at most 602 units, and each true term has modulus at most $41e^{80}$. Thus including products and sums the initial errors are below $2^{170}$ units. The tail is below $2^{-2850}$ in real units by $40^{1200}/(600!)^2<2^{-2900}$ and successive ratios below $1/200$. The order recurrence adds at most one unit per step and amplifies by at most $3002^{150}<2^{1734}$. For the large-hole mesh $2\le v\le401$, the last index is 1100. The corresponding bounds are $2^{660}$ rounding units, tail below $2^{-2080}$ using $201^{2200}/(1100!)^2<2^{-2100}$ and ratios below $0.04$, and amplification below $2^{1320}$ checked at each node. In both cases the final absolute errors are below $2^{-400}$.
+At scale $2^{2400}$ each term recurrence costs less than one rounding unit. Over $l$ steps its amplification is at most $(v/2)^{2l}/(l!)^2$, summing to at most $e^v$. For the small holes $0.1\le v\le80$ and the last series index is 600. Harmonic numbers cost at most 602 units, and each true term has modulus at most $41e^{80}$. Thus including products and sums the initial errors are below $2^{170}$ units. The tail is below $2^{-2850}$ in real units by $40^{1200}/(600!)^2<2^{-2900}$ and successive ratios below $1/200$. The order recurrence adds at most one unit per step and amplifies by at most $3002^{150}<2^{1734}$.
+
+For the large-hole mesh $2\le v\le401$, the last index is 1100. The corresponding bounds are $2^{660}$ rounding units, tail below $2^{-2080}$ using $201^{2200}/(1100!)^2<2^{-2100}$ and ratios below $0.04$, and amplification below $2^{1320}$ checked at each node. In both cases the final absolute errors are below $2^{-400}$.
 
 \subsection{Green certificates}
 Set $b_l=P_{|l|}/J_{|l|}$ and $q_0=2^{46}$. At an auxiliary disk with centre distance $d'$ use $U_{lm}=J_{l-m}(Xd')$ for $|l|\le L=\lfloor X\rfloor+3$ and $|m|\le M=\lfloor Xs\rfloor+2$. The matrix
@@ -288,10 +312,14 @@ Set $b_l=P_{|l|}/J_{|l|}$ and $q_0=2^{46}$. At an auxiliary disk with centre dis
 \]
 bounds $(\pi/2)Q$ from above. Indeed the common logarithmic constant cancels before truncation by unitarity. The omitted $b_l$ are negative since $P_{L+1}<P_L<0$ is checked with slack and propagates by the recurrence, while $J_l(X)>0$ for $l>X$ by the radial Rayleigh quotient.
 
-The file \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/certify.py}{\texttt{certify.py}} checks $|J|>2^{-100}$ and $|P|\le2^{100}$ on the computed values used in division. It counts disk modes by successive sign changes with weights $2m+1$, since adjacent orders interlace. For $-\log s$ use 300 terms of twice the inverse hyperbolic tangent series at $(1-s)/(1+s)\le9/11$, with tail below $2^{-150}$ and rounding below $2^{-2300}$ before rescaling. At scale $q_0$ the entry errors for $U$ and the two diagonals are bounded by 2, 2 and 4 units. With $A=L+M+2$ the operator error of $U$ is at most $2A/q_0$ by the Frobenius bound. Expanding the product and using $\|U\|\le1$ gives the upward correction $(8A\max|\widehat b_l|+20)/q_0$ in real units, with $\widehat b_l$ the computed outer values. For each required index $p=k+j+1-B(Xs)>0$, the \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/bases.json}{integer trial matrix} has $p$ columns. Compression of the corrected matrix to these columns has negative diagonal and is strictly diagonally dominant. This verifies both the dimension and the sign.
+The file \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/certify.py}{\texttt{certify.py}} checks $|J|>2^{-100}$ and $|P|\le2^{100}$ on the computed values used in division. It counts disk modes by successive sign changes with weights $2m+1$, since adjacent orders interlace. For $-\log s$ use 300 terms of twice the inverse hyperbolic tangent series at $(1-s)/(1+s)\le9/11$, with tail below $2^{-150}$ and rounding below $2^{-2300}$ before rescaling.
+
+At scale $q_0$ the entry errors for $U$ and the two diagonals are bounded by 2, 2 and 4 units. With $A=L+M+2$ the operator error of $U$ is at most $2A/q_0$ by the Frobenius bound. Expanding the product and using $\|U\|\le1$ gives the upward correction $(8A\max|\widehat b_l|+20)/q_0$ in real units, with $\widehat b_l$ the computed outer values. For each required index $p=k+j+1-B(Xs)>0$, the \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/bases.json}{integer trial matrix} has $p$ columns. Compression of the corrected matrix to these columns has negative diagonal and is strictly diagonally dominant. This verifies both the dimension and the sign.
 
 \subsection{The four integral bounds}
-The files \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/central.py}{\texttt{central.py}} and \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/central.cpp}{\texttt{central.cpp}} use the nearest $j/40$ to $t$, breaking ties downwards. The four index ranges end at $200,480,720,880$, starting at 58. The test $80k\le3j+2$ covers $k\le1.5t$. Rounding $t$ costs at most $0.04$ in the integral by $|\partial_t\phi|\le2$. Midpoint quadrature at spacing $0.002$ costs at most $0.009$ by the second derivative bound above. Table errors cost less than $0.001$: integer square roots and 75 arcsine terms give the geometry to within $2\cdot10^{-10}$ by a tail bound $0.8^{151}/(1-0.8^2)$. Reduce angles modulo $2\pi$ to ten decimal places and round down to a mesh of width $10^{-4}$. On $[0,3.142]$ the degree-40 cosine series with terms floored in units of $10^{-7}$ adds less than $0.000003$ pointwise.
+The script \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/central.py}{\texttt{central.py}} uses the nearest $j/40$ to $t$, breaking ties downwards. The four index ranges end at $200,480,720,880$, starting at 58. The test $80k\le3j+2$ covers $k\le1.5t$. Rounding $t$ costs at most $0.04$ in the integral by $|\partial_t\phi|\le2$. Midpoint quadrature at spacing $0.002$ costs at most $0.009$ by the second derivative bound above.
+
+Table errors cost less than $0.001$. Integer square roots and 75 arcsine terms give the geometry to within $2\cdot10^{-10}$ by a tail bound $0.8^{151}/(1-0.8^2)$. Reduce angles modulo $2\pi$ to ten decimal places and round down to a mesh of width $10^{-4}$. On $[0,3.142]$ the degree-40 cosine series with terms floored in units of $10^{-7}$ adds less than $0.000003$ pointwise.
 
 \subsection{The compact region}
 For $4\le x\le400$, $0.65x\le y\le x-1.45$ and $0\le k\le2(x-y)$ we check
@@ -308,28 +336,49 @@ At each node \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/levels
 \[
  -2\operatorname{sgn}(J_m)(P_m+(\log(r/2)+\gamma)J_m)+i\pi|J_m|.
 \]
-Its imaginary part fixes the branch. At scale $2^{46}$, reduction to $[1,2]$ and 20 inverse hyperbolic tangent terms at arguments at most $1/3$ give log error below 1000 units including repeated $\log 2$. Use $\pi,\gamma$ to 15 decimals and reduce arctangents to $[0,1/2]$ by reflection and the addition formula at $\pi/4$. The 24 terms have remainder at most $2^{-49}/49$ and rounding below 100 units. Each angle and fractional turn error is below 5000 units since the logarithmic error multiplies $J_m$. The last argument is below 10000 units and $(M+1)/r\ge1.01$, so the geometric tail above costs less than $10^{-8}$ in turns. The error on $A$ is below $2\cdot10^{-7}$ including conversion to units $10^{-8}$. Add 100 and 50 such units to $P$ and $\Delta$ respectively.
+Its imaginary part fixes the branch. At scale $2^{46}$, reduction to $[1,2]$ and 20 inverse hyperbolic tangent terms at arguments at most $1/3$ give log error below 1000 units including repeated $\log 2$. Use $\pi,\gamma$ to 15 decimals and reduce arctangents to $[0,1/2]$ by reflection and the addition formula at $\pi/4$. The 24 terms have remainder at most $2^{-49}/49$ and rounding below 100 units.
 
-Finally \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/mesh.cpp}{\texttt{mesh.cpp}} uses $Z=S-1$ and
+Each angle and fractional turn error is below 5000 units since the logarithmic error multiplies $J_m$. The last argument is below 10000 units and $(M+1)/r\ge1.01$, so the geometric tail above costs less than $10^{-8}$ in turns. The error on $A$ is below $2\cdot10^{-7}$ including conversion to units $10^{-8}$. Add 100 and 50 such units to $P$ and $\Delta$ respectively.
+
+Finally \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/mesh.py}{\texttt{mesh.py}} uses $Z=S-1$ and
 \[
  C_k=-\operatorname{Re}\sum_m
  (Z_m(x)+Z_m(y)+Z_{m+k}(x)\overline{Z_m(y)}).
 \]
-Each real and imaginary component error is at most $2^{-22}+10^{-9}$ by complex squaring and normalization. Their complex errors sum in modulus to less than $0.00035$ per node including tails. Since $|Z|\le2$, this costs less than $0.0022$ in $C_k$. The correlation maximum also admits zero, which can only lower the bound. Dot products fit in signed 64 bits, with fewer than 980 terms of modulus at most $5\cdot2^{44}$. Division by $\lceil2^{44}/10^8\rceil$ rounds a nonnegative lower estimate down, and any negative rounding excursion is covered by the same error bound since $C_k\ge0$. The total deduction $0.002$ covers the resulting error in \eqref{mesh}, both turn sums and integer truncations. The minimum after all deductions over 442173 cells is $0.02788206$.
+Each component of $Z$ has error at most $2^{-22}+10^{-9}$ after squaring and normalization. The sum of the moduli of the errors at one node is below $0.00035$ including tails. Since $|Z|\le2$, the error in $C_k$ is below $0.0022$.
 
-This proves \eqref{goal} off the disk spectra. At a disk frequency approach from above with fixed geometry. The count is right continuous and the positive margins after subtraction of $x/500$ are locally uniform in the large-hole estimates. The small-hole checks already use closed counts. This completes the proof of Theorem~\ref{main}.
+The dot products fit in signed 64 bits (fewer than 980 terms bounded by $5\cdot2^{44}$). Including zero in the correlation maximum only lowers the estimate. Division by $\lceil2^{44}/10^8\rceil$ rounds down for a nonnegative numerator. For a negative one we can use $C_k\ge0$. Deducting $0.002$ covers $0.19\cdot0.0022$, the two turn errors and integer rounding. The least remaining margin in \eqref{mesh} over $442\,173$ cells is $0.02788206$.
 
-\begin{thebibliography}{9}
+At disk resonances take the right limit in \eqref{goal} with fixed geometry. The count is right continuous and the large-hole margins are locally bounded away from zero. The small-hole argument already uses closed counts. This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{99}
+\bibitem{baur}
+M. Baur, \href{https://arxiv.org/abs/2612.01944}{Exact Weyl formula for rectifiable Jordan domains}, arXiv:2612.01944 (2026).
+
+\bibitem{ds}
+G. Dai and Y. Sun, \href{https://arxiv.org/abs/2610.19461}{Quantitative Pólya inequalities for annular sectors}, arXiv:2610.19461 (2026).
+
 \bibitem{df}
 E. Doron and S. D. Frischat, \href{https://doi.org/10.1103/PhysRevLett.75.3661}{Semiclassical description of tunneling in mixed systems: Case of the annular billiard}, \emph{Phys. Rev. Lett.} \textbf{75} (1995), 3661--3664.
+
 \bibitem{flps}
 N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, \href{https://doi.org/10.1112/jlms.70425}{Pólya's conjecture for Dirichlet eigenvalues of annuli}, \emph{J. Lond. Math. Soc.} \textbf{113} (2026), e70425.
+
 \bibitem{fd}
 S. D. Frischat and E. Doron, \href{https://doi.org/10.1103/PhysRevE.57.1421}{Dynamical tunneling in mixed systems}, \emph{Phys. Rev. E} \textbf{57} (1998), 1421.
+
 \bibitem{gmww}
 J. Guo, W. Müller, W. Wang and Z. Wang, \href{https://doi.org/10.1016/j.jfa.2021.109063}{The Weyl formula for planar annuli}, \emph{J. Funct. Anal.} \textbf{281} (2021), 109063.
+
+\bibitem{jl}
+R. Jiang and F. Lin, \href{https://doi.org/10.1002/cpa.70058}{Pólya's conjecture up to $\epsilon$-loss and quantitative estimates for the remainder of Weyl's law}, \emph{Comm. Pure Appl. Math.} (2026), e70058.
+
+\bibitem{li}
+Y. Li, \href{https://arxiv.org/abs/2610.27707}{Pólya's conjecture for Dirichlet eigenvalues of spherical shells and Aharonov--Bohm annuli}, arXiv:2610.27707 (2026).
+
 \bibitem{dlmf}
 F. W. J. Olver et al. (eds.), \href{https://dlmf.nist.gov/}{NIST Digital Library of Mathematical Functions}.
+
 \bibitem{tw}
 Q. Tang and Z. Wang, \href{https://arxiv.org/abs/2610.13139}{Strict Dirichlet Pólya inequality for simply connected planar domains}, arXiv:2610.13139 (2026).
 \end{thebibliography}
