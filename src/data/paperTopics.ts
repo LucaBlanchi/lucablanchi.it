@@ -45,6 +45,7 @@ const topics: Record<string, string[]> = {
     "strong-siblings-finite-p-groups",
   ],
   "Number theory and combinatorics": [
+    "mahler-measures-monomial-specialization",
     "ordered-factorizations",
     "derived-sets-addition-chain-defects",
     "largest-classes-tropical-matrix-identities",

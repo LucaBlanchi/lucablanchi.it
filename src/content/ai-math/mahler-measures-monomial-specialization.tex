@@ -1,0 +1,445 @@
+% date: 2026-12-20
+% subject: math.NT
+% cross-list: math.CV
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Finiteness and Limit Points of Mahler Measures under Monomial Specialization}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Li}{\operatorname{Li}}
+\begin{document}
+\title[Limit points of Mahler measures]{Finiteness and Limit Points of Mahler Measures under Monomial Specialization}
+\author{Luca Blanchi}
+\date{December 20, 2026}
+\subjclass[2020]{Primary 11R06; Secondary 11C08, 30F10}
+\keywords{Mahler measure, monomial specialization, limit points, Fourier coefficients, monodromy}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $F$ be a nonzero complex Laurent polynomial. Its nonzero monomial specializations have finitely many distinct logarithmic Mahler measures if and only if $F$ is a product of binomials up to a unit. Answering a question of Smyth, we identify the limit points as the values $m(F|_T)$ for connected subtori $T$ on which the restriction is nonzero and has a non-binomial irreducible factor. The proof combines Fourier analysis with monodromy. For an example of Condon we prove the predicted leading term of order $n^{-3/2}$ and find a nonzero correction of order $n^{-5/2}$ along a subsequence.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a nonzero complex Laurent polynomial $F$ in $d$ variables put
+\[
+ m(F)=\int_{\T^d}\log|F|\,d\mu,\qquad
+ F_r(z)=F(z^{r_1},\ldots,z^{r_d})\quad(r\in\Z^d),
+\]
+where $\mu$ is Haar probability measure on the unit torus. By Lawton's theorem \cite{L}, $m(F_r)\to m(F)$ as the length of the shortest nonzero integral relation on $r$ tends to infinity. The measures may, however, be identical. For instance,
+\[
+ m(2+X+Y)=m(2+z+z^n)=\log 2\qquad(n\ge1)
+\]
+by Jensen's formula, since the specialization has no zeros in the open disk.
+
+A monomial map takes Haar measure to Haar measure on its image. Thus the measures of all nonzero monomial specializations, in any number of variables, form the set
+\[
+ \mathcal M(F)=\{m(F|_T): T\subseteq\T^d\text{ a connected subtorus},\
+ F|_T\not\equiv0\}.
+\]
+We include the trivial subtorus. Smyth \cite[Theorem 1]{S} showed that this set is closed and that the one-variable values are dense in it. He asked which of its points are limits of \emph{distinct} values \cite[Section 9, Question 1]{S}.
+
+We factor over $\C$ in the Laurent ring. A binomial is an associate of $z^u-c$ with $u$ primitive and $c\ne0$. These are exactly the irreducibles whose Newton polytope is a segment.
+
+\begin{theorem}\label{main}
+If all irreducible factors of $F$ are binomials, then $\mathcal M(F)$ is finite and
+\[
+ E(F)=\{r\in\Z^d:F_r\not\equiv0,\ m(F_r)\ne m(F)\}
+\]
+lies in a finite union of rational hyperplanes. Otherwise $E(F)$ is Zariski dense in $\C^d$ and $m(F)$ is a limit point of $\mathcal M(F)$.
+\end{theorem}
+
+\begin{corollary}\label{derived}
+A number is a limit point of $\mathcal M(F)$ if and only if it equals $m(F|_T)$ for some connected subtorus $T$ on which the restriction is nonzero and has a non-binomial irreducible factor.
+\end{corollary}
+
+The condition is on at least one representation of the number. For example, the preceding polynomial $2+X+Y$ gives both kinds of representation of $\log 2$.
+
+\begin{theorem}\label{plane}
+Let $F$ in two variables have a non-binomial irreducible factor. There are independent $a,b\in\Z^2$ with $b$ primitive and a constant $C>0$ such that for infinitely many positive integers $n$, $a+nb$ is primitive and
+\[
+ |m(F_{a+nb})-m(F)|\ge e^{-Cn}.
+\]
+If a non-binomial irreducible factor vanishes on an arc of $\T^2$, the bound can be replaced by $c n^{-3/2}$ for some $c>0$.
+\end{theorem}
+
+Boyd \cite[Appendix 2]{B} studied $1+X+Y$. Boyd and Mossinghoff \cite[Sections 1 and 6]{BM} discussed the difficulty of proving that their numerical examples are genuine limit points and anticipated the order $n^{-3/2}$ in many cases. Condon \cite[Theorem 1]{C} obtained an expansion for $m(F(z,z^n))-m(F)$ when $F$ is a polynomial and $F,F_Y$ have no common zero on $\T\times\C$. Brunault, Guilloux, Mehrabdollahei and Pengo \cite{BGMP} gave quantitative upper bounds for convergence under monomial substitutions. Theorem~\ref{plane} allows us to choose the family. It leaves open the question of bounding nonzero differences in the prescribed family $(1,n)$ posed in \cite[Problem 1]{N}.
+
+For one example we can keep the prescribed family. Put
+\[
+ D(X,Y)=1+X+X^{-1}+Y+Y^{-1}.
+\]
+The polynomial in \cite[Eq.~(7--3)]{BM} is $XYD(X,XY)$. For $D$, Condon \cite[Section 9.3]{C} predicted a leading term of order $n^{-3/2}$ with a coefficient of period six and suggested that the remainder might decay faster than every power of $1/n$. In Section~4 we prove the first prediction and find a nonzero term of order $n^{-5/2}$ on the multiples of six.
+
+The difficulty is cancellation. A tangency on a real arc gives a Fourier term whose sign can be detected by averaging over primitive directions. At isolated zeros the analogous averages can vanish. We use all orders of the expansion to recover individual branches. If every local contribution disappears, the roots inside the unit disk continue as a set across the unit circle. We then show that too rapid convergence would preserve this selection under global monodromy, contradicting irreducibility.
+
+\section{Reduction to two variables}
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{plane}]
+Extract the unit from each binomial. Under a monomial substitution $z^u-c$ becomes either a constant or a two-term Laurent polynomial of measure $\log\max(1,|c|)$. The constant case for $F_r$ requires $u\cdot r=0$. Units have constant measure under specialization. This proves the first assertion.
+
+Suppose $G$ is a non-binomial irreducible factor. We first show that for Zariski generic integral rows $a,b$ the polynomial
+\[
+ P(X,Y)=F(X^{a_1}Y^{b_1},\ldots,X^{a_d}Y^{b_d})
+\]
+still has such a factor. Let $\Delta$ be the set of nonzero differences of support points of $F$, and put $r=|\Delta|\ge2$. With $D_a=\sum a_i z_i\partial_{z_i}$ define
+\[
+ L_u=(b\cdot u)D_a-(a\cdot u)D_b,\qquad
+ R=\left(\prod_{u\in\Delta}L_u\right)\log F .
+\]
+Logarithmic differentiation makes $R$ rational. For each $u$, two exponents of $G$ differ by a vector not parallel to $u$. Their eigenvalues under $L_u$ are distinct for generic $a,b$. Hence $G\nmid L_uG$, since Newton polytope inclusion would force the quotient to be scalar. If $G$ has multiplicity $e$, the term of highest pole order along $G$ is
+\[
+ e(-1)^{r-1}(r-1)!\,G^{-r}\prod_{u\in\Delta} L_uG.
+\]
+Thus $F^rR$ is a nonzero Laurent polynomial with support in the $r$-fold sum of the support of $F$. We may take the exponent projection $p\mapsto(a\cdot p,b\cdot p)$ injective on each of these finite supports. The specialized derivative is then nonzero.
+
+On $P$ the operators become $(b\cdot u)X\partial_X-(a\cdot u)Y\partial_Y$. If $P$ were a product of binomials up to a unit, each segment summand of its Newton polygon would be parallel to an edge, hence to a projected difference $u$. The corresponding operator kills the logarithm of that binomial after removal of its unit. Two derivatives kill logarithms of units. Commutativity gives a contradiction.
+
+Given any nonzero polynomial $q$ on $\C^d$, impose also $q(a)\ne0$ and independence of $a,b$. These finitely many open conditions admit integral choices. If $m(P)=m(F)$, Theorem~\ref{plane} supplies infinitely many primitive directions in this plane with measure different from $m(F)$. If the measures differ, Lawton's theorem gives the same conclusion along $(1,n)$ for all large $n$. Nonzero integral multiples preserve measure, so $E(F)$ is dense in the Zariski topology of this plane and cannot lie in $q=0$.
+
+Finally we can avoid all relations of length at most $j$ for each $j$ within $E(F)$. Lawton's theorem gives convergence to $m(F)$ through values different from it.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{derived}]
+Apply Theorem~\ref{main} to the restriction for sufficiency. Conversely, by Smyth's density theorem choose distinct one-variable values approaching the given limit. Pass to a diagonal subsequence of their vectors on which each integral relation eventually always holds or eventually always fails. The eventual relations form a saturated lattice. A finite basis holds simultaneously on a tail, so all these maps land in the connected subtorus annihilated by the lattice. In coordinates on that torus no nonzero relation persists. Lawton's theorem identifies the limit with the measure of the restriction, whose spectrum is infinite by construction. Now apply Theorem~\ref{main}.
+\end{proof}
+
+\section{Fourier coefficients and primitive directions}
+
+We turn to Theorem~\ref{plane}. Remove all binomial factors. Their contributions cancel in the difference except in finitely many primitive directions. In any unimodular monomial coordinates write
+\[
+ \delta_F(n,k)=m(F(z^k,z^{-n}))-m(F),\qquad k>0,\quad (n,k)=1.
+\]
+Fixed $k$ and either sign of $n$ give families of the required form after undoing the coordinate change. Failure of the exponential bound therefore implies, in every such coordinate system,
+\begin{equation}\label{fast}
+ \limsup_{\substack{|n|\to\infty\\(n,k)=1}}
+ |\delta_F(n,k)|^{1/|n|}=0\qquad(k\ge1).
+\end{equation}
+
+Write $F^\iota(X,Y)=F(X^{-1},Y^{-1})$ and let $F^*$ be $F^\iota$ with conjugated coefficients. Put $H=FF^*(FF^*)^\iota$. Then $\delta_H=4\delta_F$ and $f(x,y)=\log|H(e^{ix},e^{iy})|$ is even under simultaneous negation. Set
+\[
+ g_l(x)=\int_0^{2\pi} f(x,y)e^{ily}\frac{dy}{2\pi},
+ \qquad c_{N,l}=\int_0^{2\pi}g_l(x)e^{iNx}\frac{dx}{2\pi}.
+\]
+We choose the $Y$-direction away from the normals to Newton edges, so both extreme coefficients in $Y$ are monomials. The roots $\alpha$ in $\C^\times$ of $H(e^{ix},Y)$ occur in reciprocal-conjugate pairs. For $l>0$ the Fourier series of $\log|e^{iy}-\alpha|$ gives
+\begin{equation}\label{roots}
+ g_l(x)=-\frac1l\sum_{|\alpha|<1}\alpha^l
+         -\frac1{2l}\sum_{|\alpha|=1}\alpha^l
+\end{equation}
+with multiplicities. Indeed an exterior root contributes $-\bar\alpha^{-l}/(2l)$ and its partner contributes the same. The unit case follows by radial limits in $L^1$. Pairing also gives continuity at collisions.
+
+The mean of $f$ on $nx+ky=t$ is continuous in $t$. Completing $(n,k)$ to a unimodular matrix expresses it as the measure of a continuously varying one-variable polynomial of bounded degree. None is identically zero, since a whole fiber of zeros would give a binomial factor. Continuity follows from Jensen's formula, allowing roots at infinity by homogenization. Its Fourier coefficients are $c_{jn,jk}$, equal for opposite $j$. Thus whenever the sum converges absolutely,
+\begin{equation}\label{fiber}
+ \tfrac12\delta_H(n,k)=\sum_{j\ge1}c_{jn,jk}.
+\end{equation}
+
+\subsection{Averaging the phases}
+Write $\Li_s(z)=\sum_{j\ge1}z^j/j^s$ for $|z|=1$, $s>1$. For a finite set of angle pairs $P=(x_P,y_P)$ choose
+\[
+ (x_P,y_P)/(2\pi)=(u_P+A_P\cdot\theta,v_P+B_P\cdot\theta),
+\]
+where $u_P,v_P$ are rational, $A_P,B_P$ integral and $1,\theta_1,\ldots,\theta_b$ rationally independent. Take a rational basis and rescale its irrational elements to clear denominators. Let $q_P$ be the order of $(u_P,v_P)$ modulo $\Z^2$ and $Q$ a common multiple.
+
+For a rational pair $(u,v)$ of order $q\mid Q$, the mean of $\Li_s(e^{2\pi i(ru+tv)})$ over pairs $(r,t)$ modulo $Q$ with $(r,t,Q)=1$ is
+\begin{equation}\label{avg}
+ A_s(q)=\zeta(s)\prod_{p^e\parallel q}
+ \frac{p^2(p^e)^{-s}-(p^{e-1})^{-s}}{p^2-1}.
+\end{equation}
+Indeed, for each prime power the mean of the $j$th character is $1$ if $p^e\mid j$, $-1/(p^2-1)$ if $p^{e-1}\parallel j$, and zero otherwise, by subtracting pairs divisible by $p$. The Chinese remainder theorem and the Euler product give \eqref{avg}. In particular
+\begin{equation}\label{gamma}
+ A_{3/2}(q)>0,\qquad
+ A_s(q)/\zeta(s)=\sum_{h\mid q}\gamma_{q,h}h^{-s},\qquad \gamma_{q,q}>0,
+\end{equation}
+with $\gamma_{q,h}$ independent of $s$.
+
+\begin{lemma}\label{phase}
+Suppose for every fixed $k>0$ that as $n\to+\infty$ through integers coprime to $k$,
+\[
+ \sum_a k^{a-1}\sum_P b_{P,a}\Li_{s_a}(e^{i(nx_P+ky_P)})=o(1)
+\]
+for finitely many distinct positive integers $a$ and $s_a>1$. Then $\sum_P b_{P,a} A_{s_a}(q_P)=0$ for every $a$. The expression on the left vanishes identically on primitive pairs.
+\end{lemma}
+
+\begin{proof}
+Fix a primitive residue pair $(r,t)$ and $k\equiv t\bmod Q$. Choose $n\equiv r\bmod Q$ in a progression avoiding divisibility by each prime dividing $k$ but not $Q$. By Kronecker's theorem $n\theta$ is dense modulo one along this progression. Continuity makes the expression zero for every value of this phase, proving the last assertion. Set the phase to zero. Divide by the highest power of $k$ and let $k\to\infty$ in its residue class with $k\theta$ approaching any prescribed phase. The leading coefficient vanishes identically. Descend through the powers, set the second phase to zero and average over $(r,t)$.
+\end{proof}
+
+\section{Arcs on the torus}
+
+Suppose the reduced curve of $H$ contains a toric arc. On each component $G=0$ the logarithmic Gauss map $[XG_X:YG_Y]$ is nonconstant. Otherwise a nonzero logarithmic directional derivative would be divisible by $G$, hence a scalar multiple of it by Newton inclusion, forcing collinear support. On a smooth toric arc the map takes real projective values and its image contains an interval. Choose a primitive first character with direction in this interval, avoiding the finitely many critical values on the compact normalized curves, the normals at singular branches and isolated toric points, and the directions parallel to Newton edges. There are finitely many isolated points by semialgebraicity. Use this character as the first coordinate $X$ and complete it to unimodular coordinates. The fiber direction lies in its kernel.
+
+Thus there is at least one vertical tangency on the torus. All are simple, since a higher order contact would ramify the Gauss map. At a smooth point on an arc the branch is invariant under reciprocal conjugation by the identity theorem. In angles the branch is real, and at a tangency $P$ it has the form
+\[
+ t=\epsilon_P(x-x_P),\qquad y=A(t)\pm B(t)\sqrt t,
+ \qquad \epsilon_P=\pm1,\quad B(0)>0,
+\]
+with $A,B$ real analytic and $A(0)=y_P$. For multiplicity $w$ the contribution to \eqref{roots} is $-we^{ilA(t)}/l$ times
+\[
+ \begin{cases}
+ \cos(lB(t)\sqrt t),&t\ge0,\\
+ \exp(-lB(t)\sqrt{-t}),&t<0.
+ \end{cases}
+\]
+Its first nonsmooth term is $wB(0)e^{ily_P}\sqrt{(-t)_+}$. Consequently for fixed $l$ and $N\to+\infty$,
+\begin{equation}\label{fold}
+ c_{N,l}=N^{-3/2}\sum_P d_P e^{-3\pi i\epsilon_P/4}
+ e^{i(Nx_P+ly_P)}+O_l(N^{-2}),
+ \qquad d_P=\frac{\Gamma(3/2)}{2\pi}wB(0)>0 .
+\end{equation}
+Here the sum is over tangencies. The phase follows by integrating the half-power against $e^{-i\epsilon_P Nu}$ on $u>0$ with a smooth cutoff, or by inserting $e^{-u}$ and integrating the difference twice by parts. The remainder has derivative of bounded variation. Indeed at nonvertical toric branches the convergent one-sided Puiseux expansions for the angle increment start at exponent at least one. Off the circle an entire cluster contributes an analytic power sum by contour integration. These facts also give absolute continuity of $g_l$.
+
+We need a bound uniform in $l$. For some $D$,
+\begin{equation}\label{uniform}
+ |c_{N,l}|\ll N^{-3/2}\qquad(N\ge Dl,\ l\ge1).
+\end{equation}
+Integrate once by parts and localize $g_l'$ by smooth cutoffs. The factor $1/l$ cancels. For a selected angle $\psi$ the resulting amplitude is a cutoff times $\psi'e^{-l\operatorname{Im}\psi}$, with phase $Nx+l\operatorname{Re}\psi$. Away from tangencies $\psi'$ is bounded and of bounded variation by the Puiseux expansions. The exponential has uniformly bounded variation by splitting into finitely many intervals of monotonicity of $\operatorname{Im}\psi\ge0$. The phase derivative is at least $N/2$ and its reciprocal has variation $O(1/N)$, giving $O(1/N)$ for this integral. Off-circle interior clusters obey the same bound by Cauchy estimates on a fixed neighborhood where the roots have modulus at most $\rho<1$. At a tangency use $x=x_P\pm u^2$. The differential $\psi'\,dx$ now has analytic coefficient in $u$, and the phase has second derivative of absolute value at least $N$ for large $D$. The second derivative test gives $O(N^{-1/2})$, proving \eqref{uniform}.
+
+If the stronger bound in Theorem~\ref{plane} failed, $n^{3/2}\delta_H(n,k)\to0$ for every fixed $k$. Insert \eqref{fold} in \eqref{fiber} after scaling by $n^{3/2}$. The error tends to zero by dominated convergence using \eqref{uniform} and $\sum j^{-3/2}<\infty$. Lemma~\ref{phase} gives
+\[
+ \sum_P d_P e^{-3\pi i\epsilon_P/4} A_{3/2}(q_P)=0.
+\]
+Every summand has strictly negative real part by \eqref{gamma}. This proves the arc case.
+
+\subsection{Condon's example}
+Let $\Delta_n=m(D(z,z^n))-m(D)$ and $z_r=-e^{i\pi r/3}$. For $n\equiv r\pmod{6}$ we have
+\[
+ \Delta_n=c_r n^{-3/2}+o(n^{-3/2}),\quad
+ c_r=-\frac{3^{1/4}}{\sqrt\pi}\Re\!\left(e^{i\pi/4}\Li_{3/2}(z_r)\right).
+\]
+The signs in order are $+,-,-,-,+,+$. For $6\mid n$ we obtain, with $\eta(s)=\sum_{j\ge1}(-1)^{j-1}j^{-s}$,
+\[
+ \Delta_n=c_0 n^{-3/2}+
+ \frac{3^{3/4}}{16\sqrt{2\pi}}
+ \bigl(4\eta(1/2)-3\eta(5/2)\bigr)n^{-5/2}+O(n^{-3}).
+\]
+
+For the first formula, expanding $1+2\cos x+2\cos y=0$ at the two tangencies $(\pm\pi/3,\pi)$ gives $\epsilon_P=\pm1$ respectively and $B(0)=3^{1/4}$. Since $D$ is invariant under inversion of $Y$, we may take $k=1$ in \eqref{fiber}. The multiplicity four in $H=D^4$ cancels, and \eqref{fold} and \eqref{uniform} give the formula. For $r=3$ the sign is immediate. For $r=0,1,2,4,5$ the first 18 terms of $-\sqrt2\Re(e^{i\pi/4}\Li_{3/2}(z_r))$ give $0.759,-0.060,-1.197,0.862,1.152$, respectively, to within $0.001$ (round $j^{-3/2}$ and $\sqrt3$ to within $10^{-5}$). Partial summation bounds the tail by $2\sqrt2/(|1-z_r|\,19^{3/2})<0.035$.
+
+To find the next term, integrate first in $X$. Set $I=[\pi/3,5\pi/3]$, $h(y)=\arccos(-1/2-\cos y)$ on $I$, and $\Phi_s(y)=h(y)+sy$. The roots in $X$ over $I$ are $e^{\pm ih(y)}$. Outside $I$ the inner root has modulus $\exp(-\operatorname{arcosh}(1/2+\cos y))$. Thus \eqref{roots} and \eqref{fiber} give, with $N=jn$ and $s=1/n$,
+\[
+ \Delta_n=-\frac1\pi\sum_{j\ge1}\frac1N
+       \Re\int_I e^{iN\Phi_s(y)}\,dy+O(n^{-3}).
+\]
+Here we used $h(2\pi-y)=h(y)$. The exterior intervals contribute $O(N^{-2})$ before division by $N$, since the inverse hyperbolic cosine grows as the square root of the distance from the endpoint. The same estimate holds for the integral localized near either endpoint of $I$ by two integrations by parts in the square root of that distance. The amplitude vanishes at zero and the phase derivative is bounded away from zero uniformly for small $s$.
+
+Since $h'$ vanishes only at $\pi$ and diverges at the endpoints, $\Phi_s$ has a unique stationary point $y_s$ near $\pi$ for small $s$. Write $a_s=h''(y_s)$. Stationary phase gives, uniformly for small $s$,
+\[
+ \int_I e^{iN\Phi_s(y)}\,dy=
+ e^{iN\Phi_s(y_s)+i\pi/4}\sqrt{\frac{2\pi}{Na_s}}
+ \left(1+\frac{i b_s}{N}\right)+O(N^{-2}),
+\]
+where $b_s=\frac{5h'''(y_s)^2}{24a_s^3}-\frac{h''''(y_s)}{8a_s^2}$. Indeed in the local coordinate $\Phi_s(y)-\Phi_s(y_s)=u^2/2$ with $dy/du>0$, the first correction is $i/(2N)$ times the second derivative of the Jacobian at zero. The change of variable is smooth in $s$ and the remaining compact interior region is nonstationary.
+
+Now $h(\pi+t)=\pi/3+t^2/\sqrt3-t^4/(4\sqrt3)+O(t^6)$. Thus $a_s=2/\sqrt3+O(s^2)$, $b_s=3\sqrt3/16+O(s^2)$ and
+\[
+ \Phi_s(y_s)=\pi/3+\pi s-\sqrt3\,s^2/4+O(s^4).
+\]
+For $6\mid n$ put $z=\exp(in\Phi_s(y_s))=-\exp(-i\sqrt3/(4n)+O(n^{-3}))$. Summing before expanding the phase gives
+\[
+ \Delta_n=-\frac{3^{1/4}}{\sqrt\pi\,n^{3/2}}\Re\!\left[
+ e^{i\pi/4}\left(\Li_{3/2}(z)+\frac{3i\sqrt3}{16n}\Li_{5/2}(z)\right)\right]+O(n^{-3}).
+\]
+Both polylogarithms are analytic near $-1$ by the integral representation $\Li_\nu(z)=\Gamma(\nu)^{-1}\int_0^\infty zt^{\nu-1}/(e^t-z)\,dt$, obtained by summing the geometric series. Taylor expansion now gives the claimed term since $\Li_\nu(-1)=-\eta(\nu)$ for $\nu>1$ and $\Li'_{3/2}(-1)=\eta(1/2)$ by Abel's theorem. Its coefficient is negative. Indeed $\eta(5/2)>1-2^{-5/2}$ and
+\[
+ \eta(1/2)<\sum_{j=1}^5(-1)^{j-1}j^{-1/2}-\frac{1}{2\sqrt6}<0.614,
+\]
+as the alternating tail starting at $6$ has magnitude greater than half its first term by convexity.
+
+\section{Isolated zeros and continuation of the interior roots}
+
+Henceforth $H$ has only finitely many toric zeros, possibly none. Assume \eqref{fast}. Choose coordinates as before with the additional condition that no branch at a toric zero is vertical. We shall use the following conclusion for \emph{every} such choice.
+
+\begin{proposition}\label{cross}
+At each toric zero, continuation along either small semicircle in the complex $x$-plane carries the multiset of local interior roots on one side onto that on the other, separately for each irreducible factor.
+\end{proposition}
+
+\subsection{The jump across a cut}
+At $P=(x_P,y_P)$ use $z=x-x_P$ and write $y=y_P+\phi(z)$ on each local branch. Nonverticality gives convergent Puiseux expansions with $\phi(z)=O(z)$. Use $0\le\arg z\le\pi$. Count all Puiseux determinations with multiplicity. Let $R_P^+$ and $R_P^-$ consist of the germs with $\operatorname{Im}\phi>0$ on the positive and negative rays respectively, continued into this sector. They have equal size by reciprocal conjugation of the cluster. For $a\ge1$ put
+\[
+ J_{P,a}(z)=\sum_{R_P^+}\phi(z)^a-\sum_{R_P^-}\phi(z)^a
+           =\sum_{\lambda\ge a} b_{P,a,\lambda}z^\lambda .
+\]
+All exponents lie in a fixed discrete subgroup of $\mathbb Q$.
+
+For $N>0$ move the integral for $c_{N,l}$ to $\operatorname{Im}x=\eta$ with vertical cuts above the exceptional abscissae $x_P$. Choose $\eta$ below every local radius of convergence and cluster separation and so that no nonreal discriminant zero of the reduced equation lies in the strip. Away from the cuts the interior power sums continue from the real intervals. Real collisions off the circle cause no obstruction since each such cluster is taken whole or omitted. The vertical ends of a period cancel and the top contributes $O(l^{-1}e^{-\eta N+Bl})$ for some $B$. By \eqref{roots} the contribution of $P$ is
+\begin{equation}\label{cut}
+ \frac{\omega}{l} e^{i(Nx_P+ly_P)}
+ \int_0^\eta e^{-Nt}
+ \left(\sum_{R_P^+}e^{il\phi(it)}-\sum_{R_P^-}e^{il\phi(it)}\right)dt
+\end{equation}
+where $\omega=-i/(2\pi)$ since the right bank is traversed downwards and \eqref{roots} has a minus sign. Small circles about the endpoints at height zero give no contribution since the roots stay bounded.
+
+For each integer $L\ge1$ and fixed $k$, \eqref{fiber} now gives
+\begin{equation}\label{expansion}
+\begin{aligned}
+ \tfrac12\delta_H(n,k)
+ &=\sum_{1\le\lambda\le L} n^{-1-\lambda}
+   \sum_{1\le a\le\lambda} C_{a,\lambda} k^{a-1}
+   \sum_P b_{P,a,\lambda}\Li_{2+\lambda-a}(e^{i(nx_P+ky_P)})\\
+ &\quad +o_k(n^{-1-L}),\qquad
+ C_{a,\lambda}=\omega i^{a+\lambda}\Gamma(1+\lambda)/a!.
+\end{aligned}
+\end{equation}
+Here $n\to+\infty$ through primitive pairs and $i^\lambda=e^{i\pi\lambda/2}$. To justify the summation, the constant terms in \eqref{cut} cancel. Taylor expansion through degree $L$ costs at most
+\[
+ O_L\bigl(l^L(N-Cl)^{-L-2}\bigr)
+\]
+for $N>Cl$, by integrating the remainder bounded before division by $l$ by a constant times $(lt)^{L+1}e^{Clt}$. Truncating $J_{P,a}$ after exponent $L$ costs $O_L(l^{a-1}N^{-1-\lambda_*})$ with $\lambda_*>L$ the next possible exponent. At $(N,l)=(jn,jk)$ both bounds contain at least $j^{-2}$. The top and the tails from extending the monomial integrals to infinity are exponentially small in $jn$ for large $n$. Integrating $t^\lambda$ gives the gamma factor and $j^{a-2-\lambda}$, proving absolute convergence and \eqref{expansion}.
+
+By \eqref{fast} and Lemma~\ref{phase}, applied successively in increasing order of $\lambda$, we obtain
+\[
+ \sum_P b_{P,a,\lambda} A_{2+\lambda-a}(q_P)=0 .
+\]
+Indeed each whole coefficient vanishes on primitive pairs before we pass to the next order. The average $A_2(q)$ vanishes for $q>1$. We divide only by the zeta factor in \eqref{gamma}, then reassemble the series. For every $a\ge1$ this gives
+\begin{equation}\label{mom}
+ \sum_P\sum_{h\mid q_P}\frac{\gamma_{q_P,h}}{h^2}
+ \left(\sum_{R_P^+}-\sum_{R_P^-}\right)
+ \bigl(h\phi(z/h)\bigr)^a=0 .
+\end{equation}
+
+\subsection{Separating dilated branches}
+For an irreducible non-binomial curve $C$ in $(\C^\times)^2$ let $G_C$ be its translation stabilizer, and $W(C)$ the width of its Newton polygon in the second coordinate. The stabilizer is finite, since its elements annihilate all differences of support points, which span a rank two lattice. Write $[h](X,Y)=(X^h,Y^h)$ and set
+\[
+ \kappa(C)=W(C)/|G_C|.
+\]
+
+\begin{lemma}\label{width}
+The quantity $\kappa$ is positive, unchanged by translation, and $\kappa([h]C)=h\kappa(C)$.
+\end{lemma}
+
+\begin{proof}
+Put $D=[h]C$, $e=|G_C\cap\mu_h^2|$, where $\mu_h$ denotes the $h$th roots of unity. The pullback of $D$ consists of $h^2/e$ distinct translates of $C$, each with multiplicity one since the map is unramified. In particular $D$ cannot be binomial. Widths add under multiplication, so $hW(D)=h^2W(C)/e$. Also $G_D=[h]G_C$, since any lift of a stabilizing translation takes $C$ to a translate by $\mu_h^2$ and can be adjusted to preserve $C$. Thus $|G_D|=|G_C|/e$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{cross}]
+Collect identical germs in \eqref{mom}. None is zero, since a constant branch would give a binomial factor. For $b$ distinct germs the first $b$ positive powers give an invertible Vandermonde matrix times an invertible diagonal matrix over the Puiseux field. Each combined weight must therefore vanish.
+
+Cancel common entries of $R_P^+$ and $R_P^-$ at each $P$. If any remain, choose one on a component $C$ maximizing $q_P\kappa(C)$ and take its term with $h=q_P$. Any coincident germ from $P',C',h'$ makes $[h]C$ and $[h']C'$ translates, since after translating the base points their analytic branches agree. Hence
+\[
+ q_P\kappa(C)=h'\kappa(C')\le q_{P'}\kappa(C')\le q_P\kappa(C).
+\]
+Thus $h'=q_{P'}$ and every arithmetic weight in this group is positive by \eqref{gamma}. After cancellation each remaining germ has imaginary parts of opposite signs on the two rays. Positive dilations preserve the ray on which the imaginary part is positive, so all coincident germs occur with the same sign. This contradicts zero combined weight.
+
+A germ belongs to a unique reduced component, proving the assertion factor by factor. The lower semicircle follows by the same calculation with negative $N$ and the lower sector, using \eqref{fast} for negative $n$ and replacing $x_P$ by $-x_P$ in the phase average.
+\end{proof}
+
+\section{Choosing a projection}
+
+Fix an irreducible factor $G$ of $H$, with curve $C$. We need a projection for which $C$ has roots on \emph{both} sides of the unit circle over a generic unit $X$.
+
+First the winding number of $G$ around every puncture of the real torus is zero. In angle coordinates center a small rectangle $|x-x_P|\le\epsilon$, $|y-y_P|\le d$ at the puncture. Take $d$ small, then $\epsilon$ so small that throughout the real $x$-interval all local complex roots in $y$ have distance less than $d/2$ from $y_P$ and all other roots have distance greater than $d$. Replace the vertical sides by upper semicircles of radius $d$ in the complex $y$-plane. The modified loop bounds the zero-free surface swept out by the semicircles. By the argument principle the change of winding is, up to sign, the difference between the two counts in the upper half-disks. These counts agree by Proposition~\ref{cross}.
+
+The winding homomorphism therefore descends to the full torus, since filling the punctures kills the meridians. Represent it by $w\in\Z^2$. For an interior point $u$ of the Newton polygon choose a nonzero vector $v$ perpendicular to $u-w$. It satisfies
+\[
+ \min_{p}p\cdot v<w\cdot v<\max_{p}p\cdot v
+\]
+with $p$ ranging over the support. These strict inequalities persist on perturbation, so take a primitive integral $v$ avoiding the finitely many forbidden directions. Use it as the new fiber direction. On a fiber avoiding toric zeros the winding is the least $Y$-exponent plus the number of interior roots. The inequalities give the desired split.
+
+In these coordinates Proposition~\ref{cross} applies again. The selected multiset is invariant around each exceptional abscissa because the two semicircles carry it to the same set. Its power sums are single-valued and bounded there, hence holomorphic across the puncture. Their values agree with \eqref{roots} by continuity. Thus, writing $g_l$ also as a function of $X=e^{ix}$, all $g_l$ are holomorphic on a common annulus. On a smaller closed annulus they are bounded by $C_1 e^{B l}$ since the roots stay bounded. Cauchy's estimates give constants $K,b,C_2>0$ such that
+\begin{equation}\label{decay}
+ |c_{n,k}|\le C_2 e^{-b|n|}\qquad(|n|>Kk,\ k\ge1).
+\end{equation}
+Beyond the annulus the sections are algebraic. Their only possible singularities in $\C^\times$ lie among the finitely many discriminant zeros $\beta_i$ of the reduced equation in $Y$, since the extreme coefficients are monomials.
+
+\section{Primitive directions and monodromy}
+
+To pass from the ray sums in \eqref{fiber} to individual roots, we must prevent singularities from canceling under the rotations that enforce primitivity.
+
+\subsection{Continuation of the filtered sections}
+Choose a finite nonempty set $S$ of primes as follows. For each pair $\beta_i,\beta_j$ off the circle there is at most one coprime positive pair $u,v$ with $|\beta_i|^u=|\beta_j|^v$. If it exists and $\beta_i^u/\beta_j^v$ is a root of unity, include all prime divisors of its order. Add one prime if necessary. Write $P=\prod_{p\in S}p$ and let $S^+$ consist of the positive integers supported on $S$, including $1$. Two distinct points off the circle in
+\[
+ \mathcal B=\{\xi\beta_i^m:\xi\in\mu_P,\ m\in S^+\}
+\]
+cannot differ by a rotation of order coprime to $P$. Indeed a torsion ratio forces the two exponents to be $du,dv$ for some $d$, and then $\beta_i^u/\beta_j^v$ itself is torsion.
+
+For $k\ge1$ put
+\[
+ A_k(X)=\sum_{\substack{|n|>Kk\\(n,k,P)=1}}
+          \sum_{m\in S^+}c_{mn,mk}X^{-n},\qquad
+ B_k(X)=\frac12\sum_{\substack{|n|>Kk\\(n,k)=1}}
+             \delta_H(n,k)X^{-n}.
+\]
+Thus $A_k$ initially converges on a common annulus by \eqref{decay}, while $B_k$ is holomorphic throughout $\C^\times$ by \eqref{fast}. Let $R_p$ average over $X\mapsto\xi X$, $\xi\in\mu_p$, and $D_j$ average over the $j$th roots of $X$. The latter retains exponents divisible by $j$ and divides them by $j$. Set $Q_k=\prod_{p\mid k,\ p\notin S}(I-R_p)$. Then
+\begin{equation}\label{split}
+ Q_k\left(A_k+\sum_{\substack{j\ge2\\(j,P)=1}}D_j A_{jk}\right)=B_k .
+\end{equation}
+Indeed common primes in $S$ are excluded in $A_{jk}$ and the other common primes by $Q_k$. At a surviving index the coefficient is $\sum_{j,m} c_{mjn,mjk}$, with each positive product $mj$ occurring once. Apply \eqref{fiber}. All sums converge normally near the circle by \eqref{decay}.
+
+\begin{lemma}\label{annulus}
+Every $A_k$ is holomorphic on $\C^\times$.
+\end{lemma}
+
+\begin{proof}
+On $|\log|X||\le R$ the tail with sufficiently large $m$ is holomorphic, uniformly in $k$, since the terms are bounded by $C_2 e^{-(bm-R)|n|}$. For fixed $m$ the section is $D_m g_{mk}$ with the rotations enforcing $(n,k,P)=1$ and finitely many Laurent terms removed. Hence continuation can encounter singularities only in $\mathcal B$, a locally finite set off the circle.
+
+Suppose all $A_k$ are holomorphic on $|\log|X||<r$. Then $D_j A_{jk}$ is holomorphic on the annulus of width $jr$. The sum over $j\ge2$ converges normally on compact subsets of the annulus of width $2r$, by the same tail estimate with $mj$ in place of $m$. Thus \eqref{split} extends $Q_k A_k$ there.
+
+If the maximal symmetric annulus of $A_k$ had width less than $2r$, a boundary point of nonextension would belong to $\mathcal B$. All nonidentity rotations occurring in $Q_k$ take it outside $\mathcal B$ by our choice of $S$. Each algebraic term extends across the rotated point by continuation along an interior path from near the circle avoiding the finitely many exceptional values in the band. The coefficient of the identity rotation is $\prod_{p\mid k,\ p\notin S}(1-1/p)>0$. Solving for $A_k$ therefore extends it at the proposed obstruction. This contradiction doubles the common width, and iteration proves the lemma.
+\end{proof}
+
+\subsection{A component with positive weight}
+Let $D_m^{(2)}$ average over the $m^2$ inverse images under $[m]$ and $R_p^{(2)}$ over the rotations by $\mu_p^2$. Define
+\[
+ U_M=\prod_{p\in S}(I-R_p^{(2)})
+       \sum_{\substack{m\le M\\m\in S^+}}D_m^{(2)}f .
+\]
+The $k$th section of $U_M$ is $A_k$ truncated at $M$ plus a Laurent polynomial. For $b(M+1)>R$ the tail on $|\log|X||\le R$ is bounded by
+\[
+ 2C_2\sum_{m>M}\frac{e^{-(bm-R)}}{1-e^{-(bm-R)}}.
+\]
+Thus by Lemma~\ref{annulus} one $M$ suffices for holomorphic extension of \emph{all} sections to this band, although the number of roots to separate grows with $M$.
+
+The product of $H$ over the inverse images descends to a Laurent polynomial $H_m$, since it is invariant under $\mu_m^2$ in the covering coordinates. Thus $D_m^{(2)}f=m^{-2}\log|H_m|$. Its components are the images $[m]C'$ of the original components $C'$ with positive multiplicities. Extreme coefficients remain monomials by the product formula, also for every factor. Collecting equal components expresses $U_M$ as a real linear combination of logarithms of absolute values of irreducibles, up to a constant.
+
+Recall the component $C$ with both interior and exterior roots. We claim that for some $t$ the coefficient of $C_t=[P^t]C$ in $U_M$ is positive for all sufficiently large $M$. A coincidence
+\[
+ \xi[m]C'=C_t,\qquad \xi\in\mu_P^2,\quad m\in S^+
+\]
+requires $m\kappa(C')=P^t\kappa(C)$ by Lemma~\ref{width}. Thus $m$ is unique for each $C',t$. Once a coincidence occurs, applying $[P]$ gives an unrotated coincidence at $t+1$ with exponent $Pm$, and this persists thereafter. Take $t$ beyond the first such occurrence for each of the finitely many $C'$ that ever contribute. Every contributing rotation must now stabilize $C_t$. Since $G_{C_t}=[P^t]G_C$, for large $t$ its order is prime to $P$. Only the identity rotation remains. It has coefficient $\prod_{p\in S}(1-p^{-2})>0$, and $C$ contributes at $m=P^t$. This proves the claim.
+
+\subsection{The contradiction}
+Choose a unit $X_0$ avoiding toric roots, zeros of the individual discriminants in $Y$, and projections of intersections of distinct components, for all images and rotations above. These exclusions are countable, since a toric point of an image has a toric preimage. Raising the roots of $C$ over any $P^t$th root of $X_0$ to the power $P^t$ gives roots of $C_t$ on both sides of the circle.
+
+Irreducibility of $C_t$ gives transitive monodromy on its roots, since removing the exceptional fibers from the normalization leaves a connected covering. Choose a loop based at $X_0$ carrying an interior root to an exterior one. Fix an open annulus containing the circle and loop, with compact closure in $\C^\times$. Now choose $M$ large enough for positivity and for holomorphic extension of \emph{all} the sections of $U_M$ there. Perturb the loop within the annulus to avoid the finitely many additional discriminant and intersection values for this $M$, without changing the permutation on $C_t$.
+
+At $X_0$ let $\alpha_i$ be the distinct roots of the collected components. Give each interior root the weight $w_i$ of its component and each exterior root weight zero. Reciprocal conjugation preserves the weighted collection since it preserves $H$ up to a unit and commutes with the power maps and unit rotations. Thus by \eqref{roots} the $k$th section multiplied by $-k$ is the germ
+\[
+ \sum_i w_i\alpha_i(X)^k\qquad(k\ge1).
+\]
+The identity on a unit arc extends by analytic continuation. All sums return unchanged around the loop. Vandermonde inversion at $X_0$ forces the permutation to preserve weights, yet it sends a root of positive weight to one of weight zero. This contradicts \eqref{fast} and proves Theorem~\ref{plane}.
+
+\begin{thebibliography}{BGMP}
+
+\bibitem{B} D. W. Boyd, \emph{Speculations concerning the range of Mahler's measure}, Canad. Math. Bull. \textbf{24} (1981), 453--469.
+
+\bibitem{BM} D. W. Boyd and M. J. Mossinghoff, \emph{Small limit points of Mahler's measure}, Experiment. Math. \textbf{14} (2005), 403--414.
+
+\bibitem{BGMP} F. Brunault, A. Guilloux, M. Mehrabdollahei and R. Pengo, \emph{Limits of Mahler measures in multiple variables}, Ann. Inst. Fourier (Grenoble) \textbf{74} (2024), 1407--1450.
+
+\bibitem{C} J. D. Condon, \emph{Asymptotic expansion of the difference of two Mahler measures}, J. Number Theory \textbf{132} (2012), 1962--1983.
+
+\bibitem{L} W. M. Lawton, \emph{A problem of Boyd concerning geometric means of polynomials}, J. Number Theory \textbf{16} (1983), 356--362.
+
+\bibitem{N} C. Smyth, Problem 1 in \emph{MM(P): Mahler Measures of Polynomials}, problem session, Radboud University Nijmegen, October 2023, \href{https://www.math.ru.nl/~wzudilin/PS/MMP-problems.pdf}{conference problem list}.
+
+\bibitem{S} C. Smyth, \emph{Closed sets of Mahler measures}, Proc. Amer. Math. Soc. \textbf{146} (2018), 2359--2372.
+
+\end{thebibliography}
+\end{document}
