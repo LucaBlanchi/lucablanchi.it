@@ -51,7 +51,7 @@ const topics: Record<string, string[]> = {
     "largest-classes-tropical-matrix-identities",
   ],
   "Numerical analysis": ["optimal-gaussian-kernel-quadrature"],
-  "Spectral theory": ["eccentric-annuli", "transverse-dirichlet-bounds", "dirichlet-eigenvalues"],
+  "Spectral theory": ["narrow-passages", "eccentric-annuli", "transverse-dirichlet-bounds", "dirichlet-eigenvalues"],
   "Information theory": ["countable-catalysts"],
 };
 
