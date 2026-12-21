@@ -1,0 +1,159 @@
+% date: 2026-12-21
+% subject: cs.CC
+% cross-list: quant-ph
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Quantum Queries for Parities Specified after Preprocessing}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\title[Parities specified after preprocessing]{Quantum Queries for Parities Specified after Preprocessing}
+\author{Luca Blanchi}
+\date{December 21, 2026}
+\subjclass[2020]{Primary 68Q12; Secondary 81P68}
+\keywords{Quantum query complexity, parity, preprocessing, quantum memory}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+An algorithm queries a string $r$ times, learns which parity to compute, and has $s$ queries left. For any family of possible requests we express the optimal worst-case bias as a second-order cone program on subsets of size at most $r$. Both rounds can be parallel. With one initial query and a request for any $p=2s+1$ of the $n$ bits, the optimal bias is $\sqrt{p/n}$. If only classical information survives the first round, the bias is at most $(\sqrt{2/\pi}+o(1))\sqrt{p/n}$ as $p\to\infty$ and $p=o(n)$, even with unlimited classical storage. The proof uses the support of the second measurement in the Fourier basis.
+\end{abstract}
+\maketitle
+
+\section{The cost of learning the request late}
+
+A known parity of $p$ bits takes $\lceil p/2\rceil$ quantum queries to compute exactly \cite{FGGS}. Suppose the first query has to be made before we know which bits count. For odd $p$, the remaining queries alone give no advantage over guessing. What should we keep from that first query?
+
+Let $x\in\{-1,1\}^n$. A query multiplies address $i$ by $x_i$, with $x_0=1$ available for padding. After $r$ queries the algorithm receives a set $P$ from a known nonempty family $\mathcal P\subseteq 2^{[n]}$. It makes up to $s$ further queries and outputs a sign $Z$. We maximize
+\[
+  \min_{x,P}\chi_P(x)\,\mathbb E[Z\mid x,P],
+  \qquad \chi_P(x)=\prod_{i\in P}x_i.
+\]
+Write $B$ for the optimum and $B_{\mathrm{cl}}$ for the optimum when only a classical record passes between stages. In both models the second stage is quantum and may depend on the request. Within each stage arbitrary intermediate operations are allowed.
+
+\begin{theorem}\label{th:gap}
+Let $r=1$ and let $\mathcal P$ consist of all $p$-sets, where $p=2s+1\le n$. Then $B=\sqrt{p/n}$. As $p\to\infty$ with $p=o(n)$,
+\[
+ (1-e^{-1}-o(1))\sqrt{p/n}\le B_{\mathrm{cl}}
+ \le (\sqrt{2/\pi}+o(1))\sqrt{p/n}.
+\]
+\end{theorem}
+
+Thus even a single query can leave useful information that no measurement can fully preserve for later use. The distinction disappears when $s=0$, for every $r$ and every request family.
+
+Van Dam's oracle interrogation algorithm \cite{Dam} encodes low-degree characters and measures in the Walsh basis. For a parity specified after a parallel batch, the relevant quantity is the overlap of a vector of character amplitudes with its translate \cite[Section 2]{First}, \cite[Section 2]{Window}. Group identification gives another setting where parallel queries suffice \cite{CP}, with a fixed identification task. Random access codes for Boolean functions \cite{DM} bound the length of the message. Here the message has unrestricted length and both encoder and decoder have query budgets.
+
+\section{An exact formula}
+
+Write $\mathcal S=\{S\subseteq[n]:|S|\le r\}$. For each $P$ join $S,T\in\mathcal S$ if
+\begin{equation}\label{eq:edge}
+ |S\triangle T\triangle P|\le 2s.
+\end{equation}
+Include loops. For a probability vector $a$ on $\mathcal S$ put
+\[
+ F_P(a)=\max_b\sum_{S,T}\sqrt{b_{ST}b_{TS}},
+ \qquad b_{ST}\ge0,\quad \sum_T b_{ST}\le a_S,
+\]
+where $b$ vanishes off the graph. Sums count both orientations of an ordinary edge.
+
+\begin{theorem}\label{th:formula}
+The optimal bias is
+\[
+ B=\max_a\min_{P\in\mathcal P} F_P(a).
+\]
+There is an optimal algorithm with two parallel batches, one per stage.
+\end{theorem}
+
+The vector $a$ is common to all requests. The edge variables may depend on $P$. The program is second-order conic since a nonnegative variable $h$ below each geometric mean satisfies $h^2\le b_{ST}b_{TS}$.
+
+\begin{lemma}\label{lem:graph}
+For $v_S=\sqrt{a_S}$ and any contraction $M$ supported on the graph of $P$, we have $|v^*Mv|\le F_P(a)$.
+\end{lemma}
+\begin{proof}
+Delete zero weights and isolated vertices, which do not contribute. The dual formula is
+\[
+ F_P(a)=\inf\left\{\sum_S a_S d_S:
+ d_S>0,\quad d_S d_T\ge1\ \text{on edges}\right\}.
+\]
+Indeed the row multipliers $d_S$ must satisfy
+$2\sqrt{uv}\le d_Su+d_Tv$ for each unordered edge and all $u,v\ge0$, and $d_S\ge1$ on loops. These conditions suffice. Strong duality follows by taking all allowed entries positive and small, with strict row inequalities and strict inequalities for the geometric means.
+
+Let $D=\operatorname{diag}(d_S)$. The matrix $D^{-1/2}MD^{-1/2}$ is still contractive. To see this, put $l_S=\log d_S$ and take unit vectors
+$f_t(u)=e^{-(u-t)/2}\mathbf1_{\{u\ge t\}}$ in $L^2(\mathbb R)$.
+Their inner products are $e^{-|t-t'|/2}$. Compress $M\otimes I$ between the isometries attaching $f_{-l_T}$ to column $T$ and $f_{l_S}$ to row $S$. On the support of $M$ the multiplier is $e^{-(l_S+l_T)/2}$ as required. Testing on $D^{1/2}v$ proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:formula}]
+Purify the first stage. Its final state has a Walsh expansion
+$\psi(x)=\sum_{S\in\mathcal S}\chi_S(x)\psi_S$, since each query increases degree by at most one \cite{BBCMW}. Parseval gives a probability vector $a_S=\|\psi_S\|^2$. Pull the final sign observable back through the second stage to obtain a Hermitian contraction $M_P(x)$ on the first memory. Its degree is at most $2s$, counting queries on both sides.
+
+On vector-valued functions of uniform $x$, multiplication by $\chi_P M_P$ is a contraction. Compress to the orthonormal family $\chi_S\psi_S/\sqrt{a_S}$ for $a_S>0$. Entry $S,T$ uses only the Fourier coefficient of $M_P$ at $S\triangle T\triangle P$, so \eqref{eq:edge} holds. The quadratic form at $\sqrt a$ is the bias averaged over $x$. Lemma~\ref{lem:graph} bounds this average for each request.
+
+Conversely, prepare $\sum_S\sqrt{a_S}\chi_S(x)|S\rangle$ in parallel. For $|P|\le2s$ the loops give $F_P(a)=1$ and pairing the requested bits suffices. Otherwise there are no loops. Split each occupied $|S\rangle$ into labels $|S,T\rangle$ with amplitudes $\sqrt{b_{ST}/a_S}$, retaining a separate flag and the original label for any unused mass. For each unordered edge partition $S\triangle T\triangle P$ into two sets of size at most $s$, assigning one to each orientation. Apply the corresponding character by parallel queries. Measure the swap of $S,T$ on the edge space and return a fair coin on the unused part. The product of phases on the two orientations is $\chi_P(x)$, giving expectation $\chi_P(x)F_P(a)$ pointwise for an optimizing split.
+\end{proof}
+
+When $s=0$ the graph is a partial matching, so
+$F_P(a)=\sum_S\sqrt{a_S a_{S\triangle P}}$ with missing weights zero. Measuring the first state in the Walsh basis before learning $P$ gives a string whose parity on $P$ has exactly this bias by orthogonality. Thus $B_{\mathrm{cl}}=B$.
+
+For all masks together, exact recovery of the requested parity is possible precisely when $r+2s\ge n$. Sufficiency follows by reading $\min(r,n)$ fixed bits. For necessity, equality in $\sum\sqrt{b_{ST}b_{TS}}\le\sum b_{ST}\le1$ forces symmetry and saturation. For any occupied $S$ request its complement. A neighbor $T$ must have $|T|\ge n-2s$.
+
+\section{Keeping the first query coherent}
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+Write $\rho=p/n$. The nonisolated vertices are the empty set and the singletons in $P$. They form a complete graph without loops. Taking $d_\varnothing=\sqrt\rho$ and $d_{\{i\}}=1/\sqrt\rho$ there and averaging the dual bound over $P$ gives $B\le\sqrt\rho$. Equality follows by putting half the mass at the empty set and $1/(2n)$ at each singleton. Send the empty mass uniformly to the requested singletons and their masses back to the empty set.
+
+For the classical upper bound average over independent uniform $x,P$. Refine the first measurement into rank-one outcomes. The probabilities have the form
+\[
+ \Pr(z\mid x)=|c_z+\textstyle\sum_i b_{zi}x_i|^2,\qquad
+ \sum_z(|c_z|^2+\|b_z\|_2^2)=1
+\]
+by the degree-one state expansion and Parseval. The same proof uses integrals for a general measurement, taking the trace measure on the finite span of the coefficients. Write $f_{z,P}(x)$ for the conditional mean of the second algorithm given the record and request. It is bounded by one and has degree at most $p-1$.
+
+Fix $z$ and suppress the subscript. In the correlation with $\chi_P f_{z,P}$, the constant in the probability disappears. Only linear terms in $P$ and pairs contained in $P$ survive, by degree. The pairs contribute at most
+\[
+ \mathbb E_x\left|\left|\sum_{i\in P}b_i x_i\right|^2
+                 -\sum_{i\in P}|b_i|^2\right|
+ \le 2\sum_{i\in P}|b_i|^2.
+\]
+This averages to $2\rho\|b\|_2^2$. The linear part is bounded by
+$2\mathbb E_{P,x}|\sum_{i\in P}u_i x_i|$ for the real vector
+$u_i=\operatorname{Re}(\overline c b_i)$.
+
+We claim uniformly for real unit vectors $u$ that
+\begin{equation}\label{eq:abs}
+ \mathbb E_{P,x}\left|\sum_{i\in P}u_i x_i\right|
+ \le (\sqrt{2/\pi}+o(1))\sqrt\rho .
+\end{equation}
+Start with $p$ independent uniform indices and replace each repeated draw by a uniform unused index, testing membership against the already corrected list. This samples without replacement. Give each position an independent random sign, shared across the two lists. At step $j$ replacement has probability $(j-1)/n$, and conditionally both old and new indices are marginally uniform by symmetry. Thus the mean square difference of the sums is at most $4\sum_{j=1}^p(j-1)/n^2=O(\rho^2)$.
+
+The independent sum divided by $\sqrt\rho$ has characteristic function
+$\phi(t)=(n^{-1}\sum_i\cos(tu_i/\sqrt\rho))^p$.
+For fixed $t$ the base is at least $1-t^2/(2p)$, eventually positive. Hence $\liminf\phi(t)\ge e^{-t^2/2}$ along every sequence of unit vectors. For the normalized sum $Y$,
+\[
+ \mathbb E|Y|=\frac2\pi\int_0^\infty\frac{1-\phi(t)}{t^2}\,dt
+\]
+by the integral for $|y|$ and Tonelli's theorem. The integrand is bounded by $\min(1/2,2/t^2)$ since $\mathbb E Y^2=1$. Thus the limsup is at most the absolute first moment of a standard normal, proving \eqref{eq:abs}. Summing over records and using $2|c_z|\|b_z\|_2\le |c_z|^2+\|b_z\|_2^2$ proves the upper bound.
+
+For the lower bound apply the one-query strategy on a random $m$-set, $m=\lfloor n/p\rfloor$, measuring immediately in the Walsh basis. This predicts each selected bit with bias $1/\sqrt m$. Predict one bit of the intersection and compute the remaining parity exactly. Guess on a miss, of probability at most $(1-p/n)^m\le e^{-1}+o(1)$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BBCMW} R. Beals, H. Buhrman, R. Cleve, M. Mosca and R. de Wolf, Quantum lower bounds by polynomials, \emph{J. ACM} \textbf{48} (2001), 778--797.
+\bibitem{First} L. Blanchi, Worst-case quantum query complexity of total Boolean functions at small error, \href{https://hexagonmath.org/abs/2612.02306v1}{Hexagon 2612.02306v1} (2026).
+\bibitem{Window} L. Blanchi, The critical window for nonadaptive quantum query complexity, \href{https://hexagonmath.org/abs/2612.03078v1}{Hexagon 2612.03078v1} (2026).
+\bibitem{CP} D. Copeland and J. Pommersheim, Quantum query complexity of symmetric oracle problems, \emph{Quantum} \textbf{5} (2021), \href{https://doi.org/10.22331/q-2021-03-07-403}{403}.
+\bibitem{DM} J. F. Doriguello and A. Montanaro, Quantum random access codes for Boolean functions, \emph{Quantum} \textbf{5} (2021), \href{https://doi.org/10.22331/q-2021-03-07-402}{402}.
+\bibitem{FGGS} E. Farhi, J. Goldstone, S. Gutmann and M. Sipser, A limit on the speed of quantum computation in determining parity, \href{https://arxiv.org/abs/quant-ph/9802045}{arXiv:quant-ph/9802045} (1998).
+\bibitem{Dam} W. van Dam, Quantum oracle interrogation: Getting all information for almost half the price, \emph{FOCS} (1998), 362--367.
+\end{thebibliography}
+\end{document}

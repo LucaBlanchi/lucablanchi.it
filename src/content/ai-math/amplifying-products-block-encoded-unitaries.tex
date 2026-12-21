@@ -1,0 +1,234 @@
+% date: 2026-12-21
+% subject: cs.CC
+% cross-list: quant-ph
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Amplifying Products of Block-Encoded Unitaries}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\title[Amplifying products of block-encoded unitaries]{Amplifying Products of Block-Encoded Unitaries}
+\author{Luca Blanchi}
+\date{December 21, 2026}
+\subjclass[2020]{Primary 68Q12; Secondary 81P68}
+\keywords{Quantum query complexity, block encoding, amplitude amplification, quantum walks, Clifford algebra}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Suppose that the available unitaries have upper-left blocks $yU_j$, where the $U_j$ are unitary and $0<y\le1$ is known. A query selects a block encoding or its inverse in superposition. We show that implementing $U_k\cdots U_1$ to fixed operator norm error $\varepsilon\in(0,1)$ takes $(k+O_\varepsilon(k^{1/3}))/y$ queries in the worst case, uniformly in $y$. For sufficiently small fixed error and $y\le1/\sqrt2$, the excess over $k/y$ has order $k^{1/3}/y$. A wave packet carries the input along a path of block encodings. Conversely, hidden signs force a zero of order $k$ in the polynomial for the target overlap. We also determine the exponential rate below threshold and prove the same bounds for tensor products of normalized sums of anticommuting observables given access to the individual signs.
+\end{abstract}
+\maketitle
+
+\section{The cost of a product}
+
+Multiplying $k$ block encodings with a common amplitude $y$ gives a block with amplitude $y^k$. One can instead amplify each factor exactly by oblivious amplitude amplification \cite{GSLW}. For small $y$ this costs about $\pi/(2y)$ queries per factor. How much does it cost to amplify the product as a whole?
+
+Let $B_j$ be unitaries with a designated block
+\[
+ (\langle 0|\otimes I)B_j(|0\rangle\otimes I)=yU_j,\qquad 1\le j\le k,
+\]
+where the $U_j$ act on the same finite-dimensional space. We allow all unitary completions and arbitrary finite dimensions. One query applies the direct sum of $I$, all $B_j$ and all $B_j^*$. Thus both the index and the direction are under coherent control. Known gates are free. The algorithm may depend on the dimensions and on $y$.
+
+The output of a circuit $C$ is a block $L^*CR$ between fixed isometries. Its error is
+$\|L^*CR-U_k\cdots U_1\|$ in operator norm, with the phase fixed and without renormalization. Write $e_{t,k}(y)$ for the optimal worst-case error with at most $t$ queries, taking the supremum of the dimension-specific optima. Let $Q_\varepsilon(k,y)$ be the least $t$ with $e_{t,k}(y)\le\varepsilon$.
+
+\begin{theorem}\label{th:main}
+For every fixed $0<\varepsilon<1$,
+\[
+ yQ_\varepsilon(k,y)=k+O_\varepsilon(k^{1/3})
+ \qquad(0<y\le1).
+\]
+There are absolute constants $c,\varepsilon_0>0$ such that for all sufficiently large $k$,
+\[
+ yQ_\varepsilon(k,y)\ge k+ck^{1/3}
+ \qquad(0<y\le1/\sqrt2,\quad 0<\varepsilon\le\varepsilon_0).
+\]
+\end{theorem}
+
+The scale of the transition comes from the dispersion of a walk at its maximum velocity. To see the behavior farther below threshold, set
+$A(s)=\operatorname{arsinh}(y\sinh s)$.
+
+\begin{theorem}\label{th:rate}
+For fixed $0<y<1$ and $1\le r\le1/y$,
+\[
+ \lim_{k\to\infty}-\frac1k\log(1-e_{\lfloor rk\rfloor,k}(y))
+ =\sup_{s\ge0}\{s-rA(s)\}.
+\]
+For $t<k$ the error is one.
+\end{theorem}
+
+The converse already holds for scalar targets and two-dimensional encodings. Section~\ref{sec:cliff} gives a different example where the algorithm has access to every sign in a linear combination defining each target. There the same theorems hold although the algorithm need never call the block encoding used in our upper bound.
+
+\subsection*{Related work}
+Product constructions such as \cite{DLX} address the cost of encoding matrix products. Here the output must have amplitude close to one. In the reflection model the purifier of Belovs and Jeffery \cite[Theorem 3.7]{BJ} has query weight $1/y$ at gap $y$. Low \cite[Section 5]{Low} studies compositions of matrix transformations via transfer functions. We ask for a bound on the number of calls in every run and determine the order of its correction at small error.
+
+Our construction uses a circuit clock \cite{CGD} and qubitization \cite{LC}. Osborne and Linden \cite{OL} used packets of cube-root width in a spin chain. The dispersion relation below also occurs in the discrete walk of Bisio, D'Ariano and Tosini \cite{BDT}. Sunada and Tate \cite[Theorems 1.3 and 1.4]{ST} describe the transition and large deviations of walks on the line. To prove optimality among arbitrary query algorithms we derive a bound for incomplete polynomials, whose restricted range was studied by Saff and Varga \cite{SV}.
+
+\section{A walk carrying the product}\label{sec:walk}
+
+Put $U_j$ on the edge from $j-1$ to $j$ of the integer line. Outside $1\le j\le k$ use known encodings of $yI$. At each vertex the isometry $V$ prepares the equal superposition of the two incident half-edges and initializes the encoding ancilla to zero. The involution $O$ interchanges the ends of each edge, applying $B_j$ to the right and $B_j^*$ to the left. This uses one query. A circuit on a finite interval suffices throughout, since endpoints more than $t+2$ steps beyond the packets cannot be reached and unused half-edges may be fixed.
+
+The compression $H=V^*OV$ has forward entries $yU_j/2$ and their adjoints on the reverse edges. Put $G_j=I$ for $j\le0$, $G_j=U_j\cdots U_1$ for $1\le j\le k$, and $G_j=G_k$ thereafter. Conjugating $H$ by the diagonal matrix of the $G_j$ gives the scalar walk with Fourier multiplier $y\cos p$. This change of basis is only used in the analysis. Every matrix element of a polynomial in $H$ from a site at or left of zero to a site at or right of $k$ carries the same factor $G_k$.
+
+Set $W=(2VV^*-I)O$. For $H\psi=\lambda\psi$, its matrix in the basis
+$V\psi,(OV\psi-\lambda V\psi)/\sqrt{1-\lambda^2}$ is
+\[
+ \begin{pmatrix}\lambda&\sqrt{1-\lambda^2}\\
+ -\sqrt{1-\lambda^2}&\lambda\end{pmatrix}.
+\]
+Thus $V^*W^tV=T_t(H)$, with $T_t(\cos\alpha)=\cos(t\alpha)$. For propagation in one direction use $J=(I-iO)V/\sqrt2$ instead. Multiplication in the same basis gives
+\begin{equation}\label{eq:branch}
+ J^*W^tJ=\cos(t\alpha)-i\sin\alpha\sin(t\alpha),
+ \qquad \alpha=\arccos H.
+\end{equation}
+Both identities extend to $\lambda=\pm1$ directly. On the source and sink below $J$ uses only known edges, so exactly $t$ queries suffice.
+
+\begin{proof}[Upper bound in Theorem~\ref{th:main}]
+Use the Fourier convention $\widehat f(p)=\sum_j f_j e^{-ijp}$. On sites $-L,\ldots,-1$ take a unit packet obtained by sampling a fixed smooth nonzero bump supported in $(-1,0)$ at $j/L$, normalizing and multiplying by $i^j$. Translate it by $D=k+L+1$ for the output and take $t$ nearest to $D/y$.
+
+Under $|\widehat f(p)|^2\,dp/(2\pi)$ let $\delta=p-\pi/2$ reduced to $[-\pi,\pi]$. Then $\mathbb E|\delta|^m=O(L^{-m})$ for $1\le m\le4$. Indeed the normalized unmodulated samples have second differences of size $O(L^{-5/2})$ on $O(L)$ sites. Parseval bounds the fourth moment of $|1-e^{i\delta}|$, which dominates a constant times $|\delta|$ before taking powers.
+
+The compressed scalar is the expectation of the right side of \eqref{eq:branch} at $\lambda=y\cos p$ times $e^{iDp}$. The multiplier differs from $e^{-it\alpha}$ by at most $\lambda^2$. For $|\delta|\le1$,
+\[
+ \alpha=\pi/2+\arcsin(y\sin\delta)
+        =\pi/2+y\delta+O(y|\delta|^3)
+\]
+uniformly, since $1-y^2\sin^2\delta\ge\cos^2(1)$. Correct the phase by $i^{t-D}$. Using $|ty-D|\le1/2$ and bounding the error by two outside this interval gives error
+$O(L^{-1}+(k+L)L^{-3})$. Take $L=\lceil C_\varepsilon k^{1/3}\rceil$ with $C_\varepsilon$ large enough.
+\end{proof}
+
+\section{A polynomial obstruction}\label{sec:polynomial}
+
+For each slot independently choose signs $g_j,h_j$ and use the involution
+\[
+ g_j\begin{pmatrix}h_j u&\sqrt{1-u^2}\\
+ \sqrt{1-u^2}&-h_j u\end{pmatrix},\qquad -1\le u\le1.
+\]
+At $u=y$ the target is $\prod_j g_jh_j$. Keep the circuit fixed and let $p(u)$ be the real part of its scalar output multiplied by this sign and averaged over all choices. In each surviving term every slot is used an odd number of times by averaging over $g_j$, and contributes an odd number of diagonal entries by averaging over $h_j$. Thus
+\begin{equation}\label{eq:jet}
+ p(u)=u^k q(u^2),\quad \deg p\le t,\quad |p(u)|\le1
+ \ \ (-1\le u\le1),\qquad p(y)\ge1-\varepsilon
+\end{equation}
+for error $\varepsilon$. The norm bound holds because all the deformed queries are unitary. If $t<k$, the overlap vanishes, and the zero block attains error one.
+
+\begin{lemma}\label{lem:tilt}
+Every polynomial in \eqref{eq:jet} satisfies $|p(y)|\le\exp(tA(s)-ks)$ for all $s\ge0$.
+\end{lemma}
+\begin{proof}
+Write $P(v)=v^k q(v)^2$, of degree at most $t$. For $0<a<1$ define
+\[
+ v_a(w)=\frac{1+a^2}{2}-\frac{1-a^2}{4}(w+w^{-1}),
+ \qquad b=\frac{1-a}{1+a},\qquad B_b(w)=\frac{w-b}{1-bw}.
+\]
+On the unit circle $v_a$ ranges over $[a^2,1]$ and $v_a(b)=0$. Hence
+\begin{equation}\label{eq:schur}
+ F(w)=w^t P(v_a(w))/B_b(w)^k
+\end{equation}
+is analytic in the disk and bounded there by one. The degree cancels the pole at zero and the prescribed zero cancels the denominator at $b$.
+
+For $s>0$ and $y<1$ take $a=\tanh A(s)/\tanh s$ and $w=e^{-2A(s)}$. Then $v_a(w)=a^2\cosh^2 A(s)-\sinh^2 A(s)=y^2$ and $B_b(w)=e^{-2s}$. Taking square roots gives the claim. The other cases are immediate.
+\end{proof}
+
+\begin{proof}[Lower bounds in Theorem~\ref{th:main}]
+For $\eta=1-ty/k>0$ take $s=\sqrt\eta$. Since $A(s)\le y(s+s^3/5)$ for $0\le s\le1$, Lemma~\ref{lem:tilt} gives $1-\varepsilon\le\exp(-4k\eta^{3/2}/5)$.
+
+For the positive correction suppose there were a sequence with $k\to\infty$, $y\le1/\sqrt2$, $p(y)\to1$ and $yt\le k+o(k^{1/3})$. This would follow from failure of the asserted uniform constants by letting both $c$ and $\varepsilon_0$ tend to zero. Increase the degree bound if needed so $yt=k+o(k^{1/3})$. Pass to a subsequence with $y\to y_0$. In \eqref{eq:schur} take $a=y$, $w=\exp(-yz/k^{1/3})$. Uniformly for $z$ in compact sets,
+\begin{align*}
+ \log B_b(w)
+ &=-2\operatorname{artanh}\left(\frac{\tanh(yz/(2k^{1/3}))}{y}\right)\\
+ &=-z/k^{1/3}-(1-y^2)z^3/(12k)+O(k^{-5/3}).
+\end{align*}
+The quotient inside the inverse hyperbolic tangent extends analytically at $y=0$. Consequently $w^t/B_b(w)^k$ tends to $\exp(dz^3)$ with $d=(1-y_0^2)/12>0$.
+
+The entire functions $P(v_y(w))$ of $z$ are locally bounded on the closed right half-plane by \eqref{eq:schur}, and on the left by evenness. A subsequence converges locally uniformly to an even entire $G$ with $G(0)=1$. Then $e^{dz^3}G(z)$ has modulus at most one on the right half-plane, value one at zero and derivative zero there. If nonconstant, its first nonconstant Taylor term has degree at least two and positive real part along some ray in the open right half-plane, a contradiction. But $e^{-dz^3}$ is not even.
+\end{proof}
+
+\section{The exponential rate}
+\begin{proof}[Proof of Theorem~\ref{th:rate}]
+Lemma~\ref{lem:tilt} gives the lower bound on the rate. For the reverse inequality start the walk of Section~\ref{sec:walk} at vertex zero and compress at $k$, using $V$ at both ends. The scalar multiplying the target is
+\[
+ c_{t,k}=\frac1{2\pi}\int_0^{2\pi} T_t(y\cos p)e^{-ikp}\,dp.
+\]
+The sign in the Fourier exponent is immaterial by symmetry. Correcting a known phase gives $1-e_{t,k}\ge |c_{t,k}|$.
+
+For $1<r<1/y$ take $t$ to be the largest integer at most $rk$ of the same parity as $k$. Choose $s>0$ by $A'(s)=k/t$, possible for all large $k$ since
+\[
+ A'(0)=y,\qquad A'(\infty)=1,\qquad
+ A''(s)=\frac{y(1-y^2)\sinh s}{(1+y^2\sinh^2s)^{3/2}}>0 .
+\]
+Thus $s$ converges to the maximizer in the theorem. We show that
+\[
+ c_{t,k}=i^{t-k}\frac{\exp(tA(s)-ks)}{\sqrt{2\pi t A''(s)}}(1+o(1)).
+\]
+
+Shift the contour to $p-is$ by periodicity. The ellipse $y\cos(p-is)$ has semiaxes $y\cosh s$ and $y\sinh s$. The second is $\sinh A(s)$ and the first is strictly smaller than $\cosh A(s)$. Thus it touches the ellipse with semiaxes $\cosh A(s),\sinh A(s)$ only at $p=\pi/2,3\pi/2$. Away from fixed neighborhoods of these points it lies in an ellipse of parameter $A(s)-\delta$ for some uniform $\delta>0$. There $|T_t|\le e^{t(A(s)-\delta)}$ by $2T_t((z+z^{-1})/2)=z^t+z^{-t}$.
+
+At $p=\pi/2+u$ the shifted argument is $i\sinh A(s+iu)$. The growing term of $T_t$ is $i^t e^{tA(s+iu)}/2$, the other exponentially smaller. Including the Fourier factor, the exponent after extracting the constant is
+$-tA''(s)u^2/2+O(t|u|^3)$ since the linear term cancels. Its real part is at most $-c t u^2$ in a small fixed neighborhood. Rescaling by $\sqrt t$ and integrating gives half the stated asymptotic by dominated convergence. The second neighborhood contributes the same by parity.
+
+At $r=1$, separate calls give amplitude $y^k$, matching the bound as $s\to\infty$. At $r=1/y$, use monotonicity in the budget and let $r$ increase to $1/y$ from below. The maximizing $s$ tends to zero, so the rate vanishes.
+\end{proof}
+
+\section{Access to individual Clifford signs}\label{sec:cliff}
+Let $\Gamma_1,\ldots,\Gamma_n$ be Hermitian involutions on a common finite-dimensional space, anticommuting in pairs. Set
+\[
+ U_x=y\sum_{i=1}^n x_i\Gamma_i,\qquad y=1/\sqrt n,\qquad x\in\{-1,1\}^n .
+\]
+Then $U_x^2=I$. Given $k$ independent strings we want the tensor product of the $U_x$ on separate registers. A query selects a string and a coordinate and applies that sign, with a dummy option. Compressing $\operatorname{diag}_i(x_i\Gamma_i)$ to the uniform address gives $yU_x$ in one query, so the preceding constructions apply.
+
+\begin{theorem}\label{th:signs}
+Theorems~\ref{th:main} and \ref{th:rate} hold for this sign oracle. For one string and $0\le\varepsilon<1$ the cost is the least positive odd integer at least
+$\arcsin(1-\varepsilon)/\arcsin y$.
+\end{theorem}
+\begin{proof}
+We recover \eqref{eq:jet} despite access to the individual signs. Take $n\ge2$ first. On the tensor product of the label space of one string and the input port, let $X_i$ multiply by $x_i$, $R_i$ flip coordinate $i$ and $C_i=X_i\Gamma_i$. Put
+\[
+ A=y\sum_i C_i,\qquad B=y\sum_i C_iR_i,\qquad K=AB.
+\]
+The $C_iR_i$ are skew-adjoint, anticommute in pairs and anticommute with every $C_j$. Hence $A^2=I$, $B^2=-I$, $AB=-BA$ and $K$ is a Hermitian involution anticommuting with $A$. On constant label vectors $B$ agrees with $A$, so $K$ fixes these vectors. The simultaneous flip $R=\prod_i R_i$ commutes with $K$ and anticommutes with $A$.
+
+Split $X_i=D_i+E_i$ with $E_i=(X_i-KX_iK)/2$. Then $D_i$ commutes and $E_i$ anticommutes with $K$, and both anticommute with $R$. Since $K-X_iKX_i=2yAC_iR_i$ and $2E_i=-(K-X_iKX_i)X_iK$, we have $E_i^2=y^2I$. Expanding the two involution squares gives $D_i^2=(1-y^2)I$ and $D_iE_i+E_iD_i=0$. Consequently
+\[
+ X_i(u)=\sqrt{1-u^2}\,D_i/\sqrt{1-y^2}+u E_i/y
+\]
+is an involutory unitary, equal to $X_i$ at $y$.
+
+To apply this deformation, concatenate the circuit input maps for all label tuples horizontally, dividing by the square root of the number of tuples times the port dimension. This gives a matrix of Hilbert--Schmidt norm one. Gates act on the left. At a query replace the current matrix $M$ by
+$\sum_a P_a M X_a(u)$, where $P_a$ are the orthogonal address projections, the letter acts on the selected string and its port, and the dummy letter is identity. This preserves Hilbert--Schmidt norm by orthogonality. At $u=y$ each block of columns follows its actual circuit.
+
+Take the real Hilbert--Schmidt pairing with the similarly normalized row of target maps embedded by $L$. At $y$ it is the average real normalized trace of the target adjoint times the output block, at least $1-\varepsilon$. The initial row is fixed on the right by each $K$ and $R$. The target row has eigenvalue $-1$ for each, since it is a constant row multiplied by the product of the $A$ operators. Hence every surviving term uses an odd number of letters and an odd number of $E_i$ terms on each string. This proves \eqref{eq:jet}. For $n=1$ the ordinary parity degree bound on the block requires $k$ calls, and $k$ suffice.
+
+For one string put $\theta=\arcsin y$. With $t\ge1$ calls the overlap $p(\sin v)$ is a real trigonometric polynomial bounded by one, vanishing at zero and of degree at most the largest odd $N\le t$. Its arcsine has slope bounded by $N$ wherever defined. Indeed first scale the polynomial strictly inside $(-1,1)$. If the bound failed, a cosine of frequency $N$ matching the value and slope sign would cross it in the wrong direction between two consecutive extrema. The difference would have three zeros there and at least one in each other interval in a period, exceeding $2N$. Remove the scaling by continuity. Thus for $N\theta\le\pi/2$ the overlap is at most $\sin(N\theta)$.
+
+Conversely attenuate the one-call block by a known flag to amplitude $\sin\phi$, where $\phi=\min(\theta,\pi/(2N))$. Alternating reflections about the prepared space and the complement of the accepted space give amplitude $\sin(N\phi)$ in $N$ calls. Indeed each input basis vector has accepted and rejected coordinates $(\sin\phi,\cos\phi)$ in its own orthogonal plane, since the accepted block is proportional to a unitary. Each pair of reflections adds $2\phi$ and costs two calls by conjugating the input reflection. This proves the formula.
+\end{proof}
+
+For the same fixed positive error on one block and on the entire tensor product, the ratio of the single-copy cost to the limiting cost per copy tends as $n\to\infty$ to $\arcsin(1-\varepsilon)$. This exceeds one precisely for $\varepsilon<1-\sin 1$. Separate approximations at error $\varepsilon$ need not give product error $\varepsilon$.
+
+There is also an exact saving. At $n=2$ one copy costs three queries. Two copies need at least four since \eqref{eq:jet} for $t\le3$ gives overlap at most $y^2$. On a path of three vertices prepare the unique incident half-edge at either endpoint and the uniform pair at the middle. After conjugation the two entries of $H$ along the path are $y/\sqrt2$. The endpoint entry of $-T_4(H)$ is $4y^2(1-y^2)=1$. Thus four queries suffice.
+
+\begin{thebibliography}{99}
+\bibitem{BJ} A. Belovs and S. Jeffery, Space-efficient quantum error reduction without log factors, \href{https://arxiv.org/abs/2502.09249}{arXiv:2502.09249}.
+\bibitem{BDT} A. Bisio, G. M. D'Ariano and A. Tosini, Quantum field as a quantum cellular automaton: the Dirac free evolution in one dimension, \href{https://arxiv.org/abs/1212.2839}{arXiv:1212.2839}.
+\bibitem{CGD} R. J. Costales, A. Gunning and T. Dorlas, Efficiency of Feynman's quantum computer, \href{https://arxiv.org/abs/2309.09331}{arXiv:2309.09331}.
+\bibitem{DLX} D. Dong, Y. Li and J. Xue, Products between block-encodings, \href{https://arxiv.org/abs/2509.15779}{arXiv:2509.15779}.
+\bibitem{GSLW} A. Gily\'en, Y. Su, G. H. Low and N. Wiebe, Quantum singular value transformation and beyond: exponential improvements for quantum matrix arithmetics, \href{https://arxiv.org/abs/1806.01838}{arXiv:1806.01838}.
+\bibitem{Low} G. H. Low, Multivariate quantum signal processing, \href{https://arxiv.org/abs/2610.01125}{arXiv:2610.01125}.
+\bibitem{LC} G. H. Low and I. L. Chuang, Hamiltonian simulation by qubitization, \emph{Quantum} \textbf{3} (2019), 163.
+\bibitem{OL} T. J. Osborne and N. Linden, The propagation of quantum information through a spin system, \href{https://arxiv.org/abs/quant-ph/0312141}{arXiv:quant-ph/0312141}.
+\bibitem{SV} E. B. Saff and R. S. Varga, Uniform approximation by incomplete polynomials, \href{https://doi.org/10.1155/S0161171278000411}{Int. J. Math. Math. Sci. \textbf{1} (1978)}.
+\bibitem{ST} T. Sunada and T. Tate, Asymptotic behavior of quantum walks on the line, \href{https://arxiv.org/abs/1108.1878}{arXiv:1108.1878}.
+\end{thebibliography}
+\end{document}

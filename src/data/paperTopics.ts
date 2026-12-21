@@ -13,6 +13,9 @@ const topics: Record<string, string[]> = {
   ],
   "Quantum queries and proof complexity": [
     "quantum-query-bounds",
+    "amortized-quantum-query-complexity",
+    "amplifying-products-block-encoded-unitaries",
+    "quantum-queries-delayed-parity",
     "quantum-adaptivity-parallelism",
     "quantum-parity-composition",
     "weakly-unbounded-quantum-queries",
