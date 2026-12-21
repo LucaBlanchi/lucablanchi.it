@@ -1,0 +1,407 @@
+% date: 2026-12-21
+% subject: math.AT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Simplicial Volume of Lens Spaces and Rational Homology Five-Spheres}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\CP}{\mathbb {CP}}
+\newcommand{\HP}{\mathbb {HP}}
+\newcommand{\RP}{\mathbb {RP}}
+\newcommand{\vol}[2]{\lVert #1\rVert_{#2}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Gr}{Gr}
+\numberwithin{equation}{section}
+
+\newcommand{\tpose}{^{\mathsf T}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\begin{document}
+\title[Simplicial volume of rational homology spheres]{Simplicial Volume of Lens Spaces and Rational Homology Five-Spheres}
+\author{Luca Blanchi}
+\date{December 21, 2026}
+\subjclass[2020]{Primary 57N65; Secondary 57K30, 55N10}
+\keywords{Integral simplicial volume, p-adic simplicial volume, lens spaces, torsion, linking forms}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We prove that the integral simplicial volume of a three-dimensional lens space $L(m,q)$ grows as $\log m$, uniformly in $q$. For the upper bound we realise the linking form by a surgery diagram of logarithmic size. The resulting manifold admits a degree-one map to the lens space.
+
+We also construct simply connected rational homology five-spheres with prescribed simplicial volumes over $\mathbb Q_p$ at finitely many primes. At each such prime we may prescribe any power $p^k>2$ with $k\ge1$ while making the weightless mod~$p$ and integral $p$-adic simplicial volumes arbitrarily large. At every other prime all three volumes are one.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How many singular simplices are needed to record an element of large finite order in homology? On a lens space the answer depends on the number of digits of the order. The numerator and denominator of the surgery slope can both be large.
+
+For a compact connected oriented manifold $M$ write $\vol M R$ for the infimum of $\sum_j|c_j|$ over fundamental cycles $\sum_j c_j\sigma_j$ with distinct singular simplices over $R$. We understand relative chains at the boundary. Parentheses, as in $\vol M{(R)}$, indicate the trivial norm, so only support is counted. On $\Z_p$ and $\Q_p$ take $|p|_p=p^{-1}$.
+
+\begin{theorem}\label{lens}
+There is an absolute constant $C$ such that for $m\ge2$ and $\gcd(m,q)=1$,
+\[
+ \log_2 m\le\vol{L(m,q)}{(\Z)}
+ \le\vol{L(m,q)}\Z\le C\log_2 m .
+\]
+\end{theorem}
+
+For $L(m,1)$ the triangulation complexity grows linearly in $m$ \cite{LP}. We triangulate a different manifold mapping to the lens space with degree one. The support bound extends a determinant argument used for finite coefficients on standard lens spaces in \cite{Blanchi}.
+
+Kionke and L\"oh \cite[Theorem~1.1 and Question~1.3]{KL} proved that the weightless mod-$p$, integral $p$-adic and rational $p$-adic volumes of a fixed manifold agree away from finitely many primes. They asked when either comparison with the integral $p$-adic volume is strict. Examples appear in \cite{Blanchi}. Here we fix the exceptional primes and separate two quantities that enter the calculation, the exponent of the torsion and the number of cyclic summands.
+
+\begin{theorem}\label{prescribe}
+Let $S$ be a finite set of primes. For $p\in S$ choose $m_p=p^{k_p}>2$ with $k_p\ge1$, and $R_p>0$. There is a smooth closed simply connected rational homology five-sphere $M$ with
+\[
+ \vol M{\Q_p}=m_p,\qquad
+ \vol M{\Z_p}\ge\vol M{(\F_p)}\ge R_p m_p\qquad(p\in S).
+\]
+For $q\notin S$ prime all three volumes at $q$ are one, and $\vol M{(\Q)}=1$.
+\end{theorem}
+The restriction at two enters in computing degrees of maps from a sphere. We first prove the separation with arbitrarily large lower bounds without this computation.
+
+\section{Torsion and support}
+Let $M$ be closed, connected and oriented of dimension $n$. Put $P_d=\lceil(d+1)/2\rceil$. We write $\Tor$ for the torsion subgroup.
+
+\begin{proposition}\label{support}
+Let $s$ be the support size of an integral fundamental cycle. Then
+$|\Tor H^d(M;\Z)|\le P_d^s$ for $d\ge1$. For $P_d>1$ one has
+\[
+ s\ge \sum_{e\ge d,\ e\equiv d\ (2)}b_e(M;\Q)
+      +\log_{P_d}|\Tor H^d(M;\Z)|.
+\]
+\end{proposition}
+\begin{proof}
+Evaluate integral $d$-cochains on the front $d$-face of each simplex in the support. Let $C_d,B_d\subset\Z^s$ be the images of cocycles and coboundaries. Then $H^d(M;\Z)\to C_d/B_d$ is an isomorphism. Indeed, after subtracting a coboundary, a class in the kernel has all front evaluations zero and its cap with the fundamental cycle vanishes. Apply duality.
+
+The matrix giving $B_d$ has one column for each distinct singular $(d-1)$-face of the front faces. Each row is a sum of $P_d$ vectors of type $e_i-e_j$ or $e_i$, by matching negative terms with positive terms. Every minor of order $r$ has absolute value at most $P_d^r$ by multilinearity. Each determinant in the expansion is zero or a sign, by expansion along a row of support at most one, or by zero row sums. With $r=\rk B_d$ the greatest common divisor of the nonzero maximal minors is the torsion order of $\Z^s/B_d$. This proves the first assertion.
+
+If $e>d$ has the same parity, the constant cochain $1_{e-d}$ is the coboundary of $1_{e-d-1}$. The front evaluations of $a\smile 1_{e-d}$ agree with those of $a$. Hence $C_d\subset B_{d+2}$, and the successive ranks of $C_e/B_e$ use at most $s-r$ dimensions. Combine with the minor bound.
+\end{proof}
+
+By the universal coefficient theorem and duality, the torsion of $H_j$ has the same order as that of $H^{j+1}$ and $H^{n-j}$. Taking $d=2$ proves the first inequality of Theorem~\ref{lens}.
+
+\section{Small surgery diagrams}
+We use integral surgery on links in the three-sphere. For a nonsingular linking matrix $T$, the resulting first homology is $\operatorname{coker}T$ with linking pairing represented by $-T^{-1}$ modulo $\Z$, up to the orientation convention \cite{GS}. Indeed the two-handle trace has intersection matrix $T$ in the basis of handles capped by Seifert surfaces. Passing from absolute to relative second homology gives the presentation, and rational lifts of the relative basis have pairing $T^{-1}$.
+
+\begin{lemma}\label{compress}
+A tridiagonal matrix with diagonal $a_1,\ldots,a_r$ and adjacent entries one is integrally congruent, after adding unimodular summands, to a matrix with diagonal entries of absolute value at most one and other entries of absolute value at most two. Its graph is planar with
+$O(r+\sum_i\log(1+|a_i|))$ vertices and edges.
+\end{lemma}
+\begin{proof}
+For $|a|\ge2$ write $|a|=2u+e$ with $e\in\{0,1\}$. Let $A$ have size equal to the binary length of $u$, diagonal one and subdiagonal $-2$, all other entries zero. Put
+\[
+ U=\begin{pmatrix}0&A\\ A^{\mathsf T}&0\end{pmatrix},
+ \qquad v=\binom{e_1}{-\operatorname{sgn}(a)\,b},
+\]
+where $b$ is the column of digits of $u$, least significant first. As $A^{-1}e_1=(1,2,4,\ldots)^{\mathsf T}$,
+$v^{\mathsf T}U^{-1}v=-2\operatorname{sgn}(a)u$.
+Replace $a$ by $e\operatorname{sgn}(a)$, attach $U$ along $v$, and leave other entries unchanged. Integral elimination of this block recovers $a$ and separates $U$. Its graph is a path and all additional edges run from the old vertex to vertices of that path. Draw each path and its incident edges in a separate sector at the old vertex.
+\end{proof}
+
+\begin{lemma}\label{diagram}
+A connected planar graph with $v$ vertices and $e$ edges carrying such a symmetric matrix is realised by integral surgery on a link whose surgered manifold admits a triangulation with $O(v+e)$ tetrahedra.
+\end{lemma}
+\begin{proof}
+Thicken the vertices of a plane drawing to disjoint discs with fingers along the incident half-edges. Use one boundary curve per disc. Near each edge midpoint insert one or two clasps of the prescribed sign between the two fingers. Each clasp contributes two crossings of equal sign. The component diagrams have no self-crossings before adding at most one curl per component to give the diagonal blackboard framings.
+
+We spell out the linear size estimate. Subdivide the projection sphere into crossing discs, strips between them and complementary polygons, with an extra mark on any crossing-free component. The total number of sides is linear in the diagram size. In a product neighbourhood of the sphere put the overpass and underpass at two fixed heights, interpolating in the strips. Remove narrow tubes about the strands. Each crossing and strip now has one of finitely many local models, with marked meridian and parallel arcs on the tubes. Fix compatible subdivisions on the interfaces first, then triangulate each model relative to them. For the complementary polygons cone their boundary subdivisions and triangulate the resulting triangular prisms. The two outside balls are coned off. The total number of tetrahedra and the total length of the marked blackboard parallels are linear. This is the diagram construction used, for example, in \cite[proof of Theorem~1.8]{Lack}.
+
+Each marked parallel is a surgery slope. Cut its triangulated torus along the curve and cap the two circles by coned discs with matching triangulations. Cone the resulting sphere and identify the two discs. This attaches the required solid torus with linear total cost. A fixed number of subdivisions suffices to pass from the glued cells to ordered simplices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lens}]
+Write the surgery slope $m/q'$ with $0<q'<m$ as a positive continued fraction $[b_1,\ldots,b_r]$. Passing to the subtractive convention gives the chain surgery with diagonal $a_i=(-1)^{i-1}b_i$, up to orientation. The continuant recurrence gives $m\ge\prod b_i$ and $m\ge F_{r+1}$ for the Fibonacci sequence starting with $F_1=F_2=1$. Hence $r+\sum_i\log(1+b_i)=O(\log m)$.
+
+Apply Lemmas~\ref{compress} and~\ref{diagram}. The resulting manifold $N$ has the same linking pairing as the lens space, since unimodular summands contribute nothing. By Hayat-Legrand, Wang and Zieschang \cite[Theorem~2.2]{HWZ}, an element of order $m$ with self-linking $r/m$ for a unit $r$ gives a degree-one map to $L(m,r^{-1})$ in their convention. Transport the corresponding generator from the target to $N$. The image of an ordered triangulation cycle of $N$ gives the required upper bound. The middle inequality is immediate.
+\end{proof}
+
+\section{Prime powers and denominators}
+Passing to finite precision detects how much of a torsion summand survives a denominator. The next argument applies also to compact oriented manifolds with boundary. Write $B_K(M)$ for the larger of the even and odd Betti sums over $K$.
+
+\begin{lemma}\label{eval}
+For a class $\alpha\in H_m(X,A;R)$ over a commutative finite length ring, let $I_d(\alpha)$ be the image of cap product from $H^d(X;R)$ to $H_{m-d}(X,A;R)$. For any representing cycle $\sum c_j\sigma_j$ and either parity,
+\[
+ \sum_{d\equiv\epsilon\ (2)}\ell(I_d(\alpha))\le\sum_j\ell(c_jR).
+\]
+\end{lemma}
+\begin{proof}
+For a cocycle $a$ of degree $d$ form the vector
+\[
+ E_d(a)=(c_j a(\sigma_j[0,\ldots,d]))_j\in\bigoplus_j c_jR.
+\]
+For each $e$ take the sum of the images in degrees $d\le e$ of the specified parity. Sending a word to the class of its coefficients on the back faces starting at $e$ maps the successive quotient onto $I_e$. Earlier words give boundaries by inserting the exact constant cochain as in Proposition~\ref{support}. Add lengths.
+\end{proof}
+Fix a prime $p$. For a finite module over
+$R_k=\Z/p^k\Z$, write $\ell$ for its composition length,
+normalised by $\ell(\F_p)=1$. Let $x_+=\max(x,0)$.
+For $c=\sum_j c_j\sigma_j$ over $\Z_p$, the ideal generated
+by the reduction of $c_j$ modulo $p^k$ has length
+$(k-v_p(c_j))_+$, where $v_p(0)=+\infty$. Hence
+Lemma~\ref{eval} applied to the reductions $\alpha_k$ gives
+\begin{equation}\label{finitelevels}
+ \sum_j(k-v_p(c_j))_+\ge
+ \max_\epsilon\sum_{d\equiv\epsilon\ (2)}\ell(I_d(\alpha_k)).
+\end{equation}
+For an individual degree, related bounds for the cap image of
+$p^h[M]$ were obtained in \cite[Proposition~3.4]{KL}.
+Here the additive length is what allows contributions from
+the different degrees to be retained simultaneously.
+
+The elementary identity
+\begin{equation}\label{layer}
+      p^{-v}=\frac{(p-1)^2}{p}
+              \sum_{k=1}^\infty p^{-k}(k-v)_+
+              \qquad(v\in\Z_{\ge0})
+\end{equation}
+follows by summing the geometric series and its derivative.
+The two sides are zero for $v=+\infty$.
+Consequently for any $\alpha\in H_m(X,A;\Z_p)$,
+\begin{equation}\label{layerbound}
+ \vol\alpha{\Z_p}\ge
+ \frac{(p-1)^2}{p}\sum_{k=1}^\infty p^{-k}
+        \max_\epsilon\sum_{d\equiv\epsilon\ (2)}
+                  \ell(I_d(\alpha_k)).
+\end{equation}
+
+The bound uses the images of the reductions of the homology
+class, not a lifting of arbitrary finite-ring cocycles.
+
+\subsection{Smith factors of cohomological pairings}
+Let $D$ be a matrix over $\Q_p$. Its nonzero Smith factors
+relative to the standard $\Z_p$-lattices have norms
+$p^{-v_i}$, where $v_i\in\Z$. These are obtained by scaling
+the matrix by a large power of $p$, taking Smith normal
+form over $\Z_p$, then undoing the scaling. Write
+$s_p(D)=\sum_i p^{-v_i}$.
+
+\begin{proposition}\label{det}
+Let $\alpha\in H_m(X,A;\Q_p)$. For finitely many degrees of a
+fixed parity, choose finite sets of absolute degree-$d$ and
+relative degree-$(m-d)$ cocycles with coefficients in $\Z_p$.
+Let $D_d$ be the matrix of their cup pairings on $\alpha$.
+Then
+\[
+                   \vol\alpha{\Q_p}\ge\sum_d s_p(D_d).
+\]
+The right side in particular is at least
+$b(\prod_d|\det D_d|_p)^{1/b}$ when all $D_d$ are square
+nonsingular of total size $b>0$.
+\end{proposition}
+\begin{proof}
+Let $c=\sum_j c_j\sigma_j$ be a cycle, and choose $h\ge0$
+with $p^hc_j\in\Z_p$ for all $j$. For each $k$ use
+Lemma~\ref{eval} on $p^hc$ reduced to $R_k$. The reduced
+pairing matrix of the chosen cocycles in degree $d$ is
+$p^hD_d\bmod p^k$. Its image is a quotient of a submodule
+of $I_d([p^hc]_{R_k})$: first take cap by the chosen absolute
+cocycles, then evaluate the resulting classes on the chosen
+relative ones. Its length is $\sum_i(k-h-v_{d,i})_+$,
+where $v_{d,i}$ are the Smith exponents of $D_d$.
+By \eqref{finitelevels},
+\[
+ \sum_j(k-v_p(p^hc_j))_+\ge
+              \sum_{d,i}(k-h-v_{d,i})_+.
+\]
+Here all the valuations $h+v_{d,i}$ are nonnegative.
+Multiply by $(p-1)^2p^{h-k-1}$, sum over $k\ge1$ and
+use \eqref{layer}. This gives the claimed inequality for
+$|c|_1$ and hence for the seminorm. The determinant statement
+is the arithmetic--geometric mean inequality for the norms
+of the nonzero factors.
+\end{proof}
+
+Dual integral bases modulo torsion in complementary absolute and relative degrees give identity matrices. Hence $\vol M{\Q_p}\ge B_\Q(M)$ for compact oriented manifolds of finite CW type.
+\subsection{Torsion and denominators}\label{torsion-section}
+For a compact connected oriented $m$-manifold of finite CW
+type, write $t_1,\ldots,t_r$ for the exponents of the cyclic
+$p$-primary summands in its integral cohomology over all
+degrees. Each exponent is counted once. Put $b=B_\Q(M)$.
+The universal coefficient theorem over the finite chain
+complex of free abelian groups gives
+\[
+ H^d(M;R_k)\cong
+ R_k^{b_d(M;\Q)}\oplus
+ \bigoplus_{t\text{ in degrees }d,d+1}\Z/p^{\min(k,t)}\Z.
+\]
+One can also see this directly by separating the free complex
+into one-term complexes and two-term multiplication complexes
+over the PID $\Z$. Each torsion summand thus contributes to
+the mod-$p^k$ cohomology of two consecutive degrees. In each
+of the two parity sums its exponent occurs exactly once.
+
+\begin{theorem}\label{torsionbound}
+Let $c=\sum_j c_j\sigma_j$ be a relative $\Q_p$-fundamental
+cycle of $M$, and let $p^h$ be the maximum of one and all its
+coefficient norms. For $h\ge0$ put
+\[
+ r(h)=\#\{i:t_i>h\},\qquad
+ T(h)=\sum_i(1-p^{-(t_i-h)_+}),\qquad
+ \delta(h)=p^h-1-h(1-p^{-1}).
+\]
+Take $\nu=2$ if $M$ is closed of positive even dimension and
+$\nu=1$ otherwise. If $h=0$ then $|c|_1\ge b+r$.
+For $h\ge1$ one has each of the bounds
+\begin{align*}
+ |c|_1&\ge b+r(h)+\nu(p^h-h-1),\\
+ |c|_1&\ge b+T(h)+\nu\delta(h),\\
+ |c|_1&\ge\nu p^h .
+\end{align*}
+\end{theorem}
+\begin{proof}
+Write $|c_j|_p=p^{a_j}$. The integral $p$-adic cycle $p^hc$
+represents $p^h[M]_{\Z_p}$, since extension to $\Q_p$ is
+injective on top relative homology. Reducing modulo $p^{h+l}$
+for $l\ge1$ gives $p^h[M]_{R_{h+l}}$.
+By Poincar\'e--Lefschetz duality over $R_{h+l}$, the cap
+image in degree $d$ is isomorphic to $p^h H^d(M;R_{h+l})$.
+Use its length in \eqref{finitelevels} and take the parity
+attaining $b$. The universal coefficient decomposition gives
+\begin{equation}\label{torsionprofile}
+ \sum_j(l+a_j)_+\ge
+             lb+\sum_{i=1}^r\min\{l,(t_i-h)_+\}.
+\end{equation}
+Indeed, a free summand contributes $l$ and every cyclic
+torsion summand contributes $(\min(h+l,t_i)-h)_+$.
+
+Taking $l=1$ and using $p^a\ge(1+a)_+$ for all integers $a$
+gives $|c|_1\ge b+r(h)$. If $h>0$, at least one exponent
+$a_j=h$ occurs. In a closed positive even-dimensional
+manifold the sum of all the coefficients of a cycle is zero
+(by boundary augmentation), so the ultrametric inequality
+requires at least two maximal exponents. Each of these
+coefficients has excess $p^h-h-1$ over $(1+h)_+$. This
+proves the first and third assertions, and the $h=0$ bound.
+
+For the second, multiply \eqref{torsionprofile} by
+$(p-1)^2p^{-l-1}$ and sum for $l\ge1$. On the right
+the coefficient of $b$ is one, and that of a summand
+$\min(l,t)$ is $1-p^{-t}$ by the geometric series. On
+the left the contribution for an exponent $a$ is $p^a$ if
+$a\le0$, and $1+a(1-p^{-1})$ if $a>0$. Thus the norm
+exceeds the resulting lower bound by at least the sum of
+the excesses $\delta(a)$ of its positive exponents.
+For $h>0$ these include $\nu$ copies of $\delta(h)$.
+\end{proof}
+
+In the absence of torsion this implies, for closed positive
+even-dimensional manifolds,
+\[
+ \min\{\vol M{\Z_p},\ b+2\delta(1)\}
+                    \le\vol M{\Q_p}\le\vol M{\Z_p}.
+\]
+In general the same lower bound holds with
+$2\delta(1)$ replaced by $\delta(1)$ in the relative or odd
+case, since $T(h)\ge0$ and $\delta(h)$ is increasing for
+$h\ge1$. The more informative estimates in
+Theorem~\ref{torsionbound} depend on the exponents of the torsion;
+for any proposed upper bound for the norm only finitely many
+values of $h$ need be considered.
+
+\begin{corollary}\label{deep}
+If every $p$-primary cyclic cohomology summand has order at
+least $b+r$, then
+\[
+            \vol{M,\partial M}{\Q_p}\ge b+r=B_{\F_p}(M).
+\]
+In particular this holds when there are no such summands.
+\end{corollary}
+\begin{proof}
+Suppose a cycle has norm less than $b+r$. If its maximum
+coefficient norm is at most one, Theorem~\ref{torsionbound}
+already excludes it. Otherwise $p^h<b+r$ forces $h<t_i$
+for every $i$. Taking $l=1$ in \eqref{torsionprofile} gives
+$|c|_1\ge b+r$, a contradiction. The equality between
+$b+r$ and $B_{\F_p}(M)$ follows from the same universal
+coefficient decomposition at $k=1$.
+\end{proof}
+
+\section{Exceptional primes}\label{prime-examples}
+
+For an oriented closed simply connected $n$-manifold $X$, $n\ge3$, let $d(X)$ generate the subgroup of degrees of maps from $S^n$. For a rational homology sphere this number is positive by rational Hurewicz. If its reduced integral homology below the top degree is $p$-primary, $d(X)$ is a power of $p$: localise away from $p$ and apply the simply connected Hurewicz theorem successively up to degree $n$ \cite{HMR}.
+
+\begin{lemma}\label{lcm}
+For two such manifolds of equal dimension and positive indices,
+\[d(X\#Y)=\operatorname{lcm}(d(X),d(Y)).\]
+\end{lemma}
+\begin{proof}
+Collapse maps give divisibility by each index. A punctured manifold $X_0$ recovers $X$ by one top cell. The relative Hurewicz isomorphism identifies $\pi_n(X,X_0)$ with $\Z$ and the boundary of its generator with the attaching map. Thus the index is the order of this map in $\pi_{n-1}(X_0)$. For the connected sum use the wedge of the punctured manifolds and attach a cell by the sum of the two attaching maps, as seen by pinching the separating sphere. The common multiple kills both summands.
+\end{proof}
+
+Let $B_m$ be the simply connected smooth spin five-manifold with $H_2=(\Z/m)^2$ from the Smale classification \cite{Smale}. Its only torsion cohomology is $H^3=(\Z/m)^2$. For $N$ a connected sum of $r_p$ copies of $B_{p^{k_p}}$ at each $p\in S$, the larger mod-$p$ Betti sum is $1+2r_p$. Mod-$p$ duality and Lemma~\ref{eval} bound the support from below by this number. For any rational $p$-adic fundamental cycle, Theorem~\ref{torsionbound} gives
+\[
+ \vol N{\Q_p}\ge\min\{p^{k_p},1+2r_p\}.
+\]
+Indeed if $h<k_p$ all $2r_p$ factors survive, and otherwise one coefficient costs at least $p^{k_p}$.
+
+Already this proves arbitrary simultaneous lower bounds and gaps. Choose the powers larger than the requested lower bounds. Lemma~\ref{lcm} makes $d(N)$ independent of the positive multiplicities. A five-sphere has a one-simplex fundamental cycle, obtained by collapsing the boundary. Push it forward and divide by $d(N)$ to get $\vol N{\Q_p}\le p^{v_p(d(N))}$. We may therefore take $r_p$ large enough to exceed any required ratio of mod-$p$ support to rational $p$-adic mass. Outside $S$ the degree is a unit. The same construction works over $\Z_q$ and $\F_q$ there, and the lower bound one follows by evaluation on an integral top cocycle. Over $\Q$ with the trivial norm the same argument gives one.
+
+\subsection{The spherical index}
+\begin{lemma}
+For $m=p^k>2$, $d(B_m)=m$.
+\end{lemma}
+\begin{proof}
+Any map from $S^5$ of degree $d$ annihilates $H^3(B_m;\Z)$ after pullback. By cap naturality and duality, multiplication by $d$ annihilates this group, so $m\mid d$.
+
+Write $P^j(m)$ for the cofiber of degree $m$ on $S^{j-1}$, and $A=P^2(m)$. We use the spin manifold model $M_m$ of St\"ocker \cite[Sections~8--9, Class IV]{St}. Its four-skeleton is $\Sigma A\vee\Sigma A$ and its top attaching class factors through the generalised Whitehead product
+\[
+ S^4\longrightarrow\Sigma(A\wedge A)
+ \longrightarrow\Sigma A\vee\Sigma A .
+\]
+Here it is important to use the class with vanishing exotic invariant.
+
+The middle space is two-connected, so Freudenthal identifies its fourth homotopy group with the stable group. Stably it splits as $P^4(m)\vee P^5(m)$ by the Moore space smash product formula \cite[proof of Lemma~4.2 and Remark~5.2]{HT}, applied after suspending the factors. From the cofiber sequences, the fourth stable groups of the two summands are respectively $\Z/\gcd(2,m)$ and $\Z/m$. Indeed the first is the cokernel of multiplication by $m$ on the first stable stem, since multiplication on the zeroth stem is injective. The second is the corresponding cokernel on the zeroth stem. Thus $m$ kills the attaching class. The relative sequence used in Lemma~\ref{lcm} gives $d(B_m)\mid m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{prescribe}]
+For nonempty $S$, the preceding two lemmas give $d(N)=\prod_{p\in S}m_p$. Take $1+2r_p\ge m_p\max(1,R_p)$ for every selected prime. The two bounds for $\vol N{\Q_p}$ coincide and reduction gives the integral $p$-adic estimate. For $S$ empty use $S^5$.
+\end{proof}
+
+The splitting argument excludes $m=2$. The support estimates alone do not decide whether this value can also be prescribed with an arbitrarily large gap.
+
+\begin{thebibliography}{99}
+
+\bibitem{Blanchi} L. Blanchi,
+  Integral and $p$-adic simplicial volumes of real projective spaces and lens spaces,
+  preprint, 2026, \href{https://hexagonmath.org/2612.03086v1}{Hexagon 2612.03086v1}.
+
+\bibitem{HMR} P. Hilton, G. Mislin and J. Roitberg,
+  \emph{Localization of Nilpotent Groups and Spaces},
+  North-Holland Math. Studies 15, North-Holland, 1975.
+
+\bibitem{KL} S. Kionke and C. L\"oh,
+  A note on $p$-adic simplicial volumes,
+  \emph{Glasg. Math. J.} \textbf{63} (2021), 563--583.
+  \href{https://doi.org/10.1017/S0017089520000385}{doi:10.1017/S0017089520000385}.
+
+
+\bibitem{GS} R. Gompf and A. Stipsicz, \emph{4-Manifolds and Kirby Calculus}, Graduate Studies in Mathematics 20, AMS, 1999.
+
+\bibitem{HWZ} C. Hayat-Legrand, S. Wang and H. Zieschang, \href{https://msp.org/pjm/1996/176-1/pjm-v176-n1-p03-p.pdf}{Degree-one maps onto lens spaces}, \emph{Pacific J. Math.} \textbf{176} (1996).
+
+\bibitem{HT} R. Huang and S. Theriault, \href{https://doi.org/10.1007/s40687-022-00338-y}{Loop space decompositions of $(2n-2)$-connected $(4n-1)$-dimensional Poincar\'e duality complexes}, \emph{Res. Math. Sci.} \textbf{9} (2022), 53.
+
+\bibitem{Lack} M. Lackenby, \href{https://doi.org/10.1112/plms.12500}{The computational complexity of knot genus in a fixed 3-manifold}.
+
+\bibitem{LP} M. Lackenby and J. S. Purcell, \href{https://users.monash.edu/~jpurcell/papers/ComplexityLens.pdf}{The triangulation complexity of elliptic and Sol 3-manifolds}.
+
+\bibitem{Smale} S. Smale, On the structure of 5-manifolds, \emph{Ann. of Math.} \textbf{75} (1962), 38--46.
+
+\bibitem{St} R. St\"ocker, \href{https://doi.org/10.5169/seals-43897}{On the structure of 5-dimensional Poincar\'e duality spaces}, \emph{Comment. Math. Helv.} \textbf{57} (1982), 481--510.
+\end{thebibliography}
+\end{document}

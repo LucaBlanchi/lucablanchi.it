@@ -29,9 +29,13 @@ const topics: Record<string, string[]> = {
     "p-adic-betti-numbers",
     "simplicial-volume-fixed-fundamental-group",
   ],
-  "Knots and manifolds": [
-    "alexander-quandle-colorings",
+  "Knot theory": ["alexander-quandle-colorings"],
+  "Simplicial volume": [
     "simplicial-volumes-projective-lens-spaces",
+    "cap-products-simplicial-volume",
+    "product-inequalities-simplicial-volume",
+    "torsion-arithmetic-simplicial-volume",
+    "simplicial-volume-four-manifolds",
   ],
   "Group growth and stability": [
     "baumslag-solitar-stability",
