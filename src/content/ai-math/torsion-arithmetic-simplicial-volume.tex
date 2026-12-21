@@ -75,6 +75,8 @@ For primes $q\notin S$ all three volumes at $q$ equal $\nu_n$, and $\vol M{(\Q)}
 \end{theorem}
 The restriction at two enters in computing degrees of maps from a sphere. We construct a five-dimensional building block and preserve its spherical index by spinning.
 
+The increases in Theorem~\ref{prescribe} can occur at arbitrarily large primes. In the other direction, Proposition~\ref{threshold} bounds the primes at which any of the three volumes falls below the weightless rational volume in terms of that volume and the dimension alone.
+
 \section{Torsion and support}
 Let $M$ be closed, connected and oriented of dimension $n$. Put $P_d=\lceil(d+1)/2\rceil$. We write $\Tor$ for the torsion subgroup.
 
@@ -333,6 +335,44 @@ coefficient decomposition at $k=1$.
 
 \section{Exceptional primes}\label{prime-examples}
 
+\subsection{A uniform bound for decreases in volume}
+We make the cycle lifting argument of L\"oh \cite[Theorem~1.2]{Loh} and Kionke and L\"oh \cite[Theorem~1.1]{KL} quantitative. In even dimensions the sum of the coefficients in the boundary of each simplex is one. Keeping this relation improves the minor estimate of Proposition~\ref{support}.
+
+\begin{proposition}\label{threshold}
+Let $M$ be a closed connected oriented $n$-manifold, $n\ge2$. Write $V=\vol M{(\Q)}$, $N=\vol M{(\F_p)}$ and $P=\lceil(n+1)/2\rceil$. For integers $s\ge0$ put
+\[
+ D_n(s)=
+ \begin{cases}
+ P^s & n\text{ odd},\\
+ P^s-(P-1)^s & n\text{ even}.
+ \end{cases}
+\]
+If $p>D_n(V-1)$, then
+\[
+ \min\{N,\vol M{\Z_p},\vol M{\Q_p}\}\ge V.
+\]
+If $p>D_n(N)$, then $V\le N=\vol M{\Z_p}=\vol M{\Q_p}$.
+\end{proposition}
+\begin{proof}
+On the support of a minimal mod-$p$ fundamental cycle form the integral boundary matrix $B$, with one row per distinct singular face. Let $r$ be its rational rank. For $r>0$ we bound the greatest common divisor of its minors of order $r$ by $D_n(r)$. In odd dimensions the argument of Proposition~\ref{support} bounds each minor separately.
+
+Suppose $n$ is even. Restrict to $r$ independent columns. The sum of the rows is the all-ones vector. Extend it to a basis of $\Q^r$ using $r-1$ of the rows. Replace the first vector by the sum of all unchosen rows. The resulting square matrix has nonzero determinant divisible by the stated greatest common divisor, by linearity in the first row.
+
+Each column still has $P$ positive and $P-1$ negative unit contributions, counted before cancellation. Pairing each positive contribution with each negative one expresses the column as the average of vectors $P e_i-(P-1)e_j$. By multilinearity it suffices to bound determinants with columns of this form.
+
+Draw an edge from $j$ to $i$ for each column. A nonzero determinant term matches edges bijectively to incident vertices, so each connected component has a unique cycle. Expanding at leaves costs at most $P$ per vertex. On a cycle of length $k\ge2$ the two terms have opposite signs: switching endpoints changes the permutation sign by $(-1)^{k-1}$ and the sign of the product by $(-1)^k$. Their magnitudes are $P^a(P-1)^{k-a}$ and $P^{k-a}(P-1)^a$ for some $0\le a\le k$. The difference in absolute value is at most $P^k-(P-1)^k$, also valid for a loop, whose entry is one. Bounding all but one cycle by $P^k$ for their respective lengths gives the required bound, since
+\[
+ P^{r-k}\bigl(P^k-(P-1)^k\bigr)\le D_n(r).
+\]
+
+Thus for $p>D_n(N)$ reduction preserves the rank of $B$, trivially so if $r=0$. Smith normal form lifts the mod-$p$ kernel vector to an integral cycle on the same support. Its degree is one modulo $p$. Dividing by the degree gives both a rational and a $\Z_p$-fundamental cycle with $N$ coefficients, all $p$-adic units.
+
+Reduction gives $\vol M{\Z_p}\ge N$. A $\Q_p$-fundamental cycle with coefficients in $\Z_p$ represents the $\Z_p$-fundamental class by injectivity on top homology. Otherwise one coefficient alone costs at least $p$. Hence $\vol M{\Q_p}\ge\min\{N,p\}$. This proves the second assertion as $D_n(N)\ge N$.
+
+Finally, if $p>D_n(V-1)$, then $N<V$ would imply $p>D_n(N)$, contradicting the second assertion. Now $N\ge V$ and $p\ge V$ give the first.
+\end{proof}
+
+\subsection{Degrees of maps from spheres}
 For an oriented closed simply connected $n$-manifold $X$, $n\ge3$, let $d(X)$ generate the subgroup of degrees of maps from $S^n$. For a rational homology sphere this number is positive by rational Hurewicz \cite{HMR}.
 
 \begin{lemma}\label{lcm}
@@ -432,6 +472,8 @@ In particular $X_2$ has index four. This rules out that degree-two construction,
 \bibitem{Lack} M. Lackenby, \href{https://doi.org/10.1112/plms.12500}{The computational complexity of knot genus in a fixed 3-manifold}.
 
 \bibitem{LP} M. Lackenby and J. S. Purcell, \href{https://users.monash.edu/~jpurcell/papers/ComplexityLens.pdf}{The triangulation complexity of elliptic and Sol 3-manifolds}.
+
+\bibitem{Loh} C. L\"oh, \href{https://doi.org/10.1007/s10998-019-00298-x}{Simplicial volume with $\F_p$-coefficients}, \emph{Period. Math. Hungar.} \textbf{80} (2020), 38--58.
 
 \bibitem{Rub} D. Ruberman, \href{https://library.slmath.org/books/Book32/files/ruberman.pdf}{Null-homotopic embedded spheres of codimension one}, in \emph{Tight and Taut Submanifolds}, MSRI Publ. 32, 1997.
 
