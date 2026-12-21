@@ -1,0 +1,213 @@
+% date: 2026-12-21
+% subject: math.AT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Cohomology Rings and Homotopy Types under a Bound on Fundamental Cycle Support}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\CP}{\mathbb {CP}}
+\newcommand{\HP}{\mathbb {HP}}
+\newcommand{\RP}{\mathbb {RP}}
+\newcommand{\vol}[2]{\lVert #1\rVert_{#2}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Gr}{Gr}
+\numberwithin{equation}{section}
+
+\newcommand{\tpose}{^{\mathsf T}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\begin{document}
+\title[Fundamental cycle support]{Cohomology Rings and Homotopy Types under a Bound on Fundamental Cycle Support}
+\author{Luca Blanchi}
+\date{December 21, 2026}
+\subjclass[2020]{Primary 55N10; Secondary 55P62, 57N65, 11E72}
+\keywords{Weightless simplicial volume, cohomology rings, Poincaré duality, rational homotopy theory}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+In fixed dimension, closed oriented manifolds admitting integral fundamental cycles of bounded support have only finitely many integral cohomology rings up to graded isomorphism. For simply connected formal manifolds this gives finitely many homotopy types. For simply connected manifolds a bound on the support of a rational fundamental cycle gives finitely many real homotopy types. A single six-manifold nevertheless dominates infinitely many rational homotopy types. The proofs use the splitting provided by Poincaré duality to control deformations of products and of Sullivan differentials.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How much of a manifold is determined, up to finite ambiguity, by the number of simplices in a fundamental cycle? For a closed connected oriented $n$-manifold $M$ let $V_R(M)$ denote the least number of distinct singular simplices with nonzero coefficient in a fundamental cycle over $R$; this is the weightless simplicial volume of \cite{Loh}. We assume finite CW type. In particular $V_\Z(M)$ is at most the integral simplicial volume, which counts coefficients with multiplicity.
+
+\begin{theorem}\label{integral}
+For fixed $n,s$, the graded rings $H^*(M;\Z)$ with $V_\Z(M)\le s$ fall into finitely many isomorphism classes.
+\end{theorem}
+
+Bertolotti and Frigerio \cite[Question~6]{BF} ask about finiteness of homotopy types under a bound on integral simplicial volume. Without restrictions on the fundamental group the answer is negative \cite{Dom}. For simply connected formal manifolds Theorem~\ref{integral} gives an affirmative answer even with the support bound. Here formality is over $\Q$.
+
+\begin{corollary}\label{formal}
+Among simply connected formal manifolds of fixed dimension and bounded $V_\Z$ there are only finitely many homotopy types. This applies in particular to simply connected closed smooth manifolds of dimension at most six.
+\end{corollary}
+\begin{proof}
+Apply the finiteness theorem of Kreck and Triantafillou \cite[Proposition~2.1]{KT} to each integral cohomology ring, then Miller's formality theorem \cite{Miller}. See also \cite[Section~10]{Suciu}.
+\end{proof}
+
+The distinction between two coefficient fields already occurs for manifolds dominated by a single source. By real homotopy type we mean the isomorphism type of the minimal Sullivan algebra over $\R$.
+
+\begin{theorem}\label{real}
+For fixed $n,s$, simply connected $M$ with $V_\Q(M)\le s$ have only finitely many real homotopy types. There exists a closed simply connected smooth six-manifold mapping with nonzero degree to infinitely many such six-manifolds of distinct rational homotopy types, for a common $s$.
+\end{theorem}
+
+The common starting point is a finite list of spaces mapping to the manifolds. The induced cohomology inclusions split as module maps. This bounds the additive groups immediately. To control cup products we show that any variation of the product inside one fixed algebra is locally a change of basis, and use arithmetic finiteness to recover the integral rings. For Sullivan models a splitting on cohomology alone would not suffice. We use the pairing on cochains to lift a change of differential one generator at a time.
+
+\section{Finite models and rigidity of products}
+
+\begin{lemma}\label{models}
+For $R=\Z$ or $\Q$ and fixed $n,s$ there is a finite list of finite complexes $K$ such that if $V_R(M)\le s$, some $F:K\to M$ sends a class $z\in H_n(K;R)$ to $[M]_R$. If $M$ is simply connected the list may be taken simply connected.
+\end{lemma}
+\begin{proof}
+Take one ordered simplex for each term of a reduced cycle. Identify faces in all dimensions by the order-preserving affine maps whenever the singular faces coincide. The result is a finite $\Delta$-complex mapping to $M$. Its top chain with the original coefficients is a cycle because the cancellations now occur in the complex. Only finitely many face identifications are possible, regardless of the coefficients. Connect components by edges. For simply connected targets attach discs along a fixed finite set of generators of each resulting fundamental group. The maps extend and the original cycles still map to the fundamental classes.
+\end{proof}
+
+Cap product gives a retraction of $F^*$, namely
+\[
+ b\longmapsto \mathrm{PD}_M^{-1} F_*(b\frown z).
+\]
+Thus over $\Z$ the graded groups are direct summands of finitely many finitely generated groups. Fix their free quotients $V$, with the unit fixed in degree zero, and put $B=H^*(K;\Z)/\mathrm{torsion}$. The multiplication $\mu$ on $V$, the map $f:V\to B$ and evaluation $\lambda:B^n\to\Z$ on $z$ satisfy $f(\mu(x,y))=f(x)f(y)$. By integral duality modulo torsion the pairing
+\[
+ V^i\times V^{n-i}\longrightarrow\Z,\qquad
+ (x,y)\longmapsto\lambda(f(x)f(y))
+\]
+is perfect for each $i$.
+
+Let $X$ be the affine scheme over $\Z$ of triples $(\mu,f,\lambda)$ satisfying these conditions, with $\mu$ graded commutative, associative and unital, and $f$ graded and unital. Invert the determinants of all complementary pairings. Let $G$ be the product of general linear groups on the positive graded pieces of $V$.
+
+\begin{lemma}\label{orbits}
+On each connected component of $X(\mathbb C)$ the products lie in a single $G(\mathbb C)$-orbit. The geometric orbit loci in $X_{\mathbb C}$ are open and closed.
+\end{lemma}
+\begin{proof}
+For homogeneous $b\in B$ define $r(b)$ by
+\[
+ \lambda(f(x)f(r(b)))=\lambda(f(x)b)
+\]
+for all $x$ of complementary degree. Then $rf=1$, and testing against $x$ gives $r(f(y)b)=yr(b)$. Graded commutativity gives right linearity as well.
+
+Along a piecewise smooth path of triples put $h=r\dot f$. Differentiating the product identity and applying $r$ gives
+\[
+ \dot\mu(x,y)=\mu(hx,y)+\mu(x,hy)-h\mu(x,y).
+\]
+The solution of $\dot g=gh$, $g(0)=1$, preserves grading and unit and satisfies $g(t)\mu_t(x,y)=\mu_0(g(t)x,g(t)y)$ by differentiation and uniqueness. Any two points in a connected component can be joined by a piecewise smooth semialgebraic path. There are finitely many components by semialgebraic triangulation \cite{BCR}.
+
+The inverse image of each orbit is constructible by Chevalley's theorem. It and its complement are Euclidean closed by the preceding argument. For a complex constructible set the Euclidean and Zariski closures agree, by taking a dense open in each component of its Zariski closure. This proves the last assertion.
+\end{proof}
+
+\section{Integral forms}
+
+\begin{proof}[Proof of Theorem~\ref{integral}]
+We work with one $V,B$ as above. We first show that outside a single finite set of primes there are finitely many isomorphism types over the ring of localised integers.
+
+Choose an integral point of each geometric type attained by integral points, with product $\mu_0$. Its geometric orbit is defined over $\Q$: it is the locally closed orbit of $\mu_0$ under $G_\Q$, with stabiliser $H=\operatorname{Aut}_{\mathrm{gr}}(\mu_0)$. Here and below automorphisms fix the unit. By Lemma~\ref{orbits} the inverse image of this orbit on the reduced generic fibre is open and closed, as can be checked after extension to $\mathbb C$. Over this locus the scheme of isomorphisms from $\mu_0$ to the universal product is a smooth surjective $H$-torsor. Indeed it is the pullback of the orbit map, and algebraic groups in characteristic zero are smooth.
+
+For clarity, these assertions can be made uniform in the integral point. Replace $X$ by the reduced closure of its generic fibre, which contains every integral point. The finitely many disjoint loci above and their complement are given on the generic fibre by idempotents in the coordinate ring. Clear denominators in these idempotents and their partition identities. Over $D=\Z[1/a]$ for a suitable positive integer $a$ this gives a decomposition into open and closed subschemes. On each selected piece use the equations for graded isomorphisms, with invertible matrices, and the same equations at $\mu_0$ for the group scheme. Composition acts simply transitively wherever an isomorphism exists, over any base. After enlarging $a$ both the group and the isomorphism scheme over its piece are smooth and the latter is surjective. Indeed the images in $\operatorname{Spec}\Z$ of the nonsmooth loci and of the constructible complement of the image miss the generic point and are constructible, hence finite.
+
+Every integral point factors over $D$ through the piece selected by its generic point. Its isomorphism torsor gives a class in $H^1_{\mathrm{et}}(D,H_D)$, a finite set by Javanpeykar and Loughran \cite[Lemma~2.1]{JL} for smooth affine group schemes of finite type. Isomorphic torsors give isomorphic products by descent, by composing a local isomorphism with the inverse of its counterpart. Thus only finitely many $D$-forms occur.
+
+For each $p\mid a$, $X(\Z_p)$ is compact: include inverse determinants among the coordinates. Integral local types are open in this space. Indeed, for any $\Q_p$-point the inverse image of the geometric orbit of its product is open and closed over $\Q_p$. To check this, embed $\Q_p$ as an abstract field in $\mathbb C$ by choosing a transcendence basis, apply Lemma~\ref{orbits} and descend openness and closedness. On the orbit the map from $G$ based at this product is smooth. By the $p$-adic implicit function theorem the image of the open subgroup $G(\Z_p)$ contains a neighbourhood of the product in the $\Q_p$-points of the orbit. Compactness gives finitely many local types.
+
+Fix one $D$-type and one integral local type at each excluded prime. All products remaining are rationally isomorphic and locally integrally isomorphic everywhere. Transport their lattices to a single rational algebra with a reference lattice $L$. Each transported lattice is locally $h_p L_p$ with $h_p\in H(\Q_p)$ and $h_p=1$ for almost all $p$, using now the automorphism group of the reference algebra. Their isomorphism classes inject into
+\[
+ H(\Q)\backslash H(\mathbb A_f)/
+ \prod_p\operatorname{Stab}_{H(\Q_p)}(L_p).
+\]
+Indeed a common double coset identifies the local lattices by one rational automorphism, and a lattice is the intersection of its localisations inside the rational space. This set is finite by Borel's class number theorem \cite[Theorem~5.1]{Borel} for linear algebraic groups. The stabiliser is compact open.
+
+Finally fix an additive splitting of the graded integral group into free and torsion parts. Once multiplication on the free quotient is fixed, all remaining choices on pairs of additive generators are torsion corrections in finite groups. This proves the assertion.
+\end{proof}
+
+\section{Real homotopy types}
+
+We use minimal Sullivan models and their correspondence with rational homotopy types as in \cite{FHT}. We may suppose $n\ge2$. For simply connected $K$ in Lemma~\ref{models} fix a real minimal model $B$. Each graded piece is finite dimensional. For $M$ take the subalgebra
+\[
+ A=(\Lambda V,d)
+\]
+of its real minimal model on generators of degrees at most $n$. The differential of a generator involves only generators of strictly smaller degree, since all have degree at least two. The inclusion induces an isomorphism through degree $n$ and an injection in degree $n+1$: all primitives of degree $n$ already belong to $A$. In particular $H^{n+1}(A)=0$.
+
+Only finitely many graded dimensions of $V$ are needed. Indeed the kernel of $d$ on generators of degree $i$ injects into $H^i(A)$ by decomposability of boundaries, and the image lies in degree $i+1$ of the algebra on earlier generators. Induct on $i$ using the Betti bounds of Lemma~\ref{models}.
+
+Fix $V$. Consider all differentials as above with $d^2=0$, maps of differential graded algebras $f:A\to B$ and linear forms $\lambda:B^n\to\R$ vanishing on boundaries. Require $H^{n+1}(A)=0$ and perfect complementary pairings on cohomology via $\lambda f$. These are semialgebraic conditions in finitely many coordinates, by taking ranks and bases of kernels and images on matrix charts. The triples for $M$ satisfy them by evaluation on $z$.
+
+\begin{lemma}\label{der}
+Along a smooth path of triples there is, pointwise, a degree-zero derivation $h$ of $A$ such that $\dot d=dh-hd$.
+\end{lemma}
+\begin{proof}
+Use the shifted dual $D_nA$ with $(D_nA)^i=\operatorname{Hom}(A^{n-i},\R)$, with the usual dual differential and module action. For explicit conventions, write evaluation as a right module pairing: $(\phi a)(x)=\phi(ax)$ and $(d_D\phi)(x)=(-1)^{i+1}\phi(dx)$ for $|\phi|=i$. Graded commutativity supplies the left action. There are right $A$-module chain maps
+\[
+ A\xrightarrow{f}B\xrightarrow{r}D_nA,\qquad
+ r(b)(x)=\lambda(bf(x)).
+\]
+Indeed $\lambda$ kills boundaries. The composite $P$ induces isomorphisms in degrees $0$ through $n$ by duality and in degree $n+1$ by vanishing.
+
+Write $\delta=\dot d$, so $d\delta+\delta d=0$. Differentiating $d_Bf=fd$ gives $P\delta=d_D k-kd$ for the degree-zero derivation $k=r\dot f$ into $D_nA$. We construct $h$ and a degree-$(-1)$ derivation $l$ into $D_nA$ such that
+\[
+ \delta=dh-hd,\qquad k-Ph=d_Dl+ld .
+\]
+Suppose these hold on earlier generators. For a generator $v$ of degree $i$ set $a=\delta v+h(dv)$ and $b=k(v)-l(dv)$. The identities on $dv$ give $da=0$ and $d_Db=P(a)$. Injectivity in degree $i+1$ gives $u\in A^i$ with $du=a$. Now $b-P(u)$ is closed. By surjectivity in degree $i$ add a cocycle to $u$ so that $b-P(u)=d_D w$. Set $h(v)=u$ and $l(v)=w$. Freeness extends both derivations, completing the induction.
+\end{proof}
+
+Stratify the parameter space into finitely many smooth semialgebraic cells on which the rank of $h\mapsto dh-hd$ is constant. Along a piecewise smooth path in a cell choose $h$ continuously on each smooth segment by solving with a nonsingular minor on each of finitely many subintervals. Integrate $\dot g=gh$ starting at the identity on the graded pieces through degree $n+1$. The derivation rule ensures multiplicativity by uniqueness, and $g d_t=d_0 g$ follows by differentiation. Since $g$ induces invertible maps on indecomposables, it extends to an automorphism of the free algebra. Each cell thus gives just one isomorphism type of $A$.
+
+For an actual manifold quotient $A$ by degrees above $n$ and a complement of the cycles in degree $n$. The resulting algebra also receives a quasi-isomorphism from the full model by the same quotient, since the full cohomology vanishes above $n$. Thus two manifolds giving isomorphic $A$ have isomorphic full minimal models, using corresponding complements. This proves the finiteness assertion of Theorem~\ref{real}.
+
+\section{A common source in dimension six}
+
+For a prime $p$ let $X_p$ be the projectivisation of a complex rank-two bundle over $S^4$ with second Chern class $-p$ times the positive generator (pull back the quaternionic Hopf bundle). Set $M_p=\CP^3\# X_p$. By the projective bundle formula, the degree-two generator $y$ on $X_p$ satisfies $y^2=p u$ with $u$ pulled back from the base and $\langle yu,[X_p]\rangle=1$. The binary cubic on $H^2(M_p;\Q)$ is therefore
+\[
+ (a,b)\longmapsto a^3+p b^3 .
+\]
+These forms are inequivalent over $\Q$ even up to scale for distinct primes. The Hessian determinant is a nonzero multiple of $ab$, so a linear equivalence permutes the coordinate axes. The ratio or product of two distinct primes would then be a rational cube. Over $\R$ rescaling $b$ removes $p$.
+
+Take $N$ to be the connected sum of ten copies of $\CP^3$ with degree-two generators $z_i$. Send the two degree-two generators of $M_p$ to
+\[
+ z_1+\cdots+z_6,\qquad
+ (p+1)z_7+(p-1)z_8-pz_9-pz_{10}.
+\]
+Their product is zero and their cubes are $6$ and $6p$ times the orientation class, respectively. These give a ring map over $\Q$ since the source ring is generated in degree two with relations $xy=0$, $y^3=p x^3$. By Miller's theorem both manifolds are formal. The ring map is realised by a map $N\to (M_p)_\Q$ by Sullivan theory.
+
+We explain why one may clear denominators here without a uniform bound on the resulting degrees. For every integer $m>0$ the source admits a self-map multiplying $H^{2i}$ by $m^i$ for $1\le i\le3$. On each summand raise the homogeneous coordinates to their $m$-th powers. This preserves the standard $\CP^2$ and has relative degree $m^3$ on the top cell. Thus the induced maps on the wedge of the ten copies of $\CP^2$ multiply each attaching class by $m^3$ by relative Hurewicz, so they extend over the top cell attached by the sum, with degree $m^3$.
+
+Lift the rational map along $M_p\to(M_p)_\Q$ after precomposition with such self-maps. In the Moore--Postnikov tower the homotopy groups of the fibre are torsion by rationalisation and the homotopy exact sequence. The first is abelian as a quotient of $\pi_2((M_p)_\Q)$. At each stage the obstruction lies in positive-degree cohomology of $N$ with torsion coefficients, constant since $N$ is simply connected. Its order is finite, and precomposition with a self-map as above for $m$ divisible by that order kills it by the universal coefficient theorem, since integral homology is free and concentrated in even degrees. Precompose the lift already constructed and proceed to the next stage. Only finitely many stages matter in dimension six. This gives an actual map $N\to M_p$ of nonzero degree. Pushing forward one rational fundamental cycle and dividing by the degree proves $V_\Q(M_p)\le V_\Q(N)$. This completes Theorem~\ref{real}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BF} F. Bertolotti and R. Frigerio, \href{https://doi.org/10.4171/GGD/839}{Integral filling volume, complexity, and integral simplicial volume of 3-dimensional mapping tori}, Groups Geom. Dyn. 20 (2026), 691--711.
+
+\bibitem{Dom} L. Blanchi, \href{https://lucablanchi.it/ai-math/degree-one-domination-integral-simplicial-volume}{Degree-one domination and integral simplicial volume}, preprint, 2026.
+
+\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy, \emph{Real Algebraic Geometry}, Springer, 1998.
+
+\bibitem{Borel} A. Borel, \href{https://www.numdam.org/item/PMIHES_1963__16__5_0/}{Some finiteness properties of adele groups over number fields}, Publ. Math. IHES 16 (1963), 5--30.
+
+\bibitem{FHT} Y. F\'elix, S. Halperin and J.-C. Thomas, \emph{Rational Homotopy Theory}, Graduate Texts in Mathematics 205, Springer, 2001.
+
+\bibitem{JL} A. Javanpeykar and D. Loughran, \href{https://doi.org/10.1007/s00013-015-0728-7}{Good reduction of algebraic groups and flag varieties}, Arch. Math. 105 (2015).
+
+\bibitem{KT} M. Kreck and G. Triantafillou, \href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A911FAE1D4756BC1542CCA78723030E6/S0008414X00006350a.pdf/on-the-classification-of-manifolds-up-to-finite-ambiguity.pdf}{On the classification of manifolds up to finite ambiguity}, Canad. J. Math. 43 (1991), 356--370.
+
+\bibitem{Loh} C. L\"oh, \href{https://loeh.app.uni-regensburg.de/preprints/simvol_fp.pdf}{Simplicial volume with $\F_p$-coefficients}.
+
+\bibitem{Miller} T. J. Miller, On the formality of $(k-1)$-connected compact manifolds of dimension less than or equal to $4k-2$, Illinois J. Math. 23 (1979), 253--258.
+
+\bibitem{Suciu} A. I. Suciu, \href{https://ems.press/content/serial-article-files/37053}{Formality and finiteness in rational homotopy theory}, EMS Surv. Math. Sci. 10 (2023), 321--403.
+
+\end{thebibliography}
+\end{document}

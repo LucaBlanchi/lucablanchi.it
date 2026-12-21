@@ -36,6 +36,8 @@ const topics: Record<string, string[]> = {
     "product-inequalities-simplicial-volume",
     "torsion-arithmetic-simplicial-volume",
     "simplicial-volume-four-manifolds",
+    "degree-one-domination-integral-simplicial-volume",
+    "cohomology-rings-bounded-fundamental-cycles",
   ],
   "Group growth and stability": [
     "baumslag-solitar-stability",
