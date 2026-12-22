@@ -35,6 +35,7 @@ const topics: Record<string, string[]> = {
   ],
   "Knot theory": ["alexander-quandle-colorings"],
   "Simplicial volume": [
+    "stable-simplicial-volume-three-manifolds",
     "simplicial-volumes-projective-lens-spaces",
     "cap-products-simplicial-volume",
     "product-inequalities-simplicial-volume",

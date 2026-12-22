@@ -1,0 +1,195 @@
+% date: 2026-12-22
+% subject: math.GT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Stable Simplicial Volume of 3-Manifolds with Non-Archimedean Coefficients}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\vol}[2]{\lVert #1,\partial #1\rVert_{#2}}
+\begin{document}
+\title[Stable simplicial volume of 3-manifolds]{Stable Simplicial Volume of 3-Manifolds with Non-Archimedean Coefficients}
+\author{Luca Blanchi}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 57K30; Secondary 55N10, 57K32}
+\keywords{Simplicial volume, finite covers, $p$-adic coefficients, JSJ decomposition}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+For every prime $p$, the stable mod-$p$ and $p$-adic simplicial volumes of a compact oriented prime $3$-manifold with empty or toroidal boundary agree with its real simplicial volume unless it is covered by $S^3$. This answers a question of Kionke and L\"oh. We prove a lower bound before passing to covers. After straightening, the simplices with coefficient of norm at least one cover almost every point of the hyperbolic JSJ pieces. Each simplex contributes positive volume to at most one lifted piece. The upper bound follows from integral approximation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Kionke and L\"oh \cite[Remark~4.9]{KL} asked whether, for every closed oriented aspherical $3$-manifold $M$ and every prime $p$,
+\[
+ \lVert M\rVert_{(\F_p)}^\infty
+ =\lVert M\rVert_{\Z_p}^\infty=\lVert M\rVert.
+\]
+We prove this equality also for coefficients in $\Q_p$ and allow torus boundary. The same formula holds over any commutative ring with a normalised non-Archimedean seminorm.
+
+Let $R$ be a commutative ring with unit and a submultiplicative seminorm satisfying $|1|=1$ and $|a+b|\le\max\{|a|,|b|\}$. For a compact connected oriented manifold $M$, let $\vol M R$ be the infimum of $\sum_i |a_i|$ over relative singular cycles $\sum_i a_i\sigma_i$ representing the image of the integral fundamental class. We collect equal simplices and omit those in the boundary. Put
+\[
+ \vol M R^\infty=\inf_{f:N\to M}\frac{\vol N R}{\deg f},
+\]
+over connected finite covers with the induced orientation. We use parentheses for the trivial norm, which counts support, and the usual $p$-adic norm on $\Z_p$ and $\Q_p$. The unsubscripted volume uses real coefficients with the ordinary absolute value.
+
+\begin{theorem}\label{main}
+Let $M$ be a compact connected oriented prime $3$-manifold with empty or toroidal boundary. For every $R$ as above,
+\[
+ \vol M R^\infty =
+ \begin{cases}
+  \vol M{} & \text{if } M\text{ is not covered by }S^3,\\
+  1/|\pi_1(M)| & \text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+
+In particular the stable weightless volumes over $\F_p$ and $\Q$ agree for every prime $p$ on every closed oriented prime $3$-manifold, giving an answer in this class to L\"oh's approximation problem \cite[Question~1.10]{Loh}.
+
+Write $V(M)$ for the sum of the complete hyperbolic volumes of the hyperbolic pieces of the JSJ decomposition, and $v_3$ for the volume of a regular ideal tetrahedron. For a hyperbolic manifold we take its entire volume, and for $S^1\times S^2$ and the solid torus we set $V(M)=0$. By Soma's formula \cite{Soma} and the integral approximation theorem of Fauser, L\"oh, Moraschini and Quintanilha \cite[Theorem~1]{FLMQ}, in the non-spherical case
+\[
+ \vol M\Z^\infty=\vol M{}=V(M)/v_3,
+\]
+where $\Z$ carries its usual norm. Thus it suffices to prove a lower bound.
+
+\begin{theorem}\label{count}
+Let $M$ be a compact connected oriented irreducible $3$-manifold whose boundary is empty or consists of incompressible tori. Every relative $R$-fundamental cycle $\sum_i a_i\sigma_i$ satisfies
+\[
+ v_3\,\#\{i:|a_i|\ge1\}\ \ge\ V(M).
+\]
+\end{theorem}
+
+For closed hyperbolic manifolds Bertolotti and Frigerio \cite[Proposition~1.16]{BF} bounded the weightless volume over a principal ideal domain below by the real volume using the covering of the manifold by straight simplices. Two issues arise here. A simplex can cross the JSJ tori many times, and coefficients of small norm can have large support. We straighten separately at every lift of every hyperbolic piece. The tree argument of Bucher et al.~\cite[proof of Theorem~4.1]{BBF} prevents double counting. Local homology then detects coverage by the terms of norm at least one.
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{count}]
+The coefficient map $\Z\to R$ is contractive, giving the upper bound by integral approximation when $M$ is not spherical. If the real volume is zero this suffices. Otherwise $M$ is irreducible with incompressible boundary: the prime exception $S^1\times S^2$ and the solid torus both have zero volume. Each connected finite cover $N$ is again irreducible with incompressible or empty boundary, since asphericity and boundary injectivity lift. Hence
+\[
+ \vol N R\ge V(N)/v_3=\vol N{}=\deg(N\to M)\,\vol M{}.
+\]
+The last equality follows by transfer and push-forward over the reals.
+
+If $M$ is covered by $S^3$, the universal cover has degree $|\pi_1(M)|$ and admits a fundamental cycle obtained by collapsing the boundary of a single tetrahedron. On any cover an integral orientation cocycle evaluates on an $R$-fundamental cycle to $1_R$. As $|m1_R|\le1$ for every integer $m$, at least one coefficient has norm at least one. No connected cover has larger degree than the universal cover.
+\end{proof}
+
+\section{Straightening at a hyperbolic piece}
+
+We may assume $V(M)>0$. Cutting the universal cover $\widetilde M$ along the lifts of the JSJ tori gives a tree $T$ of spaces. Indeed each lifted torus is a separating plane, and incompressibility identifies each lifted piece $X_v$ with the universal cover of the corresponding cut piece. The lifts form a locally finite family by the collar neighbourhoods downstairs. We use the ordinary singular chain complex, including degenerate simplices.
+
+Fix a hyperbolic piece $P$. Let $P^c$ be obtained by collapsing each boundary torus of $P$ to a separate point, and write $A$ for these points. For a vertex $v$ over $P$, identify $X_v$ with hyperbolic space truncated along a family of disjoint horoballs. Add their centres at infinity to $\HH^3$ to obtain $Y_v$. At each added point the open horoballs centred there, each enlarged by the point itself, form a neighbourhood basis. The projection to the complete interior extends continuously to
+\[
+ \pi_v:Y_v\longrightarrow P^c
+\]
+because each neighbourhood of a cusp point downstairs contains a whole cusp tail.
+
+Stretch each boundary collar of $P$ out to the corresponding cusp, leaving the complement fixed. In cusp coordinates this keeps the horizontal coordinate fixed and increases the height from its initial value to infinity. Lifting gives an orientation-preserving homeomorphism $\operatorname{int}X_v\to\HH^3$. It extends to
+\[
+ r_v:\widetilde M\longrightarrow Y_v
+\]
+by sending each boundary plane and the entire branch beyond it to its horoball centre. External boundary planes have no branch beyond them. Continuity at the planes follows from the height description. The map is equivariant for the stabiliser of $v$, and we transport the construction by deck transformations to all lifts of $P$.
+
+\begin{lemma}\label{convex}
+The space $Y_v$ and the convex hull of any nonempty finite set of its points, with the induced topology, are contractible.
+\end{lemma}
+\begin{proof}
+Use the Klein ball, taking the ordinary convex hull in the closed ball. Its only ideal points are among the given vertices. Apart from a singleton at infinity, each set in the statement contains a point of $\HH^3$. Move it to the origin by an isometry and contract by $x\mapsto(1-t)x$.
+
+To check continuity at an ideal point $\xi$ when $t=0$, recall that horoballs there are sublevel sets of
+\[
+ h_\xi(x)=\frac{1-\xi\cdot x}{\sqrt{1-|x|^2}},\qquad h_\xi(\xi)=0,
+\]
+as follows by lifting $x$ to $(1,x)/\sqrt{1-|x|^2}$ in the hyperboloid model. For $x$ in the open ball or $x=\xi$ and $0<t<1$,
+\[
+ h_\xi((1-t)x)\le (1-t)h_\xi(x)+\frac{t}{\sqrt{2t-t^2}} .
+\]
+Indeed the new denominator is at least both the old one and $\sqrt{2t-t^2}$. The topology on $Y_v$ is finer than the ball topology, which suffices for continuity whenever the image is in the open ball.
+\end{proof}
+
+\begin{lemma}\label{straight}
+There are chain maps
+\[
+ C_P,S_P:C_*(M,\partial M;R)\longrightarrow C_*(P^c,A;R)
+\]
+with the following properties. For a lift $\widetilde\sigma$ of a simplex, $C_P$ sums the projections of $r_v\widetilde\sigma$ over all $v$ above $P$. The map $S_P$ replaces each such simplex before projection by one in the convex hull of its vertices. The maps are chain homotopic.
+\end{lemma}
+\begin{proof}
+For each pair $(v,\widetilde\sigma)$ construct a simplex $s_v(\widetilde\sigma)$ in $Y_v$ and a homotopy from $r_v\widetilde\sigma$ to it. Require compatibility with faces and with the simultaneous deck action on the pairs. At vertices keep the original map and take the constant homotopy. Inductively the prescribed faces lie in the convex hull of the images of the vertices, so Lemma~\ref{convex} extends them over the simplex in this hull. The two end maps and the homotopies on the faces now prescribe a map on the boundary of a prism. Extend over the prism in $Y_v$ by the same lemma. When $r_v\widetilde\sigma$ is constant, choose both extensions constant, as is already the case on all faces.
+
+Make these choices on orbit representatives and transport them by deck transformations. This is well defined because a deck transformation fixing a parametrised simplex fixes its first vertex and is therefore the identity. The induced identifications of the $Y_v$ are isometries on hyperbolic space and preserve convex hulls.
+
+Project by $\pi_v$ and sum over $v$ above $P$. Changing the lift permutes the terms. Only finitely many $X_v$ meet the compact image of $\widetilde\sigma$. For every other $v$ the image lies in a single branch, so the entire prism projects into $A$. The same holds for all $v$ if $\sigma$ lies in $\partial M$, since its lift lies in a single external boundary plane. Thus the sums are finite in the relative complex. Face compatibility gives the chain maps and the prism formula gives the chain homotopy.
+\end{proof}
+
+\section{Local degrees and volume}
+
+\begin{lemma}\label{degree}
+For a relative fundamental cycle $c$ of $M$ and a point $y\in P^c\setminus A$, the image of $S_P(c)$ in $H_3(P^c,P^c\setminus\{y\};R)$ is the local orientation class.
+\end{lemma}
+\begin{proof}
+The collar stretching induces an oriented homeomorphism $h$ from the interior of the cut piece in $M$ onto $P^c\setminus A$. Put $x=h^{-1}(y)$. If a simplex misses $x$, every term of $C_P$ misses $y$, since the branches map to cusps. Thus $C_P$ induces a map on local homology at $x$ and $y$. On a small ball about $x$ inside the piece just one term survives modulo $A$, and it is induced by $h$. Excision gives the claim for $C_P(c)$. The homotopy in Lemma~\ref{straight} gives equality of the two classes already relative to $A$, hence also relative to $P^c\setminus\{y\}$.
+\end{proof}
+
+\begin{lemma}\label{tree}
+For any lifted tetrahedron $\widetilde\sigma$, at most one hyperbolic vertex $v$ of $T$ gives a three-dimensional convex hull of the vertices of $r_v\widetilde\sigma$.
+\end{lemma}
+\begin{proof}
+For two distinct vertices $v,w$, cut at an edge of the path between them. Assign the four vertices of $\widetilde\sigma$, counted with multiplicity, to the two sides of the separating plane, breaking ties arbitrarily. All vertices on the $w$ side map under $r_v$ to one ideal point, including any on the plane. Two such vertices force the hull at $v$ to have dimension at most two. The same holds with the sides exchanged, and one side contains at least two vertices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+Choose one lift of each $\sigma_i$ for use in all pieces. In the complete interior of $P$ discard the projections of all face hulls and all hulls of dimension at most two arising in $S_P(c)$. These form a null set: only finitely many terms meet the interior and projection is locally isometric there. We keep the terms separate even if they cancel as chains.
+
+At any remaining point $y$, each projected straight simplex separately defines an integral local class, since its boundary misses $y$. Denote its local degree by $d_{iv}(y)$, zero if it misses $y$. Lemma~\ref{degree} gives in $R$
+\[
+ 1_R=\sum_i a_i\sum_{v\text{ over }P} d_{iv}(y)\,1_R .
+\]
+If all terms meeting $y$ had $|a_i|<1$, the right hand side would have seminorm less than one. Thus the projected hulls from coefficients of norm at least one cover almost every point.
+
+A tetrahedron with finite or ideal vertices has hyperbolic volume at most $v_3$ \cite[Theorem~1]{HM}, and projection cannot increase the volume of its image. By Lemma~\ref{tree} each index $i$ contributes at most one such volume across all lifts of all pieces. Summing the covering estimates proves the theorem.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BF} F. Bertolotti and R. Frigerio,
+\href{https://doi.org/10.5802/aif.3610}{Length functions on mapping class groups and simplicial volumes of mapping tori},
+\emph{Ann. Inst. Fourier} \textbf{74} (2024), 1383--1406.
+
+\bibitem{BBF} M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti,
+\href{https://doi.org/10.1142/S1793525314500058}{Isometric embeddings in bounded cohomology},
+\emph{J. Topol. Anal.} \textbf{6} (2014), 1--25.
+
+\bibitem{FLMQ} D. Fauser, C. L\"oh, M. Moraschini and J. P. Quintanilha,
+\href{https://doi.org/10.1112/topo.12193}{Stable integral simplicial volume of 3-manifolds},
+\emph{J. Topol.} \textbf{14} (2021), 608--640.
+
+\bibitem{HM} U. Haagerup and H. J. Munkholm,
+Simplices of maximal volume in hyperbolic $n$-space,
+\emph{Acta Math.} \textbf{147} (1981), 1--11.
+
+\bibitem{KL} S. Kionke and C. L\"oh,
+\href{https://doi.org/10.1017/S0017089520000385}{A note on $p$-adic simplicial volumes},
+\emph{Glasg. Math. J.} \textbf{63} (2021), 563--583.
+
+\bibitem{Loh} C. L\"oh,
+\href{https://doi.org/10.1007/s10998-019-00298-x}{Simplicial volume with $\F_p$-coefficients},
+\emph{Period. Math. Hungar.} \textbf{80} (2020), 38--58.
+
+\bibitem{Soma} T. Soma, The Gromov invariant of links,
+\emph{Invent. Math.} \textbf{64} (1981), 445--454.
+
+\end{thebibliography}
+\end{document}
