@@ -1,0 +1,335 @@
+% date: 2026-12-22
+% subject: cs.CC
+% cross-list: quant-ph
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Exact Exponents for Quantum Direct Products and Distributional XOR}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\title[Quantum direct products and distributional XOR]{Exact Exponents for Quantum Direct Products and Distributional XOR}
+\author{Luca Blanchi}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 68Q12; Secondary 81P68}
+\keywords{Quantum query complexity, direct product, XOR lemma, filtered fidelity, adversary method}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+How fast does the probability of solving all $k$ instances of a fixed search problem decay with a linear quantum query budget? We determine its exact exponential rate. For independent inputs with a common distribution, the amortized cost of success $\alpha^k$ equals the Alberti adversary measure of Ben-David and Ebtehaj for $0<\alpha<1$. At each rate there is a product distribution that attains the worst-case exponent. We also obtain exact exponents for state conversion and for the bias of XOR under product distributions. For two complementary Hamming layers we compute the worst-case XOR exponent by a scalar recurrence. The proofs use the query coefficients of a transfer function and, for simultaneous success, a concavity argument on input types.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Suppose a quantum algorithm must give a valid answer to each of $k$ instances. A strong direct product theorem bounds its probability of success by an exponentially small quantity when the budget per instance is too low. We ask for the base of this exponential at every query rate. We also ask how much a distribution on the inputs can gain by correlating the instances.
+
+Let $X\subseteq\{-1,1\}^n$ be nonempty and let $f$ assign a nonempty set of valid answers in a finite alphabet $\Omega$ to each $x\in X$. A query on $(x^1,\ldots,x^k)$ multiplies address $(j,i)$ by $x_i^j$, with an idle address of phase one. All other operations are independent of the inputs. Write $p_{k,\mu}(t)$ for the largest probability of answering every instance correctly with at most $t$ queries on $\mu^{\otimes k}$, and $p_{k,*}(t)$ for the largest minimum success probability over $X^k$. All limits keep the local problem fixed.
+
+In every matrix optimization involving $\mu$, index the matrices by $\operatorname{supp}\mu$. For $0<z<1$ put $X_i=\operatorname{diag}(x_i:x\in X)$ and
+\[
+ D_a=\operatorname{diag}\big(\mu(x)\mathbf1_{\{a\in f(x)\}}:x\in X\big).
+\]
+With $\mathbf1$ the all-ones vector, define
+\begin{equation}\label{eq:search}
+ S_\mu(z)=\inf_P\{\mathbf1^*P\mathbf1:
+ P\succeq D_a\ (a\in\Omega),\quad P\succeq z^2X_iPX_i\ (1\le i\le n)\}.
+\end{equation}
+This is the matrix optimization in the Alberti adversary method of Ben-David and Ebtehaj \cite[Lemma 9.2]{BE}, with the change per query fixed. Each query carries an amplitude discount $z$.
+
+\begin{theorem}\label{th:search}
+For $r\ge0$,
+\begin{equation}\label{eq:prior}
+ \lim_{k\to\infty}p_{k,\mu}(\lfloor rk\rfloor)^{1/k}
+ =\inf_{0<z<1} z^{-2r}S_\mu(z)=:s_\mu(r),
+\end{equation}
+\begin{equation}\label{eq:worst}
+ \lim_{k\to\infty}p_{k,*}(\lfloor rk\rfloor)^{1/k}
+ =\min_\mu s_\mu(r).
+\end{equation}
+For $0<\alpha<1$, the least query budget giving success at least $\alpha^k$, divided by $k$, converges to $\operatorname{AAdv}^{\mu}_\alpha(f)$ under $\mu^{\otimes k}$ and to $\sup_\mu\operatorname{AAdv}^{\mu}_\alpha(f)$ in the worst case.
+\end{theorem}
+
+The hardest marginal in \eqref{eq:worst} may depend on $r$ but is fixed as $k$ grows.
+
+For a Boolean output $F:X\to\{-1,1\}$, the XOR task asks for the product of the $k$ signs. Bias means twice the probability of success minus one. Put $\tau_x=\mu(x)F(x)$ and define
+\begin{equation}\label{eq:xor}
+ G_\mu(z)^2=\inf_P\{\mathbf1^*P\mathbf1:
+ P\succeq\tau\tau^*,\quad P\succeq z^2X_iPX_i\ (1\le i\le n)\}.
+\end{equation}
+This is squared filtered fidelity \cite[Definition 8.1]{BE} for the constant and signed input vectors, at cost $z^{-2}$.
+
+\begin{theorem}\label{th:xor}
+With $\lceil rk/2\rceil$ queries, the $k$th root of the optimal XOR bias under $\mu^{\otimes k}$ converges to
+\[
+ b_\mu(r)=\inf_{0<z<1}z^{-r}G_\mu(z).
+\]
+If signed coordinate permutations preserving $X$ and taking $F$ to $\pm F$ act transitively on $X$, the same formula with uniform $\mu$ gives the worst-case exponent.
+\end{theorem}
+
+Here $r$ counts calls in a transition amplitude. A decision query corresponds to two such calls. Rounding up matters. For the parity of $k$ individual bits, $\lfloor k/2\rfloor$ queries give bias zero at odd $k$ and one at even $k$.
+
+\begin{theorem}\label{th:layers}
+Let $h$ be an integer with $0\le h<n/2$. On strings with $h$ or $n-h$ negative signs let $F$ distinguish the two layers. For the uniform distribution set
+\[
+ m_h=z,\qquad
+ m_j=z\,\frac{u_j+z m_{j+1}}{1+u_j z m_{j+1}},
+ \qquad u_j=\frac{n-2h}{n-2j}\quad(0\le j<h).
+\]
+Then $G_\mu(z)=m_0$. The worst-case XOR exponent is zero for $r<1$, equals $(n-2h)/n$ at $r=1$, and reaches one precisely for
+\[
+ r\ge\operatorname{Adv}^{\pm}(F)=\frac{n+1}{n-2h+1}.
+\]
+\end{theorem}
+
+For example, $n=4$ and $h=1$ give $m_0=z(1+2z^2)/(2+z^2)$. The bias has exponential base $1/2$ at half a decision query per instance and ceases to decay exponentially at $5/6$ queries per instance. A base of one alone says nothing about convergence of the bias to one.
+
+\subsection*{Related work}
+The multiplicative adversary method grew out of the direct product bounds of Ambainis, \v Spalek and de Wolf \cite{ASW} and was developed by \v Spalek \cite{Sp}. Lee and Roland \cite{LR} proved general quantum direct product and XOR theorems. For fixed error the amortized cost for Boolean outputs is treated in \cite{DS}. Here the success probability or bias can be exponentially small.
+
+Ben-David and Ebtehaj \cite[Sections 8 and 9]{BE} introduced filtered fidelity and the Alberti adversary, proved product identities and obtained a distributional XOR lemma. Their Corollary 9.9 characterizes the distributional cost in Theorem~\ref{th:search} up to constant factors. Their Proposition 8.9 gives a state generation bound with a factor of two in the budget. We use their geometric expansion of a catalyst isometry \cite[Lemma 3.12]{BE}. Keeping the entire weighted sum of overlaps through the exponential limit gives the sharp constant. The proof of \eqref{eq:worst} uses a different fact. The \emph{sum} of success probabilities over words of a fixed type is supermultiplicative under concatenation. The same argument would discard signed terms for XOR.
+
+For two Hamming weights, Podder, Yao and Ye \cite{PYY} and Lin and Lin \cite{LL} study the bias for one input. We use the fixed-coordinate decomposition of \cite[Claim 15]{ASW} and \cite[Section III.4]{LL}. We derive the two-dimensional blocks directly and use them both to bound and to realize the optimal overlap.
+
+\section{A weighted sum over query budgets}\label{sec:transfer}
+
+We give a common proof for simultaneous success and state conversion. In the latter problem each input $x$ specifies a given unit vector $\phi_x$ and a desired unit vector $w_x$. For $k$ instances the vectors are tensor products. The score is the absolute mean overlap of the output with the target under $\mu^{\otimes k}$, allowing a fixed isometric embedding of the target space into the workspace. In particular phases across different inputs matter. For simultaneous success the initial vector is constant and the score is the square root of the average success probability.
+
+Write $B_k(t)$ for the optimal score. In the state problem let $\Phi,W$ be the two Gram matrices, with entries $\Phi_{xy}=\langle\phi_x,\phi_y\rangle$, and let $D=\operatorname{diag}(\mu)$. Put
+\begin{equation}\label{eq:state}
+ M(z)=\inf_{\substack{P\succ0\\P\succeq z^2X_iPX_i\ \forall i}}
+ \sqrt{\operatorname{tr}(P\Phi)\operatorname{tr}(P^{-1}D W D)} .
+\end{equation}
+For simultaneous success instead set $M(z)=\sqrt{S_\mu(z)}$ and $\Phi=\mathbf1\mathbf1^*$. We can use positive definite metrics in both cases by adding a small multiple of the identity. All label matrices below act on the finite input set.
+
+\begin{lemma}\label{lem:sandwich}
+For $0<z<1$ we have
+\begin{equation}\label{eq:sandwich}
+ z^t B_k(t)\le M(z)^k\le\sum_{j\ge0}z^j B_k(j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Collect the current vectors as columns of a matrix $Y$ and give it squared norm $\operatorname{tr}(P Y^*Y)$. A fixed isometry preserves this norm. A query multiplied by $z$ is contractive, since on each address the columns are multiplied on the right by $zX_i$. Use the metric $P^{\otimes k}$ and pad to exactly $t$ queries.
+
+For state conversion, Cauchy--Schwarz pairs the output with the weighted target columns in the inverse metric. Their squared norm is $\operatorname{tr}(P^{-1}DWD)^k$, while the initial squared norm is $\operatorname{tr}(P\Phi)^k$. For search, decompose the output by answer. On answer $(a_1,\ldots,a_k)$ the squared norm used for success has weight $\bigotimes_j D_{a_j}\preceq P^{\otimes k}$. This proves the first inequality.
+
+For the other direction we construct a one-instance family of output columns $y_x$ attaining score $M(z)$ with
+\begin{equation}\label{eq:gram}
+ \Phi-Y^*Y=\sum_i(K_i-z^2 X_iK_iX_i),\qquad K_i\succeq0.
+\end{equation}
+In the search case the dual of \eqref{eq:search} maximizes $\sum_a\operatorname{tr}(D_a C_a)$ over $C_a\succeq0$ and $K_i\succeq0$ with $\Phi-\sum_a C_a$ equal to the right side of \eqref{eq:gram}. A large scalar identity is strictly feasible in the primal. Take $C_a$ as the Gram matrix of the component with answer $a$.
+
+For state conversion we spell out the specialization of \cite[Proposition 8.2]{BE}. Work on the support of $\mu$. The two arguments of filtered fidelity are $D^{1/2}\Phi D^{1/2}$ and $D^{1/2}W D^{1/2}$. The change of variable $P=D^{1/2}\Gamma D^{1/2}$ gives \eqref{eq:state}. The dual maximizes
+\[
+ \big\|C^{1/2}D W^{1/2}\big\|_1
+ \quad\text{over } C\succeq0,\quad
+ \Phi-C=\sum_i(K_i-z^2 X_i K_i X_i),\quad K_i\succeq0 .
+\]
+Indeed the filter cost is $z^{-2}$, so the dual matrices after removing the weights are rescaled by $z^{-2}$. For columns of Gram matrix $C$, the displayed trace norm is the largest absolute weighted overlap with the target, by polar decomposition. Embed the columns in a common space to attain it.
+
+Write $K_i$ as the Gram matrix of $v_i(x)$, let $v(x)=\bigoplus_i v_i(x)$ and $Z_x=\bigoplus_i x_i I$. Equation~\eqref{eq:gram} gives an isometry on the indicated span,
+\[
+ \phi_x\oplus z Z_x v(x)\longmapsto y_x\oplus v(x).
+\]
+Extend by zero on the orthogonal complement to a contraction $U=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$. Its transfer function
+\[
+ H_x(\lambda)=a+b\lambda Z_x(I-d\lambda Z_x)^{-1}c
+\]
+satisfies $H_x(z)\phi_x=y_x$. This is the geometric expansion in \cite[Lemma 3.12]{BE}, also familiar from transfer realizations of query algorithms \cite{Low}.
+
+Connect $k$ copies in order, applying each to its own register with all others as spectators. The public transfer is then $\bigotimes_j H_{x^j}(\lambda)$. More explicitly, in one step apply the copies of $U$ successively, passing the public output to the next stage and keeping each private output separate. This is a contraction with private space the direct sum of the stage memories. Feeding the private outputs back through $\lambda\bigoplus_j Z_{x^j}$ gives the stated product by successive substitution.
+
+The coefficient of $\lambda^j$ is a circuit block with $j$ queries. For $j=0$ take the public-to-public block. Otherwise enter the private space, query, stay private between calls and leave after the last call. One coherent query addresses the entire direct sum. All fixed contractions can be dilated with discarded components kept in separate failure spaces. These components cannot decrease search success and can be taken orthogonal to the target in state conversion. Thus each coefficient, applied to the initial columns, has score at most $B_k(j)$. At $\lambda=z$ the score is $M(z)^k$. Both scores obey the triangle inequality, proving \eqref{eq:sandwich}.
+\end{proof}
+
+\begin{proposition}\label{prop:transform}
+For either score and every $r\ge0$,
+\[
+ \lim_{k\to\infty} B_k(\lfloor rk\rfloor)^{1/k}
+ =\inf_{0<z<1}z^{-r}M(z).
+\]
+\end{proposition}
+\begin{proof}
+Let $d$ be the first budget with $B_1(d)>0$. It is finite since one can read the entire input coherently, perform a controlled unitary and undo the readout. Lemma~\ref{lem:sandwich} for $k=1$ gives
+$M(z)=z^d(B_1(d)+O(z))$ at zero. Thus $B_k(t)=0$ for $t<kd$, and $B_k(kd)=B_1(d)^k$ by the first inequality and separate algorithms. This proves the formula up to and including $d$.
+
+For $r\ge d$, concatenation and Fekete's lemma give
+\[
+ L(r)=\lim_k k^{-1}\log B_k(\lfloor rk\rfloor)
+     =\sup_k k^{-1}\log B_k(\lfloor rk\rfloor).
+\]
+Time sharing gives concavity first at rational proportions, then at real proportions by monotonicity. The function is finite, nondecreasing and eventually zero. For fixed $z$,
+\begin{equation}\label{eq:dual}
+ \log M(z)=\sup_{r\ge d}\{L(r)+r\log z\}.
+\end{equation}
+The first inequality of \eqref{eq:sandwich} gives one direction. For the other, choose an integer $N$ with $z^N<M(z)$. In the sum up to $Nk$, each term is at most the exponential of $k$ times the supremum, using the rate $j/k$. The tail is at most $z^{Nk}/(1-z)$. Taking roots proves \eqref{eq:dual}.
+
+At $r>d$ use a supporting line of $L$, with slope $-\log z$. For zero slope take $z\uparrow1$, since then $L(r)=0$. This gives the formula. At $d$ the upper bound with fixed $z$, followed by $z\downarrow0$, also gives right continuity.
+\end{proof}
+
+Squaring the search formula proves \eqref{eq:prior}. For XOR take $\phi_x=1$, $w_x=F(x)$. By scaling $P$, \eqref{eq:state} becomes \eqref{eq:xor}, since $P\succeq\tau\tau^*$ is equivalent for $P\succ0$ to $\tau^*P^{-1}\tau\le1$.
+
+The optimal distributional bias with $q$ calls equals $B_k(2q)$. A decision circuit followed by the phase of its answer and the inverse circuit has the required amplitude. Conversely, split a $2q$-call amplitude at its midpoint. Run the first half and the reversed second half in superposition from the two fixed endpoints. Measuring the branch qubit in the Hadamard basis gives the real part of the overlap, after a fixed phase adjustment for its mean. Right continuity allows the ceiling in Theorem~\ref{th:xor}. Under the stated symmetry randomize independently on every input and correct the output signs. This converts the uniform average to the same bias on every input.
+
+\section{A hard product distribution}\label{sec:types}
+
+We prove \eqref{eq:worst} for fixed $r$. A type $N$ records the number of occurrences of each letter of $X$ in a word of length $k=|N|$. Write $T_N$ for its type class and $A(N)$ for the maximum \emph{sum} of success probabilities over $T_N$ with $\lfloor rk\rfloor$ queries. Independent guessing succeeds with probability at least $\rho^k$, where $\rho=1/|\Omega|$. In particular $A(N)>0$. Concatenating algorithms gives
+\[
+ A(N+M)\ge A(N)A(M).
+\]
+Indeed we may retain just the words whose prefix has type $N$ and suffix has type $M$. The query budgets add to at most the allowed budget.
+
+Let $w=\lim_k k^{-1}\log p_{k,*}(\lfloor rk\rfloor)$, which exists by supermultiplicativity. We have
+\begin{equation}\label{eq:type}
+ w=\lim_k\min_{|N|=k}\frac{\log A(N)-\log|T_N|}{k}.
+\end{equation}
+One direction follows by averaging over a type. For the other, choose a type uniformly, run its optimal algorithm after a random permutation and undo the permutation on the answers. On any word the correct type is chosen with probability at least $(k+1)^{-|X|}$.
+
+For a probability vector $p$ on $X$ let $L(p)$ be the supremum of
+\[
+ \sum_j\lambda_j\,\frac{\log A(N_j)}{|N_j|},
+ \qquad \sum_j\lambda_j\,\frac{N_j}{|N_j|}=p,
+\]
+over finite convex combinations with $|N_j|>0$. Mixing combinations gives concavity, and $\log\rho\le L\le\log |X|$. Choose minimizing types in \eqref{eq:type} along a subsequence with $N/k\to p$. For any such combination and $0<\eta<1$, fit
+$\lfloor(1-\eta)k\lambda_j/|N_j|\rfloor$ copies of $N_j$ into $N$. This is possible for large $k$ on every coordinate with $p_x>0$, and the combinations use no other coordinates. Guess on the remaining $\eta k+O(1)$ slots. Supermultiplicativity, then $\eta\downarrow0$, gives
+\[
+ w\ge L(p)-H(p),
+\]
+where $H(p)=-\sum_x p_x\log p_x$, by the multinomial estimate for $|T_N|$.
+
+On the face supported by $p$, take a supergradient $a$ of $L$ at its relative interior point $p$. Set $\mu_x$ proportional to $e^{-a_x}$ on this face and zero elsewhere. For each type $N$ on the face, writing $q=N/k$, we have
+\[
+ \frac1k\log\left(A(N)\prod_x\mu_x^{N_x}\right)
+ \le L(q)+q\cdot\log\mu
+ \le L(p)+p\cdot\log\mu
+ \le L(p)-H(p).
+\]
+Summing over polynomially many types gives $\log s_\mu(r)\le w$. The reverse is automatic, proving \eqref{eq:worst}. Equality in the entropy bound forces $\mu=p$, so every limit of minimizing types is a hardest marginal.
+
+\subsection*{Inverting the exponent}
+The functions $\log s_\mu$ and $\log\min_\mu s_\mu$ are nondecreasing, concave and continuous from the right at zero, by the infimum formulas. They vanish from $r=n$ on. Each is strictly increasing while negative, since a flat segment would force constancy thereafter. Thus for $0<\alpha<1$ the first rate at which the root reaches $\alpha$ is the limiting cost per instance for success at least $\alpha^k$. Indeed rates strictly above it eventually suffice and rates strictly below it eventually fail.
+
+For $\mu$ fixed this first rate is
+\begin{equation}\label{eq:inverse}
+ \sup_{0<z<1}\frac{\log\alpha-\log S_\mu(z)}{-2\log z}
+ =\operatorname{AAdv}^{\mu}_\alpha(f).
+\end{equation}
+To see the equality, restrict to the support of $\mu$ and put $P=D^{1/2}\Gamma D^{1/2}$ in \eqref{eq:search}. Then $\Gamma$ dominates every valid-answer coordinate projection and is positive definite since these projections cover the support. For each $\Gamma$ with positive numerator the best denominator is the logarithm of the least $c$ with $X_i\Gamma X_i\preceq c\Gamma$ for all $i$. This is exactly \cite[Lemma 9.2]{BE}. If $c=1$ the matrix is diagonal and the numerator is nonpositive. Zero is always available as a limiting quotient by taking $\Gamma=I$ and $z\downarrow0$. Taking the supremum over $\mu$ now proves the last assertion of Theorem~\ref{th:search}. The argument does not give the cost of success exactly one.
+
+\section{Complementary Hamming layers}\label{sec:layers}
+
+Write an input as $(A,\sigma)$ where $|A|=h$, $\sigma=\pm1$ and
+$x_i=\sigma T_i(A)$ with $T_i(A)=1-2\mathbf1_{\{i\in A\}}$. We take $F=\sigma$. Permutations and global negation give the required transitivity. Work in uniform $L^2$ on the labels $(A,\sigma)$. We first give a metric proving $G_\mu(z)\le m_0$, then construct a transfer with overlap $m_0$.
+
+\subsection{The query at a fixed coordinate}
+Put $A_a=\mathbf1_{\{a\in A\}}$. In the space of functions of $A$ alone, let $S_j$ be the span of products of $j$ differences $A_a-A_b$ on disjoint pairs, with $S_0$ the constants. These spaces are mutually orthogonal. A monomial of lower degree misses a pair and transposing it changes the sign of the product.
+
+Fix $i$ and let $Q_j\subset S_j$ use only pairs avoiding $i$. For a generating product $q$ of $Q_j$ there are $m=n-2j$ unpaired positions. Where $q\ne0$, exactly $h-j$ of them belong to $A$. With $u_h=1$ this gives
+\[
+ (T_i-u_j)q=-\frac2m\sum_{c\ \mathrm{unpaired}}(A_i-A_c)q.
+\]
+For $j<h$ this lies in $S_{j+1}$ and is orthogonal to $Q_{j+1}$, again by transposing a missed pair. Conversely, to express $(A_i-A_b)q$ average $(A_i-A_c)q$ over the unpaired $c\ne i$. The average is a multiple of $(T_i-u_j)q$, and each difference from $(A_i-A_b)q$ belongs to $Q_{j+1}$. Hence
+\[
+ S_{j+1}=Q_{j+1}\oplus (T_i-u_j)Q_j .
+\]
+On $Q_h$ the sign $T_i$ is one. Since $T_i^2=I$, the sum of the $S_j$ is invariant under every $T_i$ and contains the constants. Products of the $T_i$ span all functions, so the decomposition is complete.
+
+For $j<h$ write $v_j=\sqrt{1-u_j^2}$. Orthogonality shows that $(T_i-u_j)/v_j$ is an isometry on $Q_j$. In the resulting pair of spaces multiplication by $T_i$ has matrix
+\begin{equation}\label{eq:rotation}
+ R_j=\begin{pmatrix}u_j&v_j\\v_j&-u_j\end{pmatrix}.
+\end{equation}
+These are the fixed-coordinate coefficients of \cite[Lemma 2]{LL} in the basis of differences.
+
+\subsection{The metric}
+Let $P$ act by $a_j=m_j^{(-1)^j}$ on $S_j$ and by $a_j^{-1}$ on $\sigma S_j$. Multiplication by $\sigma$ exchanges the sectors. Put $B=\operatorname{diag}(a_j,a_{j+1})$. In the new metric the two directions of $X_i$ use $B^{-1/2}R_j B^{-1/2}$ and its inverse. For even $j$ the former has eigenvalues
+\[
+ 1/z,\qquad -z m_{j+1}/m_j .
+\]
+Indeed the determinant of $B/z-R_j$ vanishes by the recurrence, and the product of the eigenvalues is $-m_{j+1}/m_j$. For odd $j$ interchange the directions. Both norms are at most $1/z$ because
+\[
+ z^2 m_{j+1}\le m_j\le m_{j+1}.
+\]
+The lower inequality follows by subtraction. For the upper, start with $m_{h-1}\le z$ when $h>0$ and use that the recurrence is increasing in $u_j$ and $m_{j+1}$, with $u_j$ increasing in $j$. The terminal sector has $m_h=z$.
+
+In uniform $L^2$, the constant vector has squared $P$-norm $m_0$ and $\sigma$ has squared inverse norm $m_0$. The traces in \eqref{eq:state} are therefore $|X|m_0$ and $m_0/|X|$. Thus \eqref{eq:state} gives the required upper bound.
+
+\subsection{Realizing the recurrence}
+We give the algorithm explicitly. At level $j$ use coordinates consisting of a list of $j$ ordered disjoint pairs and a spare address $i$ outside the pairs. Let $\phi_j(A)$ be the unit vector with entries proportional to the corresponding product $q(A)$, independent of the spare address. The normalizer is independent of $A$ by permutation symmetry. In particular $\phi_0$ is known. Let $T$ multiply by $T_i(A)$. For $j<h$ put
+\[
+ \psi_j(A)=(T-u_j)\phi_j(A)/v_j .
+\]
+The spans of all $\phi_j(A)$ and all $\psi_j(A)$ at this level are orthogonal. For each list split by both inputs, the centered signs sum to zero over the spare address. One query therefore acts on these two vectors by $\sigma R_j$, and at level $h$ it acts on $\phi_h(A)$ by $\sigma$.
+
+A fixed isometry takes every $\psi_j(A)$ to $\phi_{j+1}(A)$. To compare Gram matrices, fix a list split by $A$ and $A'$ and write $t,t'$ for their remaining sign vectors. Both have mean $u_j$. Then
+\[
+ \sum_{a,b}(t_a-t_b)(t'_a-t'_b)
+ =2m\sum_a(t_a-u_j)(t'_a-u_j).
+\]
+The left side adds one ordered pair, up to the factor from replacing signs by indicators. The next spare address contributes a constant multiplicity $m-2$. Summing over lists gives proportional Gram matrices before normalization and identical ones afterwards. All connections between levels can therefore be made without knowing $A$.
+
+Use the first channel at level zero as input and output. Connect the second output at each level to the first input at the next level by this isometry, and return the first output there to the second input by its inverse. Multiply every query by $z$. All levels query the spare address in parallel by a single controlled call. The connections preserve norms on the indicated spans and may be extended by zero. Every return passes through a query, so the resulting series converges for $z<1$.
+
+The terminal response is $\sigma z$. If the next response is $\sigma m_{j+1}$, the second input for a unit first input has amplitude $b$ satisfying
+\[
+ b=z m_{j+1}(v_j-u_j b).
+\]
+The first output is $\sigma z(u_j+v_j b)=\sigma m_j$. Thus the whole transfer sends the known input to $\sigma m_0$ times the known output. In any metric $P$ making the $zX_i$ contractive, the same network acting on functions of the input label is contractive. Indeed the fixed connections have norm at most one also in the tensor product with the label space. At a stationary solution, add the squared norm inequalities for queries and connections. Every internal wire occurs once on each side and cancels. Applying this to any label-dependent multiple of the solution shows that $m_0\sigma$ is contractive in $P$. Testing on the constant function and pairing against $\sigma$ gives $m_0\le G_\mu(z)$ by \eqref{eq:state}.
+
+\subsection{The threshold and the ordinary adversary}
+At zero, $m_0/z\to(n-2h)/n$ and $m_0/z\ge(n-2h)/n$. At one, write $D_j=-\partial_s\log m_j(e^{-s})|_{s=0}$. Differentiation gives
+\[
+ D_h=1,\qquad D_j=1+\frac{1-u_j}{1+u_j}(1+D_{j+1}),
+ \qquad D_j=\frac{n+1-2j}{n-2h+1}.
+\]
+By \eqref{eq:dual}, $\log m_0(e^{-s})$ is convex in $s$. Its tangent at zero therefore gives the stated threshold, with strict exponential decay below it.
+
+For completeness, $\operatorname{Adv}^{\pm}(F)$ is the maximum norm of a Hermitian $H$ vanishing on pairs with equal output and satisfying $\|H-X_i H X_i\|\le2$ for all $i$. Write the metric above as $P=I-sH+O(s^2)$ at $z=e^{-s}$. Its reciprocal eigenvalues on the two sectors imply that $H$ anticommutes with multiplication by $\sigma$, exactly the required vanishing. Differentiating $P\succeq z^2 X_i P X_i$ gives $H-X_i H X_i\preceq2I$. Conjugating by $X_i$ gives the opposite inequality, and the constant vector has eigenvalue $D_0$.
+
+Conversely, for any feasible $H$ take $P=e^{-sH}$ and $z=e^{-s-Cs^2}$. For large $C$ and small $s>0$, $P-z^2X_iPX_i\succeq0$. The linear coefficient is positive semidefinite and the quadratic coefficient is $2CI$ plus a fixed matrix. Apply the transfer to a unit eigenvector of $H$ with eigenvalue $\|H\|$. Multiplication by $\sigma$ takes it to eigenvalue $-\|H\|$. Contractivity gives $m_0(z)\le e^{-s\|H\|}$. Letting $s\downarrow0$ yields $\|H\|\le D_0$, completing Theorem~\ref{th:layers}.
+
+\begin{thebibliography}{99}
+
+\bibitem{ASW} A. Ambainis, R. \v Spalek and R. de Wolf,
+A new quantum lower bound method, with applications to direct product theorems and time-space tradeoffs,
+\href{https://arxiv.org/abs/quant-ph/0511200}{arXiv:quant-ph/0511200} (2005).
+
+\bibitem{BE} S. Ben-David and M. H. Ebtehaj,
+Distributional quantum query complexity,
+\href{https://arxiv.org/abs/2610.06835v3}{arXiv:2610.06835v3} (2026).
+
+\bibitem{DS} L. Blanchi,
+\href{https://lucablanchi.it/ai-math/amortized-quantum-query-complexity}{Quantum direct sums and the amortized query complexity of unitary implementation}, preprint (2026).
+
+\bibitem{LR} T. Lee and J. Roland,
+A strong direct product theorem for quantum query complexity,
+\href{https://arxiv.org/abs/1104.4468}{arXiv:1104.4468} (2011).
+
+\bibitem{LL} A. Lin and H.-H. Lin,
+Small-bias quantum approximate counting via the multiplicative adversary method,
+\href{https://arxiv.org/abs/2609.09804v2}{arXiv:2609.09804v2} (2026).
+
+\bibitem{Low} G. H. Low,
+Multivariate quantum signal processing,
+\href{https://arxiv.org/abs/2610.01125}{arXiv:2610.01125} (2026).
+
+\bibitem{PYY} S. Podder, P. Yao and Z. Ye,
+On the fine-grained query complexity of symmetric functions,
+\href{https://arxiv.org/abs/2309.11279}{arXiv:2309.11279} (2023).
+
+\bibitem{Sp} R. \v Spalek,
+The multiplicative quantum adversary,
+\href{https://arxiv.org/abs/quant-ph/0703237}{arXiv:quant-ph/0703237} (2007).
+
+\end{thebibliography}
+\end{document}
