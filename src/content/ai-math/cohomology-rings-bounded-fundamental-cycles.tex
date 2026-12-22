@@ -41,7 +41,7 @@
 \keywords{Weightless simplicial volume, cohomology rings, Poincaré duality, rational homotopy theory}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-In fixed dimension, closed oriented manifolds admitting integral fundamental cycles of bounded support have only finitely many integral cohomology rings up to graded isomorphism. For bundles over the circle with fibre a four-dimensional torus, the minimum support can tend to infinity even when integral homology and monodromy entropy are fixed. For simply connected formal manifolds the ring bound gives finitely many homotopy types. For simply connected manifolds a bound on the support of a rational fundamental cycle gives finitely many real homotopy types. A single six-manifold nevertheless dominates infinitely many rational homotopy types. The proofs use the splitting provided by Poincaré duality to control deformations of products and of Sullivan differentials.
+In fixed dimension, only finitely many homotopy types of simply connected closed manifolds admit an integral fundamental cycle on at most a given number of simplices. Without simple connectivity we obtain finiteness of the integral cohomology rings. For simply connected manifolds the analogous bound with rational coefficients gives finitely many real homotopy types, although a single six-manifold can dominate infinitely many rational homotopy types. We use Poincar\'e duality to control deformations of free differential graded algebras and bounds on denominators to pass from rational models to integral homotopy types.
 \end{abstract}
 \maketitle
 
@@ -53,14 +53,13 @@ How much of a manifold is determined, up to finite ambiguity, by the number of s
 For fixed $n,s$, the graded rings $H^*(M;\Z)$ with $V_\Z(M)\le s$ fall into finitely many isomorphism classes.
 \end{theorem}
 
-Bertolotti and Frigerio \cite[Question~6]{BF} ask about finiteness of homotopy types under a bound on integral simplicial volume. Without restrictions on the fundamental group the answer is negative \cite{Dom}. For simply connected formal manifolds Theorem~\ref{integral} gives an affirmative answer even with the support bound. Here formality is over $\Q$.
+Bertolotti and Frigerio \cite[Question~6]{BF} ask about finiteness of homotopy types under a bound on integral simplicial volume. Without restrictions on the fundamental group the answer is negative \cite{Dom}. For simply connected targets we obtain finiteness even under the support bound.
 
-\begin{corollary}\label{formal}
-Among simply connected formal manifolds of fixed dimension and bounded $V_\Z$ there are only finitely many homotopy types. This applies in particular to simply connected closed smooth manifolds of dimension at most six.
-\end{corollary}
-\begin{proof}
-Apply the finiteness theorem of Kreck and Triantafillou \cite[Proposition~2.1]{KT} to each integral cohomology ring, then Miller's formality theorem \cite{Miller}. See also \cite[Section~10]{Suciu}.
-\end{proof}
+\begin{theorem}\label{simple}
+For fixed $n,s$, simply connected $M$ with $V_\Z(M)\le s$ fall into finitely many homotopy types.
+\end{theorem}
+
+For manifolds formal over $\Q$ this follows from Theorem~\ref{integral} and Kreck and Triantafillou \cite[Proposition~2.1]{KT}. This includes simply connected closed smooth manifolds up to dimension six by Miller's theorem \cite{Miller}. In general we must control the differential as well as the cohomology ring. Sections~\ref{resolution} and~\ref{diff} give free models in which the integral lattice can be tracked through changes of generators.
 
 The distinction between two coefficient fields already occurs for manifolds dominated by a single source. By real homotopy type we mean the isomorphism type of the minimal Sullivan algebra over $\R$.
 
@@ -168,39 +167,112 @@ Let $\theta$ be the generator of $H^1(M_k;\Z)$ from the base. The pairing $\lang
 The positive generator of the ideal of all pairing values is therefore $10\cdot11^k$. This is a graded ring invariant, since changing either orientation or the generator affects only the sign. Apply Theorem~\ref{integral}.
 \end{proof}
 
-\section{Real homotopy types}
+\section{Free models with controlled coefficients}\label{resolution}
 
-We use minimal Sullivan models and their correspondence with rational homotopy types as in \cite{FHT}. We may suppose $n\ge2$. For simply connected $K$ in Lemma~\ref{models} fix a real minimal model $B$. Each graded piece is finite dimensional. For $M$ take the subalgebra
+We now assume simple connectivity and $n\ge2$. We use Sullivan algebras and polynomial forms as in \cite{FHT}. A minimal model is convenient for recording a rational homotopy type, but changing to minimal generators need not preserve bounds on denominators. We keep redundant generators and perturb a fixed resolution, in the spirit of filtered models \cite{HS}. Here the initial resolution depends only on the graded dimensions. The arithmetic issue is to control the lattice as well as the rational type, as in Sullivan's finiteness theory \cite{Sul}.
+
+Let $H$ be the positive-degree rational cohomology of $M$ with a basis of its free integral lattice. By Lemma~\ref{models} only finitely many graded dimensions occur under either support bound. We use $H$ initially just as a graded vector space. A bound on forms means a bound on polynomial degree in barycentric coordinates on every singular simplex. In the integral case we require in addition that all coefficients lie in $D^{-1}\Z$ for a common positive integer $D$. Neither bound concerns the size of numerators.
+
+\begin{lemma}\label{free}
+There is a fixed free graded commutative algebra $A$ for each such $H$, with generators of positive integer weights and differential $d_0$ preserving weight. The weight-one generators are $H$. For each $M$ there are a differential $d$ and a quasi-isomorphism
 \[
- A=(\Lambda V,d)
+ \psi:(A,d)\longrightarrow A_{\mathrm{PL}}(\operatorname{Sing} M)
 \]
-of its real minimal model on generators of degrees at most $n$. The differential of a generator involves only generators of strictly smaller degree, since all have degree at least two. The inclusion induces an isomorphism through degree $n$ and an injection in degree $n+1$: all primitives of degree $n$ already belong to $A$. In particular $H^{n+1}(A)=0$.
+representing the chosen basis on $H$. The difference $d-d_0$ lowers weight and $dH=0$. Each generator of weight $w$ has degree at least $w+1$, and its differential involves only generators of smaller weight. Up to any fixed weight the forms on the generators are bounded as above. Under the integral support bound the coefficients of $d$ also have a common denominator up to each fixed weight.
+\end{lemma}
 
-Only finitely many graded dimensions of $V$ are needed. Indeed the kernel of $d$ on generators of degree $i$ injects into $H^i(A)$ by decomposability of boundaries, and the image lies in degree $i+1$ of the algebra on earlier generators. Induct on $i$ using the Betti bounds of Lemma~\ref{models}.
+\begin{proof}
+Start with closed generators $H$. Give products additive weight. At weight $w\ge2$, take fixed homogeneous cocycles representing a basis of the weight-$w$ cohomology of the algebra on earlier generators for $d_0$. For each such cocycle $z$ adjoin $v$ with $d_0v=z$. These cocycles are sums of products of at least two factors and hence have degree at least $w+2$. There are finitely many at each step. In weight $w$ the only new vectors are the new generators themselves, so the resulting weight complex is acyclic. Thus for any differential of the indicated triangular form squaring to zero, $\Q\oplus H$ represents all cohomology freely as a vector space. This follows by the weight filtration, finite in each degree.
 
-Fix $V$. Consider all differentials as above with $d^2=0$, maps of differential graded algebras $f:A\to B$ and linear forms $\lambda:B^n\to\R$ vanishing on boundaries. Require $H^{n+1}(A)=0$ and perfect complementary pairings on cohomology via $\lambda f$. These are semialgebraic conditions in finitely many coordinates, by taking ranks and bases of kernels and images on matrix charts. The triples for $M$ satisfy them by evaluation on $z$.
+We need two facts about polynomial forms. Integral cohomology classes have Whitney representatives of bounded degree with integral coefficients. Also, a bounded exact form $\omega$ admits a bounded primitive, with bounds depending only on the old bounds, the degree and, in the integral case, the torsion exponent. Indeed let $I,W$ be integration and the Whitney map. Use the simplicial Dupont homotopy $1-WI=dh+hd$ \cite[Theorem~3.8]{Dup}. Integration in a fixed degree introduces only bounded denominators by the monomial integral formula. If $D I\omega$ is integral, its integral class is torsion. Multiplication by the torsion exponent $e$ makes it an integral coboundary, so $\delta b=I\omega$ with $b$ taking values in $(eD)^{-1}\Z$. The exponent is bounded by Lemma~\ref{models}. Over $\Q$ alone choose any rational primitive of $I\omega$. Now take $h\omega+Wb$. In Dupont's formula each summand uses a Whitney form and at most $\deg\omega$ integrations along straight lines to vertices. Each integration substitutes affine barycentric homotopies and integrates a polynomial in one variable of bounded degree. Thus degrees and common denominators are bounded independently of the dimension of the ambient simplex, even though the number of summands can grow.
+
+Choose the Whitney representatives on $H$. Suppose $d$ and $\psi$ constructed in lower weights. For $d_0v=z$ correct $z$ to a $d$-cycle by successively cancelling the highest weight of $dz$. In weight $l\ge2$ that component is $d_0$-closed by $d^2=0$ on the earlier algebra. Subtract from $z$ a primitive under $d_0$, using a fixed rational linear section in weight $l<w$. Any residual term of weight one is zero since its image under $\psi$ is exact and the chosen representatives are independent. From the corrected cocycle subtract the element of $H$ representing its image in cohomology. Use the result as $dv$ and send $v$ to a primitive of $\psi(dv)$.
+
+The subtracted coordinates have bounded denominators in the integral case, since integration after clearing denominators gives an integral class. All other operations use fixed rational matrices, sums, products and the primitive construction above. Induction proves the bounds.
+\end{proof}
+
+\section{Rigidity of the differential}\label{diff}
+
+Fix $K$ from Lemma~\ref{models}, replacing it by a finite simplicial model of dimension at most $n$. Pulling back $\psi$ to its simplices gives a map $f:A\to B=A_{\mathrm{PL}}(K)$. Integration on the cycle $z$ defines $\lambda:B^n\to\Q$ vanishing on boundaries. On $\Q\oplus H$ the complementary pairings $\lambda(f(x)f(y))$ are perfect, with determinants $\pm1$ in the integral case.
+
+Consider the following affine parameter space over $\Q$.
+\begin{enumerate}
+\item Choose $d$ through weight $n$ as in Lemma~\ref{free}, requiring $d^2=0$. In higher weights continue by the same correction with fixed sections. There is no weight-one obstruction or class to subtract, by degree. Each additional coefficient is polynomial in the given ones.
+\item Specify the images of the generators of degree at most $n$ by compatible forms of the bounded polynomial degrees on $K$, imposing $d_Bf=fd$. Higher degrees map to zero. Take an arbitrary simplicial $n$-cycle on $K$ for $\lambda$ and include inverse determinants for the perfect pairings.
+\end{enumerate}
+Only finitely many polynomial equations occur. In the integral case the actual points have a common denominator in these coordinates, including the inverse determinants.
+
+Let $A_{\le n+1}$ denote the quotient by degrees above $n+1$. Let $G$ be its group of graded algebra automorphisms preserving the subspace $H$ and fixing the unit. It acts on differentials by conjugation.
 
 \begin{lemma}\label{der}
-Along a smooth path of triples there is, pointwise, a degree-zero derivation $h$ of $A$ such that $\dot d=dh-hd$.
+Over $\R$ or $\mathbb C$ the truncated differentials on each connected component lie in one $G$-orbit.
 \end{lemma}
 \begin{proof}
-Use the shifted dual $D_nA$ with $(D_nA)^i=\operatorname{Hom}(A^{n-i},\R)$, with the usual dual differential and module action. For explicit conventions, write evaluation as a right module pairing: $(\phi a)(x)=\phi(ax)$ and $(d_D\phi)(x)=(-1)^{i+1}\phi(dx)$ for $|\phi|=i$. Graded commutativity supplies the left action. There are right $A$-module chain maps
+Along a smooth path put $(D_nA)^i=\operatorname{Hom}(A^{n-i},\mathbb K)$ over the chosen field. Use $(\phi a)(x)=\phi(ax)$ and $(d_D\phi)(x)=(-1)^{i+1}\phi(dx)$ for $|\phi|=i$. Graded commutativity supplies the left action. There are right $A$-module chain maps
 \[
  A\xrightarrow{f}B\xrightarrow{r}D_nA,\qquad
  r(b)(x)=\lambda(bf(x)).
 \]
-Indeed $\lambda$ kills boundaries. The composite $P$ induces isomorphisms in degrees $0$ through $n$ by duality and in degree $n+1$ by vanishing.
+Their composite $P$ is a quasi-isomorphism by the perfect pairings. Writing $\delta=\dot d$ and $k=r\dot f$, differentiation gives $d\delta+\delta d=0$ and $P\delta=d_Dk-kd$. Here $k$ is a derivation into the indicated module.
 
-Write $\delta=\dot d$, so $d\delta+\delta d=0$. Differentiating $d_Bf=fd$ gives $P\delta=d_D k-kd$ for the degree-zero derivation $k=r\dot f$ into $D_nA$. We construct $h$ and a degree-$(-1)$ derivation $l$ into $D_nA$ such that
+We construct derivations $h:A\to A$ of degree zero and $l:A\to D_nA$ of degree $-1$ with
 \[
  \delta=dh-hd,\qquad k-Ph=d_Dl+ld .
 \]
-Suppose these hold on earlier generators. For a generator $v$ of degree $i$ set $a=\delta v+h(dv)$ and $b=k(v)-l(dv)$. The identities on $dv$ give $da=0$ and $d_Db=P(a)$. Injectivity in degree $i+1$ gives $u\in A^i$ with $du=a$. Now $b-P(u)$ is closed. By surjectivity in degree $i$ add a cocycle to $u$ so that $b-P(u)=d_D w$. Set $h(v)=u$ and $l(v)=w$. Freeness extends both derivations, completing the induction.
+For a generator $v$, assume the equations on all earlier weights. Put $a=\delta v+h(dv)$ and $b=k(v)-l(dv)$. Then $da=0$ and $d_Db=P(a)$. Choose $u$ with $du=a$ by injectivity on cohomology. As $b-P(u)$ is closed, adjust $u$ by a cocycle so that $b-P(u)=d_D w$, by surjectivity. Set $h(v)=u$, $l(v)=w$. For $v\in H$ we have $a=0$ and choose $u\in H$.
+
+These choices can be made smoothly along the path. The differential ranks are constant by the fixed cohomology dimensions and induction in degree. Thus primitives can be taken in orthogonal complements of kernels, and the adjustment uses the invertible pairing matrices. Only finitely many weights are needed on the truncation. Integrate $\dot g=gh$ there from the identity. Uniqueness gives multiplicativity, preservation of $H$ and $g(t)d_t=d_0' g(t)$, where $d_0'$ denotes the initial differential. Piecewise smooth paths suffice as in Lemma~\ref{orbits}.
 \end{proof}
 
-Stratify the parameter space into finitely many smooth semialgebraic cells on which the rank of $h\mapsto dh-hd$ is constant. Along a piecewise smooth path in a cell choose $h$ continuously on each smooth segment by solving with a nonsingular minor on each of finitely many subintervals. Integrate $\dot g=gh$ starting at the identity on the graded pieces through degree $n+1$. The derivation rule ensures multiplicativity by uniqueness, and $g d_t=d_0 g$ follows by differentiation. Since $g$ induces invertible maps on indecomposables, it extends to an automorphism of the free algebra. Each cell thus gives just one isomorphism type of $A$.
+Isomorphic truncations give the same minimal model over the field. Indeed quotient further by degrees above $n$ and a complement of the cycles in degree $n$, choosing corresponding complements. Each full algebra maps quasi-isomorphically to this quotient. Finiteness of the real components proves the first assertion of Theorem~\ref{real}.
 
-For an actual manifold quotient $A$ by degrees above $n$ and a complement of the cycles in degree $n$. The resulting algebra also receives a quasi-isomorphism from the full model by the same quotient, since the full cohomology vanishes above $n$. Thus two manifolds giving isomorphic $A$ have isomorphic full minimal models, using corresponding complements. This proves the finiteness assertion of Theorem~\ref{real}.
+In the integral case the truncated differentials fall into finitely many orbits under the subgroup of $G(\Q)$ preserving the lattice of basis monomials. Here are the details of the reduction to Section~3. Multiply the parameter coordinates by a fixed common denominator and take the reduced scheme-theoretic closure of the generic locus in this affine space. The selected points are integral. The inverse images of geometric orbits are open and closed by Lemma~\ref{der} and the constructibility argument of Lemma~\ref{orbits}. Replace the product tensor of Section~3 by the differential, and the change-of-basis group by $G$. Both the group and the stabiliser of a differential are closed linear algebraic groups. The same spreading out and torsor argument gives finitely many types after localisation. At each excluded prime the lattice stabiliser in $G(\Q_p)$ is compact open, so the local argument applies unchanged. Borel's theorem for the differential stabiliser gives the assertion. A lattice-preserving isomorphism restricts to a unimodular map on $H$.
+
+\section{From rational models to homotopy types}
+
+We give the two steps needed to recover an integral finiteness statement. First we realise a rational model with restrictions on its coefficients. Then we remove a bounded homological error.
+
+\begin{lemma}\label{target}
+Under the integral support bound there are finitely many simply connected spaces $Y$ of finite type such that each $M$ maps to one of them with kernels and cokernels on integral homology of uniformly bounded order through degree $n+1$.
+\end{lemma}
+\begin{proof}
+Choose a full model representing one of the preceding integral orbits of truncations and let $S$ be the subalgebra of its minimal Sullivan model on generators of degree at most $n$. There are finitely many generators, all of degree at least two. The differential uses strictly smaller degrees. Fix a model map to the representative full algebra and compose on these generators with the truncated isomorphism and then $\psi$ for $M$. This gives
+\[
+ S\longrightarrow A_{\mathrm{PL}}(\operatorname{Sing} M).
+\]
+Indeed, all differential identities on generators use degrees at most $n+1$, where passage to the truncation changes no vector space. The forms are bounded with a common denominator because the change of basis is integral. Cohomology is preserved through degree $n$, with a fixed lattice mapping onto the free integral lattice. Also $H^{n+1}(S)=0$, since inclusion into the minimal model is injective on cohomology in that degree.
+
+For each generator $v$ of degree $j$ restrict its values on simplices to polynomial $j$-forms of polynomial degree at most $L_v-j$, with coefficients in $D_v^{-1}\Z$. Here $L_v>j$. Use independent barycentric coordinates by eliminating $t_0$. The restrictions are simplicial since coordinate changes are integral affine. Choose the bounds successively to contain all the maps above and to ensure that every allowed value of $dv$ has an allowed primitive. Indeed $dv$ is closed, of positive degree, and its degree and denominators are bounded by the previous choices. Radial integration to a vertex supplies such a primitive with uniform bounds. This last choice need not be natural.
+
+The resulting simplicial set $Y$ of algebra maps is built by Kan fibrations. At each step pull back the surjection of simplicial abelian groups from the allowed forms to their differential image along evaluation of $dv$. The fibre consists of closed allowed forms. Its homotopy groups are finitely generated by normalisation, since each simplicial level has finite rank. Vertices and edges of $Y$ are unique. Hence $Y$ is simply connected with finitely generated homotopy groups and has CW type of finite type.
+
+The inclusion into the unrestricted Sullivan realisation is a rational equivalence. To see this on each fibre, tensor with $\Q$ and fix $L=L_v$. The simplicial vector space of forms of degree $i$ and polynomial degree at most $L-i$ is
+\[
+ P^i_L=\operatorname{Sym}^{L-i} U\otimes\bigwedge^i(U/\Q\mathbf1),
+\]
+where $U$ is spanned by the barycentric coordinates and $\mathbf1=\sum t_i$. Homogenisation gives this description. The normalised complex of $U$ has one copy of $\Q$ in degrees zero and one with invertible differential and is zero elsewhere. Hence $P^i_L$ is acyclic for $i<L$ by Eilenberg--Zilber and symmetrisation. Writing $Z^i_L$ for closed forms, radial integration gives exact sequences
+\[
+ 0\longrightarrow Z^i_L\longrightarrow P^i_L
+ \xrightarrow{d} Z^{i+1}_L\longrightarrow0,\qquad Z^0_L=\Q .
+\]
+Thus $Z^j_L$ has just one rational homotopy group, $\Q$ in degree $j$, compatibly with increasing $L$. Passing to the union and comparing the fibration sequences proves the claim.
+
+By Sullivan realisation \cite{FHT}, $H^*(Y;\Q)$ identifies naturally with $H^*(S)$. The constructed maps factor through $Y$ by adjunction. In degrees through $n$ the image of the free integral cohomology of $Y$ has fixed finite index because both lattices in $H^*(S)$ are fixed. In degree $n+1$ both rational groups vanish. The universal coefficient theorem, the fixed torsion of $Y$ and the torsion bound for $M$ give the claimed homology bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{simple}]
+Use mapping cylinders for relative groups. Initially the maps $M\to Y$ are $1$-connected and $H_i(Y,M;\Z)$ have uniformly bounded finite orders for $i\le n+1$. Suppose the maps are $(r-1)$-connected, $2\le r\le n+1$. By relative Hurewicz,
+\[
+ C=\pi_r(Y,M)=H_r(Y,M;\Z).
+\]
+The identity of $C$ gives a class in $H^r(Y,M;C)$ by universal coefficients. Represent it by a map to $K(C,r)$ constant on $M$. Lift $M$ to the homotopy fibre $Y'$ of the absolute map from $Y$. The new map is $r$-connected. Indeed the homotopy fibre of $M\to Y'$ is the fibre of the induced map from the homotopy fibre of $M\to Y$ to $K(C,r-1)$, which induces the identity on $\pi_{r-1}$ by construction.
+
+There are only finitely many new targets since $C$ has bounded order and $H^r(Y;C)$ is finite. Each $Y'$ is simply connected and of finite type. The projection to $Y$ is a rational homology equivalence by the Serre sequence, as its fibre is $K(C,r-1)$ with $C$ finite. Its relative homology is therefore finite in each positive degree with uniform bounds for the finite list of projections. The exact sequence for the composite preserves the required bounds on $H_i(Y',M;\Z)$.
+
+After the last step only finitely many $n$-types occur. Here simply connected $M$ has a CW model of dimension at most $n$. For $n\ge3$ take an $(n-1)$-connected CW approximation of dimension $n-1$ and attach $n$-cells representing a basis of relative $H_n$ by relative Hurewicz. This group is free by the homology sequence, and the resulting map is a homology equivalence. The surface case is immediate.
+
+Two such manifolds with equivalent $n$-types are homotopy equivalent. Indeed a map to the common Postnikov stage lifts up to homotopy to the other manifold by dimension, using $n$-dimensional CW models. The lift induces isomorphisms through $\pi_n$. Its relative homology vanishes through degree $n$, and the boundary from relative $H_{n+1}$ vanishes by relative Hurewicz and injectivity on $\pi_n$. Hence the lift is a homology equivalence and therefore a homotopy equivalence by Whitehead's theorem.
+\end{proof}
 
 \section{A common source in dimension six}
 
@@ -243,7 +315,11 @@ Lift the rational map along $M_p\to(M_p)_\Q$ after precomposition with such self
 
 \bibitem{Miller} T. J. Miller, On the formality of $(k-1)$-connected compact manifolds of dimension less than or equal to $4k-2$, Illinois J. Math. 23 (1979), 253--258.
 
-\bibitem{Suciu} A. I. Suciu, \href{https://ems.press/content/serial-article-files/37053}{Formality and finiteness in rational homotopy theory}, EMS Surv. Math. Sci. 10 (2023), 321--403.
+\bibitem{HS} S. Halperin and J. Stasheff, \href{https://doi.org/10.1016/0001-8708(79)90043-4}{Obstructions to homotopy equivalences}, Adv. Math. 32 (1979), 233--279.
+
+\bibitem{Sul} D. Sullivan, \href{https://www.numdam.org/item/PMIHES_1977__47__269_0/}{Infinitesimal computations in topology}, Publ. Math. IHES 47 (1977), 269--331.
+
+\bibitem{Dup} L. Lunardon, \href{https://arxiv.org/abs/1807.02517}{Some remarks on Dupont contraction}, Theorem~3.8.
 
 \end{thebibliography}
 \end{document}

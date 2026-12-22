@@ -29,7 +29,7 @@
 \keywords{Simplicial volume, lens spaces, fundamental cycles, group homology}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-On the lens space $L(20,1)$ an integral fundamental cycle can be supported on six singular simplices, but every integral fundamental cycle has $\ell^1$-norm at least seven. This bound is sharp. On $L(20,3)$ the minimum norm is six. We reduce both minimisation problems on odd-dimensional spherical space forms to the integral bar complex of the fundamental group. The lower bounds use face pairings modulo four and linear equations modulo five. Despite the difference between the two minima, a bound on support alone leaves only finitely many homeomorphism types of closed oriented three-manifolds.
+On every lens space $L(20,q)$ the minimum support size of an integral fundamental cycle is six. The minimum $\ell^1$-norm is seven on $L(20,1)$ and six on $L(20,3)$. We reduce both minimisation problems on odd-dimensional spherical space forms to the integral bar complex of the fundamental group. We bound support by enumerating minimal linear dependences and mass by matching faces modulo four and lifting modulo five. Despite the difference between the two minima, a bound on support alone leaves only finitely many homeomorphism types of closed oriented three-manifolds.
 \end{abstract}
 \maketitle
 
@@ -45,7 +45,7 @@ For every unit $q$ modulo $20$,
  7 & q\equiv\pm1\pmod 5,\\
  6 & q\equiv\pm2\pmod 5.
  \end{cases}
- \qquad W(L(20,q))\le6.
+ \qquad W(L(20,q))=6.
 \]
 \end{theorem}
 
@@ -115,9 +115,28 @@ Each pairing imposes two linear equations per pair on the $3k$ labels over $\F_5
  6&11280&93368&3283960&0&232
 \end{array}
 \]
-The last two columns give the required lower bounds. The self-contained Python script
+The last two columns give the required lower bounds.
+
+\section{Excluding smaller supports}
+
+The coefficients are now unbounded. We pass to the normalised bar complex by discarding words containing zero, also in the boundary. This chain projection preserves $\phi_{20}$ and cannot increase support. Write $D$ for the resulting integral boundary matrix. A circuit is an inclusion-minimal dependent set of columns over $\Q$. Its primitive integral relation is unique up to sign.
+
+\begin{lemma}
+If an integral cycle on a set $S$ of columns has nonzero evaluation modulo a prime $p\mid20$, some circuit in $S$ has the same property.
+\end{lemma}
+\begin{proof}
+The lattice $L=\ker(D|_{\Z^S})$ is saturated. A basis matrix for $L$ thus has a maximal square minor prime to $p$. Projecting to the corresponding coordinates gives a rational isomorphism which remains invertible modulo $p$ on the lattice. Lift the coordinate vectors by the adjugate, so that their projections are the coordinate vectors times this minor. These lifts span modulo $p$, and at least one is detected. Each is supported on a circuit, since imposing zero on all the other selected coordinates leaves just a rational line. Dividing by the content preserves detection.
+\end{proof}
+
+Thus a support of size at most five carrying a generator must contain a circuit detected modulo two and one detected modulo five, possibly the same circuit. Conversely, if $v,w$ are their primitive relations, $5v+6w$ is detected at both primes.
+
+We enumerate circuits of size at most five among the $19^3$ columns. Start with their least word in lexicographic order. Up to simultaneous multiplication by a unit it suffices to start with a word least in its unit orbit, since we may minimise the least word over all translates. Restore every translate before comparing supports. Detection is invariant because the class is multiplied by a unit square.
+
+At each step count incidences in nonzero rows after cancellation within each column. A row occurring once must be met again. Choose one such row and branch over all unused columns meeting it above the starting word. With $l$ places left, more than $4l$ such rows are impossible. If there are none, test dependence by exact elimination and stop on any dependence, recording only circuits. For an independent set branch over columns meeting any used row. This suffices because the incidence graph of a circuit is connected, as otherwise its relation splits. Repeated sets need only be visited once.
+
+The search gives $2672$ circuit supports detected modulo two and $4751$ modulo five. No union has size at most five. This proves Theorem~\ref{main}. Running
 \href{https://lucablanchi.it/ai-math/checks/verify_lens.py}{\texttt{verify\_lens.py}}
-checks the three witnesses and reproduces the table using integer arithmetic.
+with Python 3.10 or later reproduces both searches and checks the three explicit cycles.
 
 \section{Finiteness in dimension three}
 

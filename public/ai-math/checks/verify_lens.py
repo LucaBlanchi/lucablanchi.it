@@ -1,8 +1,9 @@
-"""Run python3 verify_lens.py (Python 3.9+, standard library).
-Integral simplicial volume of L(20,q). Counts include all face pairings.
+"""Run python3 verify_lens.py (Python 3.10+, standard library).
+Integral and weightless simplicial volume of L(20,q). Counts include all face pairings.
 """
-from collections import defaultdict
-from itertools import combinations_with_replacement, permutations, product
+from collections import Counter, defaultdict
+from math import gcd
+from itertools import combinations, combinations_with_replacement, permutations, product
 
 
 def faces(m, a, b, c):
@@ -95,7 +96,119 @@ def lifts(n, pairs):
         yield v
 
 
+def primitive(S, cols):
+    # Integer row reduction followed by fraction-free back substitution.
+    pivots = {}
+    for f in set().union(*(cols[j] for j in S)):
+        row = [cols[j].get(f, 0) for j in S]
+        for j in range(len(S)):
+            v = row[j]
+            if not v:
+                continue
+            if j not in pivots:
+                pivots[j] = row
+                break
+            p = pivots[j]
+            row = [p[j]*x - v*y for x, y in zip(row, p)]
+        if len(pivots) == len(S):
+            return None  # independent
+    if len(pivots) < len(S)-1:
+        return []  # dependent but not a circuit
+    x = [0]*len(S)
+    for j in reversed(range(len(S))):
+        if j not in pivots:
+            x[j] = 1
+        else:
+            p = pivots[j]
+            val = -sum(a*b for a, b in zip(p, x))
+            if val == 0:
+                return []
+            x = [p[j]*b for b in x]
+            x[j] = val
+    return [t//gcd(*x) for t in x]
+
+
+def check_support():
+    """Enumerate detecting circuits of size at most five in the normalised bar."""
+    m = 20
+    units = [u for u in range(m) if gcd(u, m)==1]
+    words = list(product(range(1, m), repeat=3))
+    cols, phi, masks = [], [], []
+    adj = defaultdict(list)
+    by_rows = defaultdict(list)
+    for i, (a, b, c) in enumerate(words):
+        phi.append(a*((b+c)//m))
+        col = Counter([(b,c), (a,(b+c)%m)])
+        col.subtract([((a+b)%m,c), (a,b)])
+        col = {m*x+y:d for (x,y),d in col.items() if x*y*d}
+        cols.append(col)
+        masks.append(sum(1<<j for j in col))
+        for j in col:
+            adj[j].append(i)
+        for k in range(1,len(col)+1):
+            for subset in combinations(col,k):
+                by_rows[sum(1<<j for j in subset)].append(i)
+
+    def image(i, u):
+        a,b,c = words[i]
+        return ((a*u%m-1)*(m-1)+b*u%m-1)*(m-1)+c*u%m-1
+
+    odd, non5 = set(), set()
+
+    def visit(S, active, single):
+        # Rows occurring exactly once must be covered by later columns.
+        if not single:
+            w = primitive(S, cols)
+            if w is not None:
+                if w:
+                    v = sum(t*phi[i] for t,i in zip(w,S))
+                    if v % 2 or v % 5:
+                        for u in units:
+                            T = frozenset(image(i,u) for i in S)
+                            if v%2:
+                                odd.add(T)
+                            if v%5:
+                                non5.add(T)
+                return
+        left = 5-len(S)
+        if not left:
+            return
+        if single and left == 1:
+            candidates = by_rows.get(single, ())
+        elif single:
+            candidates = adj[(single & -single).bit_length()-1]
+        else:
+            # Every circuit is connected by shared nonzero rows.
+            candidates = {i for j in S for f in cols[j] for i in adj[f]}
+        for i in candidates:
+            if i <= root or i in S:
+                continue
+            mask = masks[i]
+            new = (single & ~mask) | (mask & ~active)
+            if new.bit_count() > 4*(left-1):
+                continue
+            T = tuple(sorted(S+(i,)))
+            if T not in seen:
+                seen.add(T)
+                visit(T, active|mask, new)
+
+    for root in range(len(words)):
+        if all(image(root,u)>=root for u in units):
+            seen = set()
+            visit((root,), masks[root], masks[root])
+    if odd & non5:
+        raise ArithmeticError("one circuit detects both")
+    # Distinct circuits cannot contain one another.
+    for a in odd:
+        if len(a)<5:
+            for b in non5:
+                if len(b)<5 and len(a|b)<=5:
+                    raise ArithmeticError("two circuits suffice")
+    print(len(odd), len(non5), 'no union of size at most five')
+
+
 def main():
+    check_support()
     A = [(1,5,5,5), (-1,15,15,15), (-1,10,5,10)]
     B = [(1,4,4,4), (1,8,16,8), (1,8,8,8)]
     D = [(1,4,4,4), (1,4,8,4), (-1,12,4,12), (-1,16,16,16)]
