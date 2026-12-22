@@ -65,6 +65,8 @@ if $\epsilon>1/2$ or $f$ is a Hamming threshold. For $0<\epsilon<1/2$,
 
 For example, the threshold of $j$ ones among $n$ bits has $D=\sqrt{j(n-j+1)}$. In contrast, the parity of two bits has $D=2$ and a single query gives its value exactly \cite{BBCMW}. At $q=k$ the success probability for all answers is already one. Section~2 gives a sufficient condition for the two sides of the window to agree.
 
+The cube-root remainder for XOR is sharp in general. The companion paper \cite{Exponents} proves a positive correction of this order for majority on any fixed odd number of bits at least three, at sufficiently small fixed error. For a single input bit, ordinary parity takes exactly $\lceil k/2\rceil$ queries \cite{BBCMW}.
+
 The key to the upper bounds is to implement the product of $k$ signs $(-1)^{f(x^a)}$ as a phase in $kD+O(k^{1/3})$ queries. The smaller error term matters even for the vector problem. It lets us run oracle interrogation on subsets of nearly $q/D$ inputs without shifting the limiting probability. For XOR we run the two halves of the phase circuit in opposite directions and interfere their outputs.
 
 Lee and Roland \cite{LR} proved a strong direct product theorem and an XOR lemma. In fact their Claims 2.6 and 5.1 already give the parity lower bound with a loss of order $\sqrt{k}$. Set $\delta=(1-2\epsilon)^{2/k}$ and $\gamma=k^{-1/2}$ in Claim 5.1 and apply Claim 2.6 to the parity function. The resulting bound is at least
@@ -531,6 +533,9 @@ Quantum amplitude amplification and estimation, \emph{Contemp. Math.} \textbf{30
 \bibitem{Reichardt} B. W. Reichardt,
 Span programs and quantum query complexity: The general adversary bound is nearly tight for every Boolean function,
 \href{https://arxiv.org/abs/0904.2759}{arXiv:0904.2759} (2009).
+
+\bibitem{Exponents} L. Blanchi,
+\href{https://lucablanchi.it/ai-math/quantum-direct-product-xor-exponents}{Direct product and XOR exponents in quantum query complexity}, preprint (2026).
 
 \bibitem{Dam} W. van Dam,
 Quantum oracle interrogation: Getting all information for almost half the price,

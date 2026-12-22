@@ -1,4 +1,4 @@
-% date: 2026-12-21
+% date: 2026-12-22
 % subject: cs.CC
 % cross-list: quant-ph
 \documentclass[11pt,reqno]{amsart}
@@ -22,12 +22,12 @@
 \begin{document}
 \title[Amplifying a product of block-encoded unitaries]{The Query Cost of Amplifying a Product of Block-Encoded Unitaries}
 \author{Luca Blanchi}
-\date{December 21, 2026}
+\date{December 22, 2026}
 \subjclass[2020]{Primary 68Q12; Secondary 81P68}
 \keywords{Quantum query complexity, block encoding, amplitude amplification, quantum walks, Clifford algebra}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Given block encodings of $yU_1,\ldots,yU_k$ with known $0<y\le1$, how many queries are needed to implement $U_k\cdots U_1$? With coherent access to the encodings and their inverses, the worst-case cost at fixed operator norm error $\varepsilon\in(0,1)$ is $(k+O_\varepsilon(k^{1/3}))/y$, uniformly in $y$. For $y\le1/\sqrt2$ and sufficiently small fixed error the excess over $k/y$ has order $k^{1/3}/y$. We also determine the exponential rate of the optimal overlap below threshold. A quantum walk transports a wave packet through the product. For the converse we show that a zero of high order in the overlap polynomial forces the same transition scale, even for an oracle that reveals the individual signs of a Clifford sum.
+Given block encodings of $yU_1,\ldots,yU_k$ with known $0<y\le1$, how many queries are needed to implement $U_k\cdots U_1$? With coherent access to the encodings and their inverses, the worst-case cost at fixed operator norm error $\varepsilon\in(0,1)$ is $(k+O_\varepsilon(1+h))/y$, where $h=(k(1-y^2)/2)^{1/3}$. For $\varepsilon\le 10^{-3}$ and $h\ge20$ the cost exceeds $(k+h/50)/y$. We determine the exponential rate below threshold and give an achievable overlap in the transition window in terms of the Airy function. The algorithm transports a wave packet through the product. The converse uses a zero of high order in the overlap polynomial and applies also to individual sign queries for Clifford sums.
 \end{abstract}
 \maketitle
 
@@ -44,17 +44,19 @@ where the $U_j$ act on the same finite-dimensional space. We allow all unitary c
 The output of a circuit $C$ is a block $L^*CR$ between fixed isometries. Its error is
 $\|L^*CR-U_k\cdots U_1\|$ in operator norm, with the phase fixed and without renormalization. Write $e_{t,k}(y)$ for the optimal worst-case error with at most $t$ queries, taking the supremum of the dimension-specific optima. Let $Q_\varepsilon(k,y)$ be the least $t$ with $e_{t,k}(y)\le\varepsilon$.
 
+The natural scale for the excess in $yQ_\varepsilon$ is
+\[
+ h=\left(\frac{k(1-y^2)}{2}\right)^{1/3}.
+\]
+It shrinks as the encoding approaches unit amplitude.
+
 \begin{theorem}\label{th:main}
 For every fixed $0<\varepsilon<1$,
 \[
- yQ_\varepsilon(k,y)=k+O_\varepsilon(k^{1/3})
+ yQ_\varepsilon(k,y)=k+O_\varepsilon(1+h)
  \qquad(0<y\le1).
 \]
-There are absolute constants $c,\varepsilon_0>0$ such that for all sufficiently large $k$,
-\[
- yQ_\varepsilon(k,y)\ge k+ck^{1/3}
- \qquad(0<y\le1/\sqrt2,\quad 0<\varepsilon\le\varepsilon_0).
-\]
+If $h\ge20$ and $\varepsilon\le10^{-3}$, then $yQ_\varepsilon(k,y)> k+h/50$.
 \end{theorem}
 
 Our walk has maximum speed $y$. Near the momentum of maximum speed the phase is linear up to a cubic error, so a packet of width proportional to $k^{1/3}$ suffices. To show that arbitrary circuits face the same obstruction we average over hidden signs. The resulting polynomial has a zero of order at least $k$. A single estimate for such polynomials also controls the regime of exponentially small overlap.
@@ -108,10 +110,10 @@ Under $|\widehat f(p)|^2\,dp/(2\pi)$ let $\delta=p-\pi/2$ reduced to $[-\pi,\pi]
 The compressed scalar is the expectation of the right side of \eqref{eq:branch} at $\lambda=y\cos p$ times $e^{iDp}$. The multiplier differs from $e^{-it\alpha}$ by at most $\lambda^2$. For $|\delta|\le1$,
 \[
  \alpha=\pi/2+\arcsin(y\sin\delta)
-        =\pi/2+y\delta+O(y|\delta|^3)
+        =\pi/2+y\delta+O(y(1-y^2)|\delta|^3)
 \]
-uniformly, since $1-y^2\sin^2\delta\ge\cos^2(1)$. Correct the phase by $i^{t-D}$. Using $|ty-D|\le1/2$ and bounding the error by two outside this interval gives error
-$O(L^{-1}+(k+L)L^{-3})$. Take $L=\lceil C_\varepsilon k^{1/3}\rceil$ with $C_\varepsilon$ large enough.
+uniformly. Indeed the derivative of $\arcsin(y\sin\delta)$ differs from $y$ by $O(y(1-y^2)\delta^2)$ by rationalizing the difference. Correct the phase by $i^{t-D}$. Using $|ty-D|\le1/2$ and bounding the error by two outside this interval gives error
+$O(L^{-1}+(1-y^2)(k+L)L^{-3})$. Take $L=\lceil C_\varepsilon(1+h)\rceil$ with $C_\varepsilon$ large enough.
 \end{proof}
 
 \section{A polynomial obstruction}\label{sec:polynomial}
@@ -149,19 +151,47 @@ For $s>0$ and $y<1$ take $a=\tanh A(s)/\tanh s$ and $w=e^{-2A(s)}$. Then $v_a(w)
 \end{proof}
 
 \begin{proof}[Lower bounds in Theorem~\ref{th:main}]
-For $\eta=1-ty/k>0$ take $s=\sqrt\eta$. Since $A(s)\le y(s+s^3/5)$ for $0\le s\le1$, Lemma~\ref{lem:tilt} gives $1-\varepsilon\le\exp(-4k\eta^{3/2}/5)$.
+Assume $0<y<1$, as $y=1$ follows from the degree bound. On $0\le s\le1$,
+$A(s)=ys+O(y(1-y^2)s^3)$ by the formula for $A''$ below.
+When $ty\le k$, Lemma~\ref{lem:tilt} at $s=1/(1+h)$ gives
+$\log(1-\varepsilon)\le-(k-ty)/(1+h)+O(1)$.
 
-This estimate alone permits $yt=k$. To exclude that possibility at small error we rescale the disk near the boundary point corresponding to $u=y$. In the limit a bounded analytic function would have to cancel a cubic exponential by an even factor.
+For the positive correction suppose $h\ge20$, $ty\le k+h/50$ and $\varepsilon\le10^{-3}$. Use \eqref{eq:schur} with $a=y$. Put
+\[
+ w=e^{-yz/h},\quad G(z)=P(v_y(w)),\quad
+ L(z)=e^{-\lambda z}F(w),\qquad \lambda=\tfrac1{50}-(ty-k)/h.
+\]
+Then $L$ is bounded by one on the right half-plane, $G$ is even entire,
+$0\le G(is)\le1$ for real $s$, and $G(0)\ge(1-\varepsilon)^2$.
+For $|z|\le3$,
+\begin{equation}\label{eq:cubicphase}
+ L(z)=G(z)\exp\big(z^3/6-z/50+R(z)\big),
+ \qquad |R(z)|\le |z|^5/(20h^2).
+\end{equation}
+Indeed, writing $H(u)=-\log B_b(e^{-yu})$ near zero gives
+\[
+ H'(u)=\big[1-(1-y^2)(\sinh(yu/2)/y)^2\big]^{-1}.
+\]
+For $|u|\le1/5$ the series for $\sinh$ gives
+$|\sinh(yu/2)/y-u/2|\le |u|^3/40$.
+Thus $|H'(u)-1-(1-y^2)u^2/4|\le(1-y^2)|u|^4/8$ by geometric expansion. Integrate and substitute $u=z/h$ in $k(H(u)-u)-z/50$. In particular $R$ is odd with real coefficients.
 
-Suppose there were a sequence with $k\to\infty$, $y\le1/\sqrt2$, $p(y)\to1$ and $yt\le k+o(k^{1/3})$. This would follow from failure of the asserted uniform constants by letting both $c$ and $\varepsilon_0$ tend to zero. Increase the degree bound if needed so $yt=k+o(k^{1/3})$. Pass to a subsequence with $y\to y_0$. In \eqref{eq:schur} take $a=y$, $w=\exp(-yz/k^{1/3})$. Uniformly for $z$ in compact sets,
-\begin{align*}
- \log B_b(w)
- &=-2\operatorname{artanh}\left(\frac{\tanh(yz/(2k^{1/3}))}{y}\right)\\
- &=-z/k^{1/3}-(1-y^2)z^3/(12k)+O(k^{-5/3}).
-\end{align*}
-The quotient inside the inverse hyperbolic tangent extends analytically at $y=0$. Consequently $w^t/B_b(w)^k$ tends to $\exp(dz^3)$ with $d=(1-y_0^2)/12>0$.
-
-The entire functions $P(v_y(w))$ of $z$ are locally bounded on the closed right half-plane by \eqref{eq:schur}, and on the left by evenness. A subsequence converges locally uniformly to an even entire $G$ with $G(0)=1$. Then $e^{dz^3}G(z)$ has modulus at most one on the right half-plane, value one at zero and derivative zero there. If nonconstant, its first nonconstant Taylor term has degree at least two and positive real part along some ray in the open right half-plane, a contradiction. But $e^{-dz^3}$ is not even.
+Since $L'(0)=-G(0)/50$, the Poisson formula on the half-plane gives
+\[
+ \frac{\pi G(0)}{100}
+ =\int_0^\infty \frac{G(0)-\operatorname{Re} L(is)}{s^2}\,ds .
+\]
+Indeed subtract the formula for $\operatorname{Re}L(x)$ from $G(0)$, divide by $x$ and let $x\downarrow0$, using the quadratic vanishing of the numerator at zero. By \eqref{eq:cubicphase} and evenness, $|G|<2$ on $|z|=3/2$. For $s\le1/20$, Cauchy's estimates give
+\[
+ G(0)-\operatorname{Re}L(is)\ge G(0)-G(is)
+ \ge -2s^2/((3/2)^2-(1/20)^2).
+\]
+On $11/5\le s\le3$ the phase $s^3/6+s/50$ lies between $\pi/2$ and $3\pi/2$ even after a perturbation of $0.031$, so $\operatorname{Re}L(is)\le0$. Elsewhere use $\operatorname{Re}L(is)\le1$. The integral is therefore at least
+\[
+ -0.045-20(1-G(0))+\tfrac5{11}-\tfrac13
+ >0.036>\pi/100,
+\]
+a contradiction.
 \end{proof}
 
 \section{The exponential rate}
@@ -192,6 +222,59 @@ $-tA''(s)u^2/2+O(t|u|^3)$ since the linear term cancels. Its real part is at mos
 At $r=1$, separate calls give amplitude $y^k$, matching the bound as $s\to\infty$. At $r=1/y$, use monotonicity in the budget and let $r$ increase to $1/y$ from below. The maximizing $s$ tends to zero, so the rate vanishes.
 \end{proof}
 
+
+\section{An achievable overlap in the transition window}
+Write $\operatorname{Ai}(x)=(2\pi)^{-1}\int_{\mathbb R}
+ e^{i(u^3/3+xu)}\,du$ as an oscillatory integral.
+Let $K_c$ be the integral operator on $L^2(0,\infty)$ with kernel
+$\operatorname{Ai}(r+s-c)$.
+
+\begin{proposition}\label{prop:airy}
+Along any sequence with $h\to\infty$ and $(ty-k)/h\to c\in\mathbb R$,
+\[
+ \|K_c\|\le\liminf (1-e_{t,k}(y))\le\limsup (1-e_{t,k}(y))
+ \le e^{-\frac23\max(-c,0)^{3/2}}.
+\]
+\end{proposition}
+\begin{proof}
+For the upper bound take $c<0$ and $s=\sqrt{-c}/h$ in Lemma~\ref{lem:tilt}. Taylor expansion gives
+\[
+ A(s)=ys+y(1-y^2)s^3/6+O(y(1-y^2)s^5)
+\]
+uniformly by the formula for $A''$. Thus $tA(s)-ks\to-2(-c)^{3/2}/3$. For $c\ge0$ use contractivity.
+
+For the lower bound use $J^*W^tJ$ from Section~\ref{sec:walk} between sites $-1-j$ and $k+1+l$ for $j,l\ge0$. With $m=k+2+j+l$ the scalar multiplying the product is
+\[
+ b_{t,m}=\int_0^{2\pi} e^{imp}
+ \left(\frac{1+\sin\alpha}{2}e^{-it\alpha}
+       +\frac{1-\sin\alpha}{2}e^{it\alpha}\right)\frac{dp}{2\pi},
+ \qquad \alpha=\arccos(y\cos p).
+\]
+We claim that uniformly for $(j+l)/h$ bounded,
+\[
+ i^{t-m}b_{t,m}=h^{-1}\operatorname{Ai}\big((m-ty)/h\big)+o(1/h).
+\]
+Shifting the second term by $\pi$ reduces it to the first phase with amplitude
+$(-1)^{t+m}(1-\sin\alpha)/2$. The combined amplitude has uniformly bounded variation and tends to one near $p=\pi/2$. For $p=\pi/2+v$,
+\[
+ \alpha(p)=\pi/2+yv-y(1-y^2)v^3/6+O(y(1-y^2)|v|^5).
+\]
+This follows by Taylor expansion for $|v|\le1/2$, since the remainder vanishes at $y=0,1$ and its derivative in $y$ is uniformly bounded by a constant times $|v|^5$. After $v=u/h$ the phase $mp-t\alpha(p)$ less its constant equals $u^3/3+(m-ty)u/h$ up to $o(1)$ on compact sets. For $M/h\le|v|\le\pi$, the derivative has modulus at least a constant times $h M^2$ for large fixed $M$, since
+\[
+ 1-\alpha'(\pi/2+v)/y\ge c_0(1-y^2)v^2
+\]
+by rationalization when $\cos v\ge0$, and directly otherwise. It is monotone on either side, so the omitted integral is $O(1/(h M^2))$. This proves the claim.
+
+The phases $i^{t-m}$ separate into input and output phases. After correcting them, sample compactly supported continuous unit vectors $f,g$ on the two grids at $j/h,l/h$ with weights $h^{-1/2}$ and normalize. The overlap tends by Riemann sums to $\langle g,K_cf\rangle$. These forms are bounded by one by contractivity, so define a bounded operator by density. Optimizing and correcting a constant phase proves the result.
+\end{proof}
+
+The bounds agree to leading logarithmic order as $c\to-\infty$. Indeed, for $b\to\infty$ test $K_{-b}$ on the normalized indicator of $[0,b^{-1/2}]$ at both ends. The Airy asymptotic \cite[Eq.~9.7.5]{DLMF} gives
+\[
+ \|K_{-b}\|\ge b^{-1/2}\min_{b\le u\le b+2/\sqrt b}\operatorname{Ai}(u)
+ \ge C b^{-3/4} e^{-2b^{3/2}/3}
+\]
+for some absolute $C>0$. Here the limit in $h$ is taken first. The exact optimal overlap at fixed $c$ remains open.
+
 \section{Access to individual Clifford signs}\label{sec:cliff}
 Let $\Gamma_1,\ldots,\Gamma_n$ be Hermitian involutions on a common finite-dimensional space, anticommuting in pairs. Set
 \[
@@ -200,7 +283,7 @@ Let $\Gamma_1,\ldots,\Gamma_n$ be Hermitian involutions on a common finite-dimen
 Then $U_x^2=I$. Given $k$ independent strings we want the tensor product of the $U_x$ on separate registers. A query selects a string and a coordinate and applies that sign, with a dummy option. Compressing $\operatorname{diag}_i(x_i\Gamma_i)$ to the uniform address gives $yU_x$ in one query, so the preceding constructions apply.
 
 \begin{theorem}\label{th:signs}
-Theorems~\ref{th:main} and \ref{th:rate} hold for this sign oracle. For one string and $0\le\varepsilon<1$ the cost is the least positive odd integer at least
+Theorems~\ref{th:main} and \ref{th:rate} and Proposition~\ref{prop:airy} hold for this sign oracle. For one string and $0\le\varepsilon<1$ the cost is the least positive odd integer at least
 $\arcsin(1-\varepsilon)/\arcsin y$.
 \end{theorem}
 \begin{proof}
@@ -238,6 +321,7 @@ There is also an exact saving. At $n=2$ one copy costs three queries. Two copies
 \bibitem{BJ} A. Belovs and S. Jeffery, Space-efficient quantum error reduction without log factors, \href{https://arxiv.org/abs/2502.09249}{arXiv:2502.09249}.
 \bibitem{BDT} A. Bisio, G. M. D'Ariano and A. Tosini, Quantum field as a quantum cellular automaton: the Dirac free evolution in one dimension, \href{https://arxiv.org/abs/1212.2839}{arXiv:1212.2839}.
 \bibitem{CGD} R. J. Costales, A. Gunning and T. Dorlas, Efficiency of Feynman's quantum computer, \href{https://arxiv.org/abs/2309.09331}{arXiv:2309.09331}.
+\bibitem{DLMF} F. W. J. Olver, Airy and related functions, in \emph{NIST Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/9.7}{Chapter 9}.
 \bibitem{DLX} D. Dong, Y. Li and J. Xue, Products between block-encodings, \href{https://arxiv.org/abs/2509.15779}{arXiv:2509.15779}.
 \bibitem{GSLW} A. Gily\'en, Y. Su, G. H. Low and N. Wiebe, Quantum singular value transformation and beyond: exponential improvements for quantum matrix arithmetics, \href{https://arxiv.org/abs/1806.01838}{arXiv:1806.01838}.
 \bibitem{Low} G. H. Low, Multivariate quantum signal processing, \href{https://arxiv.org/abs/2610.01125}{arXiv:2610.01125}.
