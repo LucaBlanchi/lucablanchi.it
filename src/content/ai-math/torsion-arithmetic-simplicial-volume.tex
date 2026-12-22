@@ -78,7 +78,7 @@ Fix $n\ge5$ and put $\nu_n=1$ for odd $n$ and $\nu_n=2$ for even $n$. Let $S$ be
 \]
 For primes $q\notin S$ all three volumes at $q$ equal $\nu_n$, and $\vol M{(\Q)}=\nu_n$.
 \end{theorem}
-For $m_p>2$ we use maps from spheres. Section~\ref{two} treats $m_2=2$ separately. The value three there concerns the constructed family. It does not exclude other manifolds of volume two.
+For $m_p>2$ we use maps from spheres. Appendix~\ref{two} treats $m_2=2$ separately. The value three there concerns the constructed family. It does not exclude other manifolds of volume two.
 
 The increases in Theorem~\ref{prescribe} can occur at arbitrarily large primes. In the other direction, Proposition~\ref{threshold} bounds the primes at which any of the three volumes falls below the weightless rational volume in terms of that volume and the dimension alone.
 
@@ -354,7 +354,10 @@ In even dimension the coefficients of a cycle sum to zero, by evaluation on the 
 At $p\in S$ at least $2r_p$ torsion summands have exponent $k_p$. For a rational $p$-adic fundamental cycle with maximal coefficient norm $p^h$, Theorem~\ref{torsionbound} gives mass at least $\nu_n m_p$ if $h\ge k_p$, and at least $2r_p$ otherwise, since $p^h-h-1\ge0$. Finally the universal coefficient theorem and Lemma~\ref{eval} give mod-$p$ support at least $2r_p$. Reduction modulo $p$ proves the integral $p$-adic bound.
 \end{proof}
 
+\appendix
 \section{The first power of two}\label{two}
+
+We complete the proof of Theorem~\ref{prescribe} when $m_2=2$. Only the lower bound in dimensions five, seven and nine requires an exhaustive search.
 
 For the blocks below the spherical index is four, so the sphere construction costs $4\nu_n$ over $\Q_2$. We replace the sphere by a cycle whose top cell attaches by a suspended Hopf map. Write $\eta:S^{j+1}\to S^j$ for this map, $j\ge3$, and $\operatorname{Sq}^i$ for the Steenrod squares.
 
@@ -362,14 +365,12 @@ For the blocks below the spherical index is four, so the sphere construction cos
 
 Put $a=\lfloor(n-1)/2\rfloor$, $b=n-1-a$, $U=P^{a+1}(2)$, $V=P^{b+1}(2)$.
 
-\begin{lemma}\label{mixed}
-There is a smooth simply connected rational homology sphere $B$ of dimension $n$ with homotopy model $(U\vee V)\cup_\alpha e^n$. The class $\alpha$ has order four and
+We construct a smooth simply connected rational homology sphere $B$ of dimension $n$ with homotopy model $(U\vee V)\cup_\alpha e^n$. The class $\alpha$ has order four and
 \[
  2\alpha=x\eta,\qquad x\in\pi_{n-2}(U\vee V),\qquad 2x=0 .
 \]
 Under the Hilton--Milnor projection to the first mixed factor $C=\Sigma(P^a(2)\wedge P^b(2))$, $2\alpha$ corresponds to $i\eta$, where $i$ includes the bottom sphere of $C$.
-\end{lemma}
-\begin{proof}
+
 Split $S^{n+1}$ into $S^a\times D^{b+2}$ and $D^{a+1}\times S^{b+1}$. In the second piece join two parallel core discs with the same orientation by a boundary connected sum along an embedded arc. This gives a neat disc with trivial normal bundle whose boundary projects with degree two onto $S^a$. Add its tubular neighbourhood to the first piece. The enlarged piece has type $U$. Its complement is $(b-1)$-connected by general position off the disc of codimension $b+1$, and has reduced integral homology $\Z/2$ in degree $b$ alone by Alexander duality. Thus it has type $V$ by Hurewicz and Whitehead.
 
 The common boundary $B$ is simply connected by dual handles of index at least $b+1$. The map from the punctured boundary to $U\times V$ induces homology isomorphisms through degree $n-2$ by Mayer--Vietoris, since the first mixed homology is in degree $n-1$. It is therefore $(n-2)$-connected. Lift the inclusion $U\vee V\to U\times V$ up to homotopy through this map, using $b+1\le n-2$. This gives a homology equivalence onto the punctured boundary, whose $H_{n-1}$ vanishes by duality. In these coordinates both projections of $\alpha$ vanish since they extend over $B$.
@@ -385,8 +386,7 @@ Doubling a lift of the last generator by $(j\eta q)\wedge1$ gives the nonzero im
 
 To see that $\alpha$ projects to an odd element, take the bottom mod-two classes $u,v$ of $U,V$. Then $u\operatorname{Sq}^1v$ evaluates to one on $B$. Indeed $\operatorname{Sq}^1$ sends each bottom class to the corresponding top class of its Moore space. For $a<b$ use duality in the one-dimensional groups in degrees $a,b+1$. For $a=b$ use also that products within one summand vanish by extension over the corresponding piece.
 
-This evaluation is additive in the attaching map, by pinching the top disc to two discs relative to the wedge. The classes in degrees $a,b$ extend uniquely. On the length-three terms the evaluation vanishes, since a bottom iterated Whitehead product is a Whitehead product of sphere maps. Its cone receives a map from the corresponding product of spheres of relative degree one, and $\operatorname{Sq}^1$ vanishes there. Thus the first mixed component cannot be even. Taking $x$ to be the image of the bottom sphere of $C$ proves the lemma, since its bottom group has order two.
-\end{proof}
+This evaluation is additive in the attaching map, by pinching the top disc to two discs relative to the wedge. The classes in degrees $a,b$ extend uniquely. On the length-three terms the evaluation vanishes, since a bottom iterated Whitehead product is a Whitehead product of sphere maps. Its cone receives a map from the corresponding product of spheres of relative degree one, and $\operatorname{Sq}^1$ vanishes there. Thus the first mixed component cannot be even. Taking $x$ to be the image of the bottom sphere of $C$ gives the asserted factorisation, since $\pi_{n-2}C$ has order two.
 
 \subsection{Small cycles of degree two}
 

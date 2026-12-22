@@ -41,7 +41,7 @@
 \keywords{Simplicial volume, integral simplicial volume, bounded cohomology, cross products, triangulations}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We prove that the simplicial volume of a product of two closed oriented manifolds of positive dimension is at least $3/2$ times the product of their simplicial volumes. More generally, the same inequality holds for the $\ell^1$-seminorm of cross products in real homology. Equality holds whenever both classes have degree two. In every other positive bidegree we obtain the stronger factor $8/5$. We bound alternating cup products on a single simplex using exterior algebra and a count of cyclic triangles in a tournament. We also improve the binomial upper bound when the smaller degree is two, three or four, except in bidegree $(4,4)$.
+We prove that the simplicial volume of a product of two closed oriented manifolds of positive dimension is at least $3/2$ times the product of their simplicial volumes. More generally, the same inequality holds for the $\ell^1$-seminorm of cross products in real homology. Equality holds whenever both classes have degree two. In every other positive bidegree we obtain the stronger factor $5/3$. We bound alternating cup products on a single simplex using exterior algebra and a count of cyclic triangles in a tournament. We also improve the binomial upper bound when the smaller degree is two, three or four, except in bidegree $(4,4)$.
 
 For integral simplicial volume the ratio of the volume of a product to the product of the volumes can tend to zero. This answers a question of L\"oh. Examples include pairs of lens spaces and pairs of simply connected rational homology spheres of fixed dimensions. For manifolds with connected nonempty boundary we give products of positive relative simplicial volume, answering a question of L\"oh, Moraschini and Raptis.
 \end{abstract}
@@ -61,7 +61,7 @@ Let $\alpha\in H_p(X;\R)$ and $\beta\in H_q(Y;\R)$, with $p,q>0$. Then
 \[
  \vol{\alpha\times\beta}1\ge\tfrac32\vol\alpha1\vol\beta1.
 \]
-Equality holds for all pairs of classes of degree two. If $(p,q)\ne(2,2)$ the factor $3/2$ can be replaced by $8/5$.
+Equality holds for all pairs of classes of degree two. If $(p,q)\ne(2,2)$ the factor $3/2$ can be replaced by $5/3$.
 \end{theorem}
 
 Here $\vol\cdot1$ is the quotient seminorm induced by the sum of absolute coefficients on singular chains. On fundamental classes it gives the simplicial volume, written without a subscript. Bucher-Karlsson \cite{BK} computed the volume of a product of two surfaces. Heuer and L\"oh \cite[Corollary~2.11 and Theorem~7.1]{HL} proved the corresponding upper bound for arbitrary degree-two classes and equality in group homology when one factor is extremal for a circle action. We work directly on a single singular simplex. A tournament on its vertices takes the place of the circle action.
@@ -75,7 +75,7 @@ For $2\le p\le4$, $q\ge p$ and $(p,q)\ne(4,4)$ one has
 \]
 with $\eta=1$ for $p=2$, $\eta=1/2$ for $p=3$, and $\eta=1/48$ for $p=4$, $q\ge5$.
 \end{theorem}
-We use triangulations for $p=2,3$ and rational chains for $p=4$. The \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume-proof.zip}{verification archive} contains both finite calculations and the data \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume/dual44.json}{\texttt{dual44.json}} for an auxiliary test.
+We use triangulations for $p=2,3$ and rational chains for $p=4$. The \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume-proof.zip}{verification archive} contains the two finite computations for the upper bound.
 
 Over the integers the shuffle upper bound still holds. In answer to L\"oh \cite[Question~4.10]{Odd}, Section~\ref{integral} rules out every positive lower constant even in fixed dimensions. We conclude with a relative example.
 
@@ -149,7 +149,7 @@ Take $c_{ijk}=1$ for $i<j<k$. This is a cocycle and $A_{ij}=1-2(j-i)/N$ for $i<j
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-A degree-one class has zero seminorm since loops have self-covers of arbitrarily large degree and generate first homology. Otherwise take bounded cocycles of norm at most one evaluating on the two classes arbitrarily close to their seminorms, by Hahn--Banach duality. The cup of their pullbacks evaluates on the product as the product of the evaluations. Apply Proposition~\ref{tournament} or \eqref{euclid}. The reciprocal factor in the proposition is $3/2$ at $q=2$ and at least $8/5$ thereafter.
+A degree-one class has zero seminorm since loops have self-covers of arbitrarily large degree and generate first homology. Otherwise take bounded cocycles of norm at most one evaluating on the two classes arbitrarily close to their seminorms, by Hahn--Banach duality. The cup of their pullbacks evaluates on the product as the product of the evaluations. Apply Proposition~\ref{tournament} or \eqref{euclid}. The reciprocal factor in the proposition is $3/2$ at $q=2$ and at least $5/3$ for $q\ge3$, since then $m\ge4$ and $2(m+1)/(m+2)$ increases with $m$.
 
 For the reverse inequality in bidegree $(2,2)$, one can use the surface description of the degree-two seminorm as in \cite{HL}. A rational two-cycle, after clearing denominators and pairing edges, is the image of a sum of surface cycles. Split vertices with disconnected links. The sum of the surface volumes is bounded by the number of triangles. Apply the surface product formula \cite{BK} to each pair of components and divide by the denominators. Rational cycles are dense in the kernel of the integral boundary matrix on any finite support. The shuffle estimate gives continuity of products under these approximations. Taking infima proves equality. Two surfaces of genus at least two show sharpness.
 \end{proof}
@@ -244,7 +244,7 @@ Each simplex obtained by isolating an apex lies in a vertex triangulation of its
 
 Average these fundamental chains with the same symmetries and weights as in Lemma~\ref{identity}, dividing by 24. The resulting chain is $H/24+R'$ with $|R'|_1\le2\binom{q+4}4-2$. Replace $H/24$ by $-K/24$. The relative class is unchanged and the new mass is at most $2\binom{q+4}4-1/24$. Apply Lemma~\ref{patch}.
 \end{proof}
-The argument gives no improvement in bidegree $(4,4)$ or when both degrees are at least five.
+The argument gives no improvement in bidegree $(4,4)$ or when both degrees are at least five. The separate test in \texttt{check.py} using \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume/dual44.json}{\texttt{dual44.json}} concerns only the tree construction in bidegree $(4,4)$ and is not used in the proof.
 
 \section{Integral coefficients}\label{integral}
 
