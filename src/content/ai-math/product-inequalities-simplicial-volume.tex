@@ -38,10 +38,12 @@
 \author{Luca Blanchi}
 \date{December 21, 2026}
 \subjclass[2020]{Primary 57N65; Secondary 55N10, 20J06}
-\keywords{Simplicial volume, bounded cohomology, cross products, triangulations}
+\keywords{Simplicial volume, integral simplicial volume, bounded cohomology, cross products, triangulations}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
 We prove that the simplicial volume of a product of two closed oriented manifolds of positive dimension is at least $3/2$ times the product of their simplicial volumes. More generally, the same inequality holds for the $\ell^1$-seminorm of cross products in real homology. Equality holds whenever both classes have degree two. In every other positive bidegree we obtain the stronger factor $8/5$. We bound alternating cup products on a single simplex using exterior algebra and a count of cyclic triangles in a tournament. We also improve the binomial upper bound when the smaller degree is two, three or four, except in bidegree $(4,4)$.
+
+For integral simplicial volume the ratio of the volume of a product to the product of the volumes can tend to zero. This answers a question of L\"oh. Examples include pairs of lens spaces and pairs of simply connected rational homology spheres of fixed dimensions.
 \end{abstract}
 \maketitle
 
@@ -74,6 +76,8 @@ For $2\le p\le q$ one has
 with $\eta=1$ for $p=2$, $\eta=1/2$ for $p=3$, and $\eta=1/48$ for $p=4$, $q\ge5$.
 \end{theorem}
 The first two improvements use triangulations. For the last one we allow rational weights on the simplices. The \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume-proof.zip}{verification archive} contains both finite calculations and the data \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume/dual44.json}{\texttt{dual44.json}} for an auxiliary test.
+
+The shuffle upper bound also holds over the integers. L\"oh \cite[Question~4.10]{Odd} asked whether the lower bound with constant one survives. In Section~\ref{integral} we use maps of consecutive degrees to rule out every positive constant, even one depending on the dimensions.
 
 \section{Alternation on a simplex}
 
@@ -242,13 +246,43 @@ Average these fundamental chains with the same symmetries and weights as in Lemm
 \end{proof}
 The argument gives no improvement in bidegree $(4,4)$ or when both degrees are at least five.
 
+\section{Integral coefficients}\label{integral}
+
+Write $\vol M\Z$ for the least sum of absolute coefficients of an integral fundamental cycle and $\vol M{(\Z)}$ for the least support size of any such cycle. L\"oh \cite[Proposition~2.10]{Fp} bounded the latter invariant of a product below by the maximum of the two factors. The next examples show that this bound has the right order.
+
+\begin{theorem}
+For either invariant $V$ there are pairs of closed connected oriented manifolds $M_j,N_j$ with
+\[
+ \frac{V(M_j\times N_j)}{V(M_j)V(N_j)}\longrightarrow 0.
+\]
+One can take three-dimensional lens spaces, or simply connected rational homology spheres in any fixed dimensions $a,b\ge5$.
+\end{theorem}
+\begin{proof}
+Suppose $S^a\to M$ and $S^b\to N$ have consecutive degrees. Cross each map with the identity of the other factor. Subtracting the images of fundamental cycles in order of decreasing degree gives a fundamental cycle of $M\times N$. For either cost the shuffle product therefore gives
+\[
+ V(M\times N)\le\binom{a+b}{a}
+ \bigl(\nu_a V(N)+\nu_b V(M)\bigr),
+\]
+where $\nu_k$ is one for odd $k$ and two for even $k$. Indeed, collapsing the boundary of a simplex gives a fundamental cycle of the sphere in odd dimensions. In even dimensions subtract the constant simplex.
+
+L\"oh \cite[proof of Theorem~2.9]{Fp} used the spherical covers of $L(j,1)$ to compare integral and field coefficients. Take $M_j=L(j,1)$ and $N_j=L(j+1,1)$. Both costs tend to infinity. To see this even for support, let $s$ be the number of simplices in an integral fundamental cycle. Evaluating $2$-cochains on their front triangles embeds $H^2(M;\Z)$ in the cokernel of the resulting coboundary matrix: a cocycle whose evaluations agree with a coboundary has zero cap product with the fundamental class. Each row is a sum of three signed unit vectors. Hadamard's inequality and Smith normal form bound the torsion order of the cokernel by $3^s$. For $L(j,1)$ this gives $j\le3^s$.
+
+For the simply connected examples use the blocks of \cite[Lemma~5.4]{Arithmetic} in dimensions $a,b$ with spherical degrees three and four, respectively. Take $j$ copies of each block in a connected sum. The degrees persist: the top cell attaches to the wedge of the punctured summands by the sum of their attaching maps, each killed by the corresponding degree \cite[Lemma~5.2]{Arithmetic}. The second Betti numbers over $\F_3$ and $\F_2$, respectively, are at least $j$. These bound both costs from below by reduction and cap product \cite[Proposition~2.6]{Fp}. Dividing the displayed estimate by $V(M)V(N)$ proves both claims.
+\end{proof}
+
 \begin{thebibliography}{99}
+
+\bibitem{Arithmetic} L. Blanchi, \href{https://lucablanchi.it/ai-math/torsion-arithmetic-simplicial-volume}{Torsion, exceptional primes and stable integral simplicial volume}, preprint, 2026.
 
 \bibitem{B} M. Bucher, \href{https://www.unige.ch/~bucherka/pdf/SimplVolFiberBundle.pdf}{Simplicial volume of products and fiber bundles}.
 
 \bibitem{BK} M. Bucher-Karlsson, The simplicial volume of closed manifolds covered by $\mathbb H^2\times\mathbb H^2$, \emph{J. Topol.} \textbf{1} (2008), 584--602.
 
 \bibitem{HL} N. Heuer and C. L\"oh, \href{https://doi.org/10.1007/s00222-020-00989-0}{The spectrum of simplicial volume}, \emph{Invent. Math.} \textbf{223} (2021), 103--148.
+
+\bibitem{Odd} C. L\"oh, \href{https://arxiv.org/abs/1509.00204}{Odd manifolds of small integral simplicial volume}, \emph{Ark. Mat.} \textbf{56} (2018), 351--375.
+
+\bibitem{Fp} C. L\"oh, \href{https://arxiv.org/abs/1808.09497}{Simplicial volume with $\F_p$-coefficients}, \emph{Period. Math. Hungar.} \textbf{80} (2020), 38--58.
 
 \bibitem{SS} T. Seacrest and F. E. Su, \href{https://doi.org/10.1137/140972020}{A lower bound technique for triangulations of simplotopes}, \emph{SIAM J. Discrete Math.} (2017).
 \end{thebibliography}

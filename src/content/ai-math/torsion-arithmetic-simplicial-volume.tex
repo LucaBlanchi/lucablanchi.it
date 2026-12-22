@@ -6,7 +6,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Simplicial Volume of Lens Spaces and Rational Homology Spheres}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Torsion, Exceptional Primes and Stable Integral Simplicial Volume}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
@@ -34,25 +34,43 @@
 \newcommand{\Alt}{\operatorname{Alt}}
 \newcommand{\Tor}{\operatorname{Tor}}
 \begin{document}
-\title[Simplicial volume of rational homology spheres]{Simplicial Volume of Lens Spaces and Rational Homology Spheres}
+\title[Torsion and stable integral simplicial volume]{Torsion, Exceptional Primes and Stable Integral Simplicial Volume}
 \author{Luca Blanchi}
 \date{December 21, 2026}
 \subjclass[2020]{Primary 57N65; Secondary 57K30, 55N10}
-\keywords{Integral simplicial volume, p-adic simplicial volume, lens spaces, torsion, linking forms}
+\keywords{Stable integral simplicial volume, p-adic simplicial volume, lens spaces, torsion, rational homology spheres}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We prove that the integral simplicial volume of a three-dimensional lens space $L(m,q)$ grows as $\log m$, uniformly in $q$. For the upper bound we realise the linking form by a surgery diagram of logarithmic size. The resulting manifold admits a degree-one map to the lens space.
+We construct closed manifolds with fundamental group $\mathbb Z$ for which the stable mod-$p$ simplicial volume is positive at precisely a prescribed finite set of primes. A finite product of these manifolds has positive stable integral simplicial volume if and only if the sets have a common prime. The proof combines growth of Betti numbers in cyclic covers with maps of fixed degree onto these covers.
 
-For each $n\ge5$ we construct simply connected rational homology $n$-spheres with prescribed simplicial volumes over $\mathbb Q_p$ at finitely many primes. At each selected prime the volume can be any power $p^k>2$ times the volume of the $n$-sphere, while the weightless mod~$p$ and integral $p$-adic volumes can be arbitrarily large. At all other primes the three volumes agree with those of the sphere.
+The construction uses simply connected rational homology spheres. In every dimension $n\ge5$ we prescribe their simplicial volumes over $\mathbb Q_p$ at finitely many primes as arbitrary powers $p^k>2$ times the volume of the sphere. We also prove that the integral simplicial volume of a three-dimensional lens space $L(m,q)$ grows as $\log m$, uniformly in $q$.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 
-How many singular simplices are needed to record an element of large finite order in homology? On a lens space the answer depends on the number of digits of the order. The numerator and denominator of the surgery slope can both be large.
+Two manifolds can have positive stable integral simplicial volume while their product has stable integral simplicial volume zero. We give examples in which the primes dividing the orders of torsion classes determine exactly when this happens.
 
 For a compact connected oriented manifold $M$ write $\vol M R$ for the infimum of $\sum_j|c_j|$ over fundamental cycles $\sum_j c_j\sigma_j$ with distinct singular simplices over $R$. We understand relative chains at the boundary. Parentheses, as in $\vol M{(R)}$, indicate the trivial norm, so only support is counted. On $\Z_p$ and $\Q_p$ take $|p|_p=p^{-1}$.
 
+Following \cite[Section~4]{Loh} and \cite[Section~4]{KL}, write $\vol M R^\infty$ for the infimum of $\vol{\widetilde M}R/d$ over connected finite covers of degree $d$, with the same convention for weightless volumes. L\"oh \cite[Question~1.10]{Loh} asked for which primes the stable weightless volumes over $\F_p$ and $\Q$ agree when the fundamental group is residually finite.
+
+\begin{theorem}\label{stable}
+For every $n\ge5$, finite set $S$ of primes and positive numbers $R_p$ for $p\in S$, there is a smooth closed oriented $n$-manifold $M_S$ with fundamental group $\Z$ such that
+\[
+ \vol{M_S}{(\Q)}^\infty=\vol{M_S}{\Q_p}^\infty=0
+ \quad\text{for every prime }p.
+\]
+For $p\in S$ we have $\vol{M_S}{\Z_p}^\infty\ge\vol{M_S}{(\F_p)}^\infty\ge R_p$. Both volumes vanish for $p\notin S$. For any finite nonempty family of these examples, allowing different dimensions,
+\[
+ \vol{\prod_i M_{S_i}}\Z^\infty>0
+ \quad\Longleftrightarrow\quad \bigcap_i S_i\ne\varnothing.
+\]
+\end{theorem}
+
+Thus every finite exceptional set occurs. Whether all exceptional sets are finite is a separate question. Our examples are connected sums of $S^1\times S^{n-1}$ with simply connected rational homology spheres. Section~\ref{covers} computes the order of growth of integral simplicial volume in products of cyclic covers of such sums.
+
+We first relate the size of torsion in homology to the support of an integral fundamental cycle. For three-dimensional lens spaces the resulting lower bound has the correct order.
 \begin{theorem}\label{lens}
 There is an absolute constant $C$ such that for $m\ge2$ and $\gcd(m,q)=1$,
 \[
@@ -443,6 +461,51 @@ For $t=1$ these congruences are compatible if and only if $d$ is odd or $8\mid d
 \end{proof}
 
 In particular $X_2$ has index four. This rules out that degree-two construction, leaving open whether the exceptional prescription can be achieved by other means.
+
+\section{Stable volumes and products of cyclic covers}\label{covers}
+
+Let $Q$ be a smooth closed simply connected rational homology $n$-sphere, $n\ge3$. Put $P=S^1\times S^{n-1}$, $X=P\# Q$ and
+\[
+ S(Q)=\{p:\ H_j(Q;\F_p)\ne0\text{ for some }0<j<n\}.
+\]
+By universal coefficients $S(Q)$ consists of the prime divisors of the orders of the intermediate integral homology groups. These are precisely the prime divisors of $D=d(Q)$. Indeed a map of degree prime to $p$ induces an injection in mod-$p$ cohomology by duality. Conversely, for $p\notin S(Q)$ the $p$-localisation of $Q$ has vanishing integral homology in degrees $1,\ldots,n-1$. It is simply connected, so successive applications of Hurewicz identify $\pi_n(Q)\otimes\Z_{(p)}$ with $H_n(Q;\Z_{(p)})$ under the localised Hurewicz map \cite{HMR}. Thus $D$ is a unit in the localisation $\Z_{(p)}$.
+
+\begin{lemma}\label{fixed-degree}
+The connected cover $X_d$ of degree $d$ admits a map $P\to X_d$ of degree $D$ for every $d\ge1$.
+\end{lemma}
+\begin{proof}
+As $\pi_1(X)=\Z$, the cover is unique. Lifting the summing ball to the cyclic cover of $P$ gives $X_d=P\# Q_d$ with $Q_d=\#^d Q$. By Lemma~\ref{lcm} the spherical index of $Q_d$ is still $D$. Hence the inclusion of the boundary of the punctured $Q_d$ extends over a ball after precomposition with a map of degree $D$.
+
+On $P$ take the identity on the circle times the suspension of a degree-$D$ self-map of $S^{n-2}$. The inverse image of the ball $I\times H$, for a closed proper arc $I$ and a closed hemisphere $H$, is that same ball. The map on the ball has relative degree $D$ by excision, so the boundary map has degree $D$. Keep the map on the complement and fill the ball in the punctured $Q_d$ using the extension above. The boundary maps agree up to homotopy after the gluing identification, and a collar absorbs the homotopy. The resulting map has degree $D$ on the punctured $P$ piece and hence globally.
+\end{proof}
+
+\begin{proposition}\label{growth}
+For a finite nonempty family $X_i=P_i\# Q_i$ as above, put $S_i=S(Q_i)$ and $Y=\prod_i (X_i)_{d_i}$. Then
+\[
+ \vol Y\Z\asymp \max_{p\ \mathrm{prime}}\prod_{i:\,p\in S_i} d_i .
+\]
+The constants depend only on the family. An empty product is one.
+\end{proposition}
+\begin{proof}
+For each $i$ with $p\in S_i$, choose an intermediate degree $j_i$ witnessing this. In $(X_i)_{d_i}$ the corresponding mod-$p$ Betti number is at least $d_i$ by the connected sum formula. Take degree zero in the remaining factors. K\"unneth and the cap product bound \cite[Proposition~2.6]{Loh} give
+\[
+ \vol Y\Z\ge\vol Y{(\F_p)}\ge\prod_{i:\,p\in S_i}d_i .
+\]
+
+For the upper bound take one prime $p$ from outside the union of the $S_i$ as well as each prime in the union. Retain the factors with $p\in S_i$ and replace every other factor by $P_i$. Lemma~\ref{fixed-degree} gives a map from this product to $Y$ of degree
+\[
+ E_p=\prod_{i:\,p\notin S_i} d(Q_i).
+\]
+Its source has integral simplicial volume at most a constant times $\prod_{i:\,p\in S_i}d_i$, by lifting fixed fundamental cycles in the retained factors and taking shuffle products. The $E_p$ have greatest common divisor one: each prime in the union misses its own $E_p$, and no other prime divides any $E_p$. A fixed integral linear combination of the degrees is therefore one. The same combination of the pushed-forward cycles proves the upper bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{stable}]
+For a single $X$, push a fixed fundamental cycle of $P$ to $X_d$ and divide by $D$. Over $\Q$ the support stays bounded, and over $\Q_p$ the cost is bounded by $|D|_p^{-1}\vol P\Z$. For $p\notin S(Q)$ the division also works over $\Z_p$ and $\F_p$. Dividing the costs by $d$ gives the asserted vanishing. For $p\in S(Q)$ the stable mod-$p$ volume is at least $b_j(Q;\F_p)$ in every intermediate degree $j$, by the same Betti estimate as above. Reduction gives the bound over $\Z_p$.
+
+To realise $S$, take for each $p\in S$ at least $\lceil R_p\rceil$ copies of the block of Lemma~\ref{spin} with $m=p^2$, and form their connected sum $Q$. Each such block has $p$ as its only torsion prime by its index and contributes at least one to $b_2(Q;\F_p)$. For $S=\varnothing$ use $Q=S^n$.
+
+For $k$ factors with no common prime, setting all $d_i=d$ in Proposition~\ref{growth} gives cost $O(d^{k-1})$ in degree $d^k$. If a prime is common to all factors, every product cover has cost at least its degree. Any connected finite cover of the product of degree $e$ is itself covered by a product cover: its subgroup of $\Z^k$ contains $e\Z^k$. Transfer to this product cover multiplies the cost by at most the relative covering degree, so the original cover also has cost at least $e$.
+\end{proof}
 
 \begin{thebibliography}{99}
 

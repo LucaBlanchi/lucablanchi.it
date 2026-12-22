@@ -339,6 +339,21 @@ even-dimensional cycles, so the rounding of $\rho+2$ to the
 least even integer above it can be performed before multiplying
 by $2^s$.
 
+\subsection{Coefficients of integral cycles}
+L\"oh \cite[Question~1.4 and Proposition~2.11]{LohFp} compared support and integral norm when a single Betti number attains the support bound. The same reduction argument applies to a whole parity.
+
+\begin{corollary}
+Let $\sum_{j=1}^s a_j\sigma_j$ be an integral fundamental cycle of a compact connected oriented manifold $M$, written with distinct simplices and nonzero coefficients modulo the boundary subcomplex. For every prime $p$,
+\[
+ \#\{j:p\mid a_j\}\le s-B_{\F_p}(M).
+\]
+If $s=B_\Q(M)$, all $a_j$ are signs and
+$\vol{M,\partial M}\Z=\vol{M,\partial M}{(\Z)}=s$.
+\end{corollary}
+\begin{proof}
+Reduction modulo $p$ deletes exactly the indicated terms. Apply Theorem~\ref{intro-rank} to the remaining cycle. Since $B_{\F_p}(M)\ge B_\Q(M)$ by universal coefficients, equality $s=B_\Q(M)$ leaves no prime divisor of any coefficient.
+\end{proof}
+
 \subsection{Local coefficients}
 Let $L$ be a local system of modules over a field $K$ or a finite
 commutative ring $R$, with free fibres of rank $t$. Use the
