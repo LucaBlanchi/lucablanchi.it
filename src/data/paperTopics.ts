@@ -56,6 +56,7 @@ const topics: Record<string, string[]> = {
   "Number theory and combinatorics": [
     "mahler-measures-monomial-specialization",
     "ordered-factorizations",
+    "critical-moments-ordered-factorizations",
     "derived-sets-addition-chain-defects",
     "largest-classes-tropical-matrix-identities",
   ],

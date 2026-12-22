@@ -1,0 +1,548 @@
+% date: 2026-12-22
+% subject: math.NT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Fractional Moments and Large Values of Ordered Factorization Functions}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\begin{document}
+\title[Moments and large values]{Fractional Moments and Large Values of Ordered Factorization Functions}
+\author{Luca Blanchi}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 11N37; Secondary 11A51}
+\keywords{Ordered factorizations, fractional moments, large values, prime factors, arithmetical semigroups}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $g(n)$ count ordered factorizations of $n$ into integers greater than one, and let $\rho>1$ satisfy $\zeta(\rho)=2$. We determine the asymptotic behaviour of the logarithm of the mean of $g(n)^b$ for $n\le x$ and $0<b\le 1/\rho$. At the critical exponent it is asymptotic to $(1-1/\rho)(-\zeta'(\rho)/2)^{-1/\rho}(\log x)^{1/\rho}\log\log x$. We also describe the transition as $b$ varies with $x$ and find the second term in the logarithm of the number of $n\le x$ with $g(n)\ge x^a$ for fixed $0<a<\rho$. The same analysis applies to ordered factorizations into primes. In both cases the transition reflects a change in the contribution of small primes to $\log n$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $g(n)$ be the number of ordered factorizations of $n$ into integers greater than one, and let $h(n)$ count those into primes. Thus $h(n)=\Omega(n)!/\prod_p v_p(n)!$, where $v_p(n)$ is the exponent of $p$ and $\Omega(n)=\sum_p v_p(n)$. Both functions take the value one at $1$.
+
+The critical exponent for $g$ is the reciprocal of the solution of $\zeta(s)=2$. For $h$ the corresponding equation is $\sum_p p^{-s}=1$. To treat them together, put $P(s)=\sum_p p^{-s}$ and use
+\[
+ (u,A,c)=(g,\log\zeta,\log 2)\quad\text{or}\quad(h,P,1).
+\]
+Let $A(s_0)=c$, $\alpha=1/s_0$, $m(s)=-A'(s)$ and $\mu=m(s_0)$. Thus $1<s_0<2$. Throughout, write
+\[
+ T=\log x,\quad L=\log T,\quad K=T/\mu,\qquad
+ M(b)=\frac1x\sum_{n\le x}u(n)^b.
+\]
+
+For fixed $b>\alpha$, the leading term of $\log M(b)$ is $(s_0b-1)T$. The Poisson integral giving the next coefficient in \cite[Theorem 2]{B} diverges as $b\downarrow\alpha$. At $b=\alpha$ the bounds of Lebowitz-Lockard \cite[Theorems 1.1--1.3 and Section 8]{LL} for $\log M(b)$ have orders $T^\alpha/L$ and $T^\alpha L$. Below $\alpha$ his lower bound has order $L^{1/(1-b)}$ and the upper bound is $T^{o(1)}$. We determine the leading constants in both regimes and describe the transition between them. For the prime case we use the normalization $P(s_0)=1$ of Hernane and Nicolas \cite{HN}.
+
+\begin{theorem}\label{transition}
+For fixed $0<b<\alpha$, put $D=c-A(1/b)$. Then
+\[
+ \log M(b)\sim(1-b)D^{-b/(1-b)}L^{1/(1-b)}.
+\]
+Write $N=T^\alpha L$ and $C=(1-\alpha)\mu^{-\alpha}$. If $(s_0b-1)T/N\to\lambda\in\mathbb R$, then
+\begin{equation}\label{window}
+ \frac{\log M(b)}N\longrightarrow
+ F(\lambda)=\max_{0\le y\le1}\{Cy^\alpha+\lambda y\}.
+\end{equation}
+In particular $\log M(\alpha)\sim CN$.
+\end{theorem}
+
+For $h$ the subcritical constant agrees with the lower bound in \cite[Section 8]{LL}. For $g$ it strictly improves the constant in \cite[Theorem 1.1]{LL}, since
+\[
+ -c\log(1-A(1/b)/c)>A(1/b)>\sum_p\frac{1}{e p^{1/b}-1}.
+\] The maximizer in \eqref{window} is
+\[
+ y_\lambda=
+ \begin{cases}
+ (\alpha C/|\lambda|)^{1/(1-\alpha)},&\lambda<-\alpha C,\\
+ 1,&\lambda\ge-\alpha C.
+ \end{cases}
+\]
+Under weights proportional to $u(n)^b$, this is the limiting fraction of $\log x$ contributed by small primes, as shown in Section~\ref{profiles}.
+
+The same function $Cy^\alpha$ occurs in a counting problem. For $g$, Lebowitz-Lockard \cite[Theorem 1.4 and p.~590]{LL} proved that the count below is $x^{1-y+o(1)}$ uniformly on $0\le y\le1-\epsilon$. His upper bound allows an error of order $N$ in the logarithm. We determine the correction for interior thresholds.
+
+\begin{theorem}\label{large}
+Uniformly for $y$ in compact subintervals of $(0,1)$, put $R=(yK)^\alpha$ and $H=(1-y)T$. Then
+\[
+ \log\#\{n\le x:u(n)\ge x^{s_0y}\}
+ = H+R\left(\log\frac{H}{R\log R}+1-\gamma_E\right)+O(R/L),
+\]
+where $\gamma_E$ is Euler's constant.
+\end{theorem}
+
+Theorem~\ref{large} concerns thresholds in the interior of the range. Section~\ref{tails} also treats smaller thresholds and the scale of the maximum. The correction starts with $Cy^\alpha N$. Its lower bound requires many integers just above the threshold. We first choose the large prime divisors, then adjust the exponent of $2$ to reach the prescribed value. The cost of this adjustment is small because the exponent lies close to the mode of its distribution.
+
+\section{A uniform moment estimate}\label{uniform}
+
+The size constraint $n\le x$ couples the prime exponents. We separate them using two parameters. The first, $k$, indexes a product distribution on prime exponents. The second, $t$, limits the contribution of large primes to $\log n$. Write
+\[
+ E_1(z)=\int_z^\infty e^{-v}\frac{dv}{v},\qquad
+ s=(1+t)/b,\quad R=k^{1/s},\quad I=E_1(t\log R),\quad J=k^b I .
+\]
+For the product distribution with index near $k$, primes near $R$ have expected exponent of order one. Far above $R$, primes occurring once give the main term. Their contribution to the logarithm of the moment is approximately $J$, and their contribution to $\log n$ is approximately $R/t$. This explains the two equations below. The first allocates the available log size $T$. The second makes $j^bI-bj(c-A(s))$ stationary at $j=k$.
+
+\begin{theorem}\label{saddle}
+Fix $0<b_-<\alpha$ and let $\eta(x)\downarrow0$. Uniformly for $b_-\le b\le\alpha+\eta(x)$ the equations
+\begin{equation}\label{system}
+ T=k m(s)+R/t,\qquad k(c-A(s))=J
+\end{equation}
+have a solution with $k>1$ and $2/T\le t\le1$. As $x$ tends to infinity, every such solution satisfies
+\begin{equation}\label{main}
+ \log M(b)=tT+(1-b)J-L+O(R/\log k).
+\end{equation}
+\end{theorem}
+
+\subsection{The parameters}
+For each $t$ in the stated interval the first right-hand side increases continuously from $m(s)+1/t\le O(1)+T/2$ at $k=1$ to infinity. Start at $t=\max(2/T,s_0b-1)$. If $t=2/T$, then $R\le2$, so $k$ is bounded and $I\to\infty$. Otherwise $c-A(s)=0$. At $t=1$ the left side of the second equation has order $T$ and the right side is $o(T)$. Continuity gives a solution.
+
+Every solution has $s>s_0$, $t=o(1)$ and $k\to\infty$. Indeed the argument at $t=1$ applies whenever $t$ stays bounded away from zero, and bounded $k$ would force $I\to\infty$. We have $k\ll T$, and $s$ stays in a compact subset of $(1,\infty)$. Since $k^b=R^{1+t}$,
+\begin{equation}\label{scale}
+ \frac JR=\int_0^\infty\frac{e^{-v}\,dv}{t\log R+v}
+ \gg\frac1{1+t\log R}.
+\end{equation}
+Thus $R/\log k=o(J)$ since $t=o(1)$. Also $L=o(J)$, since either $k\asymp T$ or $km(s)\le T/2$, in which case $t\le2R/T$ and $I\gg L$.
+
+\subsection{Prime exponents}
+For integral $j\ge1$ put
+\[
+ W_j(n)=
+ \begin{cases}
+ \tau_j(n),&u=g,\\
+ j^{\Omega(n)}/\prod_p v_p(n)!,&u=h,
+ \end{cases}
+ \qquad\begin{aligned}U_j&=e^{-cj}W_j,\\ Q_{j,s}(n)&=e^{-jA(s)}W_j(n)n^{-s},\end{aligned}
+\]
+where $\tau_j$ counts ordered products of $j$ positive integers. The following comparison has absolute constants:
+\begin{equation}\label{mixture}
+ u(n)\asymp\sum_{j\ge1}U_j(n),\qquad u(n)\ge U_j(n)/2 .
+\end{equation}
+For $g$ and $n>1$ insert unit factors and use $\sum_{j\ge l}2^{-j-1}\binom jl=1$ for $l\ge1$ as in \cite[(1.4) in the preprint]{DHN}. For $h$, $U_j(n)/h(n)$ is the Poisson mass at $\Omega(n)$ with mean $j$. Comparing the sum of $e^{-j}j^l$ on successive unit intervals with $\int_0^\infty e^{-v}v^l\,dv=l!$ gives the assertion.
+
+Under $Q_{j,s}$ the exponents are independent. At $p$ the law $r_p$ is a sum of $j$ geometric variables on $\mathbb N_0$ with ratio $p^{-s}$ for $g$, and Poisson of mean $jp^{-s}$ for $h$. Its mean is $jf_p(s)$ with
+\[
+ f_p(s)=(p^s-1)^{-1}\quad(g),\qquad f_p(s)=p^{-s}\quad(h).
+\]
+In particular $\mathbb E\log n=jm(s)$. Put $Z_j=\sum_n Q_{j,s}(n)^b=\prod_p\sum_{l\ge0}r_p(l)^b$. The product converges since $bs=1+t>1$, as the following estimate shows.
+
+\begin{lemma}\label{euler}
+For $V=\max(k,j)^{1/s}$,
+\[
+ \log Z_j\le j^b I+O(V/\log V).
+\]
+\end{lemma}
+\begin{proof}
+Put $\ell=jp^{-s}$. The generating functions give $\mathbb E\exp(a v_p/(1+\ell))\ll1$ for a small fixed $a>0$. Thus $\sum_l r_p(l)^b\ll1+\ell$. Up to a large constant times $V$, summing $O(1+\log(1+\ell))$ costs $O(V/\log V)$ by dyadic subdivision and prime counting. Beyond this cutoff the successive ratios are at most $\ell$, with equality at the first step. Hence
+\begin{equation}\label{zero}
+ \log\sum_l r_p(l)^b=b\log r_p(0)+\ell^b+O(\ell^{2b}).
+\end{equation}
+Discard the nonpositive first term for the upper bound. The errors sum to $O(j^{2b}V^{-1-2t}/\log V)$. Partial summation of Mertens' estimate with error $O(1/\log V)$ gives
+\[
+ j^b\sum_{p>V}p^{-1-t}=j^b E_1(t\log V)+O(j^b V^{-t}/\log V).
+\]
+Now $j^b\le V^{1+t}$ and $V\ge R$.
+\end{proof}
+
+\subsection{Upper bound}
+By subadditivity and \eqref{mixture},
+\[
+ M(b)\ll e^{tT}\sum_{j\ge1}e^{-bj(c-A(s))}
+ \sum_{n\le x}Q_{j,s}(n)^b(n/x)^{1+t}.
+\]
+The factor $1/T$ in the next estimate matters for small $b$, where its logarithm can exceed the error in \eqref{main}. The inner sum is $\ll(1+j)^C Z_j/T$ for some constant $C$. Below $\sqrt x$ the size factor suffices. Above it insert $2\log n/T$ and expand $\log n=\sum_{p^l\Vert n}l\log p$. For $l=1$ fix $d=n/p$ and use $Q_{j,s}(dp)/Q_{j,s}(d)=jp^{-s}$. With $X=x/d$,
+\[
+ \sum_{p\le X}(\log p)j^b p^{-1-t}(p/X)^{1+t}\ll j^b.
+\]
+For $l\ge2$ discard the size factor. Under the normalized masses proportional to $r_p(l)^b$ the expected contribution is polynomial in $j$. Indeed up to $2j^{1/s}$ this follows from the exponential bound above and $\sum_l r_p(l)^b\ge1$. Beyond this point sum $O(j^{2b}p^{-2-2t}\log p)$.
+
+After extracting $e^{tT}/T$, Lemma~\ref{euler} bounds the log of each term, apart from the polynomial factor, by
+\begin{equation}\label{objective}
+ J\big((j/k)^b-bj/k\big)+O(V/\log V).
+\end{equation}
+Here $V/\log V\ll (1+j/k)R/\log R$. The maximum of $z^b-bz$ is $1-b$ at $z=1$. Beyond a large fixed multiple of $k$ the bound is at most $-c_1 Jj/k$ for some $c_1>0$, by \eqref{scale}. Summation and the polynomial factors cost $O(\log k)$ in the logarithm. This proves the upper bound, including the term $-L$.
+
+\subsection{Lower bound}
+Take $j$ nearest to $k$. For each $p\le R$ choose a mode of $r_p$ as the exponent in $d$, with no primes above $R$. Then
+\begin{equation}\label{mode}
+ \log d=km(s)+O(R),\qquad \log Q_{j,s}(d)\ge-O(R/\log R).
+\end{equation}
+The modes are $\lfloor(j-1)/(p^s-1)\rfloor$ and $\lfloor jp^{-s}\rfloor$, respectively. Rounding costs $O(R)$ in log size and the omitted mean is $O(kR^{1-s})$. The variance is $O(\ell)$, so Chebyshev's inequality gives mode mass $\gg(1+\ell)^{-1/2}$. Sum as in Lemma~\ref{euler}, including the cost $O(kR^{1-s}/\log R)$ of the zero exponents above $R$.
+
+For a fixed $A_0\ge0$ set $t'=t(1+A_0/\log R)$. Choose a squarefree $v$ by including primes $p>R$ independently with odds $w_p=j^b p^{-1-t'}$. We will also use the following estimates for Theorem~\ref{large}.
+\begin{equation}\label{rough}
+ \begin{aligned}
+ \sum_{p>R}\log(1+w_p)&=J+O(R/\log R),\\
+ \mathbb E\log v&=\frac{j^b R^{-t'}}{t'}(1+O(1/\log R))+O(R),\\
+ \operatorname{Var}\log v&\ll R(\log R/t+1/t^2).
+ \end{aligned}
+\end{equation}
+For the first line use Mertens' estimate and integrate $e^{-z}/z$ between $t\log R$ and $t'\log R$. Rounding $k$ to $j$ costs $O(J/k)=O(1)$ by \eqref{system}. For the mean, replacing $w_p/(1+w_p)$ by $w_p$ costs at most $\sum w_p^2\log p\ll R$. Partial summation with $\sum_{p\le z}\log p=z+O(z/\log z)$ gives the main term and, with one extra logarithm, the variance bound.
+
+If $t\log R\le1$, choose $A_0$ sufficiently large. On a set of probability bounded away from zero,
+\[
+ T-\log(dv)\asymp R/(t\log R),\qquad \omega(v)\ll k ,
+\]
+where $\omega$ counts distinct prime divisors. Indeed the relative loss in the main term $R/t$ is $1-e^{-A_0t}/(1+A_0/\log R)$ up to $O(1/k)$. This dominates the errors in \eqref{mode} and \eqref{rough}. The standard deviation is $o(R/(t\log R))$ and $\mathbb E\omega(v)\ll J\le ck$.
+
+Append a prime $q$ in $(x/(2dv),x/(dv)]$. There are $\gg x/(dvT)$ choices, all above $R$. The product determines $v$ once $q$ is removed, so the multiplicity is $O(k)$. Since $u(dvq)\ge u(dv)$, use
+\[
+ \frac{U_j(dv)^b}{dv}
+ =e^{tT-bj(c-A(s))-t(T-\log(dv))} Q_{j,s}(dv)^b .
+\]
+The gap costs $O(R/\log R)$ in the logarithm and $Q_{j,s}(dv)^b\ge Q_{j,s}(d)^b\prod_{p\mid v}w_p$. Indeed the sum of $\prod_{p\mid v}w_p$ over this event is $\gg\prod_{p>R}(1+w_p)$. We obtain
+\[
+ \log M(b)\ge tT-L-bj(c-A(s))+J-O(R/\log R),
+\]
+which gives \eqref{main} since $j=k+O(1)$.
+
+If $t\log R>1$, take $A_0=0$. Now $k\asymp T$ and $T-\log(dv)=O(R)$ with probability bounded below. Change the exponent at $2$ by $O(R)$ to put $dv$ in $(x/2,x]$. At distance $i$ from the mode the log of the successive mass ratio is $O((1+i)/k)$ by either explicit law. The cost is $O(1+R^2/k)=o(R/\log R)$. Distinct $v$ still give distinct integers, and $L$ is absorbed in the error. This completes the proof of Theorem~\ref{saddle}.
+
+\section{The transition}\label{regimes}
+
+\subsection{Below the critical exponent}
+For $b$ in a compact subinterval of $(0,\alpha)$, let $k_0=(L/D)^{1/(1-b)}$. We obtain
+\begin{equation}\label{small}
+ \begin{aligned}
+ \log M(b)={}&(1-b)D k_0-L\\
+ &+k_0^b(1-b\log k_0-\log(b\log k_0)-\gamma_E)+o(k_0^b).
+ \end{aligned}
+\end{equation}
+Indeed $I=O(L)$ since $t\ge2/T$, so \eqref{system} gives $k\ll L^{1/(1-b)}$. Thus $t\sim k^b/T$ and
+\[
+ I=L-b\log k-\log(b\log k)-\gamma_E+o(1).
+\]
+It follows that $k/k_0=1+O(\log L/L)$. In \eqref{main} write $(1-b)J=k^bI-bk(c-A(s))$. The leading expression $k^b L-bDk$ is stationary at $k_0$, so replacing $k$ by $k_0$ costs $O(k_0^b(\log L)^2/L)$. This proves \eqref{small}. In particular $-L$ cannot be omitted at this precision for $b\le1/2$.
+
+\subsection{The critical window}
+Put $h_0=N/T$ and $\delta=s_0b-1$. Suppose $\delta/h_0\to\lambda$. If $k=o(T)$ along a subsequence, then $t\sim R/T=O(h_0)$ and $I\gg L$. This contradicts $k^{b-1}I=c-A(s)=O(h_0)$ since $T^{b-\alpha}\to1$. Hence $k\asymp T$, $t\gg T^{\alpha-1}$ and $I=O(L)$. Since $c-A(s)=k^{b-1}I=O(h_0)$ and $m(s_0)>0$, we have $t=O(h_0)$ and therefore $I\sim(1-\alpha)L$.
+
+Along any subsequence with $k/K\to y$ we now have
+\[
+ J/N\to Cy^\alpha,\qquad
+ t/h_0\to\lambda+\alpha Cy^{\alpha-1}
+\]
+by expanding $b(c-A(s))=\mu(t-\delta)+O((t-\delta)^2)$. The second limit is nonnegative, and if $y<1$ the first equation in \eqref{system} forces it to vanish. These conditions give $y=y_\lambda$, including at $\lambda=-\alpha C$. Substitution in \eqref{main} proves \eqref{window} and completes Theorem~\ref{transition}. Appendix~\ref{critical} gives the expansion at $\lambda=0$ for $b=\alpha$.
+
+\subsection{Approach from above}
+For $\delta\ge0$ tending to zero, \eqref{system} implies $k\sim K$. Indeed $t\ge\delta$ and $k=o(T)$ would force $\delta=O(h_0)$ as above. With $k\asymp T$, \eqref{scale} gives $J/R\ll 1+\max(0,-\log(t\log R))\ll L$ since $t\ge 2/T$. Thus $t-\delta\ll J/k\ll h_0$ as $R\le k^\alpha$. If $\delta/h_0\to\infty$ then $R/t=o(T)$, and for bounded $\delta/h_0$ the window gives the claim.
+
+More precisely, let $J_0$ be the unique positive solution of
+\[
+ J_0=K^b E_1((\delta+bJ_0/T)\alpha\log K).
+\]
+Then $\log M(b)=\delta T+J_0+O(K^\alpha/L)$. To see this, $s-s_0=O(h_0)$, $R\sim K^\alpha$ and $t\gg h_0$ by the window or $t\ge\delta$. Thus $k/K=1+O(1/L)$. Write $v=t-\delta$. Taylor expansion gives
+\[
+ \log M(b)-\delta T=J+v(T-\mu k)+O(K^\alpha/L),
+ \qquad v=\frac{bJ}{\mu k}+O(h_0^2).
+\]
+Replacing $\log R$ by $\alpha\log K$ in $I$ costs $O(K^\alpha/L^2)$ after multiplication by $k^b$. Expanding $(K/k)^b$ now gives
+$K^b E_1(t\alpha\log K)=J+v(T-\mu k)+O(K^\alpha/L)$.
+Put $X=J+v(T-\mu k)$. Then $t-\delta-bX/T=O(v/L+h_0^2)=O(t/L)$. On this interval the derivative of $K^b E_1(t\alpha\log K)$ has magnitude $O(K^\alpha/t)$, since $K^b e^{-t\alpha\log K}\le K^\alpha$. Thus $X$ satisfies the fixed point equation up to $O(K^\alpha/L)$. The defining right side for $J_0$ decreases, so the same error bounds the distance to its fixed point.
+
+If $\delta L$ is bounded then $J_0\gg K^\alpha$. If $\delta L\to\infty$, then $J_0\sim K^\alpha/(\delta\alpha\log K)$ by $E_1(z)\sim e^{-z}/z$ at infinity and $K^{b-\alpha}=K^{\alpha\delta}$. In both cases the error is $o(J_0)$.
+
+\section{Prime divisors under moment weighting}\label{profiles}
+
+Choose $n\le x$ with probability proportional to $u(n)^b$. We write $X=o_P(a)$ if $X/a\to0$ in probability.
+
+\begin{theorem}\label{typical}
+In the range of Theorem~\ref{saddle}, for each fixed prime $p$,
+\[
+ v_p(n)/k=f_p(s)+o_P(1),\qquad
+ \Omega(n)=k\sum_q f_q(s)+J+o_P(k).
+\]
+All but $o_P(J)$ distinct prime divisors occur once. For any deterministic interval $B$, possibly depending on $x$,
+\begin{equation}\label{law}
+ \frac1J\#\{p\mid n:\log p\in B\}
+ =\frac1I\int_{B\cap[\log R,\infty)}e^{-tv}\frac{dv}{v}+o_P(1).
+\end{equation}
+In the window of Theorem~\ref{transition}, $\log u(n)/(s_0T)\to y_\lambda$ in probability.
+\end{theorem}
+
+Taking the whole line in \eqref{law} gives $\omega(n)/J\to1$. For fixed $b<\alpha$, the empirical law of $\log\log p/L$ over these primes tends to the uniform law on $[0,1]$. In the window the interval shrinks to $[0,1-\alpha]$, since $\log(1/t)\sim(1-\alpha)L$. Yet the primes up to a fixed bound $P_0$ account in the limit for a fraction $(y_\lambda/\mu)\sum_{p\le P_0} f_p(s_0)\log p$ of $T$, tending to $y_\lambda$ as $P_0\to\infty$.
+
+Further above the threshold, if $t\log R\to\tau\in(0,\infty)$, the limiting density of $\log p/\log R$ is $e^{-\tau z}/(zE_1(\tau))$ on $z\ge1$. If $t\log R\to\infty$, then $t(\log p-\log R)$ has limiting density $e^{-z}$ on $z\ge0$. Both assertions follow by changing variables in \eqref{law}.
+
+\begin{proof}
+For any event, the part of its upper bound from $|j/k-1|\ge\epsilon$ is exponentially small relative to $M(b)$ on scale $J$, by \eqref{objective}. For the remaining indices multiply the summands by $e^\theta$ for each prime counted in \eqref{law}. If $I_B$ denotes the integral there, the marked log Euler sum is bounded above by
+\[
+ j^b(I+(e^\theta-1)I_B)+O_\theta(R/\log R).
+\]
+Indeed the small primes cost $O_\theta(R/\log R)$ and \eqref{zero} gives the marked singleton term above a large multiple of $R$. Partial summation is uniform in both endpoints. Marking only repeated primes adds no integral. Since $L=o(J)$, dropping the size factor in the upper bound loses at most $e^{o(J)}$ relative to the precision of \eqref{main}. For either sign of $\theta$ the extra exponent divided by $J$ is at most $(e^\theta-1)I_B/I+O(\epsilon|\theta|)+o(1)$ for $|\theta|\le1$. Exponential Markov bounds with $\epsilon$ and then $|\theta|$ sufficiently small give the two assertions.
+
+For fixed $p$ the unpowered law has exponential deviations on scale $j$ by its generating function. Raising masses to $b$ preserves this bound by summing up to a large multiple of $j$ and using geometric decay beyond. The loss $e^{o(J)}$ is harmless since $J\le ck$. Taking $\epsilon$ small enough to replace $j$ by $k$ proves the fixed-prime limit. To count multiplicities, mark $l=v_p(n)$ for $p>P_0$ by $e^{\theta(l-1)_+}$ with $\theta>0$ small. Above a large multiple of $R$ the logarithmic cost is $O(R/\log R)$ by successive ratios. Below it, H\"older bounds each marked sum by
+\[
+ (\mathbb E e^{2\theta l/b})^b
+ \left(\sum_{l\ge0}e^{-\theta l/(1-b)}\right)^{1-b}.
+\]
+Its logarithm is $O_\theta(1)+O(\theta j p^{-s})$. Thus the excess multiplicity above $P_0$ divided by $k$ tends to zero in the iterated limit by Markov's inequality. Combine this with the finite-prime limits and $\omega(n)=J+o_P(J)$.
+
+Finally shifting $b$ by $\theta N/(s_0T)$ gives the limiting scaled log transform $F(\lambda+\theta)-F(\lambda)$ for $\log u(n)/(s_0T)$. Its derivative at zero is $y_\lambda$ by uniqueness of the maximizer. The two exponential bounds give the result.
+\end{proof}
+
+\subsection{Fixed exponents above the threshold}
+For fixed $b>\alpha$ a positive fraction of the distinct prime divisors lie on the scale $W=K^\alpha$. Write $\pi_\lambda$ for the Poisson mass function of mean $\lambda$ and put
+\[
+ q_{b,z}(l)=\frac{\pi_{z^{-s_0}}(l)^b}{\sum_{i\ge0}\pi_{z^{-s_0}}(i)^b}.
+\]
+For $0<a<d<\infty$ and $E\subseteq\mathbb N_0$, in probability,
+\[
+ \frac{\log W}{W}\#\{aW<p\le dW:v_p(n)\in E\}
+ \longrightarrow\int_a^d q_{b,z}(E)\,dz .
+\]
+If $0\notin E$ we may take $a=0$, $d=\infty$. In particular the limiting fraction of singleton primes is strictly less than one. At $b=1$ it equals $\alpha$ by integration, in agreement with the singleton fraction in the classical occupancy law \cite[Corollary 21]{GHP}.
+
+Indeed truncate \eqref{mixture} at $j=C_2T$ for large $C_2$, using $U_j(n)\le x^{s_0+1}e^{-j(c-A(s_0+1))}$ for the tail. Raising the finite sum to $b$ costs at most a polynomial in $T$ relative to the sum of powers. For $|j/K-1|>\epsilon$, take $s=s_0\pm\xi$ with small fixed $\xi>0$, using the plus sign for $j>K$. After division by $x^{bs_0}$ the logarithm of the bound is
+\[
+ b((s-s_0)T+j(A(s)-c))+o(T)
+\]
+by \cite[(12)]{B} since $bs>1$. This gives exponential decay. For central $j$ take $s=s_0$ and omit $(n/x)^{bs_0}$. By \cite[(12) and Theorem 2]{B} the cost relative to the full moment is $\exp((O(\epsilon)+o(1))W/\log W)$. Under the normalized powered laws the exponents are independent. On $[a,d]$ their laws approach $q_{b,p/W}$ uniformly as $j/K\to1$ by the Poisson limit and geometric tails. Prime counting gives the integral, and exponential concentration of the indicators on scale $W/\log W$ absorbs the cost for sufficiently small $\epsilon$. Below $aW$ use prime counting. Above $dW$ the expected count under the product law is $O(d^{1-bs_0}W/\log W)$ for large $d$ by successive ratios, so an exponential bound applies there too.
+
+\section{Large values}\label{tails}
+
+\begin{proof}[Proof of Theorem~\ref{large}]
+Write $k=yK$, $R=k^\alpha$ and $H=T-\mu k$. Choose
+\[
+ t=R/H,\quad I=E_1(t\log R),\qquad
+ b=\frac{1+t-\alpha k^{\alpha-1}I/\mu}{s_0},\quad s=(1+t)/b.
+\]
+This choice makes the leading part of the upper bound stationary at $k$. Indeed
+\[
+ b(c-A(s))=\alpha k^{\alpha-1}I+O((RL/T)^2).
+\]
+For $j\le C_2T$ the proof of Lemma~\ref{euler}, splitting at a large multiple of $R$, gives $\log Z_j\le j^\alpha I+O(R/L)$. Here $T^{1/s}\asymp R$ and replacing $j^b$ by $j^\alpha$ costs $O(R^2L^3/T)=o(R/L)$. Truncate as in the preceding section. If $B$ denotes the count divided by $x$, Markov's inequality gives
+\[
+ \begin{aligned}
+ \log B&\le tT-bs_0yT+I\max_{z\ge0}(z^\alpha-\alpha k^{\alpha-1}z)+O(R/L)\\
+ &=-yT+tH+RI+O(R/L).
+ \end{aligned}
+\]
+
+For the lower bound choose $j$ nearest $k$ and $d$ as in \eqref{mode}, now at $s_0$. Thus $\log d=yT+O(R)$. Choose $v$ as in \eqref{rough} with odds $j^\alpha p^{-1-t'}$ and $A_0$ large. Since $tL=o(1/L)$, the log normalizer is $RI+O(R/L)$. By \eqref{rough}, $\mathbb E\log v=H(1-(A_0+O(1))/\log R)$, with an absolute error constant for $T$ sufficiently large in terms of $A_0$. Since $\operatorname{Var}\log v\ll H^2/R$ and $\mathbb E\omega(v)\ll RL$, a positive fraction satisfies
+\[
+ H-\log v\asymp H/L,\qquad \omega(v)\ll RL.
+\]
+For these $v$,
+\[
+ \log U_j(dv)=s_0\log d+\log Q_{j,s_0}(d)+\omega(v)\log j .
+\]
+The right side differs from $s_0 yT$ by $O(RL^2)$, whereas the exponent of $2$ is of order $k$. Change this exponent by $O(RL^2)$ to obtain $d_v$ with $\log U_j(d_vv)$ between $s_0yT+\log 2$ and this value plus a fixed constant. This is possible since the increments tend uniformly to $s_0\log 2$ in this range. The loss in log mass is $O(1+R^2L^4/k)=o(R/L)$ by the mode ratios. Using $U_j(d_vv)=d_v^{s_0}Q_{j,s_0}(d_v)j^{\omega(v)}$ and the two ends of the interval for $\log U_j(d_vv)$ gives
+\[
+ u(d_vv)\ge x^{s_0y},\qquad d_v^{-1}\ge e^{-yT-O(R/L)}j^{\alpha\omega(v)} .
+\]
+Since $RL^2=o(H/L)$, append a prime as before. After removing it we recover $v$ from the primes above $R$. Prime counting and multiplicity cost $O(L)$ in log. Summing $1/(d_vv)$ and using $t'\log v=R+O(R/L)$ gives the matching lower bound. Now $E_1(z)=-\gamma_E-\log z+O(z)$ at zero finishes the proof.
+\end{proof}
+
+\subsection{Smaller thresholds}
+For fixed $\delta,\epsilon>0$, let $r\ge L^{1+\delta}$ and $b_r=1-\log L/\log r\le\alpha-\epsilon$. With $D(b)=c-A(1/b)$, uniformly,
+\[
+ \log\frac{\#\{n\le x:u(n)\ge r^r\}}x
+ =-r\log(r/L)+r(1-b_r-b_r\log D(b_r))+o(r).
+\]
+Apply Markov's inequality and \eqref{small} with
+\[
+ b=b_r+b_r\log D(b_r)/\log r,\qquad (L D(b)^{-b})^{1/(1-b)}\sim r.
+\]
+
+For the converse pass to a subsequence $b_r\to b_*$ and put $w=1/b_*$. Restrict the prime sums for $A,m$ to $p\le P_0$ and write $D_0=c-A_0(w)$, $m_0=-A_0'(w)$. For $l\sim r$ take $j$ nearest $l/D_0$ and form $d$ from these primes at their modes for $Q_{j,w}$. For squarefree $v$ with $l$ primes above $P_0$, multiplying the local masses gives
+\[
+ \log d=jm_0+O_{P_0}(1),\quad
+ \log U_j(dv)=l(\log l+B_0)+O_{P_0}(\log l),
+\]
+where $B_0=-1-\log D_0+w m_0/D_0$. Round the increasing solution of $l(\log l+B_0)=r\log r+\eta r$ with fixed $\eta>0$. Then $(l-r)\log r=(\eta-B_0)r+o(r)$.
+
+There are at least $(x/d)L^l e^{-o(l)}/l!$ eligible $v\le x/d$. Indeed draw $l-1$ primes between $l^2$ and $(x/d)^{1/(2l)}$ with probabilities proportional to $1/p$. Their reciprocal sum is $L+O(\log L)$ and collision probability $O(1/L)$. Divide the reciprocal weight by $(l-1)!$ and append one larger prime as before, losing $O(L)=o(l)$ in log. The logarithm of the resulting proportion is at least
+\[
+ -jm_0-l\log(l/L)+l+o(r).
+\]
+Substituting the expansion of $l-r$ gives the lower bound with coefficient $1-b_r-b_r\log D_0-b_r\eta$, since $b_*w=1$ cancels the cost of $d$. Let $\eta\downarrow0$ and $P_0\to\infty$.
+
+\subsection{Near the maximum}
+Put $V=T^\alpha/L$. By \cite[Theorems 1--2]{B}, the maximum of $\log u(n)$ for $n\le x$ is $s_0T-(C_u+o(1))V$. With $D_b(s_0)$ as in that paper, write $\psi(b)=-bD_b(s_0)/\mu^\alpha$. For fixed $d>C_u$,
+\[
+ \lim_{x\to\infty}\frac1V\log\#\{n\le x:\log u(n)\ge s_0T-dV\}
+ =\inf_{b>\alpha}(\psi(b)+bd).
+\]
+Indeed $\psi$ is the limiting log sum of $e^{-bVZ}$ divided by $V$, where $Z=(s_0T-\log u(n))/V$. Its integral in \cite[(2)]{B} is strictly convex and differentiable by bounding derivatives between integrable secants on wider compact intervals. It diverges at $\alpha$ by the singleton term, and $\psi(b)/b\to-C_u$ by dominated convergence of the Poisson norms. Thus $-\psi'$ ranges from infinity to $C_u$. Markov gives the upper bound. Under weights proportional to $e^{-bVZ}$ the bounds at $b\pm\xi$ concentrate $Z$ at $-\psi'(b)$ exponentially on scale $V$. Undo the weights on a small interval about this point below $d$, then let the point approach $d$. For $d<C_u$ the set is eventually empty.
+
+\appendix
+\section{The critical expansion}\label{critical}
+
+Write $B=1-\alpha$, $c_0=-\gamma_E-\log(\alpha^2 B\mu^{-\alpha})$ and
+\[
+ C_*=\int_0^\infty\left(\log\sum_{l\ge0}\pi_{z^{-s_0}}(l)^\alpha
+ -\frac{\mathbf1_{z>1}}z\right)dz .
+\]
+Then
+\[
+ \begin{aligned}
+ \frac{\log M(\alpha)}{K^\alpha}
+ &=BL-2\log L+c_0\\
+ &\quad+\frac1L\left(\frac{2\log L-c_0}B+\log\mu-\frac1{2\alpha}
+ +\frac{C_*}\alpha\right)+o(1/L).
+ \end{aligned}
+\]
+To reach this precision we retain the full distribution at primes of order $R$. Use the simpler equations
+\[
+ R=k^\alpha,\quad I=E_1(t\log R),\quad
+ t=\alpha k^{\alpha-1}I/\mu,\qquad T=\mu k+R/t .
+\]
+Eliminating $k=K\alpha I/(1+\alpha I)$ gives a solution by continuity on $BL/2\le I\le2BL$, where the right side defining $I$ is $BL+O(\log L)$. Thus $k\sim K$ and $t\asymp T^{\alpha-1}L$.
+
+At $s=s_0(1+t)$ and $j/k\to1$ we have
+\begin{equation}\label{fine}
+ \log Z_j=j^\alpha I+(C_*+o(1))R/\log R.
+\end{equation}
+Subtract $j^\alpha p^{-1-t}$ for $p>R$. Its sum is $j^\alpha I+o(R/\log R)$ by partial summation using the classical prime number theorem with error $O(x/\log^5 x)$ for the Chebyshev function. On compact intervals in $z=p/R$ the local laws converge uniformly to the Poisson laws in the integral since $t\log R=o(1)$. Below $\epsilon R$ the log sum costs $O(\epsilon(1+|\log\epsilon|)R/\log R)$ for fixed small $\epsilon$ and large $R$. Above a large multiple of $R$ the residual is $O(z^{-s_0}+z^{-2})$ by \eqref{zero}, including the zero mass. These bounds prove convergence and \eqref{fine}.
+
+For $j\le C_2T$ the log contribution of index $j$ is at most $tT-\mu tj+j^\alpha I+O(R/L)$ since $Tt^2=o(R/L)$. Larger indices are negligible as before. Strict concavity on scale $RI$ forces maximizing indices to satisfy $j/k\to1$. Hence \eqref{fine} gives
+\[
+ \log M(\alpha)\le R(1+I)+C_*R/\log R+o(R/L).
+\]
+For the reverse bound take $j$ nearest $k$, $t'=t(1+L^{-3})$ and $s'=s_0(1+t')$. This changes $j^\alpha I$ by $O(R/L^3)$. Normalize the full weights $Q_{j,s'}^\alpha$. Under this law,
+\[
+ \mathbb E\log n=\mu k+R/t'+O(RL+R/(t'L^4)),\qquad
+ \operatorname{Var}\log n\ll k+R(\log R/t'+1/(t')^2).
+\]
+For $\ell=jp^{-s'}\ge1$, the pointwise bound in \cite[(11)]{B} gives $\sum_l(l-jf_p(s'))^2r_p(l)^\alpha\ll\ell^{(3-\alpha)/2}$ by summing the Gaussian and exponential tails. The normalizer is $\gg\ell^{(1-\alpha)/2}$ by the proof of \cite[Lemma 1]{B}. The constants are uniform for $s'$ near $s_0$ by the same proof. For $\ell<1$ successive ratios give a bounded second moment. Thus below a large multiple of $R$ the second moment about the original local mean is $O(1+\ell)$. The summed displacement weighted by $\log p$ is $O(R)$ since $\sqrt k\sum_{p\ll R}p^{-s_0/2}\log p\ll R$ for $s_0<2$. The full original mean is $jm(s')=\mu k+O(RL)$ with tail $O(R)$. Independence gives a variance $O(k)$ below the cutoff, since $\sum_p p^{-s_0}(\log p)^2<\infty$ and $R\log R=o(k)$. Above the cutoff the new local mean is $j^\alpha p^{-1-t'}+O((j^\alpha p^{-1-t'})^2)$ and the variance is of the order of the first term. Partial summation as in \eqref{rough} with the stronger prime number theorem gives the estimates.
+
+Thus $T-\log n\sim R/(tL^3)$ in probability. Append a prime as in Section~\ref{uniform}, allowing $O(T)$ preimages. As in the lower bound for \eqref{main}, the resulting log moment is at least
+\[
+ t'(T-\mu k)+j^\alpha E_1(t'\log R)+C_*R/\log R+o(R/L).
+\]
+Here the gap costs $O(R/L^3)$ in log, as does replacing $t'$ by $t$ in $t'(T-\mu k)$. This proves equality to the stated precision. Finally
+\[
+ I=B\log k-\log I-\log\log k-\log(\alpha^2/\mu)-\gamma_E+o(1/L).
+\]
+Insert $\log k=L-\log\mu-1/(\alpha I)+O(I^{-2})$ twice, starting with $I=BL+O(\log L)$. Using $(k/K)^\alpha(I+1)=I+B/(2\alpha I)+O(I^{-2})$ gives the expansion.
+
+\section{Arithmetical semigroups}
+
+Here we retain the leading term under a prime counting asymptotic without an error estimate. For background see \cite{KKW}. Let $\mathcal S$ be a free commutative monoid with multiplicative norm whose primes are partitioned into finitely many classes $\mathcal P_i$. Assume $|p|\ge2$ and
+\[
+ \pi_i(z)=\#\{p\in\mathcal P_i:|p|\le z\}\sim\delta_i z/\log z,
+ \qquad\delta_i>0.
+\]
+Choose series $f_i(z)=1+a_i z+\cdots$ with nonnegative coefficients and $a_i>0$. Define a multiplicative function $b$ by $b(p^j)=[z^j]f_i(z)$ on class $i$. Use
+\[
+ A(s)=\sum_i\sum_{p\in\mathcal P_i}\log f_i(|p|^{-s}),\qquad c=A(s_0)
+\]
+for a fixed $s_0>1$, requiring each radius of convergence to exceed $\min_{p\in\mathcal P_i}|p|$ raised to $-s_0$. Thus $A$ and its first two derivatives converge locally uniformly in an open interval containing $[s_0,\infty)$. Retain $\alpha,\mu,T,L,K,N,C$ as above. Give each nonunit factor $d$ weight $b(d)/(e^c-1)$ and denote the sum of product weights over ordered factorizations by $U(n)$, with $U(1)=1$. Put $M_U(x,\beta)=x^{-1}\sum_{|n|\le x}U(n)^\beta$.
+
+\begin{theorem}\label{general}
+Write $w=1/\beta$, $D=c-A(w)$, $m(s)=-A'(s)$, $K_w=T/m(w)$ and $\kappa(\beta)=\sum_i\delta_i a_i^\beta$. For any fixed $0<\beta_-<\alpha$ and $\eta(x)\downarrow0$, uniformly for $\beta_-\le\beta\le\alpha+\eta(x)$,
+\begin{equation}\label{variational}
+ \log M_U(x,\beta)\sim H=\max_{1\le k\le K_w}
+ \{\kappa(\beta)k^\beta(L-\beta\log k)-\beta Dk\}.
+\end{equation}
+\end{theorem}
+
+For fixed $0<\beta<\alpha$, replacing $L-\beta\log k$ by $L$ gives an upper bound attained at $k=(\kappa(\beta)L/D)^{1/(1-\beta)}$. At this point the replacement has relative cost $o(1)$ in the maximum. This gives the first formula of Theorem~\ref{transition} with an extra factor $\kappa(\beta)^{1/(1-\beta)}$. In the window, $-\beta D=\mu(s_0\beta-1)+O((\beta-\alpha)^2)$ and $T^{\beta-\alpha}\to1$. Substituting $k=yK_w$ and dividing by $N$ gives \eqref{window} with $C$ multiplied by $\kappa(\alpha)$, uniformly in $y$ since $y^\beta|\log y|$ is bounded.
+
+For ordinary primes in one class, $f(z)=(1-z)^{-1}$ and $c=\log2$ give $g$. With the same $c$, $1+z$ gives squarefree factors. To see how $h$ enters, let $W_k=b^{*k}$ under Dirichlet convolution, with $W_0$ supported at the unit with value one. Inserting unit factors gives
+\begin{equation}\label{mix}
+ U(n)=(1-e^{-c})\sum_{k\ge0}e^{-ck}W_k(n),
+\end{equation}
+since $(1-e^{-c})\sum_{k\ge\ell}e^{-ck}\binom{k}{\ell}=(e^c-1)^{-\ell}$. For $g$ this is the divisor function identity of \cite[(1.4) in the preprint]{DHN}.
+
+If $f_i=\exp F_i$ with $F_i$ having nonnegative coefficients and zero constant term, put $d(p^j)=[z^j]F_i$ for $j\ge1$ and zero elsewhere. Then $W_k(n)=\sum_{j\ge0}k^j d^{*j}(n)/j!$. Comparison on successive unit intervals with $\int_0^\infty e^{-ct}t^j\,dt=j!c^{-j-1}$ gives $\sum_{k\ge0}e^{-ck}k^j\asymp_c j!c^{-j}$ uniformly in $j$, including $0^0=1$. Hence
+\[
+ U(n)\asymp_c\sum_{j\ge0} c^{-j}d^{*j}(n).
+\]
+For $f(z)=e^z$ and $c=1$ the right side is $h(n)$. This comparison costs $O(1)$ in logarithmic moments and preserves exponentially small probabilities under moment weighting. Both examples extend to nonzero integral ideals in a number field by the prime ideal theorem, replacing $\zeta$ and $P$ by the Dedekind zeta function and the sum over prime ideals.
+
+\subsection{Product distributions}
+
+As in \cite{B}, use the probability mass function
+\[
+ Q_{k,s}(n)=e^{-kA(s)}W_k(n)|n|^{-s}.
+\]
+Its prime valuations are independent. For $p\in\mathcal P_i$ their masses are
+\[
+ r_p(j)=\frac{|p|^{-sj}}{f_i(|p|^{-s})^k}[z^j]f_i(z)^k .
+\]
+The mean and variance of $\log|n|$ are $km(s)$ and $kA''(s)$. By \eqref{mix}, subadditivity and $\beta w=1$,
+\begin{equation}\label{sandwich}
+ M_U\le\sum_{k\ge0}e^{-\beta Dk}\sum_{|n|\le x}Q_{k,w}(n)^\beta,\qquad
+ \frac{U(n)^\beta}{|n|}\ge (1-e^{-c})^\beta e^{-\beta Dk} Q_{k,w}(n)^\beta .
+\end{equation}
+Here $Q_{0,w}$ is the point mass at the unit. The first inequality uses $1/x\le1/|n|$. We recover this loss in the lower bound by adjoining one prime.
+
+\subsection{Local estimates}
+For $s$ in a compact subinterval of the open interval of convergence and $\ell_p=k|p|^{-s}$, the generating function gives
+\[
+ \mathbb E\exp\{a v_p(n)/(1+\ell_p)\}
+ =\left(\frac{f_i(|p|^{-s}e^{a/(1+\ell_p)})}{f_i(|p|^{-s})}\right)^k\ll1
+\]
+for small fixed $a>0$, by bounded logarithmic derivatives. Thus $\sum_j r_p(j)^\beta\ll 1+\ell_p$ uniformly for $\beta$ bounded away from zero. For $R=C_0 k^\beta$ and $s\ge w$, the primes up to $R$ cost $O(k^\beta)$ in the logarithm. Above $R$, the degree $j$ coefficient of $f_i^k$ is at most $C_1^j\binom{k+j-1}j\le(C_1 k)^j$. Since $r_p(1)/r_p(0)=a_i\ell_p$, choosing $C_0$ large gives for $t\ge0$
+\[
+ \sum_j r_p(j)^\beta |p|^{-tj}
+ \le 1+(a_i k)^\beta |p|^{-\beta s-t}+O(k^{2\beta}|p|^{-2}).
+\]
+Consequently for $\beta s+t>1$,
+\begin{equation}\label{local}
+ \log\sum_n Q_{k,s}(n)^\beta |n|^{-t}
+ \le k^\beta\sum_i a_i^\beta\sum_{p\in\mathcal P_i}|p|^{-\beta s-t}
+ +O(k^\beta).
+\end{equation}
+The errors sum by partial summation. Finite prime products suffice by monotone exhaustion of the support.
+
+\subsection{Upper bound for the weighted moments}
+Fix $0<\epsilon<1/2$. For $1\le k\le(1+\epsilon)K_w$ use $s=w$, $t=k^\beta/T$ in \eqref{local} and multiply by $e^{tT}$. Partial summation gives $\sum_{\mathcal P_i}|p|^{-1-t}\sim\delta_i\log(1/t)$ as $t\downarrow0$. Thus the logarithm of the $k$th summand in \eqref{sandwich} is at most
+\[
+ \Phi(k)+o(k^\beta L),\qquad
+ \Phi(k)=\kappa(\beta)k^\beta(L-\beta\log k)-\beta Dk .
+\]
+For larger $k$ replace $w$ by $s=w+t_0/\beta$ with small fixed $t_0>0$. The bound becomes
+\[
+ t_0 T+\beta k(A(s)-A(w))-\beta Dk+O_{t_0}(k^\beta).
+\]
+Since $\beta(A(s)-A(w))=-m(w)t_0+O(t_0^2)$ and $D\ge-o(1)$, this is at most $-c_\epsilon k$ for a suitable $t_0$.
+
+Uniformly $H/L\to\infty$ by testing $k=L^a$ with $1<a<1/(1-\beta_-)$. At a maximizer $k_*$ the derivative is nonnegative, so
+\[
+ \beta Dk_*\le\beta\kappa(\beta)k_*^\beta(L-\beta\log k_*-1),
+ \qquad H\gg k_*^\beta L .
+\]
+This lower bound in terms of the maximizing index also holds for the perturbed maximum on the longer interval with an added term $o(1)k^\beta L$ of constant coefficient in $k$. Hence the perturbation costs a relative $o(1)$ by evaluating it at that maximizer. Since $\Phi(k)/k$ decreases there, extending the interval costs at most a factor $1+\epsilon$. Summing $O(T)$ terms costs $O(L)=o(H)$ in the logarithm.
+
+\subsection{Lower bound}
+Take $k=\lfloor(1-\epsilon)k_*\rfloor$. Then $\Phi(k)\ge(1-\epsilon-o(1))H$ by the same monotonicity. There is a product $a$ of primes of norm at most $R=C_0 k^\beta$ with
+\[
+ \log|a|\le(1+\epsilon/4)km(w),\qquad Q_{k,w}(a)\ge\exp(-O_\epsilon(k^\beta)).
+\]
+Indeed the truncated log norm satisfies the bound with probability bounded below by Markov's inequality. By the local exponential estimate all exponents are at most $k^2$ with probability tending to one. There are $\exp(O(k^\beta))$ such configurations, and forcing all exponents at primes above $R$ to vanish costs $O(kR^{1-w})=O(k^\beta)$ in the logarithm.
+
+For squarefree $v$ supported on $R<|p|\le Z=\exp(T/(k^\beta L^2))$,
+\[
+ Q_{k,w}(av)^\beta=Q_{k,w}(a)^\beta\prod_{p\mid v}(b(p)k)^\beta/|p|.
+\]
+Summing the products over $v$ gives a logarithm $\kappa(\beta)k^\beta(L-\beta\log k)+o(k^\beta L)$ by partial summation, since $\log\log Z=L-\beta\log k-2\log L$, $\log\log R=O(\log L)$ and quadratic errors cost $O(k^\beta)$. Under the normalized product weights primes occur independently and $\mathbb E\log|v|\ll k^\beta\log Z=T/L^2$. Thus we retain a proportion $1-o(1)$ with $\log|v|\le\epsilon T/4$.
+
+Each $d=av$ now has norm at most $x^{1-\epsilon/2}$. Append a prime $q$ of norm in $(x/(2|d|),x/|d|]$. There are $\gg x/(|d|T)$ choices, all larger in norm than $Z$, so $dq$ determines $q$ and $d$. Also $U(dq)\gg U(d)$ by appending the factor to each ordered product. The second inequality of \eqref{sandwich} gives $\log M_U\ge\Phi(k)-o_\epsilon(H)$, since $k^\beta L\ll H$ and $L=o(H)$. Let $\epsilon\downarrow0$ to finish the proof.
+
+\begin{thebibliography}{99}
+\bibitem{B} L. Blanchi, \href{https://hexagonmath.org/abs/2612.03008v1}{The maximal order and moments of ordered factorization functions}, Hexagon 2612.03008v1 (2026).
+
+\bibitem{DHN} M. Del\'eglise, M.-O. Hernane and J.-L. Nicolas, \href{https://arxiv.org/abs/math/0702222}{Grandes valeurs et nombres champions de la fonction arithm\'etique de Kalm\'ar}, J. Number Theory \textbf{128} (2008), 1676--1716.
+
+\bibitem{GHP} A. Gnedin, B. Hansen and J. Pitman, \href{https://arxiv.org/abs/math/0701718}{Notes on the occupancy problem with infinitely many boxes: general asymptotics and power laws}, Probab. Surv. \textbf{4} (2007), 146--171.
+
+\bibitem{HN} M.-O. Hernane and J.-L. Nicolas, \href{https://doi.org/10.1007/s11139-007-9028-6}{Grandes valeurs du nombre de factorisations d'un entier en produit ordonn\'e de facteurs premiers}, Ramanujan J. \textbf{14} (2007), 277--304.
+
+\bibitem{KKW} A. Knopfmacher, J. Knopfmacher and R. Warlimont, \href{https://academic.oup.com/book/54040/chapter-abstract/422209620}{Ordered factorizations for integers and arithmetical semigroups}, in \emph{Advances in Number Theory}, Clarendon Press, Oxford, 1993, 151--165.
+
+\bibitem{LL} N. Lebowitz-Lockard, \href{https://doi.org/10.5802/jtnb.1170}{The distribution of numbers with many ordered factorizations}, J. Th\'eor. Nombres Bordeaux \textbf{33} (2021), 583--606.
+\end{thebibliography}
+\end{document}
