@@ -1,4 +1,4 @@
-% date: 2026-12-21
+% date: 2026-12-22
 % subject: math.AT
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
@@ -36,7 +36,7 @@
 \begin{document}
 \title[Torsion and stable integral simplicial volume]{Torsion, Exceptional Primes and Stable Integral Simplicial Volume}
 \author{Luca Blanchi}
-\date{December 21, 2026}
+\date{December 22, 2026}
 \subjclass[2020]{Primary 57N65; Secondary 57K30, 55N10}
 \keywords{Stable integral simplicial volume, p-adic simplicial volume, lens spaces, torsion, rational homology spheres}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
@@ -389,6 +389,12 @@ Reduction gives $\vol M{\Z_p}\ge N$. A $\Q_p$-fundamental cycle with coefficient
 
 Finally, if $p>D_n(V-1)$, then $N<V$ would imply $p>D_n(N)$, contradicting the second assertion. Now $N\ge V$ and $p\ge V$ give the first.
 \end{proof}
+
+The same minors give a gap at the mod-$p$ lower bound, even for small primes. With the notation of Proposition~\ref{threshold}, put $e=\lfloor\log_p D_n(N)\rfloor$. Then either a $\Z_p$-fundamental cycle on $N$ simplices exists or
+\[
+ \vol M{\Z_p}\ge N+p^{-e}.
+\]
+Indeed, a cycle of smaller cost has exactly $N$ unit coefficients by reduction. Each remaining coefficient belongs to $p^{e+1}\Z_p$. Thus the vector of units lies in the kernel of its boundary matrix modulo $p^{e+1}$. The product of the nonzero Smith factors is at most $D_n(N)$ by the minor estimate, so each has valuation at most $e$. In Smith coordinates the entries corresponding to these factors vanish modulo $p$. Setting them to zero gives an exact cycle congruent to the original one modulo $p$. Its degree is a unit, and division by this degree gives the assertion. If $p\ge N+p^{-e}$ the same alternative holds over $\Q_p$, since any nonintegral coefficient already costs at least $p$.
 
 \subsection{Degrees of maps from spheres}
 For an oriented closed simply connected $n$-manifold $X$, $n\ge3$, let $d(X)$ generate the subgroup of degrees of maps from $S^n$. For a rational homology sphere this number is positive by rational Hurewicz \cite{HMR}.

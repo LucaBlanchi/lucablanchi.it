@@ -1,0 +1,158 @@
+% date: 2026-12-22
+% subject: math.GT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Mass and Support of Integral Fundamental Cycles in Dimension Three}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\vol}[2]{\lVert #1,\partial #1\rVert_{#2}}
+\begin{document}
+\title[Mass and support in dimension three]{Mass and Support of Integral Fundamental Cycles in Dimension Three}
+\author{Luca Blanchi}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 57K30; Secondary 55N10, 20J06}
+\keywords{Simplicial volume, lens spaces, fundamental cycles, group homology}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+On the lens space $L(20,1)$ an integral fundamental cycle can be supported on six singular simplices, but every integral fundamental cycle has $\ell^1$-norm at least seven. This bound is sharp. On $L(20,3)$ the minimum norm is six. We reduce both minimisation problems on odd-dimensional spherical space forms to the integral bar complex of the fundamental group. The lower bounds use face pairings modulo four and linear equations modulo five. Despite the difference between the two minima, a bound on support alone leaves only finitely many homeomorphism types of closed oriented three-manifolds.
+\end{abstract}
+\maketitle
+
+\section{Mass and support}
+
+For a closed connected oriented manifold $M$, let $I(M)=\lVert M\rVert_{\Z}$ and $W(M)=\lVert M\rVert_{(\Z)}$ denote the minimum mass and the minimum support size of an integral fundamental cycle. A simplex of coefficient $a\ne0$ contributes $|a|$ to mass and one to support size. L\"oh \cite[Question~1.4]{L} asks how these invariants differ.
+
+\begin{theorem}\label{main}
+For every unit $q$ modulo $20$,
+\[
+ I(L(20,q))=
+ \begin{cases}
+ 7 & q\equiv\pm1\pmod 5,\\
+ 6 & q\equiv\pm2\pmod 5.
+ \end{cases}
+ \qquad W(L(20,q))\le6.
+\]
+\end{theorem}
+
+Thus ignoring the weights can strictly decrease integral simplicial volume. The two norms behave differently even at the level of group homology. Minimising mass requires a specific generator, whereas a cycle supported on few simplices can be rescaled to represent any generator. To lift the latter cycle to the manifold one must also control the common divisor of its coefficients.
+
+In dimension three there is nevertheless a uniform comparison. We use Liu's finiteness theorems \cite{Liu} to pass from bounds on support to bounds on mass.
+
+\begin{theorem}\label{finite}
+For every $s$ only finitely many closed connected oriented three-manifolds up to homeomorphism have $W(M)\le s$. In particular $I(M)$ is bounded by a function of $W(M)$ in dimension three.
+\end{theorem}
+
+\section{Lifting bar cycles}
+
+Suppose that $M=S^n/G$ is oriented, $n\ge3$ is odd and $|G|=m>1$. Write $u$ for the image of $[M]$ in $H_n(G;\Z)$. This group is cyclic of order $m$ with generator $u$. Indeed, attaching an $(n+1)$-cell along the covering map kills $\pi_n$ and imposes the relation $m[M]=0$. A classifying space is obtained by adding cells of dimension at least $n+2$.
+
+Use the unnormalised bar complex with trivial integral coefficients. A chain is primitive if its coefficients have greatest common divisor one.
+
+\begin{lemma}
+$I(M)$ is the minimum mass of a bar cycle representing $u$. The corresponding minimum support among primitive bar cycles is $W(M)$.
+\end{lemma}
+\begin{proof}
+Choose paths from a basepoint to every point of $M$. Reading the successive edges of a singular simplex as based loops gives the usual bar chain map of the classifying map, as in \cite{Lens}. Indeed the triangle relations give the bar faces, and the induced map to the bar construction induces the identity on the fundamental group. Neither cost increases. If the image of a fundamental cycle is not primitive, two support terms must have coalesced. Set the coefficient of the all-identity word to one. This word is a degenerate cycle in odd degree and represents zero. The change costs at most the support term just saved.
+
+Conversely, realise the words through dimension $n$ by compatible singular simplices in $M$. Use based loops for letters and fill the triangles by the group law. Higher boundaries extend since $\pi_i(M)=0$ for $2\le i<n$. The resulting cycle has degree $1$ modulo $m$, since reading its labels recovers the original cycle. Changing the interior of a top simplex by pinching off a sphere changes its degree contribution by any multiple of $m$ times its coefficient. For a primitive cycle, B\'ezout's identity therefore gives degree one. For the mass assertion one may first split any coefficient of absolute value at least two into two of the same sign, one of absolute value one, and vary their fillings separately.
+\end{proof}
+
+\section{The cycles}
+
+Write $C_m=\Z/m$ additively, with representatives in $[0,m-1]$. The boundary and the class functional in degree three are
+\[
+ \partial[a,b,c]=[b,c]-[a+b,c]+[a,b+c]-[a,b],
+ \]
+\[ \phi_m[a,b,c]=a\left\lfloor\frac{b+c}{m}\right\rfloor\bmod m.
+\]
+The functional is the identity character cupped with its Bockstein for reduction from $\Z/m^2$ to $\Z/m$, as the carry formula shows. In particular multiplication of the labels by a unit $v$ multiplies the class by $v^2$.
+
+Take the action on $S^3$ with weights $(1,q)$. In the join of two oriented $m$-gons order each edge in its positive direction, with the first polygon preceding the second. The tetrahedra in the quotient give, up to orientation,
+\[
+ \sum_{t\in C_m}[1,t,q^{-1}].
+\]
+Indeed each tetrahedron is a join of two edges, and after fixing the first edge the initial vertex of the second runs through all translates of a chosen vertex. The ordering agrees on shared faces. The sum evaluates to $q^{-1}$, so $\phi_m$ identifies $H_3(C_m;\Z)$ with $C_m$.
+
+For $m=20$ the following cycles have values $5,8,4$, respectively, by direct substitution.
+\[
+\begin{aligned}
+ A&=[5,5,5]-[15,15,15]-[10,5,10],\\
+ B&=[4,4,4]+[8,16,8]+[8,8,8],\\
+ D&=[4,4,4]+[4,8,4]-[12,4,12]-[16,16,16].
+\end{aligned}
+\]
+The cycles $A-D$ and $-3A+2B$ both have class one. The former has mass seven and the latter is primitive with six terms. The cycle $A+B$ has mass six and class thirteen. Up to sign and multiplication by squares these two classes exhaust the units, since the unit squares are $1,9$.
+
+\section{Excluding smaller masses}
+
+Split coefficients into signed copies. Projection to $C_d$ for $d=4,5$ sends class one to $20/d$ modulo $d$, by projecting the polygon sum for $q=1$. After changing the overall sign to make the first projection one, the second is in $\{\pm1\}$ or $\{\pm2\}$ according to the two cases in Theorem~\ref{main}.
+
+For each length $k\le6$ enumerate sorted multisets of signed triples over $C_4$. Cut at $\lfloor k/2\rfloor$ and match halves with opposite boundaries and class sum one. Keep repeated terms and cancellations, since they may lift to distinct triples. For each multiset pair the positive and negative occurrences of each face in all possible ways.
+
+Each pairing imposes two linear equations per pair on the $3k$ labels over $\F_5$, by equating the two entries of the indicated faces. Enumerate the kernel by elimination and evaluate $\phi_5$. Every integral cycle occurs in this search because its faces can be paired before reduction. Conversely the Chinese remainder theorem lifts each solution to a cycle. The counts below include multiplicities from the pairings.
+\[
+\begin{array}{c|r|r|r|r|r}
+ k&\text{multisets}&\text{pairings}&\phi_5=0&\phi_5=\pm1&\phi_5=\pm2\\ \hline
+ 1,2&0&0&0&0&0\\
+ 3&4&4&4&0&0\\
+ 4&54&66&210&0&0\\
+ 5&920&3446&54526&0&0\\
+ 6&11280&93368&3283960&0&232
+\end{array}
+\]
+The last two columns give the required lower bounds. The self-contained Python script
+\href{https://lucablanchi.it/ai-math/checks/verify_lens.py}{\texttt{verify\_lens.py}}
+checks the three witnesses and reproduces the table using integer arithmetic.
+
+\section{Finiteness in dimension three}
+
+Liu \cite[Corollary~1.3]{Liu} proves finiteness of the targets of maps of fixed nonzero degree from a fixed closed orientable three-manifold. For support bounds the degrees need not be fixed. We use the following variant. All manifolds in this section are closed, connected and oriented.
+
+\begin{lemma}\label{coprime}
+Fix finitely many three-manifolds $P_i$. Only finitely many homeomorphism types of three-manifolds $M$ have the following property. For every prime $p$ there is a map from some $P_i$ to $M$ of degree prime to $p$.
+\end{lemma}
+\begin{proof}
+The first Betti number of $M$ is bounded, and the order of the torsion in $H_1(M;\Z)$ divides the product of the corresponding orders for the $P_i$. Indeed for a degree-$d$ map $f$, Poincar\'e duality gives $f_*f^!=d\,\mathrm{id}$ on target homology, so each primary part embeds in that of an appropriate source.
+
+These conclusions persist for covers of any bounded degree. Pull back a connected target cover to the source. The maps of the resulting components to the target cover have degrees summing to $d$, so one still has degree prime to $p$. There are only finitely many source covers of bounded degree.
+
+For irreducible targets, nonzero degree alone gives finiteness outside the spherical, Nil and $\widetilde{\mathrm{SL}}_2$ geometries by Liu \cite[Theorem~1.1 and discussion of Question~1.2]{Liu}. A spherical target has a lens space or sphere cover of uniformly bounded degree. Indeed Jordan's theorem gives an abelian subgroup of bounded index in the finite deck group in $\mathrm{SO}(4)$. Each character in the complexified representation of that subgroup is faithful by freeness, so the subgroup is cyclic. Its order is bounded by the homology bound for the cover. There are finitely many lens spaces of bounded order, and Liu's fixed-degree result gives finiteness downstairs.
+
+For the other two geometries pass if necessary to the double cover orienting the Seifert base, using the same descent. We recall the argument of \cite[Proposition~6.2]{Liu}. For base genus $g$, cone orders $\alpha_i$, rational Euler number $e\ne0$ and orbifold Euler characteristic $\chi$,
+\[
+ b_1=2g,\qquad |\operatorname{Tor}H_1|=|e|\prod_i\alpha_i.
+\]
+For Nil the base is Euclidean, with finitely many signatures. Otherwise $|\chi|\ge1/42$, and the Seifert volume in Liu's normalisation is $\chi^2/|e|$. It is bounded above by the maximum Seifert volume of the sources by the degree inequality. Thus $|e|$ is bounded away from zero in this case, bounding the product of cone orders. In both cases the normalised exceptional fibre coefficients have bounded denominators and lie between zero and one. The upper bound on $|e|$ then bounds the integer part of the Seifert data.
+
+Finally, pinching onto any prime summand preserves the hypothesis. Besides the irreducible types we need only $S^1\times S^2$. To bound the number $r$ of nontrivial summands, omit copies of $S^3$ and write $\pi_1 M=G_1*\cdots*G_r$ with all $G_i$ nontrivial. A nonzero degree map has image subgroup of finite index $a$ on fundamental groups, since otherwise it lifts to a noncompact cover. Its rank is bounded by that of the source group. In the covering graph of groups of the star with trivial centre and leaves $G_i$, there are $a$ central vertices and $ar$ edges. Each leaf with trivial stabiliser uses at least two edges, since its valence is the index of its stabiliser in the corresponding factor. All other leaves contribute at least one generator each by Grushko's theorem. Adding the graph rank gives at least $1+ar-a-ar/2$, which is at least $r/2$ for $r\ge2$. This bounds $r$ and proves finiteness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+A fundamental cycle on at most $s$ tetrahedra factors through the realisation of the finite semisimplicial set of its simplices and their faces, identifying equal faces. Only finitely many such spaces occur, independently of the coefficients. On each choose generators of integral third homology. Each generator is represented by a map from a closed oriented three-manifold, possibly disconnected. Indeed pair the faces of an integral cycle after splitting coefficients into signed copies. Separate the sheets along edges by splitting their links into circles, then truncate the vertices. The resulting oriented surface links bound handlebodies, and the maps extend over these by collars mapping into the cones and constant maps on the rest. The homology class is unchanged since these replacements map into contractible cones before evaluation.
+
+Use all connected components of these representatives as the finite list of sources. After composition with evaluation in $M$, their degrees generate $\Z$, because the original cycle maps to $[M]$. Apply Lemma~\ref{coprime}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Lens} L. Blanchi, \href{https://hexagonmath.org/2612.03086v1}{Integral and $p$-adic simplicial volumes of real projective spaces and lens spaces}, 2026.
+
+\bibitem{Liu} Y. Liu, \href{https://arxiv.org/abs/1107.5855}{Finiteness of nonzero degree maps between 3-manifolds}, J. Topol. 13 (2020), 237--268.
+
+\bibitem{L} C. L\"oh, \href{https://arxiv.org/abs/1808.09497}{Simplicial volume with $\F_p$-coefficients}, Period. Math. Hungar. 80 (2020), 38--58.
+\end{thebibliography}
+\end{document}

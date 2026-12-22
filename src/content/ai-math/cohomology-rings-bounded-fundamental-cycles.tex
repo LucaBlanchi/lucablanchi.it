@@ -1,4 +1,4 @@
-% date: 2026-12-21
+% date: 2026-12-22
 % subject: math.AT
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
@@ -36,12 +36,12 @@
 \begin{document}
 \title[Fundamental cycle support]{Cohomology Rings and Homotopy Types under a Bound on Fundamental Cycle Support}
 \author{Luca Blanchi}
-\date{December 21, 2026}
+\date{December 22, 2026}
 \subjclass[2020]{Primary 55N10; Secondary 55P62, 57N65, 11E72}
 \keywords{Weightless simplicial volume, cohomology rings, Poincaré duality, rational homotopy theory}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-In fixed dimension, closed oriented manifolds admitting integral fundamental cycles of bounded support have only finitely many integral cohomology rings up to graded isomorphism. For simply connected formal manifolds this gives finitely many homotopy types. For simply connected manifolds a bound on the support of a rational fundamental cycle gives finitely many real homotopy types. A single six-manifold nevertheless dominates infinitely many rational homotopy types. The proofs use the splitting provided by Poincaré duality to control deformations of products and of Sullivan differentials.
+In fixed dimension, closed oriented manifolds admitting integral fundamental cycles of bounded support have only finitely many integral cohomology rings up to graded isomorphism. For bundles over the circle with fibre a four-dimensional torus, the minimum support can tend to infinity even when integral homology and monodromy entropy are fixed. For simply connected formal manifolds the ring bound gives finitely many homotopy types. For simply connected manifolds a bound on the support of a rational fundamental cycle gives finitely many real homotopy types. A single six-manifold nevertheless dominates infinitely many rational homotopy types. The proofs use the splitting provided by Poincaré duality to control deformations of products and of Sullivan differentials.
 \end{abstract}
 \maketitle
 
@@ -134,6 +134,40 @@ Indeed a common double coset identifies the local lattices by one rational autom
 Finally fix an additive splitting of the graded integral group into free and torsion parts. Once multiplication on the free quotient is fixed, all remaining choices on pairs of additive generators are torsion corrections in finite groups. This proves the assertion.
 \end{proof}
 
+\section{Torus bundles with fixed homology and entropy}
+
+Bertolotti and Had\v{z}iosmanovi\'c \cite{BH} relate monodromy entropy to the asymptotic integral simplicial volume of cyclic covers of torus bundles. For individual bundles even fixing the homology in addition to the entropy gives no upper bound.
+
+\begin{proposition}
+There are mapping tori $M_k$ of linear automorphisms of $T^4$ with constant topological entropy of the monodromy and free integral homology of ranks $(1,1,2,2,1,1)$ for which $V_\Z(M_k)\to\infty$.
+\end{proposition}
+\begin{proof}
+Put $\varphi=(1+\sqrt5)/2$ and write $(3+\varphi)^k=u+v\varphi$. On $\Z[\varphi]^2$ take the automorphism
+\[
+ A_k=\begin{pmatrix}\varphi^2&u+v\varphi\\0&\varphi^2\end{pmatrix}.
+\]
+The expanding eigenvalue $\varphi^2$ occurs twice, so the toral entropy formula gives $2\log(\varphi^2)$ for every $k$. We have
+\[
+ u^2+uv-v^2=11^k,\qquad \gcd(3u-v,u-2v)=1.
+\]
+Indeed a prime dividing both $u$ and $v$ would be $11$, but evaluating $\varphi$ at the root $4$ modulo $11$ gives $7^k\ne0$. Thus the displayed gcd divides five, and $v\equiv3u\bmod5$ would make the norm divisible by five.
+
+In the basis $(1,\varphi)$ on each copy the diagonal blocks are
+$\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$ and the upper right block is
+$\left(\begin{smallmatrix}u&v\\v&u+v\end{smallmatrix}\right)$.
+In degrees one and three $A_k^*-I$ is unimodular by the diagonal blocks and duality. In degree two put $B=\bigwedge^2 A_k\tpose-I$ in the basis $12,13,14,23,24,34$. Two kernel vectors are
+\[
+ e_6,\quad w=(0,-3u+v,u-2v,-4u+3v,3u-v,0)\tpose .
+\]
+The minors on rows and columns $(2346,1234)$ and $(2356,1245)$ are respectively $-(3u-v)^2$ and $(u-2v)^2$, by expansion. Hence $B$ has rank four and torsion-free cokernel. The vectors displayed form an integral kernel basis by primitivity. The Wang sequence now gives the claimed ranks and identifies $H^2(M_k;\Z)$ with this kernel by restriction.
+
+Let $\theta$ be the generator of $H^1(M_k;\Z)$ from the base. The pairing $\langle\theta xy,[M_k]\rangle$ is the intersection pairing on the restricted classes, since the fibre is dual to $\theta$. The vector $e_6$ pairs trivially with both generators, while the square of $w$ evaluates to
+\[
+ 2\bigl((3u-v)^2+(u-2v)(-4u+3v)\bigr)=10\cdot11^k .
+\]
+The positive generator of the ideal of all pairing values is therefore $10\cdot11^k$. This is a graded ring invariant, since changing either orientation or the generator affects only the sign. Apply Theorem~\ref{integral}.
+\end{proof}
+
 \section{Real homotopy types}
 
 We use minimal Sullivan models and their correspondence with rational homotopy types as in \cite{FHT}. We may suppose $n\ge2$. For simply connected $K$ in Lemma~\ref{models} fix a real minimal model $B$. Each graded piece is finite dimensional. For $M$ take the subalgebra
@@ -188,6 +222,8 @@ We explain why one may clear denominators here without a uniform bound on the re
 Lift the rational map along $M_p\to(M_p)_\Q$ after precomposition with such self-maps. In the Moore--Postnikov tower the homotopy groups of the fibre are torsion by rationalisation and the homotopy exact sequence. The first is abelian as a quotient of $\pi_2((M_p)_\Q)$. At each stage the obstruction lies in positive-degree cohomology of $N$ with torsion coefficients, constant since $N$ is simply connected. Its order is finite, and precomposition with a self-map as above for $m$ divisible by that order kills it by the universal coefficient theorem, since integral homology is free and concentrated in even degrees. Precompose the lift already constructed and proceed to the next stage. Only finitely many stages matter in dimension six. This gives an actual map $N\to M_p$ of nonzero degree. Pushing forward one rational fundamental cycle and dividing by the degree proves $V_\Q(M_p)\le V_\Q(N)$. This completes Theorem~\ref{real}.
 
 \begin{thebibliography}{99}
+
+\bibitem{BH} F. Bertolotti and E. Had\v{z}iosmanovi\'c, \href{https://arxiv.org/abs/2510.11651}{On the integral simplicial volume of cyclic covers of mapping tori}, J. Lond. Math. Soc. 114 (2026), e70697.
 
 \bibitem{BF} F. Bertolotti and R. Frigerio, \href{https://doi.org/10.4171/GGD/839}{Integral filling volume, complexity, and integral simplicial volume of 3-dimensional mapping tori}, Groups Geom. Dyn. 20 (2026), 691--711.
 
