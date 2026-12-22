@@ -163,9 +163,9 @@ pairing
  H^e(X;K)\times H^{m-e}(X,A;K)\to K,\qquad
  (u,v)\mapsto\langle u\smile v,\alpha\rangle
 \]
-by the universal coefficient theorem. Inclusion of degree zero
-and the top degree accounts for the extra two in the middle-rank
-bound on closed $4k$-manifolds. Over $\F_2$ a positive
+by the universal coefficient theorem. For a closed connected $K$-oriented $4k$-manifold with $k\ge1$,
+degrees $0,2k,4k$ alone give $\vol M{(K)}\ge b_{2k}(M;K)+2$.
+Over $\F_2$ a positive
 even-dimensional absolute cycle has even support, by summing
 its boundary coefficients. Thus the bound in that case can
 also be rounded to an even integer.
@@ -355,7 +355,7 @@ For $n\ge1$, $\vol{\CP^n}{(\F_2)}=2^n$.
 \end{proposition}
 \begin{proof}
 The generator $h\in H^2(\CP^n;\F_2)$ has $h^n\ne0$, so
-Corollary~\ref{cap} gives the lower bound. For the upper bound
+Corollary~\ref{cap} gives the lower bound, also a consequence of \cite[Lemma~3]{Blanchi}. For the upper bound
 consider
 \[
   \RP^{2n}\longrightarrow\RP^{2n+1}
@@ -529,12 +529,11 @@ extended von Neumann dimension now give
 \]
 Indeed $f_j$ is integer-valued and bounded, so its support
 projection generates the same left ideal, whose dimension
-is its trace. We use extended dimension and its induction
-property for the trace-preserving inclusion
-$\mathcal N\Gamma\subset\mathcal D$ (see \cite{Sauer,BS}).
-Applied to the finite cellular cochain complex, this property
-identifies the dimensions on the left with the $L^2$-Betti
-numbers of $M$. The Euler characteristic assertion follows
+is its trace. Extension of scalars along the trace-preserving inclusion
+$\mathcal N\Gamma\subset\mathcal D$ is flat and preserves extended
+dimension \cite[Theorems~2.6 and~4.3]{Sauer}. Applied to the finite
+cellular cochain complex it therefore commutes with cohomology and
+identifies the dimensions on the left with the $L^2$-Betti numbers of $M$. The Euler characteristic assertion follows
 from the $L^2$-Euler characteristic formula.
 \end{proof}
 
@@ -542,8 +541,9 @@ The proof in fact gives the same estimate with the dimension of
 the cap image for any integral relative homology class on a finite
 CW pair, in place of the Betti number. The two parity estimates also bound the total von Neumann rank
 of an integral homology class by twice its parametrised support
-seminorm, independently of its degree, compared with the
-degree-dependent estimate in \cite[Theorem~3.10]{BS}.
+seminorm, independently of its degree. For positive degrees compare
+the degree-dependent estimate of Braun and Sauer \cite[Theorem~3.10]{BS}
+for continuous integer-valued coefficients on a Cantor space.
 The result for fundamental classes requires no residual finiteness
 of the fundamental group.
 The earlier individual-degree $L^2$-Betti estimates for integral
@@ -582,7 +582,6 @@ show that the constant cannot be improved.
   \href{https://doi.org/10.1007/s40687-022-00341-3}{doi:10.1007/s40687-022-00341-3}.
 
 \bibitem{Sauer} R. Sauer,
-  Amenable covers, volume and $L^2$-Betti numbers of aspherical manifolds,
-  \emph{J. Reine Angew. Math.} \textbf{636} (2009), 47--92.
+  \href{https://arxiv.org/abs/math/0312411}{$L^2$-Betti numbers of discrete measured groupoids}, arXiv:math/0312411.
 \end{thebibliography}
 \end{document}

@@ -64,7 +64,7 @@ Let $\alpha\in H_p(X;\R)$ and $\beta\in H_q(Y;\R)$, with $p,q>0$. Then
 Equality holds for all pairs of classes of degree two. If $(p,q)\ne(2,2)$ the factor $3/2$ can be replaced by $5/3$.
 \end{theorem}
 
-Here $\vol\cdot1$ is the quotient seminorm induced by the sum of absolute coefficients on singular chains. On fundamental classes it gives the simplicial volume, written without a subscript. Bucher-Karlsson \cite{BK} computed the volume of a product of two surfaces. Heuer and L\"oh \cite[Corollary~2.11 and Theorem~7.1]{HL} proved the corresponding upper bound for arbitrary degree-two classes and equality in group homology when one factor is extremal for a circle action. We work directly on a single singular simplex. A tournament on its vertices takes the place of the circle action.
+Here $\vol\cdot1$ is the quotient seminorm induced by the sum of absolute coefficients on singular chains. On fundamental classes it gives the simplicial volume, written without a subscript. Bucher-Karlsson \cite{BK} computed the volume of a product of two surfaces. Heuer and L\"oh \cite[Corollary~2.11 and Theorem~7.1]{HL} proved the corresponding upper bound for arbitrary degree-two classes and equality in group homology when one factor is extremal for a circle action. For a surface times a closed manifold, Bucher \cite[Theorem~1.1]{B} obtained the dimension-dependent lower bound that we recover from Proposition~\ref{tournament} for arbitrary homology classes of the corresponding degrees. We work directly on a single singular simplex. A tournament on its vertices takes the place of the circle action.
 
 For the upper bound we cancel faces between adjacent simplices.
 \begin{theorem}\label{upper}
@@ -170,7 +170,7 @@ Write $B(x,y)$ for six times the alternating product. In coordinate order $12,13
 \]
 since otherwise transferring weight between them gives a convex quadratic and one weight may be eliminated.
 
-If two orders have the same parity, $B(u,v)\equiv2\pmod4$ since an even number of comparisons change. Thus $B(u,v)\le2$ by Proposition~\ref{tournament}. A value above two requires a positive vertex and a negative one. There is only one positive vertex in the support. By an even permutation take it to be the increasing order. Any negative partner must give $B=4$, since its mixed value is positive and divisible by four. Exactly one comparison must differ from the preferred signs $+,-,+,+,-,+$. Both triples $123$ and $234$ are cyclic, so the comparison $23$ must be reversed. This gives a linear order and the only possible partner. With weight $t$ on the increasing order the value is
+If two orders have the same parity, $B(u,v)\equiv2\pmod4$ since an even number of comparisons change. Thus $B(u,v)\le2$ by Proposition~\ref{tournament}. If the maximum is at most two we are done. Otherwise the support contains both signs and exactly one positive vertex. By an even permutation take it to be the increasing order. Any negative partner must give $B=4$, since its mixed value is positive and divisible by four. Exactly one comparison must differ from the preferred signs $+,-,+,+,-,+$. Both triples $123$ and $234$ are cyclic, so the comparison $23$ must be reversed. This gives a linear order and the only possible partner. With weight $t$ on the increasing order the value is
 $2t^2-2(1-t)^2+8t(1-t)\le5/2$.
 Divide by six. Equality at $t=3/4$ concerns the local calculation only.
 \end{proof}
@@ -191,7 +191,7 @@ By Banach's theorem on symmetric multilinear forms its norm is attained on the d
 
 For a common form $A$ of squared norm at most $k(2k-1)/3$, orthogonal normal form gives $|A^k|=k!\prod_i|\lambda_i|$, with $\sum\lambda_i^2=|A|^2$. Apply the arithmetic--geometric mean inequality and multiply by $2^k\sqrt{2k+1}/(2k)!$.
 \end{proof}
-Consequently the seminorm of a product of $k$ two-classes is at least $C_k^{-1}$ times the product of their seminorms, by the same duality argument. Here $\log C_k^{-1}=\tfrac12 k\log k+O(k)$. For small $k$ the separate bounds for products of surfaces in \cite{B} can be stronger.
+Consequently the seminorm of the cross product of $k$ degree-two homology classes is at least $C_k^{-1}$ times the product of their seminorms, by the same duality argument. Here $\log C_k^{-1}=\tfrac12 k\log k+O(k)$. For small $k$ the separate bounds for products of surfaces in \cite{B} can be stronger.
 
 \section{Passing from a bipyramid to cycles}
 
@@ -248,7 +248,7 @@ The argument gives no improvement in bidegree $(4,4)$ or when both degrees are a
 
 \section{Integral coefficients}\label{integral}
 
-Write $\vol M\Z$ for the least sum of absolute coefficients of an integral fundamental cycle and $\vol M{(\Z)}$ for the least support size of any such cycle. L\"oh \cite[Proposition~2.10]{Fp} bounded the latter invariant of a product below by the maximum of the two factors. The next examples show that this bound has the right order.
+Write $\vol M\Z$ for the least sum of absolute coefficients of an integral fundamental cycle and $\vol M{(\Z)}$ for the least support size of any such cycle. L\"oh \cite[Proposition~2.10]{Fp} bounded the latter invariant of a product below by the maximum of the two factors. For integral mass, \cite[Proposition~3.2]{Arithmetic} already rules out a positive product lower bound by taking cyclic covers of equal degree with disjoint nonempty sets of torsion primes. The following examples give the order of the maximum for both costs, even for simply connected factors.
 
 \begin{theorem}
 For either invariant $V$ there are pairs of closed connected oriented manifolds $M_j,N_j$ with
@@ -305,6 +305,6 @@ by \cite[Corollary~3]{BFP}. Indeed the cup product of bounded dual classes of no
 
 \bibitem{Fp} C. L\"oh, \href{https://arxiv.org/abs/1808.09497}{Simplicial volume with $\F_p$-coefficients}, \emph{Period. Math. Hungar.} \textbf{80} (2020), 38--58.
 
-\bibitem{SS} T. Seacrest and F. E. Su, \href{https://doi.org/10.1137/140972020}{A lower bound technique for triangulations of simplotopes}, \emph{SIAM J. Discrete Math.} (2017).
+\bibitem{SS} T. Seacrest and F. E. Su, \href{https://doi.org/10.1137/140972020}{A lower bound technique for triangulations of simplotopes}, \emph{SIAM J. Discrete Math.} 32 (2018), 1--28.
 \end{thebibliography}
 \end{document}

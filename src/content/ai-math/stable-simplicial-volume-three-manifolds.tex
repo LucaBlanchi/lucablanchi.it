@@ -77,7 +77,7 @@ Let $M$ be a compact connected oriented irreducible $3$-manifold whose boundary 
 \]
 \end{theorem}
 
-For closed hyperbolic manifolds Bertolotti and Frigerio \cite[Proposition~1.16]{BF} bounded the weightless volume over a principal ideal domain below by the real volume using the covering of the manifold by straight simplices. Two issues arise here. A simplex can cross the JSJ tori many times, and coefficients of small norm can have large support. We straighten separately at every lift of every hyperbolic piece. The tree argument of Bucher et al.~\cite[proof of Theorem~4.1]{BBF} prevents double counting. Local homology then detects coverage by the terms of norm at least one.
+For closed hyperbolic manifolds Bertolotti and Frigerio \cite[Proposition~1.16]{BF} bounded the weightless volume over a principal ideal domain below by the real volume using the covering of the manifold by straight simplices. Together with integral approximation, their estimate already gives the stable mod-$p$ equality in the closed hyperbolic case. Two issues arise here. A simplex can cross the JSJ tori many times, and coefficients of small norm can have large support. We straighten separately at every lift of every hyperbolic piece. The tree argument of Bucher et al.~\cite[proof of Theorem~4.1]{BBF} prevents double counting. Local homology then detects coverage by the terms of norm at least one.
 
 \begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{count}]
 The coefficient map $\Z\to R$ is contractive, giving the upper bound by integral approximation when $M$ is not spherical. If the real volume is zero this suffices. Otherwise $M$ is irreducible with incompressible boundary: the prime exception $S^1\times S^2$ and the solid torus both have zero volume. Each connected finite cover $N$ is again irreducible with incompressible or empty boundary, since asphericity and boundary injectivity lift. Hence
@@ -217,7 +217,7 @@ Along $N$ we eventually have $s=0$. The first Betti number $r$ bounds $W_p(X)$ f
 
 \subsection{A simultaneous support estimate}
 
-We extend the disjoint cocycle and torsion arguments of \cite{Lens} to the $s$ lens summands at once. For $s>0$ we claim
+We extend the disjoint cocycle and torsion arguments of \cite[Proposition~4 and Lemma~6]{Lens} to the $s$ lens summands at once. For $s>0$ we claim
 \[
  W_p(X)\ge 2^{k-1}s\log_2 p.
 \]
@@ -239,7 +239,7 @@ For an integral two-cochain $a$ let $E(a)_t=a(\sigma_t[012])$ and let $B\subset\
 \]
 annihilates $B$, since $x_j$ is represented by a cocycle and $z$ is a cycle modulo $p$. On the evaluation vectors these functionals give the nonsingular pairing matrix above. Thus $(\Z/p)^s$ embeds in $\Z^m/B$.
 
-The matrix of $E\delta$ has one column per distinct edge of the front triangles. Each row is a coordinate vector plus a difference of two coordinate vectors. Hence every minor of order $l$ has absolute value at most $2^l$. Expand by multilinearity. Each resulting determinant is zero or a sign, by expansion along rows with at most one nonzero entry until all remaining row sums vanish. Smith normal form gives $p^s\le 2^m$. Summing $m\ge s\log_2 p$ over the disjoint input sets proves the claim.
+The matrix of $E\delta$ has one column per distinct edge of the front triangles. Each row is a coordinate vector plus a difference of two coordinate vectors. Hence every minor of order $l$ has absolute value at most $2^l$. Expand by multilinearity. Each resulting determinant is zero or a sign, by expansion along rows with at most one nonzero entry until all remaining row sums vanish. By Smith normal form the torsion order is the greatest common divisor of the nonzero minors of maximal order, so $p^s\le 2^m$. Summing $m\ge s\log_2 p$ over the disjoint input sets proves the claim.
 
 \begin{thebibliography}{99}
 \bibitem{AN} M. \'Ab\'ert and N. Nikolov, \href{https://arxiv.org/abs/math/0701361}{Rank gradient, cost of groups and the rank versus Heegaard genus problem}, J. Eur. Math. Soc. 14 (2012), 1657--1677.

@@ -53,7 +53,7 @@ There is an absolute constant $C$ such that for $m\ge2$ and $\gcd(m,q)=1$,
 \]
 \end{theorem}
 
-For $L(m,1)$ the triangulation complexity grows linearly in $m$ \cite{LP}. We triangulate a different manifold mapping to the lens space with degree one. The lower bound extends a determinant argument used for finite coefficients on standard lens spaces in \cite{Lens}.
+For $L(m,1)$ the triangulation complexity grows linearly in $m$ \cite{LP}. We triangulate a different manifold mapping to the lens space with degree one. The lower bound sharpens the support estimate obtained from the torsion method of Sauer \cite[Theorem~3.2 and Lemma~3.4]{Sauer} by using only front faces. The addition chains of \cite[Section~4]{Lens} already suggest logarithmic support, but their coefficients can be large. The surgery construction controls the mass as well.
 
 The two minima need not agree, even on a lens space.
 
@@ -146,7 +146,7 @@ The preceding construction changes the source of a degree-one map. To minimise e
 
 \subsection{Lifting bar cycles}
 
-Suppose that $M=S^n/G$ is oriented, $n\ge3$ is odd and $|G|=m>1$. Write $u$ for the image of $[M]$ in $H_n(G;\Z)$. This group is cyclic of order $m$ with generator $u$. Indeed, attaching an $(n+1)$-cell along the covering map kills $\pi_n$ and imposes the relation $m[M]=0$. A classifying space is obtained by adding cells of dimension at least $n+2$.
+Let a finite group $G$ of order $m>1$ act freely by orientation-preserving homeomorphisms on $S^n$, where $n\ge3$ is odd. Give $M=S^n/G$ the quotient orientation. Write $u$ for the image of $[M]$ in $H_n(G;\Z)$. This group is cyclic of order $m$ with generator $u$. Indeed, attaching an $(n+1)$-cell along the covering map kills $\pi_n$ and imposes the relation $m[M]=0$. A classifying space is obtained by adding cells of dimension at least $n+2$.
 
 Use the unnormalised bar complex with trivial integral coefficients. A chain is primitive if its coefficients have greatest common divisor one.
 
@@ -240,5 +240,6 @@ with Python 3.10 or later reproduces both searches and checks the three explicit
 \bibitem{Liu} Y. Liu, \href{https://arxiv.org/abs/1107.5855}{Finiteness of nonzero degree maps between 3-manifolds}, J. Topol. 13 (2020), 237--268.
 
 \bibitem{L} C. L\"oh, \href{https://arxiv.org/abs/1808.09497}{Simplicial volume with $\F_p$-coefficients}, Period. Math. Hungar. 80 (2020), 38--58.
+\bibitem{Sauer} R. Sauer, \href{https://doi.org/10.2140/gt.2016.20.1035}{Volume and homology growth of aspherical manifolds}, Geom. Topol. 20 (2016), 1035--1059.
 \end{thebibliography}
 \end{document}
