@@ -7,7 +7,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Exact Exponents for Quantum Direct Products and Distributional XOR}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Direct Product and XOR Exponents in Quantum Query Complexity}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
@@ -20,20 +20,22 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \begin{document}
-\title[Quantum direct products and distributional XOR]{Exact Exponents for Quantum Direct Products and Distributional XOR}
+\title[Quantum direct product and XOR exponents]{Direct Product and XOR Exponents in Quantum Query Complexity}
 \author{Luca Blanchi}
 \date{December 22, 2026}
 \subjclass[2020]{Primary 68Q12; Secondary 81P68}
 \keywords{Quantum query complexity, direct product, XOR lemma, filtered fidelity, adversary method}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-How fast does the probability of solving all $k$ instances of a fixed search problem decay with a linear quantum query budget? We determine its exact exponential rate. For independent inputs with a common distribution, the amortized cost of success $\alpha^k$ equals the Alberti adversary measure of Ben-David and Ebtehaj for $0<\alpha<1$. At each rate there is a product distribution that attains the worst-case exponent. We also obtain exact exponents for state conversion and for the bias of XOR under product distributions. For two complementary Hamming layers we compute the worst-case XOR exponent by a scalar recurrence. The proofs use the query coefficients of a transfer function and, for simultaneous success, a concavity argument on input types.
+We determine the exponential rate of the optimal probability of solving all $k$ instances of a fixed search problem with a linear quantum query budget. For independent identically distributed inputs the amortized cost of success $\alpha^k$ is the Alberti adversary measure of Ben-David and Ebtehaj, for $0<\alpha<1$. At each rate some product distribution attains the worst-case exponent. We also determine the XOR bias exponent under product distributions and compute it explicitly for two complementary Hamming layers. For an arbitrary Boolean function with general adversary bound $D$, the worst-case XOR bias is exponentially small below $kD/2$ queries by a linear margin, but is at least $\exp(-O(k^{1/3}))$ at $\lceil kD/2\rceil$ queries.
 \end{abstract}
 \maketitle
 
-\section{Introduction}
+\section{Success at a fixed query rate}
 
-Suppose a quantum algorithm must give a valid answer to each of $k$ instances. A strong direct product theorem bounds its probability of success by an exponentially small quantity when the budget per instance is too low. We ask for the base of this exponential at every query rate. We also ask how much a distribution on the inputs can gain by correlating the instances.
+Suppose there are enough queries to solve some of $k$ instances reliably, but the algorithm must answer all of them. A strong direct product theorem bounds the probability of success by an exponentially small quantity. We determine the base of this exponential. In the worst case the inputs may be arbitrarily correlated. At the level of exponential rates it suffices to consider independent copies of a single hard distribution.
+
+The proof has two parts. We retain all query lengths in a transfer function for one instance and extract the optimal rate after taking tensor powers. We then pass from product distributions to worst-case success by counting inputs of each empirical distribution. Only the first step applies to signed quantities such as the bias of XOR.
 
 Let $X\subseteq\{-1,1\}^n$ be nonempty and let $f$ assign a nonempty set of valid answers in a finite alphabet $\Omega$ to each $x\in X$. A query on $(x^1,\ldots,x^k)$ multiplies address $(j,i)$ by $x_i^j$, with an idle address of phase one. All other operations are independent of the inputs. Write $p_{k,\mu}(t)$ for the largest probability of answering every instance correctly with at most $t$ queries on $\mu^{\otimes k}$, and $p_{k,*}(t)$ for the largest minimum success probability over $X^k$. All limits keep the local problem fixed.
 
@@ -63,6 +65,7 @@ For $0<\alpha<1$, the least query budget giving success at least $\alpha^k$, div
 
 The hardest marginal in \eqref{eq:worst} may depend on $r$ but is fixed as $k$ grows.
 
+\subsection{The bias of XOR}
 For a Boolean output $F:X\to\{-1,1\}$, the XOR task asks for the product of the $k$ signs. Bias means twice the probability of success minus one. Put $\tau_x=\mu(x)F(x)$ and define
 \begin{equation}\label{eq:xor}
  G_\mu(z)^2=\inf_P\{\mathbf1^*P\mathbf1:
@@ -95,10 +98,18 @@ Then $G_\mu(z)=m_0$. The worst-case XOR exponent is zero for $r<1$, equals $(n-2
 
 For example, $n=4$ and $h=1$ give $m_0=z(1+2z^2)/(2+z^2)$. The bias has exponential base $1/2$ at half a decision query per instance and ceases to decay exponentially at $5/6$ queries per instance. A base of one alone says nothing about convergence of the bias to one.
 
+Outside the transitive case we determine the threshold for exponential decay, leaving open the exact worst-case exponent below it.
+
+\begin{theorem}\label{th:boundary}
+Let $D=\operatorname{Adv}^{\pm}(F)$. For every fixed $0\le r<D$ the worst-case XOR bias at $\lceil rk/2\rceil$ queries is at most $\exp(-\Omega_{F,r}(k))$. At $\lceil kD/2\rceil$ queries it is at least $\exp(-O_F(k^{1/3}))$. For $r>D$ it tends to one.
+\end{theorem}
+
+The endpoint requires a separate argument. When the least degree of a polynomial with sign $F$ equals $D$, losing even one call in a transition amplitude can force its worst-case signed value down to zero.
+
 \subsection*{Related work}
 The multiplicative adversary method grew out of the direct product bounds of Ambainis, \v Spalek and de Wolf \cite{ASW} and was developed by \v Spalek \cite{Sp}. Lee and Roland \cite{LR} proved general quantum direct product and XOR theorems. For fixed error the amortized cost for Boolean outputs is treated in \cite{DS}. Here the success probability or bias can be exponentially small.
 
-Ben-David and Ebtehaj \cite[Sections 8 and 9]{BE} introduced filtered fidelity and the Alberti adversary, proved product identities and obtained a distributional XOR lemma. Their Corollary 9.9 characterizes the distributional cost in Theorem~\ref{th:search} up to constant factors. Their Proposition 8.9 gives a state generation bound with a factor of two in the budget. We use their geometric expansion of a catalyst isometry \cite[Lemma 3.12]{BE}. Keeping the entire weighted sum of overlaps through the exponential limit gives the sharp constant. The proof of \eqref{eq:worst} uses a different fact. The \emph{sum} of success probabilities over words of a fixed type is supermultiplicative under concatenation. The same argument would discard signed terms for XOR.
+Ben-David and Ebtehaj \cite[Sections 8 and 9]{BE} introduced filtered fidelity and the Alberti adversary, proved product identities and obtained a distributional XOR lemma. Their Corollary 9.9 characterizes the distributional cost in Theorem~\ref{th:search} up to constant factors. Their Proposition 8.9 gives a state generation bound with a factor of two in the budget. We use their geometric expansion of a catalyst isometry \cite[Lemma 3.12]{BE}. Keeping the entire weighted sum of overlaps through the exponential limit gives the sharp constant. The proof of \eqref{eq:worst} uses a different fact. The \emph{sum} of success probabilities over words of a fixed type is supermultiplicative under concatenation. The endpoint in Theorem~\ref{th:boundary} instead uses a sign polynomial on a subset of the copies and the cubic phase estimate of \cite{DS} on the others.
 
 For two Hamming weights, Podder, Yao and Ye \cite{PYY} and Lin and Lin \cite{LL} study the bias for one input. We use the fixed-coordinate decomposition of \cite[Claim 15]{ASW} and \cite[Section III.4]{LL}. We derive the two-dimensional blocks directly and use them both to bound and to realize the optimal overlap.
 
@@ -298,6 +309,68 @@ For completeness, $\operatorname{Adv}^{\pm}(F)$ is the maximum norm of a Hermiti
 
 Conversely, for any feasible $H$ take $P=e^{-sH}$ and $z=e^{-s-Cs^2}$. For large $C$ and small $s>0$, $P-z^2X_iPX_i\succeq0$. The linear coefficient is positive semidefinite and the quadratic coefficient is $2CI$ plus a fixed matrix. Apply the transfer to a unit eigenvector of $H$ with eigenvalue $\|H\|$. Multiplication by $\sigma$ takes it to eigenvalue $-\|H\|$. Contractivity gives $m_0(z)\le e^{-s\|H\|}$. Letting $s\downarrow0$ yields $\|H\|\le D_0$, completing Theorem~\ref{th:layers}.
 
+\section{Worst-case XOR at the adversary threshold}\label{sec:boundary}
+
+\begin{proof}[Proof of Theorem~\ref{th:boundary}]
+Write $d$ for the least degree of a polynomial strictly representing the sign of $F$. Above $D$ the result follows from the phase construction of \cite[Section 4]{DS}. Below $D$, the exponential weight in \cite[Section 2]{DS} bounds the bias at $q$ queries by
+$\exp(-skD+2q(s+O_F(s^3)))$. Take a sufficiently small fixed $s>0$.
+
+The constant case is immediate. Assume $F$ is nonconstant. Since strict separation would give a sign representation of degree less than $d$, the convex hull of the vectors of evaluations of all monomials of degree below $d$, multiplied by $F$ contains zero. Thus there is a probability $\mu$ with $\mu F$ annihilating every polynomial of degree less than $d$. Its tensor power annihilates degrees below $kd$, since each such monomial misses degree $d$ in some copy. In particular $D\ge d$ by the fixed-error upper bound. If $D>d$, reserve $\lceil Ck^{1/3}\rceil$ copies for a degree-$d$ sign polynomial, normalized by the sum of absolute Fourier coefficients. This gives a block of positive margin using $d$ calls by a controlled sum of characters. For large $C$ the savings cover the $O_F(k^{1/3})$ overhead of the constant-accuracy phase algorithm of \cite{DS} on the remaining copies. Multiplication and the amplitude splitting argument give the claim.
+
+Suppose $D=d$. Choose $\mu$ with maximal support $C$. There is a polynomial $P$ of degree less than $d$ vanishing on $C$ with $F P>0$ on $X\setminus C$. Indeed, take the evaluation vectors of the monomials of degree less than $d$, multiplied by $F$. Project those outside $C$ orthogonally to the span of those inside $C$. If their convex hull contained zero, the resulting dependence could be made nonnegative by adding a large multiple of $\mu$, contradicting maximality. Strict separation gives $P$. Normalize its Fourier coefficients as above, taking $P=0$ if $C=X$.
+
+Use the scalar transfer functions $H_x$ of an optimal phase adversary solution from the real orthogonal extension in \cite[Section 4]{DS}. They are rational Schur functions with
+\[
+ H_x(1)=F(x),\qquad F(x)H'_x(1)=D_x\in[0,d].
+\]
+The coefficient of order $t$ in a product of these functions is a $t$-query block by Section~\ref{sec:transfer}. Now $h(z)=\sum_x\mu(x)F(x)H_x(z)$ vanishes to order at least $d$ at zero. Thus $h(z)/z^d$ is Schur, has value one at one and has nonpositive derivative there. It is constant by Schwarz--Pick applied to $0$ and $t\uparrow1$. Equality in the coefficient bound at degree $d$ and Parseval give
+\[
+ H_x(z)=F(x)z^d\qquad(x\in C).
+\]
+
+For a list of inputs write
+$g(z)=\prod_x z^{-d}F(x)H_x(z)$, counting repetitions. Only the $m$ entries outside $C$ contribute nonconstant factors. We will use the following averages of partial sums,
+\[
+ W_j(g)=\frac1j\sum_{s=0}^{j-1}\sum_{l\le s}[z^l]g\quad(j\ge1),
+ \qquad W_0(g)=[z^0]g.
+\]
+We claim that
+\begin{equation}\label{eq:taper}
+ |W_j(g)-1|\le C_F m^{1/3}/j\qquad (j\ge1).
+\end{equation}
+This is immediate for $m=0$. Otherwise put $a=\sum_x(d-D_x)$ and take a convex combination $u$ of $z^{-\lfloor a\rfloor}$ and $z^{-\lceil a\rceil}$ with derivative $-a$ at one. Thus $W_j(u)=1$. On the circle the expansion
+$F(x)H_x(e^{i\theta})=e^{iD_x\theta}+O_F(|\theta|^3)$
+from \cite[Section 4]{DS} gives
+\[
+ |g(e^{i\theta})-u(e^{i\theta})|
+ \le C'_F\big(\min(1,m|\theta|^3)+\theta^2\big).
+\]
+Indeed telescope the product and compare $u$ with $e^{-ia\theta}$ after removing the integer part of $a$. Integrate the difference against
+\[
+ \frac{\sum_{s=0}^{j-1}e^{-is\theta}}{j(1-\rho e^{i\theta})}
+\]
+with normalized circle measure and let $\rho\uparrow1$. This gives $W_j(g-u)$ by geometric expansion. The kernel is $O(1/(j\theta^2))$ for $\rho\ge1/2$ and $0<|\theta|\le\pi$. Splitting at $m^{-1/3}$ proves \eqref{eq:taper}.
+
+For each subset $S$ of size $j$ apply $P$ on its members and the coefficient sum defining $W_j$ on the complement, centered at degree $d(k-j)$. The signed value is
+\[
+ \prod_{i\in S}F(x^i)P(x^i)\cdot W_j(g_{S^c}).
+\]
+The signs describe the value only. The circuit uses coefficients of the unsigned product of transfer functions. Each term costs at most $(d-1)j+d(k-j)+j=dk$ calls. Weight the sum for $S$ by $A^j/(j!)^2$ for a fixed $A>0$. A controlled linear combination costs a normalization of at most
+\[
+ (dk+1)\sum_{j=0}^k\binom{k}{j}\frac{A^j}{(j!)^2}
+ \le (dk+1)\exp(3(Ak)^{1/3}),
+\]
+by retaining the equal indices in the cube of the exponential series.
+
+To see why the weights work, let $m$ count the entries outside $C$ in the full input. Before applying the filters the total weight at size $j$ is
+\[
+ w_j=\frac{A^j}{(j!)^2}\sum_{|S|=j}\prod_{i\in S} F(x^i)P(x^i).
+\]
+If $m=0$ the signed sum is one. Otherwise, counting extensions gives
+$w_{j+1}/w_j\ge Ac(m-j)/(j+1)^3$ for $j<m$, with $c=\min_{X\setminus C} FP>0$.
+Put $J=\lceil Bm^{1/3}\rceil$ with $B>2C_F$. For large $m$ choose $A$ so the ratios are at least two through size $2J$, uniformly in $m$. All contributing terms with $j\ge J$ have real filter value at least $1/2$ by \eqref{eq:taper}. Since $|W_0|\le1$ by contractivity on the circle, earlier filters have modulus at most $1+C_F m^{1/3}$, while their total weight is at most $2^{-J}w_{2J}$. Hence the signed sum is at least $1/4$ for large $m$. For the finitely many smaller positive $m$, increase $A$ so the term at $j=m$, whose filter is one, dominates all the others. This is uniform since entries in $C$ contribute identically one to $g$ and zero to $P$. Normalizing and splitting the amplitude proves the result.
+\end{proof}
+
 \begin{thebibliography}{99}
 
 \bibitem{ASW} A. Ambainis, R. \v Spalek and R. de Wolf,
@@ -309,7 +382,7 @@ Distributional quantum query complexity,
 \href{https://arxiv.org/abs/2610.06835v3}{arXiv:2610.06835v3} (2026).
 
 \bibitem{DS} L. Blanchi,
-\href{https://lucablanchi.it/ai-math/amortized-quantum-query-complexity}{Quantum direct sums and the amortized query complexity of unitary implementation}, preprint (2026).
+\href{https://lucablanchi.it/ai-math/amortized-quantum-query-complexity}{Quantum direct sums at the adversary bound}, preprint (2026).
 
 \bibitem{LR} T. Lee and J. Roland,
 A strong direct product theorem for quantum query complexity,

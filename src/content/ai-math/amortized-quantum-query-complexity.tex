@@ -1,4 +1,4 @@
-% date: 2026-12-21
+% date: 2026-12-22
 % subject: cs.CC
 % cross-list: quant-ph
 \documentclass[11pt,reqno]{amsart}
@@ -7,7 +7,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Quantum Direct Sums and the Amortized Query Complexity of Unitary Implementation}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Quantum Direct Sums at the Adversary Bound}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
@@ -25,36 +25,47 @@
 \newcommand{\cR}{\mathcal R}
 \newcommand{\cH}{\mathcal H}
 \begin{document}
-\title[Quantum direct sums and amortized query complexity]{Quantum Direct Sums and the Amortized Query Complexity of Unitary Implementation}
+\title[Quantum direct sums at the adversary bound]{Quantum Direct Sums at the Adversary Bound}
 \author{Luca Blanchi}
-\date{December 21, 2026}
+\date{December 22, 2026}
 \subjclass[2020]{Primary 68Q12; Secondary 81P68}
 \keywords{Quantum query complexity, direct sum, adversary bound, unitary implementation}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $f$ be a fixed Boolean function, possibly partial. Computing all $k$ values of $f$ on separate inputs and computing their parity both take $k\operatorname{Adv}^{\pm}(f)/2+O(\sqrt{k})$ quantum queries at fixed worst-case error between zero and one half. More generally, the cost of implementing a tensor product of $k$ unitaries from a fixed finite family agrees with $k$ times the one-way adversary bound up to $O(\sqrt{k})$. We prove this by estimating the group delay of a transfer function coherently. When the addresses are partitioned into classes, we characterize the attainable rates for simultaneous bounds on the degrees in the different classes. A coherent choice among several adversary solutions attains rates that no single solution witnesses. For recovery of all Boolean answers the rate region is half that for implementing the corresponding phases.
+Let $f$ be a fixed nonconstant Boolean function, possibly partial, with general adversary bound $D$. With $kD/2+a\sqrt{k}$ quantum queries, the optimal worst-case probability of computing all $k$ answers tends to $\Phi(2a/D)$ for every $a<0$, where $\Phi$ is the standard normal distribution function. For Hamming thresholds this holds for all real $a$. Parity shows that the two sides of the transition can differ. Computing just the XOR of the answers at fixed error in $(0,1/2)$ takes $kD/2+O(k^{1/3})$ queries. We obtain the upper bounds by estimating the delay of a sequence of quantum circuits. For unitary targets we determine the amortized cost and the tradeoffs between degree bounds on separate classes of queries.
 \end{abstract}
 \maketitle
 
-\section{Introduction}
+\section{Recovering all answers and computing their parity}
 
-How many queries does it take to learn $k$ bits if a query can address them in superposition? Van Dam \cite{Dam} showed that $k/2+O(\sqrt{k})$ suffice at constant error. Computing just their parity takes $\lceil k/2\rceil$ queries \cite{BBCMW}. We replace each bit by the value of the same Boolean function on a separate input.
+Van Dam's interrogation algorithm \cite{Dam} recovers a string of $k$ bits with success probability $\Pr[\operatorname{Bin}(k,1/2)\le q]$ using $q$ quantum queries. The transition from failure to success takes place in a window of width $\sqrt{k}$ around $k/2$. Suppose each bit is itself the value of a Boolean function on a separate input. What determines the location and shape of this transition?
 
 Let $X\subseteq\{-1,1\}^n$ be a nonempty promise and $f:X\to\{0,1\}$. A query multiplies the component at address $(a,i)$ by $x_i^a$, where $\bx=(x^1,\ldots,x^k)\in X^k$. An idle address has phase one. All input-independent gates are free. Let $Q_\epsilon$ denote query complexity with worst-case error at most $\epsilon$. Write $f^{(k)}$ for the vector of answers and $f^{\oplus k}$ for their parity.
 
+Write $D=\Adv(f)$ for the general adversary bound, defined in Section~2. Let $S_k(q)$ denote the largest minimum probability of recovering the vector in $q$ queries, and let $\Phi$ be the standard normal distribution function.
+
 \begin{theorem}\label{boolean}
-Put $D=\Adv(f)$, the negative-weight adversary bound (defined in Section~3). For fixed $f$ and $0<\epsilon<1$,
+Fix a nonconstant $f$. For $q=kD/2+a\sqrt{k}+o(\sqrt{k})$,
 \[
- Q_\epsilon(f^{(k)})=kD/2+O_{f,\epsilon}(\sqrt{k}).
+ \liminf_{k\to\infty} S_k(q)\ge\Phi(2a/D).
 \]
-For $0<\epsilon<1/2$,
+There is convergence to this value for $a<0$. For a Hamming threshold there is convergence for every real $a$. For $0<\epsilon<1$,
 \[
- kD/2-O_{f,\epsilon}(k^{1/3})\le Q_\epsilon(f^{\oplus k})
- \le kD/2+O_{f,\epsilon}(\sqrt{k}).
+ Q_\epsilon(f^{(k)})=kD/2+O_{f,\epsilon}(\sqrt{k}),
+\]
+with the more precise expansion
+\[
+ Q_\epsilon(f^{(k)})=kD/2+\tfrac D2\Phi^{-1}(1-\epsilon)\sqrt{k}+o(\sqrt{k})
+\]
+if $\epsilon>1/2$ or $f$ is a Hamming threshold. For $0<\epsilon<1/2$,
+\[
+ Q_\epsilon(f^{\oplus k})=kD/2+O_{f,\epsilon}(k^{1/3}).
 \]
 \end{theorem}
 
-The upper bounds use the same phase implementation. It implements the product of $k$ signs $(-1)^{f(x^a)}$ as a phase in about $kD$ queries. For parity we interfere the first half of the circuit with the reversed second half. For the vector of answers we apply the phase circuit to subsets of about half the inputs, as in oracle interrogation.
+For example, the threshold of $j$ ones among $n$ bits has $D=\sqrt{j(n-j+1)}$. In contrast, the parity of two bits has $D=2$ and a single query gives its value exactly \cite{BBCMW}. At $q=k$ the success probability for all answers is already one. Section~2 gives a sufficient condition for the two sides of the window to agree.
+
+The key to the upper bounds is to implement the product of $k$ signs $(-1)^{f(x^a)}$ as a phase in $kD+O(k^{1/3})$ queries. The smaller error term matters even for the vector problem. It lets us run oracle interrogation on subsets of nearly $q/D$ inputs without shifting the limiting probability. For XOR we run the two halves of the phase circuit in opposite directions and interfere their outputs.
 
 Lee and Roland \cite{LR} proved a strong direct product theorem and an XOR lemma. In fact their Claims 2.6 and 5.1 already give the parity lower bound with a loss of order $\sqrt{k}$. Set $\delta=(1-2\epsilon)^{2/k}$ and $\gamma=k^{-1/2}$ in Claim 5.1 and apply Claim 2.6 to the parity function. The resulting bound is at least
 \[
@@ -82,7 +93,7 @@ Belovs \cite{Bel} studied the adversary bound for unitary implementation. Equati
 
 Our construction starts with the transducer associated to \eqref{gram}, as in \cite{BY,BJY}. We use Low's interpretation of its cost as a group delay \cite[Eq.~(1.13) and Theorem 1.1]{Low}. A common delay is easy to accommodate by translating a clock state. But the delays on different vectors can differ by order $k$. We estimate the delay on the input, use it to translate the clock, then erase the estimate using a different walk on the output. This also lets us choose among several feasible families when different addresses have separate budgets.
 
-\section{Separate degree bounds}
+\subsection{Separate degree bounds}
 
 Partition the addresses $i$ into $l$ classes by a map $c$. For $v\in[0,\infty)^l$ define
 \[
@@ -107,20 +118,6 @@ For each such $r$ and fixed $\eta>0$, circuit blocks with $m_j\le\lceil k(r_j+\e
 \end{theorem}
 
 Belovs, Jeffery and Yolcu \cite[Theorem 7.1]{BJY} give separate query counts for implementing a given transducer. Their error estimate need not vanish when both the costs and the budgets grow linearly. Low's analytic clock construction \cite[Theorem 3.9]{Low} uses a scalar time parameter with assigned port delays. Here we retain a separate clock coordinate for each class. The construction may depend on the surplus $\eta$. For a single class we obtain the sharper budget of Theorem~\ref{unitary} directly.
-
-\subsection{Why one feasible family need not suffice}
-Consider the three inputs $X=\{(+,+,+),(-,+,+),(+,-,-)\}$, in this order, with scalar targets $+1,-1,-1$. Put addresses 1 and 2 in the first class and address 3 in the second. Then
-\[
- D_{A,v}=\sqrt{v_1^2+\min(v_1,v_2)^2},\qquad
- \cR(A)=\{r\ge0:r_1\ge1,\ r_1+r_2\ge\sqrt2\}.
-\]
-Indeed, for positive prices write $p=v_1$, $q=\min(v_1,v_2)$ and let $t$ bound the weighted costs. At the positive input let $a$ be the squared norm at address 1 and $b$ the sum at 2 and 3. Cauchy--Schwarz on the two pairs of opposite signs gives $at\ge p$ and $bt\ge q$. Thus $t^2\ge p^2+q^2$. Equality follows by using separate addresses for the two pairs, choosing the cheaper of 2 and 3. For an address of price $w$ use scalar $\sqrt{w/t}$ at the positive input, its reciprocal at the corresponding negative input and zero elsewhere. Zero prices follow by approximation from above, since the cost of each fixed family is continuous. The two inequalities for the region suffice by convexity of $\sqrt{1+s^2}$ on $0\le s\le1$, with $s=v_2/v_1$.
-
-By contrast, a single family with $B_{x,j}\le r_j I$ exists exactly when
-\[
- r_1^2\ge 1+\max(1-r_2,0)^2.
-\]
-In fact the first two squared norms at the positive input must be at least $1/r_1$ and $\max(1-r_2,0)^2/r_1$, respectively, since address 3 contributes at most $r_2$ to the second inner product. These bounds are attained by taking the positive square roots, using $\sqrt{r_1}$ on the corresponding negative inputs and putting $\sqrt{\min(r_2,1)}$ at address 3 on the first and third inputs. All other entries vanish. In particular $(1,\sqrt2-1)$ is attainable asymptotically although a single family with $r_1=1$ requires $r_2\ge1$.
 
 \section{Lower bounds}
 
@@ -180,7 +177,7 @@ The logarithm of the parenthesis is $-2sD_{A,v}+O_X(s^2)$ uniformly by Lemma~\re
 For signs the parenthesis is exactly $e^{-2sD_v}$. A decision circuit using $q$ queries, followed by the phase of its answer and the inverse circuit, gives a block of error at most $2\epsilon$ for the parity phase in $2q$ queries. Taking one class and $s=k^{-1/3}$ in \eqref{pair} proves the parity lower bound.
 
 \subsection{Recovering every answer}
-For this task allow a column-valued contractive lift as in Section~2, evaluated on signs, with an answer register and arbitrary workspace. The squared norm in the correct answer subspace is the success probability, with any norm deficit counted as failure. Ordinary query circuits give such columns.
+For this task allow a column-valued contractive lift as in Section~1, evaluated on signs, with an answer register and arbitrary workspace. The squared norm in the correct answer subspace is the success probability, with any norm deficit counted as failure. Ordinary query circuits give such columns.
 
 \begin{lemma}\label{alllower}
 For $D_v>0$ and $v\cdot m\le kD_v/2$, the minimum success probability of recovering all answers is at most
@@ -203,9 +200,58 @@ Choose $s$ a sufficiently small constant times $(kD_v-2v\cdot m)/k$, using conti
 
 For ordinary queries this argument is also a specialization of the Alberti adversary method of Ben-David and Ebtehaj \cite[Section 9]{BE}. The witness $\cosh(sD)e^{-sT}$ dominates each cell projection by the compression estimate above. Their Proposition 9.5 and Theorem 9.6 then give the same bound using \eqref{step}. We gave the proof to include the separate degree bounds.
 
+\subsection{The transition window}
+Fix a nonconstant $f$ and an optimal sign witness $T$ at unit prices. Set $D=\|T\|$ and $d=\min\{|\lambda|:\lambda\in\operatorname{spec}T\}$. Call $T$ oriented if, for every $i$, at most one of the two rectangles
+\[
+ T[\{f=0,x_i=b\},\{f=1,x_i=-b\}],\qquad b\in\{-1,1\},
+\]
+has norm one.
+
+\begin{proposition}\label{profile}
+If $q=kD/2+a\sqrt{k}+o(\sqrt{k})$, then
+\[
+ \limsup_{k\to\infty} S_k(q)\le \Phi(2a/D)
+ \quad\text{if } a<0 \text{ or } T\text{ is oriented}.
+\]
+For $a\ge0$ and $d>0$ we also have $\limsup_k S_k(q)\le\Phi(2a/d)$.
+\end{proposition}
+\begin{proof}
+Put $R=T-\delta(D^2I-T^2)$, where $\delta=k^{-1/3}$ for an oriented witness and $\delta=0$ otherwise. We claim
+\[
+ \|\Delta_i\circ R\|\le 1+O(\delta^2).
+\]
+For $\delta=0$ this is immediate. Otherwise, if $\Delta_i\circ T$ has eigenvalue one, its top eigenspace is supported on the two index sets of the unique norm-one rectangle. The perturbation vanishes on compression to their union, since it connects only equal answers with different $i$th bits. For a unit vector at distance $t$ from the eigenspace, the Rayleigh quotient is thus at most $1-ct^2+O(\delta t)$ by the fixed spectral gap. If the norm is strictly below one there is slack. Conjugation by $X_i$ negates the filtered matrix.
+
+Let $R_\Sigma$ be the sum of the $k$ copies of $R$ on the input labels, using transposes on vectorization as before. The initial label vector $u^{\otimes k}$ has eigenvalue $kD$. In the notation of Lemma~\ref{alllower}, the final vector $H$ satisfies
+\[
+ \|e^{-sR_\Sigma/2}H\|^2
+ \le \exp\{-skD+2q(s+O(s\delta^2+s^3))\}
+\]
+by \eqref{step} and Lemma~\ref{box}, which use only bounded norm and the filter estimates. Taking $s=k^{-1/3}$ shows that $H$ has norm $o(1)$ below the spectral cutoff $h=kD-2q-k^{1/3}\log k$. Indeed its squared norm there is at most $\exp(-\log k+O(1))$. Hence average success is at most
+\[
+ \max_{b\in\{0,1\}^k}
+ \|P_b\mathbf{1}_{[h,\infty)}(R_\Sigma)P_b\|+o(1),
+ \qquad P_b=\bigotimes_j P_{b_j},
+\]
+by squaring the norm of the product of the agreement and spectral projections.
+
+Each cell projection commutes with $|T|$. On a positive eigenspace of $|T|$ of eigenvalue $\lambda$, the two sign projections $(I\pm T/\lambda)/2$ both compress to half the identity on the cell. Thus the displayed maximum is bounded by the largest probability
+\[
+ \Pr\left[\sum_{j=1}^k \lambda_j\xi_j\ge
+ h+\delta\sum_{j=1}^k(D^2-\lambda_j^2)\right]
+\]
+over $\lambda_j\in\operatorname{spec}|T|$, for independent fair signs $\xi_j$. Zero eigenvalues contribute deterministically.
+
+Pass to a subsequence on which $k^{-1}\sum_j\lambda_j^2\to\sigma^2$. For oriented $T$ and $\sigma<D$, the shift divided by $\sqrt{k}$ tends to infinity, so Chebyshev's inequality gives limit zero. Otherwise for $\sigma>0$ the central limit theorem for bounded independent summands gives upper limit $\Phi(2a/\sigma)$ upon dropping the nonnegative shift. If $\sigma=0$ and $a<0$, Chebyshev's inequality again gives zero. Now use $d\le\sigma\le D$.
+\end{proof}
+
+All Hamming thresholds $1[|x|\ge j]$, $1\le j\le n$, admit oriented witnesses. Identify inputs with subsets. The incidence matrix between levels $j-1$ and $j$, together with its transpose, has norm $\sqrt{j(n-j+1)}$ by biregularity and each filter is a matching. This attains the adversary bound by \cite[Theorem A.2]{Reichardt} with lower endpoint zero and upper endpoint $j-1$, after complementing the answer. Each matching connects sets missing $i$ to sets containing it, so only one rectangle is used.
+
+Parity on $n$ bits shows why the two sides of the window differ. The cube adjacency matrix has eigenvalues $n-2j$ and matching filters. It is optimal since each bit phase costs one query and their product implements the sign. Below the center, van Dam's procedure on subsets of at most $\lfloor q/n\rfloor$ copies achieves the limit $\Phi(2a/n)$. For odd $n$ we have $d=1$. Computing the parity of the first $n-1$ bits of each copy exactly in $(n-1)/2$ queries and applying oracle interrogation to the remaining bits attains $\Phi(2a)$ for $a\ge0$. For even $n$ all answers are available exactly at $q=kn/2$.
+
 \section{From a feasible family to a circuit}
 
-The next two sections give the construction common to Theorems~\ref{unitary} and~\ref{region}. We first describe the block obtained for any choice of clock translations. We will then choose the translations coherently.
+We first build a circuit with a prescribed delay. In the scalar case a real orthogonal extension makes the phase linear up to a cubic error. This gives Theorem~\ref{boolean} before we turn to the operator estimates needed for Theorems~\ref{unitary} and~\ref{region}.
 
 \subsection{The transfer function}
 Write $K_x$ for the column of the $K_i(x)$, $Z_x=\bigoplus_i x_i I_{V_i}$ and $Z(w)=\bigoplus_i w_{c(i)}I_{V_i}$. Equality of Grams in \eqref{gram} makes
@@ -285,7 +331,50 @@ Coefficient extraction therefore gives, with independent clock angles,
 One may first integrate at radii less than one and use dominated convergence. Telescoping \eqref{delay} costs $O_K(k\|\theta\|^2)$. Operators on distinct copies commute, so like classes can be grouped while keeping the order on each copy. Integrating in that order proves the estimate.
 \end{proof}
 
-\section{Choosing the clock translations}
+\section{Boolean phases and oracle interrogation}
+
+\begin{lemma}\label{cubic}
+For $A_x=(-1)^{f(x)}$ and every fixed $\delta>0$, a circuit block implements
+$A_{\bx}$ to error $\delta$ in $kD+O_{f,\delta}(k^{1/3})$ queries.
+\end{lemma}
+\begin{proof}
+Assume $D>0$, the constant case being immediate. Take real optimal Gram matrices in \eqref{gram}, by averaging with their conjugates. Extend the defining isometry to a real orthogonal matrix on the full space. As in Lemma~\ref{regular}, remove the fixed space of $dZ_x$ when evaluating the resolvent at one. This argument still applies since any fixed vector $v$ satisfies $U(0,Z_xv)=(0,v)$ by norm preservation. Thus $P_x(1)=A_x$ and $P'_x(1)=A_x d_x$ with $0\le d_x\le D$.
+
+For $w$ on the unit circle near one, norm preservation in the transfer identity gives $|P_x(w)|=1$. The argument of $A_x P_x(e^{i\theta})$ vanishing at zero is odd by reality. Consequently
+\[
+ P_x(e^{i\theta})=A_x e^{i d_x\theta}+O_f(|\theta|^3).
+\]
+Write $g=\sum_a(D-d_{x^a})$. The block with shift $m$ and width $L$ in Lemma~\ref{packet} now satisfies
+\[
+ |H_m-A_{\bx}|\le C_f\frac{k^{2/3}+(kD-g-m)^2}{L^2}.
+\]
+Indeed the error before integration is at most $\min(2,C_f k|\theta|^3)\le C'_f k^{2/3}\theta^2$ by telescoping. Apply \eqref{window} to the remaining exponential.
+
+The larger the deficit $g$, the wider the packet we can afford. Prepare a flag with probability $g/(kD)$ by choosing a uniform slot coherently, reading its fixed number of bits and rotating the flag according to $(D-d_{x^a})/D$. Amplitude estimation \cite[Theorem~12]{BHMT} gives an estimate $\widehat g\in[0,kD]$ with error
+\[
+ O_f(\sqrt{kg}/M+k/M^2)
+\]
+with probability at least $8/\pi^2$ in $O_f(M)$ queries. Put $h=k^{1/3}$. Taking $M=\lceil C_{f,\eta}h\rceil$ and the median of a constant number of repetitions, we obtain
+$|\widehat g-g|\le\eta(g+h)$ except with probability $\eta$, for any fixed $0<\eta<1/2$. Here $\sqrt{kg}/h=\sqrt{hg}$.
+
+Keep the estimate coherent and choose
+\[
+ m=\lfloor kD-\widehat g\rfloor,\qquad
+ L=\lceil Ch+\widehat g\rceil,\qquad C\ge1 .
+\]
+Even on a bad estimate $m+L-1\le kD+Ch$, so the controlled circuits can be padded to a common length. On a good estimate $|kD-g-m|\le 1+2\eta(h+\widehat g)$, giving error $O_f(C^{-2}+\eta^2)$. Undo estimation and compress onto the initial ancillas. The block is then the average of the controlled blocks with the readout probabilities, so bad estimates cost at most $2\eta$. Choose $\eta$ small and $C$ large to finish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{boolean}, conclusion]
+Use Lemma~\ref{cubic} for $A_x=(-1)^{f(x)}$. For parity take block error $2\epsilon$ and pad the circuit to even length. Prepare two branches with equal amplitudes. Run the first half forward from the input vector on one branch and the second half backwards from the output vector on the other. The branches share one query per step by controlled routing. Measuring the control in the Hadamard basis gives a sign with expectation equal to the real part of the block. The error is at most $\epsilon$.
+
+For all answers put $t=\lfloor q/D-k^{5/12}\rfloor$. For each fixed $\delta>0$ we can implement the phase for $t$ inputs with error $\delta$ in $tD+O_{f,\delta}(t^{1/3})\le q$ queries for large $k$. As in \cite{Dam}, prepare the uniform superposition over subsets $S$ of size at most $t$. Run the phase circuit under subset control. Route its addresses to the members of $S$ in increasing order and fill unused positions with a fixed input from $X$, correcting the known extra signs. The ideal phase is $(-1)^{\sum_{a\in S} f(x^a)}$. The error on the selected block is at most $\delta$ in norm because the subsets label orthogonal branches.
+
+Apply the Walsh--Hadamard transform on the subset register. The ideal amplitude at the correct answer is
+$\sqrt{\Pr[\operatorname{Bin}(k,1/2)\le t]}$. The actual amplitude projected onto the designated output ancilla differs by at most $\delta$. By the central limit theorem the ideal probability tends to $\Phi(2a/D)$. Let $\delta$ decrease to zero after taking the lower limit in $k$. Proposition~\ref{profile} proves the matching upper bounds. Monotonicity then gives the quantile formula by bracketing the desired probability between two neighboring values of $a$. In all other cases taking fixed $a$ sufficiently negative and sufficiently positive gives the stated $O(\sqrt{k})$ remainder.
+\end{proof}
+
+\section{Operator-valued delays}
 
 The spectrum of $B_j$ can have width proportional to $k$. Moreover the $B_j$ need not commute. We estimate several such sums in succession, retaining all auxiliary registers. The following argument uses the two-reflection walk underlying qubitization \cite{LC}.
 
@@ -392,24 +481,27 @@ Summing \eqref{total} gives $p\le C/(k\xi^2)$.
 Take $L=\lfloor k\xi\rfloor$ for sufficiently large $k$. Lemma~\ref{compression} gives error $O(1/k)$. The controlled clocks use a common rectangle with sides at most $\lfloor k(r_j+2\xi)\rfloor+L-1$. Their direct sum uses the maximum degree in each class. Estimation and reversal add $O(\sqrt{k})$ to each degree. In the reversed circuit each sign query is again a forward letter, since the signs are self-adjoint. Thus the polynomial remains contractive on arbitrary contractions, without introducing adjoint variables. The budgets are at most $\lceil k(r_j+\eta)\rceil$ for large $k$. Letting $\eta$ decrease proves the assertion by closure.
 \end{proof}
 
-\section{Boolean outputs}
-
-\begin{proof}[Proof of Theorem~\ref{boolean}, upper bounds]
-Use Theorem~\ref{unitary} for $A_x=(-1)^{f(x)}$. For parity take block error $2\epsilon$ and pad the circuit to even length. Prepare two branches with equal amplitudes. Run the first half forward from the input vector on one branch and the second half backwards from the output vector on the other. The branches share one query per step by controlled routing. Measuring the control in the Hadamard basis gives a sign with expectation equal to the real part of the block. The error is at most $\epsilon$.
-
-For all answers put $t=\min(k,\lceil k/2+C\sqrt{k}\rceil)$. As in \cite{Dam}, prepare the uniform superposition over subsets $S$ of size at most $t$. Run the phase circuit for $t$ inputs with block error $\delta$. Route its addresses to the members of $S$ in increasing order and fill unused positions with a fixed input from $X$, correcting the known extra signs. The ideal phase is $(-1)^{\sum_{a\in S} f(x^a)}$. The error on the selected block is at most $\delta$ in norm because the subsets label orthogonal branches.
-
-Apply the Walsh--Hadamard transform on the subset register. The ideal amplitude at the correct answer is
-$\sqrt{\Pr[\operatorname{Bin}(k,1/2)\le t]}$. The actual amplitude projected onto the designated output ancilla differs by at most $\delta$. Choose $C$ large and then $\delta$ small so that the squared modulus is at least $1-\epsilon$. This takes $tD+O_{f,\delta}(\sqrt{t})$ queries.
-\end{proof}
-
-The same reduction preserves separate degree bounds. Let $\cR_{\mathrm{all}}(f)$ be defined as in Section~2 for the contractive columns of Lemma~\ref{alllower}, with minimum success tending to one.
+The subset construction in Section~4 also preserves separate degree bounds. Let $\cR_{\mathrm{all}}(f)$ be defined as in Section~1 for the contractive columns of Lemma~\ref{alllower}, with minimum success tending to one.
 \begin{corollary}\label{allregion}
 For $A_x=(-1)^{f(x)}$ one has $\cR_{\mathrm{all}}(f)=\tfrac12\cR(A)$.
 \end{corollary}
 \begin{proof}
 Lemma~\ref{alllower} gives all necessary price inequalities. For sufficiency use $t=\min(k,\lceil k/2+k^{2/3}\rceil)$ in the subset construction, so the binomial tail tends to zero. Use Theorem~\ref{region} on the $t$ slots with any fixed positive surplus. Keep only the column compressed onto the designated ancilla. For each subset the substitution replaces letters by letters of the same class or by known signs. It preserves contractivity and cannot increase degrees. Taking the direct sum, preparing the subset state and applying the final transform preserve these properties. Since $t/k\to1/2$, closure gives the result.
 \end{proof}
+
+\section{Why one feasible family need not suffice}
+Consider the three inputs $X=\{(+,+,+),(-,+,+),(+,-,-)\}$, in this order, with scalar targets $+1,-1,-1$. Put addresses 1 and 2 in the first class and address 3 in the second. Then
+\[
+ D_{A,v}=\sqrt{v_1^2+\min(v_1,v_2)^2},\qquad
+ \cR(A)=\{r\ge0:r_1\ge1,\ r_1+r_2\ge\sqrt2\}.
+\]
+Indeed, for positive prices write $p=v_1$, $q=\min(v_1,v_2)$ and let $t$ bound the weighted costs. At the positive input let $a$ be the squared norm at address 1 and $b$ the sum at 2 and 3. Cauchy--Schwarz on the two pairs of opposite signs gives $at\ge p$ and $bt\ge q$. Thus $t^2\ge p^2+q^2$. Equality follows by using separate addresses for the two pairs, choosing the cheaper of 2 and 3. For an address of price $w$ use scalar $\sqrt{w/t}$ at the positive input, its reciprocal at the corresponding negative input and zero elsewhere. Zero prices follow by approximation from above, since the cost of each fixed family is continuous. The two inequalities for the region suffice by convexity of $\sqrt{1+s^2}$ on $0\le s\le1$, with $s=v_2/v_1$.
+
+By contrast, a single family with $B_{x,j}\le r_j I$ exists exactly when
+\[
+ r_1^2\ge 1+\max(1-r_2,0)^2.
+\]
+In fact the first two squared norms at the positive input must be at least $1/r_1$ and $\max(1-r_2,0)^2/r_1$, respectively, since address 3 contributes at most $r_2$ to the second inner product. These bounds are attained by taking the positive square roots, using $\sqrt{r_1}$ on the corresponding negative inputs and putting $\sqrt{\min(r_2,1)}$ at address 3 on the first and third inputs. All other entries vanish. In particular $(1,\sqrt2-1)$ is attainable asymptotically although a single family with $r_1=1$ requires $r_2\ge1$.
 
 \begin{thebibliography}{99}
 
@@ -431,6 +523,14 @@ One-way ticket to Las Vegas and the quantum adversary,
 \bibitem{BE} S. Ben-David and M. H. Ebtehaj,
 Distributional quantum query complexity,
 \href{https://arxiv.org/abs/2610.06835v3}{arXiv:2610.06835v3} (2026).
+
+\bibitem{BHMT} G. Brassard, P. H\o yer, M. Mosca and A. Tapp,
+Quantum amplitude amplification and estimation, \emph{Contemp. Math.} \textbf{305} (2002), 53--74.
+\href{https://arxiv.org/abs/quant-ph/0005055}{arXiv:quant-ph/0005055}.
+
+\bibitem{Reichardt} B. W. Reichardt,
+Span programs and quantum query complexity: The general adversary bound is nearly tight for every Boolean function,
+\href{https://arxiv.org/abs/0904.2759}{arXiv:0904.2759} (2009).
 
 \bibitem{Dam} W. van Dam,
 Quantum oracle interrogation: Getting all information for almost half the price,

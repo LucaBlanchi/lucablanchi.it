@@ -7,7 +7,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Amplifying Products of Block-Encoded Unitaries}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={The Query Cost of Amplifying a Product of Block-Encoded Unitaries}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
@@ -20,20 +20,20 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \begin{document}
-\title[Amplifying products of block-encoded unitaries]{Amplifying Products of Block-Encoded Unitaries}
+\title[Amplifying a product of block-encoded unitaries]{The Query Cost of Amplifying a Product of Block-Encoded Unitaries}
 \author{Luca Blanchi}
 \date{December 21, 2026}
 \subjclass[2020]{Primary 68Q12; Secondary 81P68}
 \keywords{Quantum query complexity, block encoding, amplitude amplification, quantum walks, Clifford algebra}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Suppose that the available unitaries have upper-left blocks $yU_j$, where the $U_j$ are unitary and $0<y\le1$ is known. A query selects a block encoding or its inverse in superposition. We show that implementing $U_k\cdots U_1$ to fixed operator norm error $\varepsilon\in(0,1)$ takes $(k+O_\varepsilon(k^{1/3}))/y$ queries in the worst case, uniformly in $y$. For sufficiently small fixed error and $y\le1/\sqrt2$, the excess over $k/y$ has order $k^{1/3}/y$. A wave packet carries the input along a path of block encodings. Conversely, hidden signs force a zero of order $k$ in the polynomial for the target overlap. We also determine the exponential rate below threshold and prove the same bounds for tensor products of normalized sums of anticommuting observables given access to the individual signs.
+Given block encodings of $yU_1,\ldots,yU_k$ with known $0<y\le1$, how many queries are needed to implement $U_k\cdots U_1$? With coherent access to the encodings and their inverses, the worst-case cost at fixed operator norm error $\varepsilon\in(0,1)$ is $(k+O_\varepsilon(k^{1/3}))/y$, uniformly in $y$. For $y\le1/\sqrt2$ and sufficiently small fixed error the excess over $k/y$ has order $k^{1/3}/y$. We also determine the exponential rate of the optimal overlap below threshold. A quantum walk transports a wave packet through the product. For the converse we show that a zero of high order in the overlap polynomial forces the same transition scale, even for an oracle that reveals the individual signs of a Clifford sum.
 \end{abstract}
 \maketitle
 
-\section{The cost of a product}
+\section{Amplifying a product}
 
-Multiplying $k$ block encodings with a common amplitude $y$ gives a block with amplitude $y^k$. One can instead amplify each factor exactly by oblivious amplitude amplification \cite{GSLW}. For small $y$ this costs about $\pi/(2y)$ queries per factor. How much does it cost to amplify the product as a whole?
+Multiplying $k$ block encodings with amplitude $y$ leaves amplitude $y^k$ on the desired output. One remedy is to amplify each block separately. For small $y$, exact oblivious amplitude amplification \cite{GSLW} uses about $\pi/(2y)$ calls per factor. We show that the cost per factor approaches $1/y$ if we amplify a long product as a whole. We also determine how much extra work is needed near this limit.
 
 Let $B_j$ be unitaries with a designated block
 \[
@@ -57,8 +57,9 @@ There are absolute constants $c,\varepsilon_0>0$ such that for all sufficiently 
 \]
 \end{theorem}
 
-The scale of the transition comes from the dispersion of a walk at its maximum velocity. To see the behavior farther below threshold, set
-$A(s)=\operatorname{arsinh}(y\sinh s)$.
+Our walk has maximum speed $y$. Near the momentum of maximum speed the phase is linear up to a cubic error, so a packet of width proportional to $k^{1/3}$ suffices. To show that arbitrary circuits face the same obstruction we average over hidden signs. The resulting polynomial has a zero of order at least $k$. A single estimate for such polynomials also controls the regime of exponentially small overlap.
+
+More precisely, $1-e_{t,k}(y)$ is the guaranteed improvement over returning the zero block. Set $A(s)=\operatorname{arsinh}(y\sinh s)$.
 
 \begin{theorem}\label{th:rate}
 For fixed $0<y<1$ and $1\le r\le1/y$,
@@ -78,6 +79,9 @@ Our construction uses a circuit clock \cite{CGD} and qubitization \cite{LC}. Osb
 
 \section{A walk carrying the product}\label{sec:walk}
 
+\subsection{Removing the unitaries from the walk}
+On a line every backtrack cancels a unitary against its inverse. Thus propagation from one end of the line to the other applies the ordered product independently of the path.
+
 Put $U_j$ on the edge from $j-1$ to $j$ of the integer line. Outside $1\le j\le k$ use known encodings of $yI$. At each vertex the isometry $V$ prepares the equal superposition of the two incident half-edges and initializes the encoding ancilla to zero. The involution $O$ interchanges the ends of each edge, applying $B_j$ to the right and $B_j^*$ to the left. This uses one query. A circuit on a finite interval suffices throughout, since endpoints more than $t+2$ steps beyond the packets cannot be reached and unused half-edges may be fixed.
 
 The compression $H=V^*OV$ has forward entries $yU_j/2$ and their adjoints on the reverse edges. Put $G_j=I$ for $j\le0$, $G_j=U_j\cdots U_1$ for $1\le j\le k$, and $G_j=G_k$ thereafter. Conjugating $H$ by the diagonal matrix of the $G_j$ gives the scalar walk with Fourier multiplier $y\cos p$. This change of basis is only used in the analysis. Every matrix element of a polynomial in $H$ from a site at or left of zero to a site at or right of $k$ carries the same factor $G_k$.
@@ -95,6 +99,7 @@ Thus $V^*W^tV=T_t(H)$, with $T_t(\cos\alpha)=\cos(t\alpha)$. For propagation in 
 \end{equation}
 Both identities extend to $\lambda=\pm1$ directly. On the source and sink below $J$ uses only known edges, so exactly $t$ queries suffice.
 
+\subsection{A packet at maximum speed}
 \begin{proof}[Upper bound in Theorem~\ref{th:main}]
 Use the Fourier convention $\widehat f(p)=\sum_j f_j e^{-ijp}$. On sites $-L,\ldots,-1$ take a unit packet obtained by sampling a fixed smooth nonzero bump supported in $(-1,0)$ at $j/L$, normalizing and multiplying by $i^j$. Translate it by $D=k+L+1$ for the output and take $t$ nearest to $D/y$.
 
@@ -110,6 +115,8 @@ $O(L^{-1}+(k+L)L^{-3})$. Take $L=\lceil C_\varepsilon k^{1/3}\rceil$ with $C_\va
 \end{proof}
 
 \section{A polynomial obstruction}\label{sec:polynomial}
+
+A successful algorithm must respond to a sign in each of the $k$ designated blocks. We hide a second sign in the choice of completion so that averaging also removes the square roots from the overlap.
 
 For each slot independently choose signs $g_j,h_j$ and use the involution
 \[
@@ -144,7 +151,9 @@ For $s>0$ and $y<1$ take $a=\tanh A(s)/\tanh s$ and $w=e^{-2A(s)}$. Then $v_a(w)
 \begin{proof}[Lower bounds in Theorem~\ref{th:main}]
 For $\eta=1-ty/k>0$ take $s=\sqrt\eta$. Since $A(s)\le y(s+s^3/5)$ for $0\le s\le1$, Lemma~\ref{lem:tilt} gives $1-\varepsilon\le\exp(-4k\eta^{3/2}/5)$.
 
-For the positive correction suppose there were a sequence with $k\to\infty$, $y\le1/\sqrt2$, $p(y)\to1$ and $yt\le k+o(k^{1/3})$. This would follow from failure of the asserted uniform constants by letting both $c$ and $\varepsilon_0$ tend to zero. Increase the degree bound if needed so $yt=k+o(k^{1/3})$. Pass to a subsequence with $y\to y_0$. In \eqref{eq:schur} take $a=y$, $w=\exp(-yz/k^{1/3})$. Uniformly for $z$ in compact sets,
+This estimate alone permits $yt=k$. To exclude that possibility at small error we rescale the disk near the boundary point corresponding to $u=y$. In the limit a bounded analytic function would have to cancel a cubic exponential by an even factor.
+
+Suppose there were a sequence with $k\to\infty$, $y\le1/\sqrt2$, $p(y)\to1$ and $yt\le k+o(k^{1/3})$. This would follow from failure of the asserted uniform constants by letting both $c$ and $\varepsilon_0$ tend to zero. Increase the degree bound if needed so $yt=k+o(k^{1/3})$. Pass to a subsequence with $y\to y_0$. In \eqref{eq:schur} take $a=y$, $w=\exp(-yz/k^{1/3})$. Uniformly for $z$ in compact sets,
 \begin{align*}
  \log B_b(w)
  &=-2\operatorname{artanh}\left(\frac{\tanh(yz/(2k^{1/3}))}{y}\right)\\
@@ -156,6 +165,8 @@ The entire functions $P(v_y(w))$ of $z$ are locally bounded on the closed right 
 \end{proof}
 
 \section{The exponential rate}
+The same walk gives a matching exponent without preparing a packet. We use its transition amplitude between two single sites and estimate the corresponding Fourier coefficient.
+
 \begin{proof}[Proof of Theorem~\ref{th:rate}]
 Lemma~\ref{lem:tilt} gives the lower bound on the rate. For the reverse inequality start the walk of Section~\ref{sec:walk} at vertex zero and compress at $k$, using $V$ at both ends. The scalar multiplying the target is
 \[
@@ -193,7 +204,7 @@ Theorems~\ref{th:main} and \ref{th:rate} hold for this sign oracle. For one stri
 $\arcsin(1-\varepsilon)/\arcsin y$.
 \end{theorem}
 \begin{proof}
-We recover \eqref{eq:jet} despite access to the individual signs. Take $n\ge2$ first. On the tensor product of the label space of one string and the input port, let $X_i$ multiply by $x_i$, $R_i$ flip coordinate $i$ and $C_i=X_i\Gamma_i$. Put
+We first prove the assertions for products. We recover \eqref{eq:jet} despite access to the individual signs. Take $n\ge2$ first. On the tensor product of the label space of one string and the input port, let $X_i$ multiply by $x_i$, $R_i$ flip coordinate $i$ and $C_i=X_i\Gamma_i$. Put
 \[
  A=y\sum_i C_i,\qquad B=y\sum_i C_iR_i,\qquad K=AB.
 \]
@@ -210,6 +221,10 @@ $\sum_a P_a M X_a(u)$, where $P_a$ are the orthogonal address projections, the l
 
 Take the real Hilbert--Schmidt pairing with the similarly normalized row of target maps embedded by $L$. At $y$ it is the average real normalized trace of the target adjoint times the output block, at least $1-\varepsilon$. The initial row is fixed on the right by each $K$ and $R$. The target row has eigenvalue $-1$ for each, since it is a constant row multiplied by the product of the $A$ operators. Hence every surviving term uses an odd number of letters and an odd number of $E_i$ terms on each string. This proves \eqref{eq:jet}. For $n=1$ the ordinary parity degree bound on the block requires $k$ calls, and $k$ suffice.
 
+\end{proof}
+
+\subsection{One and two copies}
+\begin{proof}[Single-copy formula in Theorem~\ref{th:signs}]
 For one string put $\theta=\arcsin y$. With $t\ge1$ calls the overlap $p(\sin v)$ is a real trigonometric polynomial bounded by one, vanishing at zero and of degree at most the largest odd $N\le t$. Its arcsine has slope bounded by $N$ wherever defined. Indeed first scale the polynomial strictly inside $(-1,1)$. If the bound failed, a cosine of frequency $N$ matching the value and slope sign would cross it in the wrong direction between two consecutive extrema. The difference would have three zeros there and at least one in each other interval in a period, exceeding $2N$. Remove the scaling by continuity. Thus for $N\theta\le\pi/2$ the overlap is at most $\sin(N\theta)$.
 
 Conversely attenuate the one-call block by a known flag to amplitude $\sin\phi$, where $\phi=\min(\theta,\pi/(2N))$. Alternating reflections about the prepared space and the complement of the accepted space give amplitude $\sin(N\phi)$ in $N$ calls. Indeed each input basis vector has accepted and rejected coordinates $(\sin\phi,\cos\phi)$ in its own orthogonal plane, since the accepted block is proportional to a unitary. Each pair of reflections adds $2\phi$ and costs two calls by conjugating the input reflection. This proves the formula.
