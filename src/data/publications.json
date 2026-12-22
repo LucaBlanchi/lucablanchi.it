@@ -2,23 +2,44 @@
   "alexander-quandle-colorings": {
     "hexagon": "https://hexagonmath.org/abs/2612.02829v2"
   },
+  "amortized-quantum-query-complexity": {
+    "hexagon": "https://hexagonmath.org/abs/2612.05949v2"
+  },
+  "amplifying-products-block-encoded-unitaries": {
+    "hexagon": "https://hexagonmath.org/abs/2612.05951v1"
+  },
   "baumslag-solitar-stability": {
     "hexagon": "https://hexagonmath.org/abs/2612.03020v1"
   },
   "biased-random-binary-polynomials": {
     "hexagon": "https://hexagonmath.org/abs/2612.02896v1"
   },
+  "cap-products-simplicial-volume": {
+    "hexagon": "https://hexagonmath.org/abs/2612.05952v1"
+  },
   "cheeger-constants-random-walk-speeds": {
     "hexagon": "https://hexagonmath.org/abs/2612.03720v1"
   },
+  "cohomology-rings-bounded-fundamental-cycles": {
+    "hexagon": "https://hexagonmath.org/abs/2612.05966v2"
+  },
   "countable-catalysts": {
     "hexagon": "https://hexagonmath.org/abs/2612.03051v1"
+  },
+  "critical-moments-ordered-factorizations": {
+    "hexagon": "https://hexagonmath.org/abs/2612.06021v1"
   },
   "derived-sets-addition-chain-defects": {
     "hexagon": "https://hexagonmath.org/abs/2612.03038v1"
   },
   "dirichlet-eigenvalues": {
     "hexagon": "https://hexagonmath.org/abs/2612.03012v1"
+  },
+  "eccentric-annuli": {
+    "hexagon": "https://hexagonmath.org/abs/2612.04805v2"
+  },
+  "ehrhart-periods-mcmullen-indices": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03939v2"
   },
   "finite-homomorphism-tests-subgroup-profiles": {
     "hexagon": "https://hexagonmath.org/abs/2612.03179v1"
@@ -48,8 +69,17 @@
   "lef-growth-wreath-products": {
     "hexagon": "https://hexagonmath.org/abs/2612.03127v1"
   },
+  "mahler-measures-monomial-specialization": {
+    "hexagon": "https://hexagonmath.org/abs/2612.04806v1"
+  },
+  "narrow-passages": {
+    "hexagon": "https://hexagonmath.org/abs/2612.04863v1"
+  },
   "non-normal-towers-p-adic-approximation": {
     "hexagon": "https://hexagonmath.org/abs/2612.03378v1"
+  },
+  "optimal-gaussian-kernel-quadrature": {
+    "hexagon": "https://hexagonmath.org/abs/2612.04804v1"
   },
   "ordered-factorizations": {
     "hexagon": "https://hexagonmath.org/abs/2612.03008v1"
@@ -67,8 +97,14 @@
       "commit": "f310d8cff71a13f13b4c36d9e30309a052d55553"
     }
   },
+  "product-inequalities-simplicial-volume": {
+    "hexagon": "https://hexagonmath.org/abs/2612.05965v3"
+  },
   "quantum-adaptivity-parallelism": {
     "hexagon": "https://hexagonmath.org/abs/2612.03078v1"
+  },
+  "quantum-direct-product-xor-exponents": {
+    "hexagon": "https://hexagonmath.org/abs/2612.05950v2"
   },
   "quantum-parity-composition": {
     "hexagon": "https://hexagonmath.org/abs/2612.03026v1"
@@ -103,16 +139,28 @@
   "sofic-measure-entropy": {
     "hexagon": "https://hexagonmath.org/abs/2612.03763v1"
   },
+  "spectral-multiplicities-ergodic-transformations": {
+    "hexagon": "https://hexagonmath.org/abs/2612.03847v3"
+  },
+  "stable-simplicial-volume-three-manifolds": {
+    "hexagon": "https://hexagonmath.org/abs/2612.05953v1"
+  },
   "strong-siblings-finite-p-groups": {
     "hexagon": "https://hexagonmath.org/abs/2612.03210v1"
   },
   "subgroup-growth-virtually-free-groups": {
     "hexagon": "https://hexagonmath.org/abs/2612.03052v1"
   },
+  "torsion-arithmetic-simplicial-volume": {
+    "hexagon": "https://hexagonmath.org/abs/2612.05964v2"
+  },
   "transverse-dirichlet-bounds": {
     "hexagon": "https://hexagonmath.org/abs/2612.03994v1"
   },
   "weakly-unbounded-quantum-queries": {
     "hexagon": "https://hexagonmath.org/abs/2612.03050v1"
+  },
+  "weightless-integral-simplicial-volume": {
+    "hexagon": "https://hexagonmath.org/abs/2612.05962v2"
   }
 }
