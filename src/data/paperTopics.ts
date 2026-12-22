@@ -34,16 +34,14 @@ const topics: Record<string, string[]> = {
   ],
   "Knot theory": ["alexander-quandle-colorings"],
   "Simplicial volume": [
-    "weightless-simplicial-volume-towers",
-    "weightless-integral-simplicial-volume",
-    "stable-simplicial-volume-three-manifolds",
-    "simplicial-volumes-projective-lens-spaces",
-    "cap-products-simplicial-volume",
     "product-inequalities-simplicial-volume",
-    "torsion-arithmetic-simplicial-volume",
+    "cap-products-simplicial-volume",
+    "simplicial-volumes-projective-lens-spaces",
+    "weightless-integral-simplicial-volume",
     "simplicial-volume-four-manifolds",
-    "degree-one-domination-integral-simplicial-volume",
     "cohomology-rings-bounded-fundamental-cycles",
+    "stable-simplicial-volume-three-manifolds",
+    "torsion-arithmetic-simplicial-volume",
   ],
   "Group growth and stability": [
     "baumslag-solitar-stability",
@@ -76,6 +74,10 @@ for (const paper of papers) {
   const title = Object.keys(topics).find(key => topics[key].includes(paper.slug));
   groups.get(title ?? "Other topics")!.push(paper);
 }
+
+// Read from general estimates to computations, finiteness and finite covers.
+const volumeOrder = topics["Simplicial volume"];
+groups.get("Simplicial volume")!.sort((a, b) => volumeOrder.indexOf(a.slug) - volumeOrder.indexOf(b.slug));
 
 export const paperTopics = Array.from(groups, ([title, articles]) => ({ title, articles }))
   .filter(topic => topic.articles.length);

@@ -66,18 +66,18 @@ Equality holds for all pairs of classes of degree two. If $(p,q)\ne(2,2)$ the fa
 
 Here $\vol\cdot1$ is the quotient seminorm induced by the sum of absolute coefficients on singular chains. On fundamental classes it gives the simplicial volume, written without a subscript. Bucher-Karlsson \cite{BK} computed the volume of a product of two surfaces. Heuer and L\"oh \cite[Corollary~2.11 and Theorem~7.1]{HL} proved the corresponding upper bound for arbitrary degree-two classes and equality in group homology when one factor is extremal for a circle action. We work directly on a single singular simplex. A tournament on its vertices takes the place of the circle action.
 
-We also improve the upper bound in a range of dimensions. Unlike the lower bound, this uses the cancellation of boundaries between adjacent simplices.
+For the upper bound we cancel faces between adjacent simplices.
 \begin{theorem}\label{upper}
-For $2\le p\le q$ one has
+For $2\le p\le4$, $q\ge p$ and $(p,q)\ne(4,4)$ one has
 \[
  \vol{\alpha\times\beta}1\le
  \left(\binom{p+q}{p}-\eta\right)\vol\alpha1\vol\beta1
 \]
 with $\eta=1$ for $p=2$, $\eta=1/2$ for $p=3$, and $\eta=1/48$ for $p=4$, $q\ge5$.
 \end{theorem}
-The first two improvements use triangulations. For the last one we allow rational weights on the simplices. The \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume-proof.zip}{verification archive} contains both finite calculations and the data \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume/dual44.json}{\texttt{dual44.json}} for an auxiliary test.
+We use triangulations for $p=2,3$ and rational chains for $p=4$. The \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume-proof.zip}{verification archive} contains both finite calculations and the data \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume/dual44.json}{\texttt{dual44.json}} for an auxiliary test.
 
-The shuffle upper bound also holds over the integers. L\"oh \cite[Question~4.10]{Odd} asked whether the lower bound with constant one survives. In Section~\ref{integral} we use maps of consecutive degrees to rule out every positive constant, even one depending on the dimensions.
+Over the integers the shuffle upper bound still holds. In answer to L\"oh \cite[Question~4.10]{Odd}, Section~\ref{integral} rules out every positive lower constant even in fixed dimensions. We conclude with a relative example.
 
 \section{Alternation on a simplex}
 
@@ -226,7 +226,7 @@ For $p=4$ we modify the two halves of the product simultaneously. We describe th
 Label the six rows by two apices and four base vertices, and the $q+1$ columns by the vertices of $D$. A vertex $(i,j)$ of $R$ is represented by $e_i-e_j$ in the space $V$ of vectors of coordinate sum zero on the disjoint union of row and column labels. These vectors lie in the affine hyperplane where the row sum is one. The $n+2$ edges of a spanning tree give a lattice basis of $V$ by leaf elimination. Order them to have positive determinant in a fixed orientation. Take the corresponding alternating $(n+1)$-simplex, project it and average with signs as in Lemma~\ref{patch}.
 
 \begin{lemma}\label{identity}
-For $q\ge5$ a sum of such boundaries, modulo chains in $P\times\partial D$, has the form $H+K$. Here $H$ is a sum of 24 averaged pairs of reflected maximal simplices in the two halves, each oriented positively, and $K$ has mass at most 47.
+For $q\ge5$ a sum of such boundaries, modulo chains in $P\times\partial D$, has the form $H+K$. Here $H$ is a weighted sum of averaged reflected pairs of positively oriented maximal simplices in the two halves. The weights are nonnegative and sum to 24, and $K$ has mass at most 47.
 \end{lemma}
 \begin{proof}
 Deleting edge $(i,j)$ leaves components $X,Y$ containing row $i$ and column $j$, respectively. For the oriented list $F$ of remaining vectors, including its boundary sign, the functional
@@ -265,12 +265,12 @@ Suppose $S^a\to M$ and $S^b\to N$ have consecutive degrees. Cross each map with 
 \]
 where $\nu_k$ is one for odd $k$ and two for even $k$. Indeed, collapsing the boundary of a simplex gives a fundamental cycle of the sphere in odd dimensions. In even dimensions subtract the constant simplex.
 
-L\"oh \cite[proof of Theorem~2.9]{Fp} used the spherical covers of $L(j,1)$ to compare integral and field coefficients. Take $M_j=L(j,1)$ and $N_j=L(j+1,1)$. Both costs tend to infinity. To see this even for support, let $s$ be the number of simplices in an integral fundamental cycle. Evaluating $2$-cochains on their front triangles embeds $H^2(M;\Z)$ in the cokernel of the resulting coboundary matrix: a cocycle whose evaluations agree with a coboundary has zero cap product with the fundamental class. Each row is a sum of three signed unit vectors. Hadamard's inequality and Smith normal form bound the torsion order of the cokernel by $3^s$. For $L(j,1)$ this gives $j\le3^s$.
+L\"oh \cite[proof of Theorem~2.9]{Fp} used the spherical covers of $L(j,1)$ to compare integral and field coefficients. Take $M_j=L(j,1)$ and $N_j=L(j+1,1)$. Both costs diverge. Indeed the front triangles of an integral fundamental cycle with $s$ terms give an embedding of $H^2(M;\Z)$ into the cokernel of the coboundary matrix restricted to these triangles, by cap product duality. Its rows have norm at most three, so Hadamard's inequality and Smith normal form give $j\le 3^s$ for $L(j,1)$.
 
-For the simply connected examples use the blocks of \cite[Lemma~5.4]{Arithmetic} in dimensions $a,b$ with spherical degrees three and four, respectively. Take $j$ copies of each block in a connected sum. The degrees persist: the top cell attaches to the wedge of the punctured summands by the sum of their attaching maps, each killed by the corresponding degree \cite[Lemma~5.2]{Arithmetic}. The second Betti numbers over $\F_3$ and $\F_2$, respectively, are at least $j$. These bound both costs from below by reduction and cap product \cite[Proposition~2.6]{Fp}. Dividing the displayed estimate by $V(M)V(N)$ proves both claims.
+For the simply connected examples use the blocks of \cite[Lemma~2.3]{Arithmetic} in dimensions $a,b$ with spherical degrees three and four, respectively. Take $j$ copies of each block in a connected sum. The degrees persist: the top cell attaches to the wedge of the punctured summands by the sum of their attaching maps, each killed by the corresponding degree \cite[Lemma~2.1]{Arithmetic}. The second Betti numbers over $\F_3$ and $\F_2$, respectively, are at least $j$. These bound both costs from below by reduction and cap product \cite[Proposition~2.6]{Fp}. Dividing the displayed estimate by $V(M)V(N)$ proves both claims.
 \end{proof}
 
-\section{Products with connected boundary}
+\section{Relative simplicial volume of products}
 
 L\"oh, Moraschini and Raptis \cite[Question~3.22]{LMR} ask whether products of compact oriented manifolds with connected nonempty boundaries have zero relative simplicial volume. Replacing the interval of their Remark~3.23 by an interval bundle gives counterexamples meeting the other hypotheses of their Proposition~3.24.
 

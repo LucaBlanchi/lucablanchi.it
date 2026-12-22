@@ -78,8 +78,9 @@ In particular, for a compact connected manifold $M$ oriented over $K$,
 
 For oriented manifolds the integral simplicial volume is at least $|\chi(M)|$ by reduction modulo two. This also holds after normalisation in any finite cover. The constant is attained by even-dimensional spheres, which are represented by two oppositely signed simplices. Individual Betti bounds give a dimension-dependent estimate \cite[Section~6]{LMR}. For integral foliated simplicial volume we obtain the same constant by filtering modules over a crossed product (Theorem~\ref{foliated}).
 
-There are two ways to use the front faces. Changing a cocycle by a constant coboundary can shorten the resulting cap chain, as in the computation for real projective spaces in \cite{Blanchi}. Inserting that same coboundary between two faces lets us count several degrees at once. We begin with the first observation.
-\section{Cap products and cocycle representatives}
+Adding the same constant coboundary to a cocycle can shorten a cap chain, as in the computation for real projective spaces in \cite{Blanchi}. We first prove the filtration estimate, then combine the two arguments for cup products. The final section treats measured coefficients.
+
+\section{Graded cap evaluations}\label{sec-rank}
 
 Let $(R,|\cdot|)$ be a commutative seminormed ring with $|1|=1$.
 We use the unnormalised singular chain complex, including degenerate
@@ -101,6 +102,117 @@ a front face as
 \]
 We take absolute cohomology classes when capping with a relative
 homology class.
+
+For a pair $(X,A)$, a coefficient ring $R$ and
+$\alpha\in H_m(X,A;R)$, let
+\[
+ I_d(\alpha)=\operatorname{im}\bigl(H^d(X;R)
+                  \xrightarrow{\;\frown\alpha\;}H_{m-d}(X,A;R)\bigr).
+\]
+We first prove a statement about modules, so that the estimates
+over fields, finite coefficient rings and von Neumann algebras
+can be treated by the same argument.
+
+\begin{lemma}\label{eval}
+Let $c=\sum_{j=1}^N c_j\sigma_j$ be a relative cycle representing
+$\alpha$. Fix a parity $\epsilon$. There are nested submodules
+$W_e\subseteq\bigoplus_{j=1}^N c_j R$, indexed by degrees $e\equiv\epsilon\pmod 2$ between
+zero and $m$, with surjections
+\[
+       W_e/W_{e-2}\longrightarrow I_e(\alpha).
+\]
+Here a missing initial module is zero. Consequently, if $\lambda$
+is an additive nonnegative module length, with values in
+$[0,\infty]$, then
+\begin{equation}\label{length}
+  \sum_{e\equiv\epsilon\ (2)}\lambda(I_e(\alpha))
+                \le\sum_{j=1}^N\lambda(c_j R).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a cocycle $a$ of degree $d$ define its weighted evaluation
+word
+\[
+     E_d(a)_j=c_j a(\sigma_j[0,\ldots,d]).
+\]
+Let $W_e$ be the sum of the images of $E_d$ for
+$d\le e$ of the chosen parity. For $w\in W_e$ form the relative
+chain $\sum_j w_j\sigma_j[e,\ldots,m]$. If $w=E_d(a)$ with
+$d<e$, this chain is the cap of $c$ with
+$a\smile 1_{e-d}$. This cochain is exact because $e-d$ is
+positive and even. The corresponding cap chain therefore
+represents zero. If $d=e$, the chain is $a\frown c$.
+Thus every $w\in W_e$ gives a cycle whose class depends only
+on the coset in $W_e/W_{e-2}$. Its image is precisely
+$I_e(\alpha)$. Additivity of $\lambda$ and the inclusion of the
+largest $W_e$ in the indicated direct sum give \eqref{length}.
+\end{proof}
+The filtration is necessary here: representatives from different
+degrees need not admit a common choice of linear sections over
+a ring.
+
+\begin{proof}[Proof of Theorem~\ref{intro-rank}]
+Take $R=K$ and $\lambda=\dim_K$. Every nonzero coefficient
+contributes one to the right of \eqref{length}. The left side is
+$\sum_{e\equiv\epsilon(2)}r_e(\alpha)$. The manifold assertion
+follows by Poincar\'e--Lefschetz duality.
+\end{proof}
+Over a field, $r_e(\alpha)$ also equals the rank of the bilinear
+pairing
+\[
+ H^e(X;K)\times H^{m-e}(X,A;K)\to K,\qquad
+ (u,v)\mapsto\langle u\smile v,\alpha\rangle
+\]
+by the universal coefficient theorem. Inclusion of degree zero
+and the top degree accounts for the extra two in the middle-rank
+bound on closed $4k$-manifolds. Over $\F_2$ a positive
+even-dimensional absolute cycle has even support, by summing
+its boundary coefficients. Thus the bound in that case can
+also be rounded to an even integer.
+
+\subsection{Coefficients of integral cycles}
+L\"oh \cite[Question~1.4 and Proposition~2.11]{LohFp} compared support and integral norm when a single Betti number attains the support bound. The same reduction argument applies to a whole parity.
+
+\begin{corollary}
+Let $\sum_{j=1}^s a_j\sigma_j$ be an integral fundamental cycle of a compact connected oriented manifold $M$, written with distinct simplices and nonzero coefficients modulo the boundary subcomplex. For every prime $p$,
+\[
+ \#\{j:p\mid a_j\}\le s-B_{\F_p}(M).
+\]
+If $s=B_\Q(M)$, all $a_j$ are signs and
+$\vol{M,\partial M}\Z=\vol{M,\partial M}{(\Z)}=s$.
+\end{corollary}
+\begin{proof}
+Reduction modulo $p$ deletes exactly the indicated terms. Apply Theorem~\ref{intro-rank} to the remaining cycle. Since $B_{\F_p}(M)\ge B_\Q(M)$ by universal coefficients, equality $s=B_\Q(M)$ leaves no prime divisor of any coefficient.
+\end{proof}
+
+\subsection{Local coefficients}
+Let $L$ be a local system of modules over a field $K$ or a finite
+commutative ring $R$, with free fibres of rank $t$. Use the
+same evaluation construction on each simplex, identifying the
+fibres over its vertices by transport along the simplex.
+In the back face at degree $e$ transport the evaluation word
+to vertex $e$. The contribution of a lower degree $d$ still
+equals capping with $a\smile 1_{e-d}$, now using the cup
+product with local coefficients. Consequently the proof of
+Lemma~\ref{eval} gives:
+\begin{proposition}\label{local}
+With the indicated coefficients and $t>0$,
+\[
+ \max_\epsilon\sum_{d\equiv\epsilon\ (2)}
+   \lambda\bigl(\operatorname{im}(H^d(X;L)
+                     \xrightarrow{\frown\alpha}H_{m-d}(X,A;L))\bigr)
+     \le t\sum_j\lambda(c_jR).
+\]
+In particular, over a field this gives $t\vol\alpha{(K)}$
+as an upper bound for the larger parity sum of the cap ranks.
+For a compact manifold oriented over $K$, the ranks are
+$\dim_K H^d(M;L)$ by duality.
+\end{proposition}
+Here the coefficient ring for the fundamental class is the
+constant system. No triviality of the monodromy of $L$ is
+required.
+
+\section{Shortening cap chains}
 
 \begin{proposition}\label{averaging}
 Suppose each $u_l\in H^{d_l}(X;R)$ has a probability distribution of
@@ -181,6 +293,61 @@ integral class from the circle bundle is nonzero. Its norm gives
 $\vol{L_N^{2k+1}}{(\F_p)}\ge2^k$, as in \cite{Blanchi}. The same
 method applies to products of distinct torsion classes.
 
+\subsection{Combining the two estimates}
+
+\begin{corollary}\label{mult}
+For $U=u_1\smile\cdots\smile u_s$ as in
+Corollary~\ref{cap} over $K=\F_q$, put
+$\beta=U\frown\alpha$. Then
+\[
+ \vol\alpha{(\F_q)}\ge
+  \left(\frac q{q-1}\right)^s\max_\epsilon
+       \sum_{d\equiv\epsilon\ (2)}r_d(\beta).
+\]
+For torsion degree-two factors as in Proposition~\ref{torsion},
+one may use two in place of $q/(q-1)$ for those factors.
+For the relative fundamental class of a compact $K$-oriented
+manifold, the numbers $r_d(\beta)$ are the ranks of
+multiplication by $U$ on $H^d(M;K)$.
+\end{corollary}
+\begin{proof}
+Use the cap estimates, Theorem~\ref{intro-rank} and the
+associativity of cap and cup with Poincar\'e--Lefschetz duality.
+\end{proof}
+
+For example, on a closed connected manifold, if $U\ne0$ and the
+remaining dimension is positive and even, its two endpoint
+ranks are one. If the pairing between two remaining
+positive even degrees has rank $\rho>0$, then
+$\vol M{(\F_q)}\ge(q/(q-1))^s(\rho+2)$.
+For $q=2$ the $2^s$ cap chains use disjoint sets of input terms.
+Even if their back faces coincide, each chain is an even-dimensional
+cycle of even support size. Thus one may round $\rho+2$ up to an
+even integer before multiplying by $2^s$.
+
+\subsection{Products of the rank estimates}
+For closed manifolds $M,N$ oriented over $K=\F_q$, take
+products $U,V$ of classes of positive even degree on the two factors, with
+$s,t$ factors respectively. Put
+\[
+   A_\epsilon=\sum_{d\equiv\epsilon\ (2)}\rk(U\smile-),
+   \qquad C_\epsilon=\sum_{d\equiv\epsilon\ (2)}\rk(V\smile-).
+\]
+Here each multiplication rank is taken in degree $d$ on its
+own manifold. By the K\"unneth formula the parity sums for
+multiplication by $U\times V$ on $M\times N$ are
+$A_0 C_0+A_1 C_1$ and $A_0 C_1+A_1 C_0$. Thus the bound
+of Corollary~\ref{mult} for this product is at least the
+product of the two bounds for $U$ and $V$ individually.
+The same is true with the improved translation factor for
+torsion classes.
+
+This also gives a multiplicative inequality for the suprema
+of the cohomological bounds as the cup factors vary, including
+the empty product. The statement concerns the lower bounds;
+it makes no upper-bound claim on the volume of a product.
+
+\section{Projective spaces and bundles}
 
 \subsection{Complex projective spaces}
 \begin{proposition}
@@ -240,172 +407,9 @@ where the lower bound is Corollary~\ref{cap}. The comparison
 $\vol{\HP^n}R\le\vol{\CP^{2n}}R$ is valid for any seminormed
 coefficient ring.
 
-\section{Graded cap evaluations}\label{sec-rank}
-For a pair $(X,A)$, a coefficient ring $R$ and
-$\alpha\in H_m(X,A;R)$, let
-\[
- I_d(\alpha)=\operatorname{im}\bigl(H^d(X;R)
-                  \xrightarrow{\;\frown\alpha\;}H_{m-d}(X,A;R)\bigr).
-\]
-We first prove a statement about modules, so that the estimates
-over fields, finite coefficient rings and von Neumann algebras
-can be treated by the same argument.
+\subsection{Projective bundles}
 
-\begin{lemma}\label{eval}
-Let $c=\sum_{j=1}^N c_j\sigma_j$ be a relative cycle representing
-$\alpha$. Fix a parity $\epsilon$. The module
-$\bigoplus_{j=1}^N c_j R$ has a filtration by submodules
-$W_e$, indexed by degrees $e\equiv\epsilon\pmod 2$ between
-zero and $m$, with surjections
-\[
-       W_e/W_{e-2}\longrightarrow I_e(\alpha).
-\]
-Here a missing initial module is zero. Consequently, if $\lambda$
-is an additive nonnegative module length, with values in
-$[0,\infty]$, then
-\begin{equation}\label{length}
-  \sum_{e\equiv\epsilon\ (2)}\lambda(I_e(\alpha))
-                \le\sum_{j=1}^N\lambda(c_j R).
-\end{equation}
-\end{lemma}
-\begin{proof}
-For a cocycle $a$ of degree $d$ define its weighted evaluation
-word
-\[
-     E_d(a)_j=c_j a(\sigma_j[0,\ldots,d]).
-\]
-Let $W_e$ be the sum of the images of $E_d$ for
-$d\le e$ of the chosen parity. For $w\in W_e$ form the relative
-chain $\sum_j w_j\sigma_j[e,\ldots,m]$. If $w=E_d(a)$ with
-$d<e$, this chain is the cap of $c$ with
-$a\smile 1_{e-d}$. This cochain is exact because $e-d$ is
-positive and even. The corresponding cap chain therefore
-represents zero. If $d=e$, the chain is $a\frown c$.
-Thus every $w\in W_e$ gives a cycle whose class depends only
-on the coset in $W_e/W_{e-2}$. Its image is precisely
-$I_e(\alpha)$. Additivity of $\lambda$ and the inclusion of the
-largest $W_e$ in the indicated direct sum give \eqref{length}.
-\end{proof}
-The filtration is necessary here: representatives from different
-degrees need not admit a common choice of linear sections over
-a ring.
-
-\begin{proof}[Proof of Theorem~\ref{intro-rank}]
-Take $R=K$ and $\lambda=\dim_K$. Every nonzero coefficient
-contributes one to the right of \eqref{length}. The left side is
-$\sum_{e\equiv\epsilon(2)}r_e(\alpha)$. The manifold assertion
-follows by Poincar\'e--Lefschetz duality.
-\end{proof}
-Over a field, $r_e(\alpha)$ also equals the rank of the bilinear
-pairing
-\[
- H^e(X;K)\times H^{m-e}(X,A;K)\to K,\qquad
- (u,v)\mapsto\langle u\smile v,\alpha\rangle
-\]
-by the universal coefficient theorem. Inclusion of degree zero
-and the top degree accounts for the extra two in the middle-rank
-bound on closed $4k$-manifolds. Over $\F_2$ a positive
-even-dimensional absolute cycle has even support, by summing
-its boundary coefficients. Thus the bound in that case can
-also be rounded to an even integer.
-
-\begin{corollary}\label{mult}
-For $U=u_1\smile\cdots\smile u_s$ as in
-Corollary~\ref{cap} over $K=\F_q$, put
-$\beta=U\frown\alpha$. Then
-\[
- \vol\alpha{(\F_q)}\ge
-  \left(\frac q{q-1}\right)^s\max_\epsilon
-       \sum_{d\equiv\epsilon\ (2)}r_d(\beta).
-\]
-For torsion degree-two factors as in Proposition~\ref{torsion},
-one may use two in place of $q/(q-1)$ for those factors.
-For the relative fundamental class of a compact $K$-oriented
-manifold, the numbers $r_d(\beta)$ are the ranks of
-multiplication by $U$ on $H^d(M;K)$.
-\end{corollary}
-\begin{proof}
-Use the cap estimates, Theorem~\ref{intro-rank} and the
-associativity of cap and cup with Poincar\'e--Lefschetz duality.
-\end{proof}
-
-For example, on a closed manifold, if $U\ne0$ and the
-remaining dimension is positive and even, its two endpoint
-ranks are one. If the pairing between two remaining
-positive even degrees has rank $\rho>0$, then
-$\vol M{(\F_q)}\ge(q/(q-1))^s(\rho+2)$.
-For $q=2$ the disjoint-support cap chains are themselves
-even-dimensional cycles, so the rounding of $\rho+2$ to the
-least even integer above it can be performed before multiplying
-by $2^s$.
-
-\subsection{Coefficients of integral cycles}
-L\"oh \cite[Question~1.4 and Proposition~2.11]{LohFp} compared support and integral norm when a single Betti number attains the support bound. The same reduction argument applies to a whole parity.
-
-\begin{corollary}
-Let $\sum_{j=1}^s a_j\sigma_j$ be an integral fundamental cycle of a compact connected oriented manifold $M$, written with distinct simplices and nonzero coefficients modulo the boundary subcomplex. For every prime $p$,
-\[
- \#\{j:p\mid a_j\}\le s-B_{\F_p}(M).
-\]
-If $s=B_\Q(M)$, all $a_j$ are signs and
-$\vol{M,\partial M}\Z=\vol{M,\partial M}{(\Z)}=s$.
-\end{corollary}
-\begin{proof}
-Reduction modulo $p$ deletes exactly the indicated terms. Apply Theorem~\ref{intro-rank} to the remaining cycle. Since $B_{\F_p}(M)\ge B_\Q(M)$ by universal coefficients, equality $s=B_\Q(M)$ leaves no prime divisor of any coefficient.
-\end{proof}
-
-\subsection{Local coefficients}
-Let $L$ be a local system of modules over a field $K$ or a finite
-commutative ring $R$, with free fibres of rank $t$. Use the
-same evaluation construction on each simplex, identifying the
-fibres over its vertices by transport along the simplex.
-In the back face at degree $e$ transport the evaluation word
-to vertex $e$. The contribution of a lower degree $d$ still
-equals capping with $a\smile 1_{e-d}$, now using the cup
-product with local coefficients. Consequently the proof of
-Lemma~\ref{eval} gives:
-\begin{proposition}\label{local}
-With the indicated coefficients and $t>0$,
-\[
- \max_\epsilon\sum_{d\equiv\epsilon\ (2)}
-   \lambda\bigl(\operatorname{im}(H^d(X;L)
-                     \xrightarrow{\frown\alpha}H_{m-d}(X,A;L))\bigr)
-     \le t\sum_j\lambda(c_jR).
-\]
-In particular, over a field this gives $t\vol\alpha{(K)}$
-as an upper bound for the larger parity sum of the cap ranks.
-For a compact manifold oriented over $K$, the ranks are
-$\dim_K H^d(M;L)$ by duality.
-\end{proposition}
-Here the coefficient ring for the fundamental class is the
-constant system. No triviality of the monodromy of $L$ is
-required.
-
-\subsection{Products of the rank estimates}
-For closed manifolds $M,N$ oriented over $K=\F_q$, take
-even-degree products $U,V$ on the two factors, with
-$s,t$ factors respectively. Put
-\[
-   A_\epsilon=\sum_{d\equiv\epsilon\ (2)}\rk(U\smile-),
-   \qquad C_\epsilon=\sum_{d\equiv\epsilon\ (2)}\rk(V\smile-).
-\]
-Here each multiplication rank is taken in degree $d$ on its
-own manifold. By the K\"unneth formula the parity sums for
-multiplication by $U\times V$ on $M\times N$ are
-$A_0 C_0+A_1 C_1$ and $A_0 C_1+A_1 C_0$. Thus the bound
-of Corollary~\ref{mult} for this product is at least the
-product of the two bounds for $U$ and $V$ individually.
-The same is true with the improved translation factor for
-torsion classes.
-
-This also gives a multiplicative inequality for the suprema
-of the cohomological bounds as the cup factors vary, including
-the empty product. The statement concerns the lower bounds;
-it makes no upper-bound claim on the volume of a product.
-
-\section{Projective bundles}
-
-Let $\pi:P(E)\to B$ be the projectivisation of a complex or
+Let $B$ be a closed connected manifold and $\pi:P(E)\to B$ the projectivisation of a complex or
 quaternionic vector bundle of rank $k\ge1$. Write $u$ for the
 integral class given by the top Chern class of the tautological
 line (of complex rank two in the quaternionic case), with sign
@@ -425,9 +429,8 @@ decomposition
  H^*(P(E);R)=\bigoplus_{j=0}^{k-1}u^j\pi^*H^{*-j\deg u}(B;R).
 \end{equation}
 
-
 \begin{proposition}
-For a closed connected base $B$ and $0\le i<k$,
+For $0\le i<k$,
 \[
  \vol{P(E)}{(\F_2)}\ge
  \max\{2^{k-1}\vol B{(\F_2)},\;2^i(k-i)B_{\F_2}(B)\}.
@@ -438,6 +441,7 @@ If $B$ is oriented, the same estimate holds over $\F_q$ with $2$ in the exponent
 Cap with $u^{k-1}$, apply Corollary~\ref{cap} and push to $B$ using \eqref{fiber}. For the second estimate, multiplication by $u^i$ is injective on the first $k-i$ summands of \eqref{LH}. All shifts are even, so Corollary~\ref{mult} counts $k-i$ copies of the larger parity sum.
 \end{proof}
 For instance, on a product with $\CP^{k-1}$ this gives a factor $2^{k-1}$ over the mod-two support of the base. The argument does not require the bundle to be trivial.
+
 \section{Measured coefficients}\label{measured}
 
 Let $(X,A)$ be a connected finite CW pair with fundamental group

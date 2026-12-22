@@ -37,19 +37,17 @@
 \title[Torsion and stable integral simplicial volume]{Torsion, Exceptional Primes and Stable Integral Simplicial Volume}
 \author{Luca Blanchi}
 \date{December 22, 2026}
-\subjclass[2020]{Primary 57N65; Secondary 57K30, 55N10}
-\keywords{Stable integral simplicial volume, p-adic simplicial volume, lens spaces, torsion, rational homology spheres}
+\subjclass[2020]{Primary 57N65; Secondary 55N10, 55P40}
+\keywords{Stable integral simplicial volume, p-adic simplicial volume, cyclic covers, torsion, rational homology spheres}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We construct closed manifolds with fundamental group $\mathbb Z$ for which the stable mod-$p$ simplicial volume is positive at precisely a prescribed finite set of primes. A finite product of these manifolds has positive stable integral simplicial volume if and only if the sets have a common prime. The proof combines growth of Betti numbers in cyclic covers with maps of fixed degree onto these covers.
-
-The construction uses simply connected rational homology spheres. In every dimension $n\ge5$ we prescribe their simplicial volumes over $\mathbb Q_p$ at finitely many primes as positive powers $p^k$ times the volume of the sphere, with one exception. For $p^k=2$ in dimensions five, seven and nine our examples have volume three. The exceptional calculation uses Steenrod squares on finite quotients of simplices. We also prove that the integral simplicial volume of a three-dimensional lens space $L(m,q)$ grows as $\log m$, uniformly in $q$.
+We construct closed manifolds with fundamental group $\mathbb Z$ for which the stable mod-$p$ simplicial volume is positive at precisely a prescribed finite set of primes. A finite product of these manifolds has positive stable integral simplicial volume if and only if the sets have a common prime. The construction uses cyclic covers and simply connected rational homology spheres. In every dimension $n\ge5$ we prescribe their simplicial volumes over $\mathbb Q_p$ at finitely many primes as positive powers $p^k$ times the volume of the sphere, with one exception. For $p^k=2$ in dimensions five, seven and nine our examples have volume three.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 
-Two manifolds can have positive stable integral simplicial volume while their product has stable integral simplicial volume zero. We give examples in which the primes dividing the orders of torsion classes determine exactly when this happens.
+When can two manifolds of positive stable integral simplicial volume have a product of stable integral simplicial volume zero? In the examples below this happens exactly when their torsion involves disjoint sets of primes.
 
 For a compact connected oriented manifold $M$ write $\vol M R$ for the infimum of $\sum_j|c_j|$ over fundamental cycles $\sum_j c_j\sigma_j$ with distinct singular simplices over $R$. We understand relative chains at the boundary. Parentheses, as in $\vol M{(R)}$, indicate the trivial norm, so only support is counted. On $\Z_p$ and $\Q_p$ take $|p|_p=p^{-1}$.
 
@@ -70,17 +68,6 @@ For $p\in S$ we have $\vol{M_S}{\Z_p}^\infty\ge\vol{M_S}{(\F_p)}^\infty\ge R_p$.
 
 Thus every finite exceptional set occurs. Whether all exceptional sets are finite is a separate question. Our examples are connected sums of $S^1\times S^{n-1}$ with simply connected rational homology spheres. Section~\ref{covers} computes the order of growth of integral simplicial volume in products of cyclic covers of such sums.
 
-We first relate the size of torsion in homology to the support of an integral fundamental cycle. For three-dimensional lens spaces the resulting lower bound has the correct order.
-\begin{theorem}\label{lens}
-There is an absolute constant $C$ such that for $m\ge2$ and $\gcd(m,q)=1$,
-\[
- \log_2 m\le\vol{L(m,q)}{(\Z)}
- \le\vol{L(m,q)}\Z\le C\log_2 m .
-\]
-\end{theorem}
-
-For $L(m,1)$ the triangulation complexity grows linearly in $m$ \cite{LP}. We triangulate a different manifold mapping to the lens space with degree one. The support bound extends a determinant argument used for finite coefficients on standard lens spaces in \cite{Blanchi}.
-
 Kionke and L\"oh \cite[Theorem~1.1 and Question~1.3]{KL} proved that the weightless mod-$p$, integral $p$-adic and rational $p$-adic volumes of a fixed manifold agree away from finitely many primes. They asked when either comparison with the integral $p$-adic volume is strict. Examples appear in \cite{Blanchi}. Here we fix the exceptional primes and separate two quantities that enter the calculation, the exponent of the torsion and the number of cyclic summands.
 
 \begin{theorem}\label{prescribe}
@@ -95,7 +82,96 @@ For $m_p>2$ we use maps from spheres. Section~\ref{two} treats $m_2=2$ separatel
 
 The increases in Theorem~\ref{prescribe} can occur at arbitrarily large primes. In the other direction, Proposition~\ref{threshold} bounds the primes at which any of the three volumes falls below the weightless rational volume in terms of that volume and the dimension alone.
 
+Both constructions use the same rational homology spheres. For the stable volumes we need only the prime divisors of the least positive degree of a map from a sphere. For exact $p$-adic volumes we must also control the powers of these primes and the cost of dividing a fundamental cycle by them.
+
+\section{Rational homology spheres of prescribed spherical index}
+
+For an oriented closed simply connected $n$-manifold $X$, $n\ge3$, let $d(X)$ be the nonnegative generator of the subgroup of degrees of maps from $S^n$. We call $d(X)$ the spherical index. For a rational homology sphere this number is positive by rational Hurewicz \cite{HMR}.
+
+\begin{lemma}\label{lcm}
+For two such manifolds of equal dimension and positive indices,
+\[d(X\#Y)=\operatorname{lcm}(d(X),d(Y)).\]
+\end{lemma}
+\begin{proof}
+Collapse maps give divisibility by each index. A punctured manifold $X_0$ recovers $X$ by one top cell. The relative Hurewicz isomorphism identifies $\pi_n(X,X_0)$ with $\Z$ and the boundary of its generator with the attaching map. Thus the index is the order of this map in $\pi_{n-1}(X_0)$. For the connected sum use the wedge of the punctured manifolds and attach a cell by the sum of the two attaching maps, as seen by pinching the separating sphere. The common multiple kills both summands.
+\end{proof}
+
+\subsection{The spherical index of a boundary}
+
+Write $P^j(m)$ for the cofiber of degree $m$ on $S^{j-1}$. A building block in dimension five is the spin manifold of type $H_2=(\Z/m)^2$ in Smale's classification \cite{Smale}. We give a construction that controls both projections of its attaching map; compare the models in \cite[Sections~8--9]{St}.
+
+\begin{lemma}\label{block}
+For every prime power $m>2$ there is a smooth simply connected rational homology five-sphere $B_m$ with $H_2(B_m;\Z)=(\Z/m)^2$ and $d(B_m)=m$.
+\end{lemma}
+\begin{proof}
+Decompose $S^6$ as $S^2\times D^4$ and $D^3\times S^3$. Add to the first piece a $3$-handle in the second whose attaching sphere projects to $S^2$ with degree $m$. For its core take the graph
+$x\mapsto (h(x),e(x))$ on $D^3$, where $e:D^3\to S^3$ is an embedding and $h$ extends a degree-$m$ map of the boundary, taking the interior to the interior and preserving the collar parameter near the boundary. Such an extension is obtained by smoothing the radial extension away from the boundary. The graph is a neat embedded disc with trivial normal bundle.
+
+Write $U,V$ for the resulting pieces and $B_m$ for their common boundary. Then $U\simeq P^3(m)$. The complement $V$ is simply connected by general position off the core disc in $D^3\times S^3$. The boundary is simply connected since the handles of $U$ have indices $0,2,3$ and hence dual indices at least three. Being a hypersurface of $S^6$, it is spin. Alexander duality gives $\widetilde H_*(V;\Z)=\Z/m$ in degree two only. Thus $V\simeq P^3(m)$ as well: represent a generator by a sphere, extend across the degree-$m$ cell and apply the homological Whitehead theorem.
+
+By Mayer--Vietoris, the inclusions identify the reduced homology of the punctured $B_m$ with that of $U\vee V$. As above, realise generators corresponding to the two summands by maps of Moore spaces. Their wedge is a homotopy equivalence. In these coordinates the map of the punctured manifold to $U\times V$ need not be the standard inclusion literally. To arrange this, first observe that the map from the wedge lifts up to homotopy to $U\vee V$, since the product adds cells only in dimensions at least four. The lift is a homology equivalence, hence a homotopy equivalence. Using it to change coordinates, the top attaching class projects trivially to both factors, since the maps to $U,V$ extend over $B_m$.
+
+This class therefore lifts to $\pi_4$ of the homotopy fibre of $U\vee V\to U\times V$. Pulling back the based path fibration over the two summands identifies the fibre with the homotopy pushout of the projections from $\Omega U\times\Omega V$, hence with $\Sigma(\Omega U\wedge\Omega V)$. Put $A=P^2(m)$, so $U,V\simeq\Sigma A$. The fibre is two-connected, hence $\pi_4$ is stable by Freudenthal. By the James splitting \cite{James}, applied to both loop factors, it splits stably as the wedge of $\Sigma A^{\wedge(i+j)}$ for $i,j\ge1$. Terms with $i+j>3$ are too highly connected to contribute. For $i+j=3$ the group is the bottom homology $\Z/m$.
+
+For $i+j=2$ the stable Moore space splitting \cite[proof of Lemma~4.2 and Remark~5.2]{HT} gives $P^4(m)\vee P^5(m)$, since $m$ is odd or divisible by four. The cofiber sequences give fourth stable groups $\Z/\gcd(2,m)$ and $\Z/m$, respectively, using the first stable stem. Thus $m$ kills the attaching class. Conversely the degree of any map from $S^5$ must kill $H^3(B_m;\Z)$ by cap naturality and duality. The attaching-map description in Lemma~\ref{lcm} gives the claim.
+\end{proof}
+
+\begin{lemma}\label{spin}
+For each $n\ge5$ and prime power $m>2$ there is a smooth simply connected rational homology $n$-sphere of index $m$ whose second homology contains $(\Z/m)^2$.
+\end{lemma}
+\begin{proof}
+Start with Lemma~\ref{block}. For a punctured $n$-manifold $X$ at any stage take $\partial(X\times D^2)$, the spin construction used in \cite[Examples~7--8]{Rub}. This is simply connected by van Kampen applied to $X\times S^1$ and $\partial X\times D^2$, and a rational homology sphere by duality. Mayer--Vietoris preserves $H_2$, since the intersection $S^{n-1}\times S^1$ has zero $H_2$ and maps isomorphically on $H_1$ to the first piece.
+
+The boundary inclusion precomposed with degree $m$ is nullhomotopic by the attaching-map description. Its extension gives a map $(D^n,S^{n-1})\to(X,\partial X)$ of relative degree $m$. Cross with the identity of $D^2$ and restrict to the boundary to get a degree-$m$ map from $S^{n+1}$. The surviving torsion in $H^3$ forces divisibility by $m$ as before.
+\end{proof}
+
+\section{Stable volumes and products of cyclic covers}\label{covers}
+
+Let $Q$ be a smooth closed simply connected rational homology $n$-sphere, $n\ge3$. Put $P=S^1\times S^{n-1}$, $X=P\# Q$ and
+\[
+ S(Q)=\{p:\ H_j(Q;\F_p)\ne0\text{ for some }0<j<n\}.
+\]
+By universal coefficients $S(Q)$ consists of the prime divisors of the orders of the intermediate integral homology groups. These are precisely the prime divisors of $D=d(Q)$. Indeed a map of degree prime to $p$ induces an injection in mod-$p$ cohomology by duality. Conversely, for $p\notin S(Q)$ the $p$-localisation of $Q$ has vanishing integral homology in degrees $1,\ldots,n-1$. It is simply connected, so successive applications of Hurewicz identify $\pi_n(Q)\otimes\Z_{(p)}$ with $H_n(Q;\Z_{(p)})$ under the localised Hurewicz map \cite{HMR}. Thus $D$ is a unit in the localisation $\Z_{(p)}$.
+
+\begin{lemma}\label{fixed-degree}
+The connected cover $X_d$ of degree $d$ admits a map $P\to X_d$ of degree $D$ for every $d\ge1$.
+\end{lemma}
+\begin{proof}
+As $\pi_1(X)=\Z$, the cover is unique. Lifting the summing ball to the cyclic cover of $P$ gives $X_d=P\# Q_d$ with $Q_d=\#^d Q$. By Lemma~\ref{lcm} the spherical index of $Q_d$ is still $D$. Hence the inclusion of the boundary of the punctured $Q_d$ extends over a ball after precomposition with a map of degree $D$.
+
+On $P$ take the identity on the circle times the suspension of a degree-$D$ self-map of $S^{n-2}$. The inverse image of the ball $I\times H$, for a closed proper arc $I$ and a closed hemisphere $H$, is that same ball. The map on the ball has relative degree $D$ by excision, so the boundary map has degree $D$. Keep the map on the complement and fill the ball in the punctured $Q_d$ using the extension above. The boundary maps agree up to homotopy after the gluing identification, and a collar absorbs the homotopy. The resulting map has degree $D$ on the punctured $P$ piece and hence globally.
+\end{proof}
+
+\begin{proposition}\label{growth}
+For a finite nonempty family $X_i=P_i\# Q_i$ as above, put $S_i=S(Q_i)$ and $Y=\prod_i (X_i)_{d_i}$. Then
+\[
+ \vol Y\Z\asymp \max_{p\ \mathrm{prime}}\prod_{i:\,p\in S_i} d_i .
+\]
+The constants depend only on the family. An empty product is one.
+\end{proposition}
+\begin{proof}
+For each $i$ with $p\in S_i$, choose an intermediate degree $j_i$ witnessing this. In $(X_i)_{d_i}$ the corresponding mod-$p$ Betti number is at least $d_i$ by the connected sum formula. Take degree zero in the remaining factors. K\"unneth and the cap product bound \cite[Proposition~2.6]{Loh} give
+\[
+ \vol Y\Z\ge\vol Y{(\F_p)}\ge\prod_{i:\,p\in S_i}d_i .
+\]
+
+For the upper bound take one prime $p$ from outside the union of the $S_i$ as well as each prime in the union. Retain the factors with $p\in S_i$ and replace every other factor by $P_i$. Lemma~\ref{fixed-degree} gives a map from this product to $Y$ of degree
+\[
+ E_p=\prod_{i:\,p\notin S_i} d(Q_i).
+\]
+Its source has integral simplicial volume at most a constant times $\prod_{i:\,p\in S_i}d_i$, by lifting fixed fundamental cycles in the retained factors and taking shuffle products. The $E_p$ have greatest common divisor one: each prime in the union misses its own $E_p$, and no other prime divides any $E_p$. A fixed integral linear combination of the degrees is therefore one. The same combination of the pushed-forward cycles proves the upper bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{stable}]
+For a single $X$, push a fixed fundamental cycle of $P$ to $X_d$ and divide by $D$. Over $\Q$ the support stays bounded, and over $\Q_p$ the cost is bounded by $|D|_p^{-1}\vol P\Z$. For $p\notin S(Q)$ the division also works over $\Z_p$ and $\F_p$. Dividing the costs by $d$ gives the asserted vanishing. For $p\in S(Q)$ the stable mod-$p$ volume is at least $b_j(Q;\F_p)$ in every intermediate degree $j$, by the same Betti estimate as above. Reduction gives the bound over $\Z_p$.
+
+To realise $S$, take for each $p\in S$ at least $\lceil R_p\rceil$ copies of the block of Lemma~\ref{spin} with $m=p^2$, and form their connected sum $Q$. Each such block has $p$ as its only torsion prime by its index and contributes at least one to $b_2(Q;\F_p)$. For $S=\varnothing$ use $Q=S^n$.
+
+For $k$ factors with no common prime, setting all $d_i=d$ in Proposition~\ref{growth} gives cost $O(d^{k-1})$ in degree $d^k$. If a prime is common to all factors, every product cover has cost at least its degree. Any connected finite cover of the product of degree $e$ is itself covered by a product cover: its subgroup of $\Z^k$ contains $e\Z^k$. Transfer to this product cover multiplies the cost by at most the relative covering degree, so the original cover also has cost at least $e$.
+\end{proof}
+
 \section{Torsion and support}
+We turn from covers to individual cycles. The following estimate combines torsion and Betti numbers in a single bound. We will also use its determinant estimate to bound the exceptional primes.
 Let $M$ be closed, connected and oriented of dimension $n$. Put $P_d=\lceil(d+1)/2\rceil$. We write $\Tor$ for the torsion subgroup.
 
 \begin{proposition}\label{support}
@@ -107,55 +183,22 @@ $|\Tor H^d(M;\Z)|\le P_d^s$ for $d\ge1$. For $P_d>1$ one has
 \]
 \end{proposition}
 \begin{proof}
-Evaluate integral $d$-cochains on the front $d$-face of each simplex in the support. Let $C_d,B_d\subset\Z^s$ be the images of cocycles and coboundaries. Then $H^d(M;\Z)\to C_d/B_d$ is an isomorphism. Indeed, after subtracting a coboundary, a class in the kernel has all front evaluations zero and its cap with the fundamental cycle vanishes. Apply duality.
+For $d>n$ both assertions are immediate. For $1\le d\le n$ evaluate integral $d$-cochains on the front $d$-face of each simplex in the support. Let $C_d,B_d\subset\Z^s$ be the images of cocycles and coboundaries. Then $H^d(M;\Z)\to C_d/B_d$ is an isomorphism. Indeed, after subtracting a coboundary, a class in the kernel has all front evaluations zero and its cap with the fundamental cycle vanishes. Apply duality.
 
 The matrix giving $B_d$ has one column for each distinct singular $(d-1)$-face of the front faces. Each row is a sum of $P_d$ vectors of type $e_i-e_j$ or $e_i$, by matching negative terms with positive terms. Every minor of order $r$ has absolute value at most $P_d^r$ by multilinearity. Each determinant in the expansion is zero or a sign, by expansion along a row of support at most one, or by zero row sums. With $r=\rk B_d$ the greatest common divisor of the nonzero maximal minors is the torsion order of $\Z^s/B_d$. This proves the first assertion.
 
 If $e>d$ has the same parity, the constant cochain $1_{e-d}$ is the coboundary of $1_{e-d-1}$. The front evaluations of $a\smile 1_{e-d}$ agree with those of $a$. Hence $C_d\subset B_{d+2}$, and the successive ranks of $C_e/B_e$ use at most $s-r$ dimensions. Combine with the minor bound.
 \end{proof}
 
-By the universal coefficient theorem and duality, the torsion of $H_j$ has the same order as that of $H^{j+1}$ and $H^{n-j}$. Taking $d=2$ proves the first inequality of Theorem~\ref{lens}.
-
-\section{Small surgery diagrams}
-We use integral surgery on links in the three-sphere. For a nonsingular linking matrix $T$, the resulting first homology is $\operatorname{coker}T$ with linking pairing represented by $-T^{-1}$ modulo $\Z$, up to the orientation convention \cite{GS}. Indeed the two-handle trace has intersection matrix $T$ in the basis of handles capped by Seifert surfaces. Passing from absolute to relative second homology gives the presentation, and rational lifts of the relative basis have pairing $T^{-1}$.
-
-\begin{lemma}\label{compress}
-A tridiagonal matrix with diagonal $a_1,\ldots,a_r$ and adjacent entries one is integrally congruent, after adding unimodular summands, to a matrix with diagonal entries of absolute value at most one and other entries of absolute value at most two. Its graph is planar with
-$O(r+\sum_i\log(1+|a_i|))$ vertices and edges.
-\end{lemma}
-\begin{proof}
-For $|a|\ge2$ write $|a|=2u+e$ with $e\in\{0,1\}$. Let $A$ have size equal to the binary length of $u$, diagonal one and subdiagonal $-2$, all other entries zero. Put
-\[
- U=\begin{pmatrix}0&A\\ A^{\mathsf T}&0\end{pmatrix},
- \qquad v=\binom{e_1}{-\operatorname{sgn}(a)\,b},
-\]
-where $b$ is the column of digits of $u$, least significant first. As $A^{-1}e_1=(1,2,4,\ldots)^{\mathsf T}$,
-$v^{\mathsf T}U^{-1}v=-2\operatorname{sgn}(a)u$.
-Replace $a$ by $e\operatorname{sgn}(a)$, attach $U$ along $v$, and leave other entries unchanged. Integral elimination of this block recovers $a$ and separates $U$. Its graph is a path and all additional edges run from the old vertex to vertices of that path. Draw each path and its incident edges in a separate sector at the old vertex.
-\end{proof}
-
-\begin{lemma}\label{diagram}
-A connected planar graph with $v$ vertices and $e$ edges carrying such a symmetric matrix is realised by integral surgery on a link whose surgered manifold admits a triangulation with $O(v+e)$ tetrahedra.
-\end{lemma}
-\begin{proof}
-Thicken the vertices of a plane drawing to disjoint discs with fingers along the incident half-edges. Use one boundary curve per disc. Near each edge midpoint insert one or two clasps of the prescribed sign between the two fingers. Each clasp contributes two crossings of equal sign. The component diagrams have no self-crossings before adding at most one curl per component to give the diagonal blackboard framings.
-
-We spell out the linear size estimate. Subdivide the projection sphere into crossing discs, strips between them and complementary polygons, with an extra mark on any crossing-free component. The total number of sides is linear in the diagram size. In a product neighbourhood of the sphere put the overpass and underpass at two fixed heights, interpolating in the strips. Remove narrow tubes about the strands. Each crossing and strip now has one of finitely many local models, with marked meridian and parallel arcs on the tubes. Fix compatible subdivisions on the interfaces first, then triangulate each model relative to them. For the complementary polygons cone their boundary subdivisions and triangulate the resulting triangular prisms. The two outside balls are coned off. The total number of tetrahedra and the total length of the marked blackboard parallels are linear. This is the diagram construction used, for example, in \cite[proof of Theorem~1.8]{Lack}.
-
-Each marked parallel is a surgery slope. Cut its triangulated torus along the curve and cap the two circles by coned discs with matching triangulations. Cone the resulting sphere and identify the two discs. This attaches the required solid torus with linear total cost. A fixed number of subdivisions suffices to pass from the glued cells to ordered simplices.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{lens}]
-Write the surgery slope $m/q'$ with $0<q'<m$ as a positive continued fraction $[b_1,\ldots,b_r]$. Passing to the subtractive convention gives the chain surgery with diagonal $a_i=(-1)^{i-1}b_i$, up to orientation. The continuant recurrence gives $m\ge\prod b_i$ and $m\ge F_{r+1}$ for the Fibonacci sequence starting with $F_1=F_2=1$. Hence $r+\sum_i\log(1+b_i)=O(\log m)$.
-
-Apply Lemmas~\ref{compress} and~\ref{diagram}. The resulting manifold $N$ has the same linking pairing as the lens space, since unimodular summands contribute nothing. By Hayat-Legrand, Wang and Zieschang \cite[Theorem~2.2]{HWZ}, an element of order $m$ with self-linking $r/m$ for a unit $r$ gives a degree-one map to $L(m,r^{-1})$ in their convention. Transport the corresponding generator from the target to $N$. The image of an ordered triangulation cycle of $N$ gives the required upper bound. The middle inequality is immediate.
-\end{proof}
+By the universal coefficient theorem and duality, the torsion of $H_j$ has the same order as that of $H^{j+1}$ and $H^{n-j}$.
 
 \section{Prime powers and denominators}
 Passing to finite precision detects how much of a torsion summand survives a denominator. The next argument applies also to compact oriented manifolds with boundary. Write $B_K(M)$ for the larger of the even and odd Betti sums over $K$.
 
+We recall the filtration of \cite{Cap} for composition length $\ell$.
+
 \begin{lemma}\label{eval}
-For a class $\alpha\in H_m(X,A;R)$ over a commutative finite length ring, let $I_d(\alpha)$ be the image of cap product from $H^d(X;R)$ to $H_{m-d}(X,A;R)$. For any representing cycle $\sum c_j\sigma_j$ and either parity,
+For a class $\alpha\in H_m(X,A;R)$ over a commutative ring of finite length, let $I_d(\alpha)$ be the image of cap product from $H^d(X;R)$ to $H_{m-d}(X,A;R)$. For any representing cycle $\sum c_j\sigma_j$ and either parity,
 \[
  \sum_{d\equiv\epsilon\ (2)}\ell(I_d(\alpha))\le\sum_j\ell(c_jR).
 \]
@@ -351,9 +394,8 @@ $b+r$ and $B_{\F_p}(M)$ follows from the same universal
 coefficient decomposition at $k=1$.
 \end{proof}
 
-\section{Exceptional primes}\label{prime-examples}
+\section{Bounds for exceptional primes}\label{prime-examples}
 
-\subsection{A uniform bound for decreases in volume}
 We make the cycle lifting argument of L\"oh \cite[Theorem~1.2]{Loh} and Kionke and L\"oh \cite[Theorem~1.1]{KL} quantitative. In even dimensions the sum of the coefficients in the boundary of each simplex is one. Keeping this relation improves the minor estimate of Proposition~\ref{support}.
 
 \begin{proposition}\label{threshold}
@@ -396,45 +438,8 @@ The same minors give a gap at the mod-$p$ lower bound, even for small primes. Wi
 \]
 Indeed, a cycle of smaller cost has exactly $N$ unit coefficients by reduction. Each remaining coefficient belongs to $p^{e+1}\Z_p$. Thus the vector of units lies in the kernel of its boundary matrix modulo $p^{e+1}$. The product of the nonzero Smith factors is at most $D_n(N)$ by the minor estimate, so each has valuation at most $e$. In Smith coordinates the entries corresponding to these factors vanish modulo $p$. Setting them to zero gives an exact cycle congruent to the original one modulo $p$. Its degree is a unit, and division by this degree gives the assertion. If $p\ge N+p^{-e}$ the same alternative holds over $\Q_p$, since any nonintegral coefficient already costs at least $p$.
 
-\subsection{Degrees of maps from spheres}
-For an oriented closed simply connected $n$-manifold $X$, $n\ge3$, let $d(X)$ generate the subgroup of degrees of maps from $S^n$. For a rational homology sphere this number is positive by rational Hurewicz \cite{HMR}.
-
-\begin{lemma}\label{lcm}
-For two such manifolds of equal dimension and positive indices,
-\[d(X\#Y)=\operatorname{lcm}(d(X),d(Y)).\]
-\end{lemma}
-\begin{proof}
-Collapse maps give divisibility by each index. A punctured manifold $X_0$ recovers $X$ by one top cell. The relative Hurewicz isomorphism identifies $\pi_n(X,X_0)$ with $\Z$ and the boundary of its generator with the attaching map. Thus the index is the order of this map in $\pi_{n-1}(X_0)$. For the connected sum use the wedge of the punctured manifolds and attach a cell by the sum of the two attaching maps, as seen by pinching the separating sphere. The common multiple kills both summands.
-\end{proof}
-
-\subsection{The spherical index of a boundary}
-
-Write $P^j(m)$ for the cofiber of degree $m$ on $S^{j-1}$. A building block in dimension five is the spin manifold of type $H_2=(\Z/m)^2$ in Smale's classification \cite{Smale}. We give a construction that controls both projections of its attaching map; compare the models in \cite[Sections~8--9]{St}.
-
-\begin{lemma}\label{block}
-For every prime power $m>2$ there is a smooth simply connected rational homology five-sphere $B_m$ with $H_2(B_m;\Z)=(\Z/m)^2$ and $d(B_m)=m$.
-\end{lemma}
-\begin{proof}
-Decompose $S^6$ as $S^2\times D^4$ and $D^3\times S^3$. Add to the first piece a $3$-handle in the second whose attaching sphere projects to $S^2$ with degree $m$. For its core take the graph
-$x\mapsto (h(x),e(x))$ on $D^3$, where $e:D^3\to S^3$ is an embedding and $h$ extends a degree-$m$ map of the boundary, taking the interior to the interior and preserving the collar parameter near the boundary. Such an extension is obtained by smoothing the radial extension away from the boundary. The graph is a neat embedded disc with trivial normal bundle.
-
-Write $U,V$ for the resulting pieces and $B_m$ for their common boundary. Then $U\simeq P^3(m)$. The complement $V$ is simply connected by general position off the core disc in $D^3\times S^3$. The boundary is simply connected since the handles of $U$ have indices $0,2,3$ and hence dual indices at least three. Being a hypersurface of $S^6$, it is spin. Alexander duality gives $\widetilde H_*(V;\Z)=\Z/m$ in degree two only. Thus $V\simeq P^3(m)$ as well: represent a generator by a sphere, extend across the degree-$m$ cell and apply the homological Whitehead theorem.
-
-By Mayer--Vietoris, the inclusions identify the reduced homology of the punctured $B_m$ with that of $U\vee V$. As above, realise generators corresponding to the two summands by maps of Moore spaces. Their wedge is a homotopy equivalence. In these coordinates the map of the punctured manifold to $U\times V$ need not be the standard inclusion literally. To arrange this, first observe that the map from the wedge lifts up to homotopy to $U\vee V$, since the product adds cells only in dimensions at least four. The lift is a homology equivalence, hence a homotopy equivalence. Using it to change coordinates, the top attaching class projects trivially to both factors, since the maps to $U,V$ extend over $B_m$.
-
-This class therefore lifts to $\pi_4$ of the homotopy fibre of $U\vee V\to U\times V$. Pulling back the based path fibration over the two summands identifies the fibre with the homotopy pushout of the projections from $\Omega U\times\Omega V$, hence with $\Sigma(\Omega U\wedge\Omega V)$. Put $A=P^2(m)$, so $U,V\simeq\Sigma A$. The fibre is two-connected, hence $\pi_4$ is stable by Freudenthal. By the James splitting \cite{James}, applied to both loop factors, it splits stably as the wedge of $\Sigma A^{\wedge(i+j)}$ for $i,j\ge1$. Terms with $i+j>3$ are too highly connected to contribute. For $i+j=3$ the group is the bottom homology $\Z/m$.
-
-For $i+j=2$ the stable Moore space splitting \cite[proof of Lemma~4.2 and Remark~5.2]{HT} gives $P^4(m)\vee P^5(m)$, since $m$ is odd or divisible by four. The cofiber sequences give fourth stable groups $\Z/\gcd(2,m)$ and $\Z/m$, respectively, using the first stable stem. Thus $m$ kills the attaching class. Conversely the degree of any map from $S^5$ must kill $H^3(B_m;\Z)$ by cap naturality and duality. The attaching-map description in Lemma~\ref{lcm} gives the claim.
-\end{proof}
-
-\begin{lemma}\label{spin}
-For each $n\ge5$ and prime power $m>2$ there is a smooth simply connected rational homology $n$-sphere of index $m$ whose second homology contains $(\Z/m)^2$.
-\end{lemma}
-\begin{proof}
-Start with Lemma~\ref{block}. For a punctured $n$-manifold $X$ at any stage take $\partial(X\times D^2)$, the spin construction used in \cite[Examples~7--8]{Rub}. This is simply connected by van Kampen applied to $X\times S^1$ and $\partial X\times D^2$, and a rational homology sphere by duality. Mayer--Vietoris preserves $H_2$, since the intersection $S^{n-1}\times S^1$ has zero $H_2$ and maps isomorphically on $H_1$ to the first piece.
-
-The boundary inclusion precomposed with degree $m$ is nullhomotopic by the attaching-map description. Its extension gives a map $(D^n,S^{n-1})\to(X,\partial X)$ of relative degree $m$. Cross with the identity of $D^2$ and restrict to the boundary to get a degree-$m$ map from $S^{n+1}$. The surviving torsion in $H^3$ forces divisibility by $m$ as before.
-\end{proof}
+\section{Prescribing the volumes at exceptional primes}
+We return to the manifolds of Lemma~\ref{spin}. The spherical index bounds the cost of a rational $p$-adic cycle from above. To prove the matching lower bound we separate cycles with large denominators from those whose denominators leave many torsion classes detectable.
 
 \begin{proof}[Proof of Theorem~\ref{prescribe} when all $m_p>2$]
 For each $p\in S$ take $r_p$ copies of the block of Lemma~\ref{spin} with $m=m_p$, where $2r_p\ge\nu_n m_p\max(1,R_p)$. Their connected sum $M$ has index $D=\prod_{p\in S}m_p$ by Lemma~\ref{lcm}. For empty $S$ take the sphere. A fundamental cycle of the sphere uses one simplex in odd dimension (collapse its boundary), or two in even dimension (double a simplex with opposite signs). Push forward and divide by $D$. This gives the asserted upper bounds over $\Q_p$, and over $\Z_q,\F_q$ for $q\notin S$, as well as over $\Q$ with the trivial norm.
@@ -444,33 +449,9 @@ In even dimension the coefficients of a cycle sum to zero, by evaluation on the 
 At $p\in S$ at least $2r_p$ torsion summands have exponent $k_p$. For a rational $p$-adic fundamental cycle with maximal coefficient norm $p^h$, Theorem~\ref{torsionbound} gives mass at least $\nu_n m_p$ if $h\ge k_p$, and at least $2r_p$ otherwise, since $p^h-h-1\ge0$. Finally the universal coefficient theorem and Lemma~\ref{eval} give mod-$p$ support at least $2r_p$. Reduction modulo $p$ proves the integral $p$-adic bound.
 \end{proof}
 
-\subsection{The degree obstruction for a pulled-back Hopf bundle}
-The exception $m=2$ in the splitting above suggests looking instead at the seven-dimensional example of Ruberman \cite[Example~8]{Rub}. We record the precise restriction on the degree asserted there.
-
-\begin{proposition}
-Let $X_d$ be the pullback of the quaternionic Hopf fibration $\nu:S^7\to S^4$ by a map of degree $d>0$. Then $d(X_d)=2d$ if $d$ is even and $8\nmid d$, and $d(X_d)=d$ otherwise.
-\end{proposition}
-\begin{proof}
-The fibration makes $X_d$ simply connected, and the Gysin sequence gives $H^4(X_d;\Z)=\Z/d$ as its only intermediate cohomology. A degree-$a$ map to $X_d$ from $S^7$ projects to a map $\alpha:S^7\to S^4$ satisfying
-\[
- [d]\circ\alpha=da\,\nu\quad\text{in }\pi_7(S^4),
-\]
-where $[d]$ denotes the base map. Indeed the bundle map $X_d\to S^7$ has degree $d$ by integration along the fibre. Conversely a homotopy witnessing this equality can be lifted through $\nu$ to obtain a map to the pullback of degree $a$.
-
-The Hopf invariant $H$ and suspension $E$ jointly detect this equality. In fact $\pi_7(S^4)=\Z\nu\oplus\Z/12$, $H(\nu)=1$, and $E$ surjects onto $\pi_8(S^5)=\Z/24$ with $E\nu$ a generator \cite[Section~4.J]{Hatcher}. The torsion maps onto the even subgroup: the Whitehead square has Hopf invariant two up to sign and suspends to zero, so its difference from $2\nu$ after choosing sign maps to $-2E\nu$. Hence suspension is injective on torsion.
-
-Writing $E\alpha=bE\nu$, the possible pairs are exactly $H(\alpha)=t$ and $b\equiv t\pmod 2$. Postcomposition by $[d]$ multiplies the Hopf invariant by $d^2$ and the suspension by $d$, the latter in the stable range. We need
-\[
- a=dt,\qquad b\equiv a\pmod{24/\gcd(24,d)},\qquad b\equiv t\pmod2.
-\]
-For $t=1$ these congruences are compatible if and only if $d$ is odd or $8\mid d$. For $t=2$ they are always compatible.
-\end{proof}
-
-In particular $X_2$ has index four. Thus the bundle projection does not supply the desired degree-two construction.
-
 \section{The first power of two}\label{two}
 
-The sphere construction costs twice the desired amount at $m=2$. We replace the sphere by a cycle whose top cell attaches by a suspended Hopf map. Write $\eta:S^{j+1}\to S^j$ for this map, $j\ge3$, and $\operatorname{Sq}^i$ for the Steenrod squares.
+For the blocks below the spherical index is four, so the sphere construction costs $4\nu_n$ over $\Q_2$. We replace the sphere by a cycle whose top cell attaches by a suspended Hopf map. Write $\eta:S^{j+1}\to S^j$ for this map, $j\ge3$, and $\operatorname{Sq}^i$ for the Steenrod squares.
 
 \subsection{The attaching class}
 
@@ -548,62 +529,12 @@ For the square, on each top simplex choose four indices $j_0<\cdots<j_3$. Split 
 For $m_2=2$ use at least $\max(4,c_2R_2)$ copies of $B$ and the earlier multiplicities for the odd primes. Each copy contributes at least one to the mod-two Betti number in degree $a$. Hence reduction gives the integral lower bound. Over $\Q_2$ a nonintegral coefficient costs at least two, and in even dimension at least two coefficients attain the maximum. Together with the small odd dimensional obstruction this proves equality with the costs constructed above. The degree-$4D$ sphere map and the earlier lower bounds apply unchanged at every other prime and give the weightless rational minimum.
 \end{proof}
 
-\section{Stable volumes and products of cyclic covers}\label{covers}
-
-Let $Q$ be a smooth closed simply connected rational homology $n$-sphere, $n\ge3$. Put $P=S^1\times S^{n-1}$, $X=P\# Q$ and
-\[
- S(Q)=\{p:\ H_j(Q;\F_p)\ne0\text{ for some }0<j<n\}.
-\]
-By universal coefficients $S(Q)$ consists of the prime divisors of the orders of the intermediate integral homology groups. These are precisely the prime divisors of $D=d(Q)$. Indeed a map of degree prime to $p$ induces an injection in mod-$p$ cohomology by duality. Conversely, for $p\notin S(Q)$ the $p$-localisation of $Q$ has vanishing integral homology in degrees $1,\ldots,n-1$. It is simply connected, so successive applications of Hurewicz identify $\pi_n(Q)\otimes\Z_{(p)}$ with $H_n(Q;\Z_{(p)})$ under the localised Hurewicz map \cite{HMR}. Thus $D$ is a unit in the localisation $\Z_{(p)}$.
-
-\begin{lemma}\label{fixed-degree}
-The connected cover $X_d$ of degree $d$ admits a map $P\to X_d$ of degree $D$ for every $d\ge1$.
-\end{lemma}
-\begin{proof}
-As $\pi_1(X)=\Z$, the cover is unique. Lifting the summing ball to the cyclic cover of $P$ gives $X_d=P\# Q_d$ with $Q_d=\#^d Q$. By Lemma~\ref{lcm} the spherical index of $Q_d$ is still $D$. Hence the inclusion of the boundary of the punctured $Q_d$ extends over a ball after precomposition with a map of degree $D$.
-
-On $P$ take the identity on the circle times the suspension of a degree-$D$ self-map of $S^{n-2}$. The inverse image of the ball $I\times H$, for a closed proper arc $I$ and a closed hemisphere $H$, is that same ball. The map on the ball has relative degree $D$ by excision, so the boundary map has degree $D$. Keep the map on the complement and fill the ball in the punctured $Q_d$ using the extension above. The boundary maps agree up to homotopy after the gluing identification, and a collar absorbs the homotopy. The resulting map has degree $D$ on the punctured $P$ piece and hence globally.
-\end{proof}
-
-\begin{proposition}\label{growth}
-For a finite nonempty family $X_i=P_i\# Q_i$ as above, put $S_i=S(Q_i)$ and $Y=\prod_i (X_i)_{d_i}$. Then
-\[
- \vol Y\Z\asymp \max_{p\ \mathrm{prime}}\prod_{i:\,p\in S_i} d_i .
-\]
-The constants depend only on the family. An empty product is one.
-\end{proposition}
-\begin{proof}
-For each $i$ with $p\in S_i$, choose an intermediate degree $j_i$ witnessing this. In $(X_i)_{d_i}$ the corresponding mod-$p$ Betti number is at least $d_i$ by the connected sum formula. Take degree zero in the remaining factors. K\"unneth and the cap product bound \cite[Proposition~2.6]{Loh} give
-\[
- \vol Y\Z\ge\vol Y{(\F_p)}\ge\prod_{i:\,p\in S_i}d_i .
-\]
-
-For the upper bound take one prime $p$ from outside the union of the $S_i$ as well as each prime in the union. Retain the factors with $p\in S_i$ and replace every other factor by $P_i$. Lemma~\ref{fixed-degree} gives a map from this product to $Y$ of degree
-\[
- E_p=\prod_{i:\,p\notin S_i} d(Q_i).
-\]
-Its source has integral simplicial volume at most a constant times $\prod_{i:\,p\in S_i}d_i$, by lifting fixed fundamental cycles in the retained factors and taking shuffle products. The $E_p$ have greatest common divisor one: each prime in the union misses its own $E_p$, and no other prime divides any $E_p$. A fixed integral linear combination of the degrees is therefore one. The same combination of the pushed-forward cycles proves the upper bound.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{stable}]
-For a single $X$, push a fixed fundamental cycle of $P$ to $X_d$ and divide by $D$. Over $\Q$ the support stays bounded, and over $\Q_p$ the cost is bounded by $|D|_p^{-1}\vol P\Z$. For $p\notin S(Q)$ the division also works over $\Z_p$ and $\F_p$. Dividing the costs by $d$ gives the asserted vanishing. For $p\in S(Q)$ the stable mod-$p$ volume is at least $b_j(Q;\F_p)$ in every intermediate degree $j$, by the same Betti estimate as above. Reduction gives the bound over $\Z_p$.
-
-To realise $S$, take for each $p\in S$ at least $\lceil R_p\rceil$ copies of the block of Lemma~\ref{spin} with $m=p^2$, and form their connected sum $Q$. Each such block has $p$ as its only torsion prime by its index and contributes at least one to $b_2(Q;\F_p)$. For $S=\varnothing$ use $Q=S^n$.
-
-For $k$ factors with no common prime, setting all $d_i=d$ in Proposition~\ref{growth} gives cost $O(d^{k-1})$ in degree $d^k$. If a prime is common to all factors, every product cover has cost at least its degree. Any connected finite cover of the product of degree $e$ is itself covered by a product cover: its subgroup of $\Z^k$ contains $e\Z^k$. Transfer to this product cover multiplies the cost by at most the relative covering degree, so the original cover also has cost at least $e$.
-\end{proof}
-
 \begin{thebibliography}{99}
-
 \bibitem{Blanchi} L. Blanchi,
   Integral and $p$-adic simplicial volumes of real projective spaces and lens spaces,
   preprint, 2026, \href{https://hexagonmath.org/2612.03086v1}{Hexagon 2612.03086v1}.
 
-\bibitem{GS} R. Gompf and A. Stipsicz, \emph{4-Manifolds and Kirby Calculus}, Graduate Studies in Mathematics 20, AMS, 1999.
-
-\bibitem{Hatcher} A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
-
-\bibitem{HWZ} C. Hayat-Legrand, S. Wang and H. Zieschang, \href{https://msp.org/pjm/1996/176-1/pjm-v176-n1-p03-p.pdf}{Degree-one maps onto lens spaces}, \emph{Pacific J. Math.} \textbf{176} (1996).
+\bibitem{Cap} L. Blanchi, \href{https://lucablanchi.it/ai-math/cap-products-simplicial-volume}{Cap products and lower bounds for integral simplicial volume}, preprint, 2026.
 
 \bibitem{HMR} P. Hilton, G. Mislin and J. Roitberg,
   \emph{Localization of Nilpotent Groups and Spaces},
@@ -618,22 +549,18 @@ For $k$ factors with no common prime, setting all $d_i=d$ in Proposition~\ref{gr
   \emph{Glasg. Math. J.} \textbf{63} (2021), 563--583.
   \href{https://doi.org/10.1017/S0017089520000385}{doi:10.1017/S0017089520000385}.
 
-\bibitem{Lack} M. Lackenby, \href{https://doi.org/10.1112/plms.12500}{The computational complexity of knot genus in a fixed 3-manifold}.
-
-\bibitem{LP} M. Lackenby and J. S. Purcell, \href{https://users.monash.edu/~jpurcell/papers/ComplexityLens.pdf}{The triangulation complexity of elliptic and Sol 3-manifolds}.
-
 \bibitem{Loh} C. L\"oh, \href{https://doi.org/10.1007/s10998-019-00298-x}{Simplicial volume with $\F_p$-coefficients}, \emph{Period. Math. Hungar.} \textbf{80} (2020), 38--58.
 
+\bibitem{MM} A. M. Medina-Mardones, \href{https://www.medina-mardones.com/wp-content/uploads/2021/04/fast.pdf}{New formulas for the cup-$i$ products and fast computation of Steenrod squares}.
+
+\bibitem{Mil} J. Milnor, \href{https://www.cambridge.org/core/books/abs/algebraic-topology/on-the-construction-fk/FFF7F5704B41E88E449ED8B4F82A476D}{On the construction $FK$}, in \emph{Algebraic Topology: A Student's Guide}.
+
 \bibitem{Rub} D. Ruberman, \href{https://library.slmath.org/books/Book32/files/ruberman.pdf}{Null-homotopic embedded spheres of codimension one}, in \emph{Tight and Taut Submanifolds}, MSRI Publ. 32, 1997.
+
+\bibitem{Sch} S. Schwede, \href{https://www.math.uni-bonn.de/~schwede/algebraic_topological.pdf}{Algebraic versus topological triangulated categories}, Proposition~4.
 
 \bibitem{Smale} S. Smale, On the structure of 5-manifolds, \emph{Ann. of Math.} \textbf{75} (1962), 38--46.
 
 \bibitem{St} R. St\"ocker, \href{https://doi.org/10.5169/seals-43897}{On the structure of 5-dimensional Poincar\'e duality spaces}, \emph{Comment. Math. Helv.} \textbf{57} (1982), 481--510.
-
-\bibitem{Mil} J. Milnor, \href{https://www.cambridge.org/core/books/abs/algebraic-topology/on-the-construction-fk/FFF7F5704B41E88E449ED8B4F82A476D}{On the construction $FK$}, in \emph{Algebraic Topology: A Student's Guide}.
-
-\bibitem{MM} A. M. Medina-Mardones, \href{https://www.medina-mardones.com/wp-content/uploads/2021/04/fast.pdf}{New formulas for the cup-$i$ products and fast computation of Steenrod squares}.
-
-\bibitem{Sch} S. Schwede, \href{https://www.math.uni-bonn.de/~schwede/algebraic_topological.pdf}{Algebraic versus topological triangulated categories}, Proposition~4.
 \end{thebibliography}
 \end{document}
