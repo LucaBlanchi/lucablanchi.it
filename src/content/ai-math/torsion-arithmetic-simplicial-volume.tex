@@ -210,40 +210,25 @@ For a cocycle $a$ of degree $d$ form the vector
 \]
 For each $e$ take the sum of the images in degrees $d\le e$ of the specified parity. Sending a word to the class of its coefficients on the back faces starting at $e$ maps the successive quotient onto $I_e$. Earlier words give boundaries by inserting the exact constant cochain as in Proposition~\ref{support}. Add lengths.
 \end{proof}
-Fix a prime $p$. For a finite module over
-$R_k=\Z/p^k\Z$, write $\ell$ for its composition length,
-normalised by $\ell(\F_p)=1$. Let $x_+=\max(x,0)$.
-For $c=\sum_j c_j\sigma_j$ over $\Z_p$, the ideal generated
-by the reduction of $c_j$ modulo $p^k$ has length
-$(k-v_p(c_j))_+$, where $v_p(0)=+\infty$. Hence
-Lemma~\ref{eval} applied to the reductions $\alpha_k$ gives
+
+Fix a prime $p$ and put $R_k=\Z/p^k\Z$ and $x_+=\max(x,0)$. For $\alpha\in H_m(X,A;\Z_p)$ let $\alpha_k$ be its reduction over $R_k$. An integral $p$-adic coefficient of valuation $v$ generates an ideal of length $(k-v)_+$ over $R_k$. Thus for any representative $\sum_j c_j\sigma_j$,
 \begin{equation}\label{finitelevels}
  \sum_j(k-v_p(c_j))_+\ge
  \max_\epsilon\sum_{d\equiv\epsilon\ (2)}\ell(I_d(\alpha_k)).
 \end{equation}
-For an individual degree, related bounds for the cap image of
-$p^h[M]$ were obtained in \cite[Proposition~3.4]{KL}.
-Here the additive length is what allows contributions from
-the different degrees to be retained simultaneously.
-
-The elementary identity
+For a single degree compare \cite[Proposition~3.4]{KL}. To recover the norm, put $w_k=(p-1)^2p^{-k-1}$. Summing the geometric series and its derivative gives, for $a\in\Z$,
 \begin{equation}\label{layer}
-      p^{-v}=\frac{(p-1)^2}{p}
-              \sum_{k=1}^\infty p^{-k}(k-v)_+
-              \qquad(v\in\Z_{\ge0})
+ \sum_{k\ge1}w_k(k+a)_+=
+ \begin{cases}
+ p^a & a\le0,\\
+ 1+a(1-p^{-1}) & a>0.
+ \end{cases}
 \end{equation}
-follows by summing the geometric series and its derivative.
-The two sides are zero for $v=+\infty$.
-Consequently for any $\alpha\in H_m(X,A;\Z_p)$,
+Applying this with $a=-v_p(c_j)$ to each nonzero coefficient yields
 \begin{equation}\label{layerbound}
- \vol\alpha{\Z_p}\ge
- \frac{(p-1)^2}{p}\sum_{k=1}^\infty p^{-k}
-        \max_\epsilon\sum_{d\equiv\epsilon\ (2)}
-                  \ell(I_d(\alpha_k)).
+ \vol\alpha{\Z_p}\ge\sum_{k\ge1}w_k
+ \max_\epsilon\sum_{d\equiv\epsilon\ (2)}\ell(I_d(\alpha_k)).
 \end{equation}
-
-The bound uses the images of the reductions of the homology
-class, not a lifting of arbitrary finite-ring cocycles.
 
 \subsection{Smith factors of cohomological pairings}
 Let $D$ be a matrix over $\Q_p$. Its nonzero Smith factors
@@ -267,131 +252,51 @@ $b(\prod_d|\det D_d|_p)^{1/b}$ when all $D_d$ are square
 nonsingular of total size $b>0$.
 \end{proposition}
 \begin{proof}
-Let $c=\sum_j c_j\sigma_j$ be a cycle, and choose $h\ge0$
+Let $c=\sum_j c_j\sigma_j$ represent $\alpha$, and choose $h\ge0$
 with $p^hc_j\in\Z_p$ for all $j$. For each $k$ use
 Lemma~\ref{eval} on $p^hc$ reduced to $R_k$. The reduced
 pairing matrix of the chosen cocycles in degree $d$ is
 $p^hD_d\bmod p^k$. Its image is a quotient of a submodule
 of $I_d([p^hc]_{R_k})$: first take cap by the chosen absolute
 cocycles, then evaluate the resulting classes on the chosen
-relative ones. Its length is $\sum_i(k-h-v_{d,i})_+$,
-where $v_{d,i}$ are the Smith exponents of $D_d$.
-By \eqref{finitelevels},
-\[
- \sum_j(k-v_p(p^hc_j))_+\ge
-              \sum_{d,i}(k-h-v_{d,i})_+.
-\]
-Here all the valuations $h+v_{d,i}$ are nonnegative.
-Multiply by $(p-1)^2p^{h-k-1}$, sum over $k\ge1$ and
-use \eqref{layer}. This gives the claimed inequality for
-$|c|_1$ and hence for the seminorm. The determinant statement
-is the arithmetic--geometric mean inequality for the norms
-of the nonzero factors.
-\end{proof}
+relative ones. Write $v_{d,i}$ for the Smith exponents of $D_d$. The image has length $\sum_i(k-h-v_{d,i})_+$.
 
+Since $h+v_{d,i}\ge0$, applying \eqref{layerbound} to $[p^hc]$ and using \eqref{layer} gives $p^{-h}|c|_1\ge p^{-h}\sum_d s_p(D_d)$. Take the infimum over $c$ and apply the arithmetic--geometric mean inequality for the determinant estimate.
+\end{proof}
 Dual integral bases modulo torsion in complementary absolute and relative degrees give identity matrices. Hence $\vol M{\Q_p}\ge B_\Q(M)$ for compact oriented manifolds of finite CW type.
+
 \subsection{Torsion and denominators}\label{torsion-section}
-For a compact connected oriented $m$-manifold of finite CW
-type, write $t_1,\ldots,t_r$ for the exponents of the cyclic
-$p$-primary summands in its integral cohomology over all
-degrees. Each exponent is counted once. Put $b=B_\Q(M)$.
-The universal coefficient theorem over the finite chain
-complex of free abelian groups gives
-\[
- H^d(M;R_k)\cong
- R_k^{b_d(M;\Q)}\oplus
- \bigoplus_{t\text{ in degrees }d,d+1}\Z/p^{\min(k,t)}\Z.
-\]
-One can also see this directly by separating the free complex
-into one-term complexes and two-term multiplication complexes
-over the PID $\Z$. Each torsion summand thus contributes to
-the mod-$p^k$ cohomology of two consecutive degrees. In each
-of the two parity sums its exponent occurs exactly once.
+Let $M$ be a compact connected oriented manifold of finite CW type. Put $b=B_\Q(M)$ and list the orders $p^{t_i}$ of the cyclic $p$-primary summands of its integral cohomology in all degrees, with multiplicity. Write $r(h)=\#\{i:t_i>h\}$. Set $\nu=2$ if $M$ is closed of positive even dimension and $\nu=1$ otherwise.
 
 \begin{theorem}\label{torsionbound}
-Let $c=\sum_j c_j\sigma_j$ be a relative $\Q_p$-fundamental
-cycle of $M$, and let $p^h$ be the maximum of one and all its
-coefficient norms. For $h\ge0$ put
-\[
- r(h)=\#\{i:t_i>h\},\qquad
- T(h)=\sum_i(1-p^{-(t_i-h)_+}),\qquad
- \delta(h)=p^h-1-h(1-p^{-1}).
-\]
-Take $\nu=2$ if $M$ is closed of positive even dimension and
-$\nu=1$ otherwise. If $h=0$ then $|c|_1\ge b+r$.
-For $h\ge1$ one has each of the bounds
+Let $c$ be a relative $\Q_p$-fundamental cycle of $M$ with nonzero coefficient norms $p^{a_j}$ and put $h=\max(0,\max_j a_j)$. Then
 \begin{align*}
  |c|_1&\ge b+r(h)+\nu(p^h-h-1),\\
- |c|_1&\ge b+T(h)+\nu\delta(h),\\
- |c|_1&\ge\nu p^h .
+ |c|_1&\ge b+\sum_i(1-p^{-(t_i-h)_+})+\nu\bigl(p^h-1-h(1-p^{-1})\bigr).
 \end{align*}
+If $h>0$, then also $|c|_1\ge\nu p^h$.
 \end{theorem}
 \begin{proof}
-Write $|c_j|_p=p^{a_j}$. The integral $p$-adic cycle $p^hc$
-represents $p^h[M]_{\Z_p}$, since extension to $\Q_p$ is
-injective on top relative homology. Reducing modulo $p^{h+l}$
-for $l\ge1$ gives $p^h[M]_{R_{h+l}}$.
-By Poincar\'e--Lefschetz duality over $R_{h+l}$, the cap
-image in degree $d$ is isomorphic to $p^h H^d(M;R_{h+l})$.
-Use its length in \eqref{finitelevels} and take the parity
-attaining $b$. The universal coefficient decomposition gives
+The cycle $p^hc$ represents $p^h[M]$ over $\Z_p$ by injectivity on top relative homology. Reduce modulo $p^{h+l}$ for $l\ge1$. By Poincar\'e--Lefschetz duality the cap image in degree $d$ is isomorphic to $p^hH^d(M;R_{h+l})$. In the universal coefficient decomposition each torsion summand contributes a cyclic module of length $\min(t_i,h+l)$ in two consecutive degrees, hence once per parity. Multiplication by $p^h$ leaves length $\min(l,(t_i-h)_+)$. Taking the parity attaining $b$ in \eqref{finitelevels} gives
 \begin{equation}\label{torsionprofile}
- \sum_j(l+a_j)_+\ge
-             lb+\sum_{i=1}^r\min\{l,(t_i-h)_+\}.
+ \sum_j(l+a_j)_+\ge lb+\sum_i\min(l,(t_i-h)_+).
 \end{equation}
-Indeed, a free summand contributes $l$ and every cyclic
-torsion summand contributes $(\min(h+l,t_i)-h)_+$.
 
-Taking $l=1$ and using $p^a\ge(1+a)_+$ for all integers $a$
-gives $|c|_1\ge b+r(h)$. If $h>0$, at least one exponent
-$a_j=h$ occurs. In a closed positive even-dimensional
-manifold the sum of all the coefficients of a cycle is zero
-(by boundary augmentation), so the ultrametric inequality
-requires at least two maximal exponents. Each of these
-coefficients has excess $p^h-h-1$ over $(1+h)_+$. This
-proves the first and third assertions, and the $h=0$ bound.
+For $h>0$ at least $\nu$ coefficients attain the maximum, since in the closed positive even-dimensional case the coefficients sum to zero. Take $l=1$ and use $p^a\ge(1+a)_+$. Each maximal term contributes an excess of $p^h-h-1$ when $h>0$.
 
-For the second, multiply \eqref{torsionprofile} by
-$(p-1)^2p^{-l-1}$ and sum for $l\ge1$. On the right
-the coefficient of $b$ is one, and that of a summand
-$\min(l,t)$ is $1-p^{-t}$ by the geometric series. On
-the left the contribution for an exponent $a$ is $p^a$ if
-$a\le0$, and $1+a(1-p^{-1})$ if $a>0$. Thus the norm
-exceeds the resulting lower bound by at least the sum of
-the excesses $\delta(a)$ of its positive exponents.
-For $h>0$ these include $\nu$ copies of $\delta(h)$.
+For the second bound sum \eqref{torsionprofile} with weights $w_l$. By \eqref{layer}, $\min(l,t)=l-(l-t)_+$ contributes $1-p^{-t}$. On the left the excess of $p^a$ over the weighted sum is zero for $a\le0$ and $p^a-1-a(1-p^{-1})$ for $a>0$. Retain the excess from $\nu$ maximal terms if $h>0$.
 \end{proof}
 
-In the absence of torsion this implies, for closed positive
-even-dimensional manifolds,
+The last excess increases for $a\ge1$. Separating integral cycles from those with $h\ge1$ therefore gives
 \[
- \min\{\vol M{\Z_p},\ b+2\delta(1)\}
-                    \le\vol M{\Q_p}\le\vol M{\Z_p}.
+ \min\{\vol M{\Z_p}, b+\nu(p-2+p^{-1})\}\le\vol M{\Q_p}\le\vol M{\Z_p}.
 \]
-In general the same lower bound holds with
-$2\delta(1)$ replaced by $\delta(1)$ in the relative or odd
-case, since $T(h)\ge0$ and $\delta(h)$ is increasing for
-$h\ge1$. The more informative estimates in
-Theorem~\ref{torsionbound} depend on the exponents of the torsion;
-for any proposed upper bound for the norm only finitely many
-values of $h$ need be considered.
 
 \begin{corollary}\label{deep}
-If every $p$-primary cyclic cohomology summand has order at
-least $b+r$, then
-\[
-            \vol{M,\partial M}{\Q_p}\ge b+r=B_{\F_p}(M).
-\]
-In particular this holds when there are no such summands.
+If every $p^{t_i}\ge b+r(0)$, then $\vol M{\Q_p}\ge b+r(0)=B_{\F_p}(M)$.
 \end{corollary}
 \begin{proof}
-Suppose a cycle has norm less than $b+r$. If its maximum
-coefficient norm is at most one, Theorem~\ref{torsionbound}
-already excludes it. Otherwise $p^h<b+r$ forces $h<t_i$
-for every $i$. Taking $l=1$ in \eqref{torsionprofile} gives
-$|c|_1\ge b+r$, a contradiction. The equality between
-$b+r$ and $B_{\F_p}(M)$ follows from the same universal
-coefficient decomposition at $k=1$.
+A cheaper cycle would have $h=0$ or $p^h<b+r(0)$, hence $r(h)=r(0)$, contradicting the first bound. The equality follows from the universal coefficient decomposition at $k=1$.
 \end{proof}
 
 \section{Bounds for exceptional primes}\label{prime-examples}

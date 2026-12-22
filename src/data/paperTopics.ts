@@ -38,7 +38,6 @@ const topics: Record<string, string[]> = {
     "cap-products-simplicial-volume",
     "simplicial-volumes-projective-lens-spaces",
     "weightless-integral-simplicial-volume",
-    "simplicial-volume-four-manifolds",
     "cohomology-rings-bounded-fundamental-cycles",
     "stable-simplicial-volume-three-manifolds",
     "torsion-arithmetic-simplicial-volume",
