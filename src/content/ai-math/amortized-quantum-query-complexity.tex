@@ -32,7 +32,7 @@
 \keywords{Quantum query complexity, direct sum, adversary bound, unitary implementation}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $f$ be a fixed nonconstant Boolean function, possibly partial, with general adversary bound $D$. With $kD/2+a\sqrt{k}$ quantum queries, the optimal worst-case probability of computing all $k$ answers tends to $\Phi(2a/D)$ for every $a<0$, where $\Phi$ is the standard normal distribution function. For Hamming thresholds this holds for all real $a$. Parity shows that the two sides of the transition can differ. Computing just the XOR of the answers at fixed error in $(0,1/2)$ takes $kD/2+O(k^{1/3})$ queries. We obtain the upper bounds by estimating the delay of a sequence of quantum circuits. For unitary targets we determine the amortized cost and the tradeoffs between degree bounds on separate classes of queries.
+Let $f$ be a fixed nonconstant Boolean function, possibly partial, with general adversary bound $D$. With $kD/2+a\sqrt{k}$ quantum queries, the optimal worst-case probability of computing all $k$ answers tends to $\Phi(2a/D)$ for every $a<0$, where $\Phi$ is the standard normal distribution function. For Hamming thresholds on the full cube this holds for all real $a$. Parity shows that the two sides of the transition can differ. Computing just the XOR of the answers at fixed error in $(0,1/2)$ takes $kD/2+O(k^{1/3})$ queries. We obtain the upper bounds by estimating the delay of a sequence of quantum circuits. For unitary targets we determine the amortized cost and the tradeoffs between degree bounds on separate classes of queries.
 \end{abstract}
 \maketitle
 
@@ -49,7 +49,7 @@ Fix a nonconstant $f$. For $q=kD/2+a\sqrt{k}+o(\sqrt{k})$,
 \[
  \liminf_{k\to\infty} S_k(q)\ge\Phi(2a/D).
 \]
-There is convergence to this value for $a<0$. For a Hamming threshold there is convergence for every real $a$. For $0<\epsilon<1$,
+There is convergence to this value for $a<0$. For a Hamming threshold on the full cube there is convergence for every real $a$. For $0<\epsilon<1$,
 \[
  Q_\epsilon(f^{(k)})=kD/2+O_{f,\epsilon}(\sqrt{k}),
 \]
@@ -57,7 +57,7 @@ with the more precise expansion
 \[
  Q_\epsilon(f^{(k)})=kD/2+\tfrac D2\Phi^{-1}(1-\epsilon)\sqrt{k}+o(\sqrt{k})
 \]
-if $\epsilon>1/2$ or $f$ is a Hamming threshold. For $0<\epsilon<1/2$,
+if $\epsilon>1/2$ or $f$ is a Hamming threshold on the full cube. For $0<\epsilon<1/2$,
 \[
  Q_\epsilon(f^{\oplus k})=kD/2+O_{f,\epsilon}(k^{1/3}).
 \]
@@ -244,10 +244,10 @@ Each cell projection commutes with $|T|$. On a positive eigenspace of $|T|$ of e
 \]
 over $\lambda_j\in\operatorname{spec}|T|$, for independent fair signs $\xi_j$. Zero eigenvalues contribute deterministically.
 
-Pass to a subsequence on which $k^{-1}\sum_j\lambda_j^2\to\sigma^2$. For oriented $T$ and $\sigma<D$, the shift divided by $\sqrt{k}$ tends to infinity, so Chebyshev's inequality gives limit zero. Otherwise for $\sigma>0$ the central limit theorem for bounded independent summands gives upper limit $\Phi(2a/\sigma)$ upon dropping the nonnegative shift. If $\sigma=0$ and $a<0$, Chebyshev's inequality again gives zero. Now use $d\le\sigma\le D$.
+Choose maximizing eigenvalues for each $k$. Along a subsequence realizing the upper limit of these probabilities, pass to a further subsequence on which $k^{-1}\sum_j\lambda_j^2\to\sigma^2$. For oriented $T$ and $\sigma<D$, the shift divided by $\sqrt{k}$ tends to infinity, so Chebyshev's inequality gives limit zero. Otherwise for $\sigma>0$ the central limit theorem for bounded independent summands gives upper limit $\Phi(2a/\sigma)$ upon dropping the nonnegative shift. If $\sigma=0$ and $a<0$, Chebyshev's inequality again gives zero. Now use $d\le\sigma\le D$.
 \end{proof}
 
-All Hamming thresholds $1[|x|\ge j]$, $1\le j\le n$, admit oriented witnesses. Identify inputs with subsets. The incidence matrix between levels $j-1$ and $j$, together with its transpose, has norm $\sqrt{j(n-j+1)}$ by biregularity and each filter is a matching. This attains the adversary bound by \cite[Theorem A.2]{Reichardt} with lower endpoint zero and upper endpoint $j-1$, after complementing the answer. Each matching connects sets missing $i$ to sets containing it, so only one rectangle is used.
+All Hamming thresholds $1[|x|\ge j]$ on the full cube, $1\le j\le n$, admit oriented witnesses. Identify inputs with subsets. The incidence matrix between levels $j-1$ and $j$, together with its transpose, has norm $\sqrt{j(n-j+1)}$ by biregularity and each filter is a matching. This attains the adversary bound by \cite[Theorem A.2]{Reichardt} with lower endpoint zero and upper endpoint $j-1$, after complementing the answer. Each matching connects sets missing $i$ to sets containing it, so only one rectangle is used.
 
 Parity on $n$ bits shows why the two sides of the window differ. The cube adjacency matrix has eigenvalues $n-2j$ and matching filters. It is optimal since each bit phase costs one query and their product implements the sign. Below the center, van Dam's procedure on subsets of at most $\lfloor q/n\rfloor$ copies achieves the limit $\Phi(2a/n)$. For odd $n$ we have $d=1$. Computing the parity of the first $n-1$ bits of each copy exactly in $(n-1)/2$ queries and applying oracle interrogation to the remaining bits attains $\Phi(2a)$ for $a\ge0$. For even $n$ all answers are available exactly at $q=kn/2$.
 
@@ -424,7 +424,7 @@ We record the error estimate that allows a choice between different feasible fam
 \end{equation}
 All remaining auxiliary spaces are spectators in the following blocks.
 
-Choose an index $\beta=\beta(m)$ from the readouts alone or declare failure. In each successful branch apply Lemma~\ref{packet} for that family with translations $m_{\beta,j}$. On failure use the zero block. Keep clock failure spaces separate from the public and estimation registers. Reverse the circuit for $J'$ on these registers and compress onto the designated clock output and clean estimation ancillas. Write $\mathcal P$ for the controlled clock block and $p$ for the supremum over input strings and unit vectors of $\sum_{m\text{ failed}}\|J_m h\|^2$.
+Choose an index $\beta=\beta(m)$ from the readouts alone or declare failure. In each successful branch apply Lemma~\ref{packet} for that family with translations $m_{\beta,j}$. On failure use the zero block. Keep clock failure spaces separate from the public and estimation registers. On the designated clock output reverse the circuit for $J'$ and project the estimation ancillas onto their initial state. Write $\mathcal P$ for the controlled clock block and $p$ for the supremum over input strings and unit vectors of $\sum_{m\text{ failed}}\|J_m h\|^2$.
 
 \begin{lemma}\label{compression}
 The block $J'^*\mathcal P J$ has error at most $Ck/L^2+p$, with $C$ depending on the fixed list.
@@ -480,7 +480,7 @@ On a failed branch the family supplied by Lemma~\ref{finite} violates at least o
 $\|(B_j^\beta-m_{\beta,j})h_m\|\ge k\xi\|h_m\|$.
 Summing \eqref{total} gives $p\le C/(k\xi^2)$.
 
-Take $L=\lfloor k\xi\rfloor$ for sufficiently large $k$. Lemma~\ref{compression} gives error $O(1/k)$. The controlled clocks use a common rectangle with sides at most $\lfloor k(r_j+2\xi)\rfloor+L-1$. Their direct sum uses the maximum degree in each class. Estimation and reversal add $O(\sqrt{k})$ to each degree. In the reversed circuit each sign query is again a forward letter, since the signs are self-adjoint. Thus the polynomial remains contractive on arbitrary contractions, without introducing adjoint variables. The budgets are at most $\lceil k(r_j+\eta)\rceil$ for large $k$. Letting $\eta$ decrease proves the assertion by closure.
+Take $L=\lfloor k\xi\rfloor$ for sufficiently large $k$. Lemma~\ref{compression} gives error $O(1/k)$. The controlled clocks use a common rectangle with sides at most $\lfloor k(r_j+2\xi)\rfloor+L-1$. Their direct sum uses the maximum degree in each class. Estimation and reversal add $O(\sqrt{k})$ to each degree. We count degrees in the gate sequence, using a forward letter for each query even in the reversed circuit. On signs this implements the inverse because sign queries are self-adjoint. On arbitrary contractions the resulting block is still contractive, whether or not the readout registers return to their initial state. The budgets are at most $\lceil k(r_j+\eta)\rceil$ for large $k$. Letting $\eta$ decrease proves the assertion by closure.
 \end{proof}
 
 The subset construction in Section~4 also preserves separate degree bounds. Let $\cR_{\mathrm{all}}(f)$ be defined as in Section~1 for the contractive columns of Lemma~\ref{alllower}, with minimum success tending to one.

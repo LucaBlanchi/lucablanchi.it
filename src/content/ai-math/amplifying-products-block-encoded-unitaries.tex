@@ -39,7 +39,7 @@ Let $B_j$ be unitaries with a designated block
 \[
  (\langle 0|\otimes I)B_j(|0\rangle\otimes I)=yU_j,\qquad 1\le j\le k,
 \]
-where the $U_j$ act on the same finite-dimensional space. We allow all unitary completions and arbitrary finite dimensions. One query applies the direct sum of $I$, all $B_j$ and all $B_j^*$. Thus both the index and the direction are under coherent control. Known gates are free. The algorithm may depend on the dimensions and on $y$.
+where the $U_j$ are unitaries acting on the same finite-dimensional space. We allow all unitary completions and arbitrary finite dimensions. One query applies the direct sum of $I$, all $B_j$ and all $B_j^*$. Thus both the index and the direction are under coherent control. Known gates are free. The algorithm may depend on the dimensions and on $y$.
 
 The output of a circuit $C$ is a block $L^*CR$ between fixed isometries. Its error is
 $\|L^*CR-U_k\cdots U_1\|$ in operator norm, with the phase fixed and without renormalization. Write $e_{t,k}(y)$ for the optimal worst-case error with at most $t$ queries, taking the supremum of the dimension-specific optima. Let $Q_\varepsilon(k,y)$ be the least $t$ with $e_{t,k}(y)\le\varepsilon$.
@@ -75,7 +75,7 @@ For $t<k$ the error is one.
 The converse already holds for scalar targets and two-dimensional encodings. Section~\ref{sec:cliff} gives a different example where the algorithm has access to every sign in a linear combination defining each target. There the same theorems hold although the algorithm need never call the block encoding used in our upper bound.
 
 \subsection*{Related work}
-Product constructions such as \cite{DLX} address the cost of encoding matrix products. Here the output must have amplitude close to one. In the reflection model the purifier of Belovs and Jeffery \cite[Theorem 3.7]{BJ} has query weight $1/y$ at gap $y$. Low \cite[Section 5]{Low} studies compositions of matrix transformations via transfer functions. We ask for a bound on the number of calls in every run and determine the order of its correction at small error.
+Product constructions such as \cite{DLX} address the cost of encoding matrix products. Here the output must have amplitude close to one. In the reflection model the purifier of Belovs and Jeffery \cite[Theorem 3.7]{BJ} has query weight $1/y$ at gap $y=2\delta$ in their notation. Low \cite[Sections 5.2--5.3.1]{Low} studies compositions of matrix transformations via transfer functions. We ask for a bound on the number of calls in every run and determine the order of its correction at small error.
 
 Our construction uses a circuit clock \cite{CGD} and qubitization \cite{LC}. Osborne and Linden \cite{OL} used packets of cube-root width in a spin chain. The dispersion relation below also occurs in the discrete walk of Bisio, D'Ariano and Tosini \cite{BDT}. Sunada and Tate \cite[Theorems 1.3 and 1.4]{ST} describe the transition and large deviations of walks on the line. To prove optimality among arbitrary query algorithms we derive a bound for incomplete polynomials, whose restricted range was studied by Saff and Varga \cite{SV}.
 
@@ -130,7 +130,7 @@ At $u=y$ the target is $\prod_j g_jh_j$. Keep the circuit fixed and let $p(u)$ b
  p(u)=u^k q(u^2),\quad \deg p\le t,\quad |p(u)|\le1
  \ \ (-1\le u\le1),\qquad p(y)\ge1-\varepsilon
 \end{equation}
-for error $\varepsilon$. The norm bound holds because all the deformed queries are unitary. If $t<k$, the overlap vanishes, and the zero block attains error one.
+for error $\varepsilon$. The norm bound holds because all the deformed queries are unitary. By compactness of the unit ball of polynomials of degree at most $t$ in the uniform norm on $[-1,1]$, \eqref{eq:jet} also holds for a limiting polynomial at the infimum error. If $t<k$, the overlap vanishes, and the zero block attains error one.
 
 \begin{lemma}\label{lem:tilt}
 Every polynomial in \eqref{eq:jet} satisfies $|p(y)|\le\exp(tA(s)-ks)$ for all $s\ge0$.
@@ -315,7 +315,7 @@ Conversely attenuate the one-call block by a known flag to amplitude $\sin\phi$,
 
 For the same fixed positive error on one block and on the entire tensor product, the ratio of the single-copy cost to the limiting cost per copy tends as $n\to\infty$ to $\arcsin(1-\varepsilon)$. This exceeds one precisely for $\varepsilon<1-\sin 1$. Separate approximations at error $\varepsilon$ need not give product error $\varepsilon$.
 
-There is also an exact saving. At $n=2$ one copy costs three queries. Two copies need at least four since \eqref{eq:jet} for $t\le3$ gives overlap at most $y^2$. On a path of three vertices prepare the unique incident half-edge at either endpoint and the uniform pair at the middle. After conjugation the two entries of $H$ along the path are $y/\sqrt2$. The endpoint entry of $-T_4(H)$ is $4y^2(1-y^2)=1$. Thus four queries suffice.
+At zero error and $n=2$, one copy costs three queries. Two copies need at least four since \eqref{eq:jet} for $t\le3$ gives overlap at most $y^2$. On a path of three vertices prepare the unique incident half-edge at either endpoint and the uniform pair at the middle. After conjugation the two entries of $H$ along the path are $y/\sqrt2$. The endpoint entry of $-T_4(H)$ is $4y^2(1-y^2)=1$. Thus four queries suffice.
 
 \begin{thebibliography}{99}
 \bibitem{BJ} A. Belovs and S. Jeffery, Space-efficient quantum error reduction without log factors, \href{https://arxiv.org/abs/2502.09249}{arXiv:2502.09249}.
