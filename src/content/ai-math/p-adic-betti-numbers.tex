@@ -14,6 +14,7 @@
 \setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
 \setlength{\evensidemargin}{\oddsidemargin}
 \setlength{\emergencystretch}{1.5em}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
 \title[Realization and integrality of p-adic Betti numbers]{Realization and Integrality\\ of p-Adic Betti Numbers}
 \author{Luca Blanchi}
@@ -320,7 +321,7 @@ Fix this embedding on \(A\) and send \(b \in B\) to \(U^{\eta}\iota(b)U^{- \eta}
 
 Taking the entire \(D \times Q\) of §6 as the first factor in this trivial-quotient construction gives dimension five with torsion. Replacing \(Q\) there by \(\operatorname{UT}_{3}\left( {\mathbb{Z}}_{p} \right)\) gives dimension eight without torsion. In the latter case lift the column and impose invariance under generators of the reduction kernel by adjoining their differences from one. Coset sums again recover the finite factor. The prescribed reduction in §7.3 achieves both dimension five and torsion-freeness.
 
-\noindent\textbf{Finite checks.} The \href{https://lucablanchi.it/ai-math/checks/verify_p_adic_betti.py}{Python verifier} (\texttt{anc/verify\_p\_adic\_betti.py}) checks the example in §1.1, the two tests and their simultaneous use, the matrix units and residue choices, the finite quotient of §7.5 and sample cellular boundaries. It also checks (A.1) directly on regular modules.
+\noindent\textbf{Finite checks.} The \suppfile{verify_p_adic_betti.py}{Python verifier} (\texttt{anc/verify\_p\_adic\_betti.py}) checks the example in §1.1, the two tests and their simultaneous use, the matrix units and residue choices, the finite quotient of §7.5 and sample cellular boundaries. It also checks (A.1) directly on regular modules.
 
 \appendix
 \section{Reading digits in the Heisenberg group}

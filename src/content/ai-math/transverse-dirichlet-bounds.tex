@@ -18,6 +18,7 @@
 
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
 \title[Dirichlet eigenvalues and transverse multipliers]{Lower Bounds for Dirichlet Eigenvalues by Transverse Fourier Multipliers}
 \author{Luca Blanchi}
@@ -423,7 +424,7 @@ Filling a hole replaces its cost by $w_jh_j/4$ by domain monotonicity. Choose th
 \appendix
 \section{Verification of the multiplier bounds}
 
-Run \href{https://lucablanchi.it/ai-math/checks/transverse/verify.py}{\texttt{python3 verify.py}} with assertions enabled in the extracted \href{https://lucablanchi.it/ai-math/checks/transverse-dirichlet-bounds-proof.zip}{verification archive} or in the \texttt{anc/} directory of the source archive. The only other files needed are the \href{https://lucablanchi.it/ai-math/checks/transverse/matrices.json}{nine matrices} and the \href{https://lucablanchi.it/ai-math/checks/transverse/obstruction.py}{two-interval calculation}. The checks use integer and rational arithmetic. The displayed decimal slopes are diagnostic only.
+Run \suppfile{transverse/verify.py}{\texttt{python3 verify.py}} with assertions enabled in the extracted \suppfile{transverse-dirichlet-bounds-proof.zip}{verification archive} or in the \texttt{anc/} directory of the source archive. The only other files needed are the \suppfile{transverse/matrices.json}{nine matrices} and the \suppfile{transverse/obstruction.py}{two-interval calculation}. The checks use integer and rational arithmetic. The displayed decimal slopes are diagnostic only.
 
 \subsection{Data and quadratic forms}
 

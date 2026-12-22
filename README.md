@@ -59,8 +59,14 @@ There is no network submission or automatic attestation.
 
 ## Python supplements
 
-Link each script and required data file in the TeX using
-`https://lucablanchi.it/ai-math/checks/...`. Keep the files under
+Keep papers independent of the personal website. Cite other papers using
+permanent records (Hexagon, DOI or arXiv). Build, check and export reject
+personal site references in manuscripts and ancillary files.
+
+Declare `\newcommand{\suppfile}[2]{#2}` once before `\begin{document}`.
+Use e.g. `\suppfile{verify_lens.py}{\texttt{anc/verify\_lens.py}}`.
+The PDF prints the label, and the HTML renderer adds the download link.
+The first argument is a path relative to the checks directory. Keep files under
 `public/ai-math/checks/`. The site offers a single script directly. For a
 package, use a dedicated directory and link `<slug>-proof.zip` from the paper.
 The build generates this ZIP from the linked files, the optional README.md

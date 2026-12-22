@@ -18,6 +18,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
 \title[Biased random binary polynomials]{Irreducibility and Autocorrelation of Biased Random Binary Polynomials}
 \author{Luca Blanchi}
@@ -342,7 +343,7 @@ Intersections have degree at least three, so contribute $O\left( v^{-3/2} \right
 \appendix
 \section{Parameters for \S~3.1}
 
-The first column gives the range of $1000s$. Divide columns $U$ through $\tau$ by $10^7$ and $T$ by $10^6$. The \href{https://lucablanchi.it/ai-math/checks/bernoulli/verify.py}{Python verifier} checks \eqref{eq:4}--\eqref{eq:6} and the prefix estimates in \S~3.3. Run \texttt{python3 anc/verify.py} from the extracted source archive or \texttt{python3 verify.py} in the \href{https://lucablanchi.it/ai-math/checks/biased-random-binary-polynomials-proof.zip}{standalone package} (\href{https://github.com/LucaBlanchi/lucablanchi.it/blob/a6118fdf9db9d2b44f2d2faed93d311bbc5f5d55/public/ai-math/checks/biased-random-binary-polynomials-proof.zip}{archived copy}). As a check, after solving \eqref{eq:4} and \eqref{eq:5} for $T$ and including $1+V^2$, the smallest slack is about $1.54\cdot10^{-7}$ in the fifth row.
+The first column gives the range of $1000s$. Divide columns $U$ through $\tau$ by $10^7$ and $T$ by $10^6$. The \suppfile{bernoulli/verify.py}{Python verifier} checks \eqref{eq:4}--\eqref{eq:6} and the prefix estimates in \S~3.3. Run \texttt{python3 anc/verify.py} from the extracted source archive or \texttt{python3 verify.py} in the \suppfile{biased-random-binary-polynomials-proof.zip}{standalone package}. As a check, after solving \eqref{eq:4} and \eqref{eq:5} for $T$ and including $1+V^2$, the smallest slack is about $1.54\cdot10^{-7}$ in the fifth row.
 
 \begin{center}
 \footnotesize\setlength{\tabcolsep}{2.3pt}

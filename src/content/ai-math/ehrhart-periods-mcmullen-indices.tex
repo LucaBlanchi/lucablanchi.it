@@ -26,6 +26,7 @@
 \DeclareMathOperator{\conv}{conv}
 \DeclareMathOperator{\lcm}{lcm}
 \DeclareMathOperator{\rec}{rec}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
 \title{Ehrhart Periods and McMullen Indices of Rational Polytopes}
 \author{Luca Blanchi}
@@ -248,7 +249,7 @@ The polygon has 17 vertices and
 \]
 The symmetric hull $S=\conv((P-w)\cup(w-P))$ for $w=(0,6000)$ has the same indices and satisfies $L_S(n)=2L_P(n)+1020000n^2-1$.
 
-The \href{https://lucablanchi.it/ai-math/checks/verify_ehrhart.py}{Python verifier} constructs both hulls, computes their indices and counts lattice points by columns for $1\le n\le36$. Three values per residue class modulo $12$ determine the quadratic constituents. The script also checks Lemma~\ref{filter} on 584 caps in dimensions two through five.
+The \suppfile{verify_ehrhart.py}{Python verifier} constructs both hulls, computes their indices and counts lattice points by columns for $1\le n\le36$. Three values per residue class modulo $12$ determine the quadratic constituents. The script also checks Lemma~\ref{filter} on 584 caps in dimensions two through five.
 
 \begin{thebibliography}{BSW}
 \raggedright

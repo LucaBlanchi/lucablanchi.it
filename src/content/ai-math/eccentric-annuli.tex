@@ -18,6 +18,7 @@
 
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
 \title[Pólya inequality for eccentric annuli]{A Quantitative Dirichlet Pólya Inequality for Eccentric Annuli}
 \author{Luca Blanchi}
@@ -282,12 +283,12 @@ The last row bounds $0.155 C_k$ minus the right side of \eqref{excess} from belo
 
 \section{Finite checks and error bounds}\label{checks}
 
-Run \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/verify.py}{\texttt{python3 verify.py}} in the extracted \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli-proof.zip}{verification archive} or in \texttt{anc/} in the source archive. The checks require Python 3.10 or later and NumPy, with assertions enabled. They use only integer arithmetic. We give the error estimates for each step below.
+Run \suppfile{eccentric-annuli/verify.py}{\texttt{python3 verify.py}} in the extracted \suppfile{eccentric-annuli-proof.zip}{verification archive} or in \texttt{anc/} in the source archive. The checks require Python 3.10 or later and NumPy, with assertions enabled. They use only integer arithmetic. We give the error estimates for each step below.
 
 \subsection{Disk counts}
-In \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/rotation.py}{\texttt{rotation.py}} the minimum defining $u$ occurs with one fractional part zero. On bins of width $1/100000$ use its left endpoint value minus $51/100000$, clipped at zero. This follows by shifting the initial term so that the left progression majorizes the given one before taking fractional parts. For the sine use its degree-seven Taylor lower bound at the left endpoint with $\pi$ replaced by $3.14159$.
+In \suppfile{eccentric-annuli/rotation.py}{\texttt{rotation.py}} the minimum defining $u$ occurs with one fractional part zero. On bins of width $1/100000$ use its left endpoint value minus $51/100000$, clipped at zero. This follows by shifting the initial term so that the left progression majorizes the given one before taking fractional parts. For the sine use its degree-seven Taylor lower bound at the left endpoint with $\pi$ replaced by $3.14159$.
 
-To bound the disk counts, \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/disk.py}{\texttt{disk.py}} uses the Jacobi matrix on indices $j>m$ with diagonal $2j/x$ and adjacent entries $-1$. Its nonpositive index is $n_m$. Indeed it has compact resolvent, is positive for small $x$ and decreases strictly. The Bessel recurrence gives the square summable solution $J_j(x)$, unique up to scale by the constant discrete Wronskian. Thus its zero crossings occur precisely at $J_m(x)=0$. Eliminating indices above $\lceil x\rceil+32$ subtracts a number in $[0,1]$ from the last diagonal by backwards iteration, since the tail diagonals exceed two. The same pivots work for all suffixes, so each negative pivot at $j$ contributes $2j-1$ with multiplicities.
+To bound the disk counts, \suppfile{eccentric-annuli/disk.py}{\texttt{disk.py}} uses the Jacobi matrix on indices $j>m$ with diagonal $2j/x$ and adjacent entries $-1$. Its nonpositive index is $n_m$. Indeed it has compact resolvent, is positive for small $x$ and decreases strictly. The Bessel recurrence gives the square summable solution $J_j(x)$, unique up to scale by the constant discrete Wronskian. Thus its zero crossings occur precisely at $J_m(x)=0$. Eliminating indices above $\lceil x\rceil+32$ subtracts a number in $[0,1]$ from the last diagonal by backwards iteration, since the tail diagonals exceed two. The same pivots work for all suffixes, so each negative pivot at $j$ contributes $2j-1$ with multiplicities.
 
 Writing $p_j$ for a pivot, elimination gives $p_j=2j/x-1/p_{j+1}$. At scale $S=2^{30}$ use a terminal subtraction of $S$ for upper counts and zero for lower counts. At earlier steps the scaled pivot is
 \[
@@ -296,7 +297,7 @@ Writing $p_j$ for a pivot, elimination gives $p_j=2j/x-1/p_{j+1}$. At scale $S=2
 \]
 where $\widehat p_{j+1}$ is the preceding scaled pivot. Use the minus sign for upper counts and the plus sign for lower counts. If the result vanishes, move one further unit in the same direction. Each floor costs less than one unit, so this is exact elimination with strict diagonal perturbations of the required signs. All operations fit in signed 64 bits. Indeed $j\le7532$, $2jFS<2^{55}$ and the reciprocal term has modulus at most $S^2$.
 
-The running maximum of $4F^2D(y)$ as bounded in Section~\ref{small} is $41771690000$ in grid units. The inner counts are checked to be nondecreasing through the exceptional range $y<55$. The file \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/boxes.py}{\texttt{boxes.py}} groups the resulting triples by integer square roots.
+The running maximum of $4F^2D(y)$ as bounded in Section~\ref{small} is $41771690000$ in grid units. The inner counts are checked to be nondecreasing through the exceptional range $y<55$. The file \suppfile{eccentric-annuli/boxes.py}{\texttt{boxes.py}} groups the resulting triples by integer square roots.
 
 \subsection{Bessel data}
 Both regimes use $P_m(v)=(\pi/2)Y_m(v)-(\log(v/2)+\gamma)J_m(v)$, with Euler's constant $\gamma$. For $m=0,1$ sum the power series for $J_m$ and the same terms multiplied by $-(H_j+H_{j+m})/2$ for $P_m$, where $j$ starts at zero and $H_j$ denotes a harmonic number. Subtract $1/v$ for $P_1$ \cite[10.8.1]{dlmf}. Use the order recurrence thereafter.
@@ -312,12 +313,12 @@ Set $b_l=P_{|l|}/J_{|l|}$ and $q_0=2^{46}$. At an auxiliary disk with centre dis
 \]
 bounds $(\pi/2)Q$ from above. Indeed the common logarithmic constant cancels before truncation by unitarity. The omitted $b_l$ are negative since $P_{L+1}<P_L<0$ is checked with slack and propagates by the recurrence, while $J_l(X)>0$ for $l>X$ by the radial Rayleigh quotient.
 
-The file \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/certify.py}{\texttt{certify.py}} checks $|J|>2^{-100}$ and $|P|\le2^{100}$ on the computed values used in division. It counts disk modes by successive sign changes with weights $2m+1$, since adjacent orders interlace. For $-\log s$ use 300 terms of twice the inverse hyperbolic tangent series at $(1-s)/(1+s)\le9/11$, with tail below $2^{-150}$ and rounding below $2^{-2300}$ before rescaling.
+The file \suppfile{eccentric-annuli/certify.py}{\texttt{certify.py}} checks $|J|>2^{-100}$ and $|P|\le2^{100}$ on the computed values used in division. It counts disk modes by successive sign changes with weights $2m+1$, since adjacent orders interlace. For $-\log s$ use 300 terms of twice the inverse hyperbolic tangent series at $(1-s)/(1+s)\le9/11$, with tail below $2^{-150}$ and rounding below $2^{-2300}$ before rescaling.
 
-At scale $q_0$ the entry errors for $U$ and the two diagonals are bounded by 2, 2 and 4 units. With $A=L+M+2$ the operator error of $U$ is at most $2A/q_0$ by the Frobenius bound. Expanding the product and using $\|U\|\le1$ gives the upward correction $(8A\max|\widehat b_l|+20)/q_0$ in real units, with $\widehat b_l$ the computed outer values. For each required index $p=k+j+1-B(Xs)>0$, the \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/bases.json}{integer trial matrix} has $p$ columns. Compression of the corrected matrix to these columns has negative diagonal and is strictly diagonally dominant. This verifies both the dimension and the sign.
+At scale $q_0$ the entry errors for $U$ and the two diagonals are bounded by 2, 2 and 4 units. With $A=L+M+2$ the operator error of $U$ is at most $2A/q_0$ by the Frobenius bound. Expanding the product and using $\|U\|\le1$ gives the upward correction $(8A\max|\widehat b_l|+20)/q_0$ in real units, with $\widehat b_l$ the computed outer values. For each required index $p=k+j+1-B(Xs)>0$, the \suppfile{eccentric-annuli/bases.json}{integer trial matrix} has $p$ columns. Compression of the corrected matrix to these columns has negative diagonal and is strictly diagonally dominant. This verifies both the dimension and the sign.
 
 \subsection{The four integral bounds}
-The script \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/central.py}{\texttt{central.py}} uses the nearest $j/40$ to $t$, breaking ties downwards. The four index ranges end at $200,480,720,880$, starting at 58. The test $80k\le3j+2$ covers $k\le1.5t$. Rounding $t$ costs at most $0.04$ in the integral by $|\partial_t\phi|\le2$. Midpoint quadrature at spacing $0.002$ costs at most $0.009$ by the second derivative bound above.
+The script \suppfile{eccentric-annuli/central.py}{\texttt{central.py}} uses the nearest $j/40$ to $t$, breaking ties downwards. The four index ranges end at $200,480,720,880$, starting at 58. The test $80k\le3j+2$ covers $k\le1.5t$. Rounding $t$ costs at most $0.04$ in the integral by $|\partial_t\phi|\le2$. Midpoint quadrature at spacing $0.002$ costs at most $0.009$ by the second derivative bound above.
 
 Table errors cost less than $0.001$. Integer square roots and 75 arcsine terms give the geometry to within $2\cdot10^{-10}$ by a tail bound $0.8^{151}/(1-0.8^2)$. Reduce angles modulo $2\pi$ to ten decimal places and round down to a mesh of width $10^{-4}$. On $[0,3.142]$ the degree-40 cosine series with terms floored in units of $10^{-7}$ adds less than $0.000003$ pointwise.
 
@@ -332,7 +333,7 @@ For interpolation, Nicholson's integral with $v=2r\sinh u$ expresses $r(J_m^2+Y_
 
 Put $\Delta(r)=A(r+\delta)-A(r)$ and $P=\Delta(r+\delta)-\Delta(r-\delta)+0.2\delta$. The sum of absolute interpolation errors of individual turns on this cell is at most $P/4$. For each convex term, the chord error is bounded by the product of the interpolation weights times the difference of the next and previous increments. Reversing the sign for order zero costs at most $0.2\delta$ inside $P$. Linearizing the cosine about the interpolated phase therefore costs, together with the turn error, at most $(1+0.38\pi)P/4<0.55P$. The second-order cost is at most $0.19\pi^2\sum_m(\Delta a_m)^2/2\le0.38\delta\Delta(r)$ by the two-point variance bound and the slope bound $0.4$. Add $\delta^2/16$ for the quadratic. These errors add under successive interpolation in the two coordinates.
 
-At each node \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/levels.py}{\texttt{levels.py}} retains orders through $M=\lceil r\rceil+9\lceil\lceil r\rceil^{1/3}\rceil+10<490$. It checks $|J_m|>2^{-150}$ on the approximations. Add the disk count to the sum of fractional turns obtained from the argument of
+At each node \suppfile{eccentric-annuli/levels.py}{\texttt{levels.py}} retains orders through $M=\lceil r\rceil+9\lceil\lceil r\rceil^{1/3}\rceil+10<490$. It checks $|J_m|>2^{-150}$ on the approximations. Add the disk count to the sum of fractional turns obtained from the argument of
 \[
  -2\operatorname{sgn}(J_m)(P_m+(\log(r/2)+\gamma)J_m)+i\pi|J_m|.
 \]
@@ -340,7 +341,7 @@ Its imaginary part fixes the branch. At scale $2^{46}$, reduction to $[1,2]$ and
 
 Each angle and fractional turn error is below 5000 units since the logarithmic error multiplies $J_m$. The last argument is below 10000 units and $(M+1)/r\ge1.01$, so the geometric tail above costs less than $10^{-8}$ in turns. The error on $A$ is below $2\cdot10^{-7}$ including conversion to units $10^{-8}$. Add 100 and 50 such units to $P$ and $\Delta$ respectively.
 
-Finally \href{https://lucablanchi.it/ai-math/checks/eccentric-annuli/mesh.py}{\texttt{mesh.py}} uses $Z=S-1$ and
+Finally \suppfile{eccentric-annuli/mesh.py}{\texttt{mesh.py}} uses $Z=S-1$ and
 \[
  C_k=-\operatorname{Re}\sum_m
  (Z_m(x)+Z_m(y)+Z_{m+k}(x)\overline{Z_m(y)}).

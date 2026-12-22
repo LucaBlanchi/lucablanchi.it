@@ -56,6 +56,8 @@ def render(tex, aux):
     macros = '\n'.join(re.findall(r'^\\newcommand.*', preamble, re.M))
     macros += re.sub(r'\\DeclareMathOperator{(.*?)}{(.*?)}', r'\\newcommand{\1}{\\operatorname{\2}}',
                      '\n'.join(re.findall(r'^\\DeclareMathOperator.*', preamble, re.M)))
+    # In print the label is plain text. Only HTML links to the site's downloads.
+    body = re.sub(r'\\suppfile\{([\w./-]+)\}', r'\\href{/ai-math/checks/\1}', body)
     body = body.split(r'\end{document}')[0]
     body = re.sub(r'\\begin{thebibliography}{.*?}', r'\\section*{References}', body)
     body = body.replace(r'\end{thebibliography}', '')
@@ -136,7 +138,7 @@ def render(tex, aux):
     missing = set(re.findall('href="#([^"]+)"', result))-set(ids)
     if missing or len(ids)!=len(set(ids)):
         raise ValueError(f'Check anchors {missing}')
-    return result.replace('https://lucablanchi.it/ai-math/checks/', '/ai-math/checks/')
+    return result
 
 
 def metadata(tex):
@@ -165,6 +167,9 @@ def metadata(tex):
 
 
 def process(source, action):
+    tex = source.read_text()
+    if 'lucablanchi.it' in tex.lower():
+        raise ValueError('Use permanent citations and local ancillary files in manuscripts')
     slug = source.stem
     path = DEST / (slug+'.json')
     document = DEST / (slug+'.pdf')
@@ -179,7 +184,6 @@ def process(source, action):
     if fresh and action == 'build':
         supplements(slug, data['html'], action)
         return
-    tex = source.read_text()
     meta, fields = metadata(tex)
     if not fresh or action=='rebuild':
         with tempfile.TemporaryDirectory() as temp:

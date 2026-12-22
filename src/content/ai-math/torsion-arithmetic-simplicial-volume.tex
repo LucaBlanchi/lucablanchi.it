@@ -33,6 +33,7 @@
 \newcommand{\tpose}{^{\mathsf T}}
 \newcommand{\Alt}{\operatorname{Alt}}
 \newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
 \title[Torsion and stable integral simplicial volume]{Torsion, Exceptional Primes and Stable Integral Simplicial Volume}
 \author{Luca Blanchi}
@@ -426,7 +427,7 @@ Extend to a cellular map $X\to C\cup_{i\eta}e^n$ of relative degree one. There a
 
 \subsection{Finite checks}
 
-The script \href{https://lucablanchi.it/ai-math/checks/verify_moore2.py}{\texttt{verify\_moore2.py}} uses only Python 3. It closes the facet identifications under deletion, constructs the alternating boundary matrices and kills the edges of a spanning tree followed by edges eliminated by triangle relations. In the five-dimensional two-simplex model the face counts are $(1,1,1,2,5,2)$ and the nonzero diagonal entries of the last two boundary maps are $(1,2)$ and $(1)$, with $\partial_5\sigma=-2\partial_5\tau$. For the lower bound it checks simple connectivity and vanishing integral homology in degrees one through $r$ by integer elimination, hence the required connectivity by Hurewicz. There are $6,25,145$ models respectively. Besides the matchings there is one partition into two quadruples in dimension seven and a choice of one opposite pair and two quadruples in dimension nine.
+The script \suppfile{verify_moore2.py}{\texttt{anc/verify\_moore2.py}} uses only Python 3. It closes the facet identifications under deletion, constructs the alternating boundary matrices and kills the edges of a spanning tree followed by edges eliminated by triangle relations. In the five-dimensional two-simplex model the face counts are $(1,1,1,2,5,2)$ and the nonzero diagonal entries of the last two boundary maps are $(1,2)$ and $(1)$, with $\partial_5\sigma=-2\partial_5\tau$. For the lower bound it checks simple connectivity and vanishing integral homology in degrees one through $r$ by integer elimination, hence the required connectivity by Hurewicz. There are $6,25,145$ models respectively. Besides the matchings there is one partition into two quadruples in dimension seven and a choice of one opposite pair and two quadruples in dimension nine.
 
 For the square, on each top simplex choose four indices $j_0<\cdots<j_3$. Split them by the parity of $j_i+i$ and keep splits into two pairs. Multiply the cochain values on the two faces obtained by deleting the respective pairs and sum modulo two \cite[Definition~2 and Theorem~4]{MM}. Our identifications give semisimplicial sets. The canonical cup-$i$ diagonal is defined on these by the same formula on each characteristic simplex \cite[Section~4.1 and Theorem~4.2]{MMS}. Freely adjoining degeneracies leaves the normalised chains unchanged. The script finds the upper witnesses and tests every mod-two cocycle in degree $n-2$ for the lower bound.
 
@@ -439,7 +440,7 @@ For $m_2=2$ use at least $\max(4,c_2R_2)$ copies of $B$ and the earlier multipli
   Integral and $p$-adic simplicial volumes of real projective spaces and lens spaces,
   preprint, 2026, \href{https://hexagonmath.org/2612.03086v1}{Hexagon 2612.03086v1}.
 
-\bibitem{Cap} L. Blanchi, \href{https://lucablanchi.it/ai-math/cap-products-simplicial-volume}{Cap products and lower bounds for integral simplicial volume}, preprint, 2026.
+\bibitem{Cap} L. Blanchi, \href{https://hexagonmath.org/2612.05952v1}{Cap products and lower bounds for integral simplicial volume}, preprint, 2026.
 
 \bibitem{HMR} P. Hilton, G. Mislin and J. Roitberg,
   \emph{Localization of Nilpotent Groups and Spaces},

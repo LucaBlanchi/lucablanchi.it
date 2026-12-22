@@ -21,6 +21,7 @@
 \newcommand{\F}{\mathbb F}
 \newcommand{\HH}{\mathbb H}
 \newcommand{\vol}[2]{\lVert #1,\partial #1\rVert_{#2}}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
 \title[Mass and support in dimension three]{Mass and Support of Integral Fundamental Cycles in Dimension Three}
 \author{Luca Blanchi}
@@ -223,7 +224,7 @@ We enumerate circuits of size at most five among the $19^3$ columns. Start with 
 At each step count incidences in nonzero rows after cancellation within each column. A row occurring once must be met again. Choose one such row and branch over all unused columns meeting it above the starting word. With $l$ places left, more than $4l$ such rows are impossible. If there are none, test dependence by exact elimination and stop on any dependence, recording only circuits. For an independent set branch over columns meeting any used row. This suffices because the incidence graph of a circuit is connected, as otherwise its relation splits. Repeated sets need only be visited once.
 
 The search gives $2672$ circuit supports detected modulo two and $4751$ modulo five. No union has size at most five. This proves Theorem~\ref{main}. Running
-\href{https://lucablanchi.it/ai-math/checks/verify_lens.py}{\texttt{verify\_lens.py}}
+\suppfile{verify_lens.py}{\texttt{anc/verify\_lens.py}}
 with Python 3.10 or later reproduces both searches and checks the three explicit cycles.
 
 \begin{thebibliography}{99}

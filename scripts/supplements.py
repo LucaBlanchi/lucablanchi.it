@@ -44,6 +44,9 @@ def supplements(slug, html, action):
             raise ValueError(f'Duplicate ancillary filename: {name}')
         ancillary[name] = data
 
+    if any(b'lucablanchi.it' in content.lower() for content in ancillary.values()):
+        raise ValueError('Remove personal site references from ancillary files')
+
     if len(files) > 1 or bundle in links:
         folders = {p.parent for p in files.values()}
         if len(folders) != 1 or CHECKS in folders:

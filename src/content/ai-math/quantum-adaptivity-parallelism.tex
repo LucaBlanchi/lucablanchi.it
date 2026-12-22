@@ -18,6 +18,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
 \title[The critical window for nonadaptive queries]{The Critical Window for Nonadaptive Quantum Query Complexity}
 \author{Luca Blanchi}
@@ -400,10 +401,10 @@ Thus both deficits are asymptotic to $\gamma$ as $a\to\infty$.
 \appendix
 \section{Numerical certificates}\label{sec:cert}
 
-The \href{https://lucablanchi.it/ai-math/checks/quantum-adaptivity-parallelism-proof.zip}{verification archive} contains
-\href{https://lucablanchi.it/ai-math/checks/quantum-adaptivity-parallelism/upper.py}{\texttt{upper.py}},
-\href{https://lucablanchi.it/ai-math/checks/quantum-adaptivity-parallelism/lower.py}{\texttt{lower.py}} and
-\href{https://lucablanchi.it/ai-math/checks/quantum-adaptivity-parallelism/steps.tsv}{\texttt{steps.tsv}}.
+The \suppfile{quantum-adaptivity-parallelism-proof.zip}{verification files} in \texttt{anc/} contain
+\suppfile{quantum-adaptivity-parallelism/upper.py}{\texttt{upper.py}},
+\suppfile{quantum-adaptivity-parallelism/lower.py}{\texttt{lower.py}} and
+\suppfile{quantum-adaptivity-parallelism/steps.tsv}{\texttt{steps.tsv}}.
 With Python 3 and \texttt{python-flint} 0.9.0, run \texttt{python3 upper.py} and \texttt{python3 lower.py} in the directory containing these files, keeping assertions enabled. Both checks use Arb ball arithmetic.
 
 \subsection{Upper bound on the bias}

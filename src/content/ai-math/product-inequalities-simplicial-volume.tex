@@ -33,6 +33,7 @@
 \newcommand{\tpose}{^{\mathsf T}}
 \newcommand{\Alt}{\operatorname{Alt}}
 \newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
 \title[Product inequalities for simplicial volume]{Product Inequalities for Simplicial Volume}
 \author{Luca Blanchi}
@@ -75,7 +76,7 @@ For $2\le p\le4$, $q\ge p$ and $(p,q)\ne(4,4)$ one has
 \]
 with $\eta=1$ for $p=2$, $\eta=1/2$ for $p=3$, and $\eta=1/48$ for $p=4$, $q\ge5$.
 \end{theorem}
-We use triangulations for $p=2,3$ and rational chains for $p=4$. The \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume-proof.zip}{verification archive} contains the two finite computations for the upper bound.
+We use triangulations for $p=2,3$ and rational chains for $p=4$. The \suppfile{product-inequalities-simplicial-volume-proof.zip}{verification files} in \texttt{anc/} contain the two finite computations for the upper bound.
 
 Over the integers the shuffle upper bound still holds. In answer to L\"oh \cite[Question~4.10]{Odd}, Section~\ref{integral} rules out every positive lower constant even in fixed dimensions. We conclude with a relative example.
 
@@ -211,7 +212,7 @@ Each open top cell receives local degree one from each of $p+1$ incidences befor
 \end{proof}
 
 \subsection{Triangulations in dimensions two and three}
-Let $t(p,q)$ denote the least size of a triangulation of $P\times D$ using its vertices. Seacrest and Su \cite{SS} give $t(2,2)\le10$. For $t(3,3)\le39$ we give the integer lifting data in \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume/lift.py}{\texttt{lift.py}}. Take the origin, $(3,0,0),(0,3,0)$ and $(1,1,\pm3)$ in the first factor and the standard simplex in the second. An affine change of coordinates takes the first factor to the required bipyramid. The certificate lists 39 sets of seven vertices. In each case the affine interpolant of the listed heights lies strictly below every other lifted vertex. The absolute affine determinants sum to $1080=2\cdot3^3\binom63$, the normalised volume. The projected lower facets therefore cover the product without overlap of interiors.
+Let $t(p,q)$ denote the least size of a triangulation of $P\times D$ using its vertices. Seacrest and Su \cite{SS} give $t(2,2)\le10$. For $t(3,3)\le39$ we give the integer lifting data in \suppfile{product-inequalities-simplicial-volume/lift.py}{\texttt{lift.py}}. Take the origin, $(3,0,0),(0,3,0)$ and $(1,1,\pm3)$ in the first factor and the standard simplex in the second. An affine change of coordinates takes the first factor to the required bipyramid. The certificate lists 39 sets of seven vertices. In each case the affine interpolant of the listed heights lies strictly below every other lifted vertex. The absolute affine determinants sum to $1080=2\cdot3^3\binom63$, the normalised volume. The projected lower facets therefore cover the product without overlap of interiors.
 
 For larger $q$ we have
 \[
@@ -234,7 +235,7 @@ $w\mapsto\det(w,F)$ is the sum of the coordinates on $X$. Both functionals vanis
 
 An isolated column gives a face in $P\times\partial D$. An isolated apex gives a simplex in one half. These last faces all have the same geometric sign: the affine dependence of the vertices of $P$ has equal signs at the two apices. Choose the overall orientation to make this sign positive.
 
-For $q=5$ the file \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume/trees45.json}{\texttt{trees45.json}} gives 16 trees with positive integer weights totalling 24. Both apices are leaves at the same column, so their removals give reflected pairs. For each remaining deletion discard isolated columns and equal component types. Sort the two types and add the weight with sign according to that sorting. The sum of absolute totals is 47. For reproducibility \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume/check.py}{\texttt{check.py}} encodes a rooted tree by its colour followed by the sorted strings of its children and a closing parenthesis. The minimum over all roots encodes the unrooted type. This is a complete invariant by induction on the number of vertices. The count bounds the mass by the triangle inequality.
+For $q=5$ the file \suppfile{product-inequalities-simplicial-volume/trees45.json}{\texttt{trees45.json}} gives 16 trees with positive integer weights totalling 24. Both apices are leaves at the same column, so their removals give reflected pairs. For each remaining deletion discard isolated columns and equal component types. Sort the two types and add the weight with sign according to that sorting. The sum of absolute totals is 47. For reproducibility \suppfile{product-inequalities-simplicial-volume/check.py}{\texttt{check.py}} encodes a rooted tree by its colour followed by the sorted strings of its children and a closing parenthesis. The minimum over all roots encodes the unrooted type. This is a complete invariant by induction on the number of vertices. The count bounds the mass by the triangle inequality.
 
 For $q>5$, attach the extra columns as leaves to one base row and average over the four choices of that row. Deleting a new edge gives an isolated column. Every old cancellation survives because an isomorphism of component pairs bijects the possible base rows, including when it reverses the pair. Old isolated columns remain isolated and the two apices still give reflected pairs.
 \end{proof}
@@ -244,7 +245,7 @@ Each simplex obtained by isolating an apex lies in a vertex triangulation of its
 
 Average these fundamental chains with the same symmetries and weights as in Lemma~\ref{identity}, dividing by 24. The resulting chain is $H/24+R'$ with $|R'|_1\le2\binom{q+4}4-2$. Replace $H/24$ by $-K/24$. The relative class is unchanged and the new mass is at most $2\binom{q+4}4-1/24$. Apply Lemma~\ref{patch}.
 \end{proof}
-The argument gives no improvement in bidegree $(4,4)$ or when both degrees are at least five. The separate test in \texttt{check.py} using \href{https://lucablanchi.it/ai-math/checks/product-inequalities-simplicial-volume/dual44.json}{\texttt{dual44.json}} concerns only the tree construction in bidegree $(4,4)$ and is not used in the proof.
+The argument gives no improvement in bidegree $(4,4)$ or when both degrees are at least five. The separate test in \texttt{check.py} using \suppfile{product-inequalities-simplicial-volume/dual44.json}{\texttt{dual44.json}} concerns only the tree construction in bidegree $(4,4)$ and is not used in the proof.
 
 \section{Integral coefficients}\label{integral}
 
@@ -289,7 +290,7 @@ by \cite[Corollary~3]{BFP}. Indeed the cup product of bounded dual classes of no
 
 \begin{thebibliography}{99}
 
-\bibitem{Arithmetic} L. Blanchi, \href{https://lucablanchi.it/ai-math/torsion-arithmetic-simplicial-volume}{Torsion, exceptional primes and stable integral simplicial volume}, preprint, 2026.
+\bibitem{Arithmetic} L. Blanchi, \href{https://hexagonmath.org/abs/2612.05964}{Torsion, exceptional primes and stable integral simplicial volume}, preprint, 2026.
 
 \bibitem{B} M. Bucher, \href{https://www.unige.ch/~bucherka/pdf/SimplVolFiberBundle.pdf}{Simplicial volume of products and fiber bundles}.
 

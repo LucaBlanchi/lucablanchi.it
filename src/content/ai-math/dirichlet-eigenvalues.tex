@@ -15,6 +15,7 @@
 \setlength{\evensidemargin}{\oddsidemargin}
 \setlength{\emergencystretch}{1.5em}
 \newtheorem{theorem}{Theorem}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
 \title[Lower bounds for Dirichlet eigenvalues]{Universal Lower Bounds for Dirichlet Eigenvalues and Rigidity of Spectral Clusters}
 \author{Luca Blanchi}
@@ -342,13 +343,13 @@ Write the scalar inequalities as \(Az \leq b\), the equalities as \(Ez = d\), an
 
 This follows by writing \(c^{T}z = y^{T}Az + s^{T}Ez + e^{T}z\) and maximizing each residual term over its interval. In particular the tests and multipliers need no optimality property.
 
-The \href{https://lucablanchi.it/ai-math/checks/dirichlet/model.py}{Fourier model} and the \href{https://lucablanchi.it/ai-math/checks/dirichlet/two_cutoffs.py}{band constraints} give 5365 coordinates and 1411 positive matrix constraints in each dimension from three to ten. In the plane the finer grid, trace tests and \href{https://lucablanchi.it/ai-math/checks/dirichlet/inverse_energy.py}{additional inverse-energy matrices} give 6457 coordinates and 1725 matrices. The \href{https://lucablanchi.it/ai-math/checks/dirichlet/two-cutoffs.json.gz}{planar data} and the data for dimensions \href{https://lucablanchi.it/ai-math/checks/dirichlet/higher-3.json.gz}{3}, \href{https://lucablanchi.it/ai-math/checks/dirichlet/higher-4.json.gz}{4}, \href{https://lucablanchi.it/ai-math/checks/dirichlet/higher-5.json.gz}{5}, \href{https://lucablanchi.it/ai-math/checks/dirichlet/higher-6.json.gz}{6}, \href{https://lucablanchi.it/ai-math/checks/dirichlet/higher-7.json.gz}{7}, \href{https://lucablanchi.it/ai-math/checks/dirichlet/higher-8.json.gz}{8}, \href{https://lucablanchi.it/ai-math/checks/dirichlet/higher-9.json.gz}{9} and \href{https://lucablanchi.it/ai-math/checks/dirichlet/higher-10.json.gz}{10} specify integer numerators for the multipliers and test vectors with a common positive denominator. For each row of Theorem 1 the rational upper bound \(U\) in (4.1) satisfies
+The \suppfile{dirichlet/model.py}{Fourier model} and the \suppfile{dirichlet/two_cutoffs.py}{band constraints} give 5365 coordinates and 1411 positive matrix constraints in each dimension from three to ten. In the plane the finer grid, trace tests and \suppfile{dirichlet/inverse_energy.py}{additional inverse-energy matrices} give 6457 coordinates and 1725 matrices. The \suppfile{dirichlet/two-cutoffs.json.gz}{planar data} and the data for dimensions \suppfile{dirichlet/higher-3.json.gz}{3}, \suppfile{dirichlet/higher-4.json.gz}{4}, \suppfile{dirichlet/higher-5.json.gz}{5}, \suppfile{dirichlet/higher-6.json.gz}{6}, \suppfile{dirichlet/higher-7.json.gz}{7}, \suppfile{dirichlet/higher-8.json.gz}{8}, \suppfile{dirichlet/higher-9.json.gz}{9} and \suppfile{dirichlet/higher-10.json.gz}{10} specify integer numerators for the multipliers and test vectors with a common positive denominator. For each row of Theorem 1 the rational upper bound \(U\) in (4.1) satisfies
 \[
  U>0,\qquad U^2 c_d^{\,d}<1.
 \]
 Thus \(M^{-2/d}>c_d\), proving (1.2) by §2.1. \qed
 
-In the \href{https://lucablanchi.it/ai-math/checks/dirichlet-eigenvalues-proof.zip}{standalone package} or the source archive's \texttt{anc/} directory, run \href{https://lucablanchi.it/ai-math/checks/dirichlet/verify.py}{\texttt{python3 verify.py}} or \href{https://lucablanchi.it/ai-math/checks/dirichlet/cross_check.py}{\texttt{python3 cross\_check.py}} with Python 3.11 or later and assertions enabled. Both use the same constraints. The first sums outer products before applying (4.1), the second expands each test separately and checks the radial weights by monomial integration. The standalone package includes a \href{https://lucablanchi.it/ai-math/checks/dirichlet/README.md}{guide to the constraints} and \href{https://lucablanchi.it/ai-math/checks/dirichlet/SHA256SUMS}{file hashes}.
+In the \suppfile{dirichlet-eigenvalues-proof.zip}{standalone package} or the source archive's \texttt{anc/} directory, run \suppfile{dirichlet/verify.py}{\texttt{python3 verify.py}} or \suppfile{dirichlet/cross_check.py}{\texttt{python3 cross\_check.py}} with Python 3.11 or later and assertions enabled. Both use the same constraints. The first sums outer products before applying (4.1), the second expands each test separately and checks the radial weights by monomial integration. The standalone package includes a \suppfile{dirichlet/README.md}{guide to the constraints} and \suppfile{dirichlet/SHA256SUMS}{file hashes}.
 
 \section{Volume of an eigenvalue cluster}
 
@@ -474,7 +475,7 @@ On either nonzero interval \(\sqrt{s}f = \sqrt{fg} + \sqrt{(1 - f)(f - g)}\) by 
 \]
 The bound \(l > 2\left( a + a^{3}/3 \right)\) with \(a = 69/389\) puts the mass above \(10/7\) and the deficit below zero. Denote by \(J_0(b)\) the integral of the pointwise supremum of \((b-s)f-g\) over the scalar constraints just stated. Thus \(J_{0}(b) \geq \int\left( (b - s)f - g \right)ds \geq (b - 1)\int fds\) for every \(b > 1\). Even after optimization the scalar coefficient is below \(0.7\).
 
-A \href{https://lucablanchi.it/ai-math/checks/dirichlet/barrier.py}{rational example} on 40 annuli has reciprocal mass \(0.73207429478\ldots\). It satisfies both scalar Cauchy--Schwarz constraints, Speciel's bound \(1/\int f\,ds\ge 2m/(4m-1)\) with \(m\) the mean energy \cite{ref6} and six moment identities for signed momentum, the first two energy moments, compressed gradient energy and its mixed moment with the energy. The script checks these scalar conditions only.
+A \suppfile{dirichlet/barrier.py}{rational example} on 40 annuli has reciprocal mass \(0.73207429478\ldots\). It satisfies both scalar Cauchy--Schwarz constraints, Speciel's bound \(1/\int f\,ds\ge 2m/(4m-1)\) with \(m\) the mean energy \cite{ref6} and six moment identities for signed momentum, the first two energy moments, compressed gradient energy and its mixed moment with the energy. The script checks these scalar conditions only.
 
 \noindent\textbf{Distance to a positive projection.} For a real rank-\(K\) projection let \(Q_{+}\) be the fourth-order frame integral of §6. If \(d_{+}\) is the infimum of the squared Hilbert--Schmidt distance per rank to projections onto \(K\) disjoint normalized nonnegative functions, then
 \[

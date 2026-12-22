@@ -16,6 +16,7 @@
 \setlength{\evensidemargin}{\oddsidemargin}
 \setlength{\emergencystretch}{1.5em}
 \newtheorem{theorem}{Theorem}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
 \title[Projective root symmetries]{Galois Groups of Polynomials with Prescribed Projective Root Symmetries}
 \author{Luca Blanchi}
@@ -295,7 +296,7 @@ Both polynomials retain degree 60. Each entry \(d\) is prime, so it suffices to 
 
 Both primes split completely in \(E\). Taking powers of the two Frobenius elements therefore gives elements of orders 3 and 5 supported on each factor separately. No proper subgroup of \(A_5\) has order divisible by 15, so the image is the full product. On the transformed degree-60 fibre label the roots by \(h\in H_0\) using \(1/g_x(hy)\) with \(J(y)=3\). Sending \((x,y)\) to \((ax,by)\) sends \(h\) to \(a^{-1}hb\) by \eqref{eq:equiv}. This action is faithful since \(H_0\) has trivial centre. Adjoining the action on \(\sqrt5\) doubles its order to 7200 over \(\mathbb Q\). On each transformed exceptional orbit the first factor induces the full group of projective symmetries in the new coordinates. Equations \eqref{eq:cross} and \eqref{eq:fields} thus give order 240 over \(\mathbb Q\). All four actions are transitive.
 
-The \href{https://lucablanchi.it/ai-math/checks/verify_icosahedral.py}{Python verifier} (\texttt{anc/verify\_icosahedral.py}) checks the table and constructs the four polynomials using only the standard library of Python 3.9 or later. Run it with \texttt{-{}-json} to obtain primitive integer coefficients in ascending order.
+The \suppfile{verify_icosahedral.py}{Python verifier} (\texttt{anc/verify\_icosahedral.py}) checks the table and constructs the four polynomials using only the standard library of Python 3.9 or later. Run it with \texttt{-{}-json} to obtain primitive integer coefficients in ascending order.
 
 \begin{thebibliography}{99}
 \bibitem{ref1}
