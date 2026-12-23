@@ -111,7 +111,7 @@ The ordinary Haar case belongs to Jacobi ensemble theory \cite{Collins,Johnstone
 
 Jiang \cite{J} samples both rows and columns of a flat unitary. Here the column set in a tensor eigenbasis has product structure. Jiang and Xu \cite{JX} prove edge convergence for projections with centered entries $O(N^{-1/2+1/32768})$. With two equal Haar factors, entries sharing one coordinate typically have size $N^{-1/4}$. Their example of vanishing coherence uses fully sampled blocks to force an eigenvalue at one. Our construction keeps the endpoint multiplicities minimal away from the critical lines and preserves \eqref{loo}. The exceptional eigenvalues remain strictly inside $(0,1)$. Kline \cite[Theorem 1]{Kline} uses a common random signed permutation in the conjugating matrices. The Cartesian column set here is not uniformly permuted. Erasure results for tensor codes \cite{PSZ} also concern ranks of restrictions. We need quantitative control of positive singular values.
 
-Section~\ref{gaps} turns estimates on a single exterior circle at each sampling density into control of real gaps. The key step counts eigenvalues after deleting a small fraction of coordinates. Section~\ref{random} supplies the exterior estimates. In Section~\ref{plant} we insert sparse directions and then balance the diagonals by coordinate scalings that preserve the small Rayleigh quotients.
+Belinschi, Bercovici, Capitaine and F\'evrier \cite{BBCF} locate outliers in deformed unitarily invariant models by free subordination. For uniform coordinate restrictions, we use the subordination map to track both gaps and the multiplicities of isolated eigenvalues. Section~\ref{gaps} turns estimates on a single exterior circle at each sampling density into control of real gaps. The key step counts eigenvalues after deleting a small fraction of coordinates. Section~\ref{random} supplies the exterior estimates. In Section~\ref{plant} we insert sparse directions and then balance the diagonals by coordinate scalings that preserve the small Rayleigh quotients.
 
 \section{Propagation of spectral gaps}\label{gaps}
 
@@ -122,7 +122,7 @@ For a compactly supported probability law $\nu$ put $g_\nu(z)=\int(y-z)^{-1}\,d\
  g_\nu(\omega_t(z))=t g_t(z).
 \end{equation}
 
-Let $K_N$ be Hermitian with $\|K_N\|\le M$ and empirical law tending almost surely to $\nu$. For each fixed $s\in(0,1]$, let $S_s$ be a uniform sample of $\lfloor sN\rfloor$ coordinates independent of $K_N$, and write $H_s=(K_N)_{S_s}$. Allow deterministic probability laws $\nu_{s,N}$ on $[-M,M]$ tending weakly to $\nu_s$, with supports eventually in every neighborhood of $\supp\nu_s$. For one $R>M+1$, every fixed $s$ and every $A>0$, assume
+Let $K_N$ be Hermitian with $\|K_N\|\le M$ and empirical law tending almost surely to $\nu$. For each fixed $s\in(0,1]$, let $S_s$ be a uniform sample of $N_s=sN+O(1)$ coordinates independent of $K_N$, with deterministic sizes and $N_1=N$, and write $H_s=(K_N)_{S_s}$. Allow deterministic probability laws $\nu_{s,N}$ on $[-M,M]$ tending weakly to $\nu_s$, with supports eventually in every neighborhood of $\supp\nu_s$. For one $R>M+1$, every fixed $s$ and every $A>0$, assume
 \begin{equation}\label{ext}
  \sum_N\Prob\left\{
  \sup_{|z|=R}\max_{i,j}
@@ -222,7 +222,7 @@ For an isolated cluster take two concentric intervals initially containing exact
 
 \section{Exterior resolvents of Haar tensor products}\label{random}
 
-Use the notation of Theorem~\ref{haar}. Write $B=WW^*$ with $W^*W=I$, $q_N=r_B/N$ and $l_*=\min_a m_a$. Fix $s\in(0,1)$, $S=S_s$, $L=|S|$, $s_N=L/N$.
+Use the notation of Theorem~\ref{haar}. Write $B=WW^*$ with $W^*W=I$, $q_N=r_B/N$ and $l_*=\min_a m_a$. Fix $s\in(0,1)$, $S=S_s$, $L=|S|$, $s_N=L/N$. Keeping the exact fraction $s_N$ allows us to use both $\lfloor pN\rfloor$ for the mask and $\lceil(1-p)N\rceil$ for its complement.
 
 \begin{lemma}\label{concentration}
 For $0<c<\gamma/4$ and each compact subset of $\mathbb C\setminus[0,1]$, the following estimates hold uniformly for $A=S$ and its one-index deletions, with failure probability $O(N^{-D})$ for each fixed $D>0$:
@@ -315,7 +315,7 @@ Choose $c>0$ with $c|\log\min(p,1-p)|<1/2$. For large $m$ set
  d_-=\left\lceil\frac{4H}{m r^{L_-}}\right\rceil,\quad
  d_+=\left\lceil\sqrt{\frac{4H}{r^{L_+^2}}}\right\rceil .
 \]
-Omit unused families by setting the respective $d_\pm$ to zero. Since $H\le3m^2 f_m$ and $r^{-L_-},r^{-L_+^2}\le f_m^{-1/2+o(1)}$,
+Use kernel rectangles ($d_-$) if $h^->0$ and $p<q$, or if $h^+>0$ and $p+q>1$. Use range rectangles ($d_+$) if $h^->0$ and $p>q$, or if $h^+>0$ and $p+q<1$. Set the count of each unused family to zero. Since $H\le3m^2 f_m$ and $r^{-L_-},r^{-L_+^2}\le f_m^{-1/2+o(1)}$,
 \begin{equation}\label{sparse}
  d_-L_-+d_+L_+=o(m),\qquad (d_-+d_+)/m=o(u^{-a})\quad(a>0).
 \end{equation}
@@ -463,6 +463,8 @@ Apply Theorem~\ref{haar} with two equal dimensions for the first assertion. For 
 \end{proof}
 
 \begin{thebibliography}{99}
+\bibitem{BBCF} S. T. Belinschi, H. Bercovici, M. Capitaine and M. F\'evrier, \href{https://doi.org/10.1214/16-AOP1144}{Outliers in the spectrum of large deformed unitarily invariant models}, Ann. Probab. \textbf{45} (2017), 3571--3625.
+
 \bibitem{BT} S. G. Bobkov and P. Tetali, Modified logarithmic Sobolev inequalities in discrete settings, J. Theoret. Probab. \textbf{19} (2006), 289--336.
 
 \bibitem{BV} P. Breiding and N. Vannieuwenhoven, Sensitivity of low-rank matrix recovery, Numer. Math. \textbf{152} (2022), 725--759.
