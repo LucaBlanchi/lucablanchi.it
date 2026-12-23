@@ -6,7 +6,7 @@
 \usepackage{lmodern,amssymb,xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Spectral Edges of Kronecker Projections and Local Conditioning in Matrix Completion}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Logarithmic Incoherence Bounds for MANOVA Edges and Random Paving}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
@@ -25,29 +25,28 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\Prob}{\mathbb P}
 \begin{document}
-\title[Spectral edges of Kronecker projections]{Spectral Edges of Kronecker Projections and Local Conditioning in Matrix Completion}
+\title[MANOVA edges and random paving]{Logarithmic Incoherence Bounds for MANOVA Edges and Random Paving}
 \author{Luca Blanchi}
 \date{December 23, 2026}
-\subjclass[2020]{Primary 60B20; Secondary 15A52, 65F55}
-\keywords{Random coordinate compressions, Kronecker products, MANOVA, matrix completion, spectral gaps}
+\subjclass[2020]{Primary 60B20; Secondary 15A52, 47A20, 65F55}
+\keywords{Random coordinate compressions, MANOVA, random paving, spectral gaps, matrix completion}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Vu, Chunikhina and Raich conjectured that the lower edge of a limiting spectral distribution determines the local linear rate of iterative hard thresholding for matrix completion. We prove their prediction for independent Haar singular spaces and give counterexamples under the usual nonreal resolvent interpretation of their concentration hypothesis. For a fixed number of independent Haar projections of proportional ranks and polynomially growing dimensions, uniform coordinate compressions of their tensor product have both nontrivial MANOVA edge limits. The proof follows spectral gaps through successive restrictions by comparing negative indices. For two deterministic factors with constant diagonals we retain the limiting law and uniform leave-one-out concentration while forcing any sublinear number of positive eigenvalues arbitrarily close to zero. The observation map can thus remain locally injective with arbitrarily poor conditioning.
+Let $P$ be an orthogonal projection of order $N$ and rank $q_N N$, with $q_N\to q\in(0,1)$. If the entries of $P-q_N I$ are $O((\log N)^{-1-\varepsilon})$ for some $\varepsilon>0$, both nontrivial spectral edges of a uniformly sampled principal submatrix of proportional size converge almost surely to the MANOVA edges. At exponent one, outliers can persist even when the empirical law has the predicted limit. We follow the resolvent through successive coordinate deletions and estimate the spectral mass of each coordinate in a gap. For Hermitian contractions satisfying the same entry bound, we obtain the sharp asymptotic norm bound $2\sqrt{p(1-p)}$ for random restrictions of density $0<p\le1/2$. In matrix completion, the predicted local rate of iterative hard thresholding holds for independent Haar singular spaces but can fail for deterministic spaces even under resolvent concentration at every fixed nonreal parameter.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 
-Suppose the entries indexed by $S$ are missing from a low-rank matrix. Let $P,Q$ project onto the orthogonal complements of its column and row spaces. In column-major order the matrix governing local recovery is
+How small must the entries of a projection be, after centering, for random coordinate restrictions to have the same extreme eigenvalues as in the Haar model? The limiting empirical distribution alone gives only one side of each edge estimate. A single exceptional eigenvalue can change the norm of the restriction or the conditioning of a recovery problem.
+
+For a Hermitian projection $P$ of order $N$, write
 \[
- H=(Q\otimes P)_{S,S}.
+ q_N=N^{-1}\operatorname{rank}P,\qquad
+ \eta_N=\max_{i,j}|P_{ij}-q_N\delta_{ij}|.
 \]
-The local linear factor of iterative hard thresholding is $1-\lambda_{\min}(H)$ when $H$ is positive definite \cite[Theorem 1]{VCR}. Vu, Chunikhina and Raich obtained the limiting empirical law under a concentration hypothesis and conjectured that its lower edge gives the limit of the least eigenvalue \cite[Theorem 3 and Conjecture 1]{VCR}.
-
-We show that this prediction holds for independent Haar spaces. We then change the spaces in a vanishing fraction of directions. The limiting law and concentration persist, but the least eigenvalue can approach zero arbitrarily fast. Both spaces can have constant leverage scores, and the number of small eigenvalues can grow almost as fast as the size of the matrix $H$.
-
-\subsection{Results}
-Write $E_A$ for coordinate inclusion, $\Pi_A=E_A E_A^*$ and $K_A=E_A^* K E_A$. Masks are uniform of the indicated size and independent of the matrices. For $0<p,q<1$ put
+We assume $q_N\to q\in(0,1)$. Write $E_A$ for coordinate inclusion, $\Pi_A=E_AE_A^*$ and $K_A=E_A^* K E_A$. Unless otherwise stated, $S$ is uniform of size $pN+O(1)$, with deterministic size and fixed $0<p<1$. Random inputs are independent of the mask. Dimensions increase through distinct integers. No independence across dimensions is needed.
+Put
 \[
  b_\pm=b_\pm(p,q)=\big(\sqrt{q(1-p)}\pm\sqrt{p(1-q)}\big)^2.
 \]
@@ -58,6 +57,415 @@ The MANOVA law in the selected coordinate space is
  \mathbf1_{(b_-,b_+)}(x)\,dx .
 \]
 Set $\mu_{1,q}=(1-q)\delta_0+q\delta_1$. Call eigenvalues in $(0,1)$ nontrivial.
+
+\begin{theorem}\label{edges}
+Suppose $\eta_N=O((\log N)^{-1-\varepsilon})$ for some fixed $\varepsilon>0$. Almost surely the empirical law of $P_S$ converges to $\mu_{p,q}$ and the smallest and largest nontrivial eigenvalues converge to $b_-$ and $b_+$. Eventually the multiplicities of zero and one are respectively
+\[
+ (|S|-Nq_N)_+\quad(p\ne q),\qquad (|S|+Nq_N-N)_+\quad(p+q\ne1).
+\]
+More generally, the same conclusions hold if, for some $a_N\to\infty$,
+\begin{equation}\label{rate}
+ \eta_N\le (\log N)^{-1}\exp(-a_N\sqrt{\log\log N}).
+\end{equation}
+\end{theorem}
+
+The exponent one is sharp among fixed logarithmic powers. For any $p+q<1$, projections with $\eta_N=O(1/\log N)$ can have a nontrivial eigenvalue tending to one. Even the implied constant can be arbitrarily small if $p$ is chosen afterwards (Section~\ref{blocks}). Whether $\eta_N=o(1/\log N)$ suffices remains open here.
+
+For ordinary Haar projections the problem belongs to Jacobi ensemble theory \cite{Collins,Johnstone}. Kunisky \cite{Kun} gives general criteria for the MANOVA law. Jiang \cite{JK} obtains edge convergence from high moments of alternating products. The closest result is Jiang and Xu \cite[Theorem 4.1]{JX}, who obtain both edges and the multiplicities under $\eta_N=O(N^{-1/2+1/32768})$, with stretched exponential probability estimates. We relax the entry condition by following individual resolvent entries through a sequence of nested minors.
+
+Kline \cite{Kline} proves strong asymptotic freeness for conjugations built from random signs, permutations and a unitary with entries of size at most $N^{-1/2+o(1)}$. In our model the only randomness needed is the choice of retained coordinates.
+
+\begin{theorem}[Random paving]\label{paving}
+Let $A_N$ be Hermitian contractions with $\max_{ij}|(A_N)_{ij}|$ bounded as in \eqref{rate}. For $0<p\le1/2$ almost surely
+\[
+ \limsup_N\|(A_N)_S\|\le 2\sqrt{p(1-p)} .
+\]
+There exist real symmetric examples with zero diagonal for which the minimum over all such subsets tends to this bound. Their entries are $O(\sqrt{\log N/N})$.
+\end{theorem}
+
+In particular a uniform balanced partition into $r\ge2$ parts gives the sharp asymptotic bound $2\sqrt{r-1}/r$ on the largest block norm. Popa and Vaes \cite[Remark 4.2]{PV} ask about this constant for the diagonal inclusion in the Kadison--Singer problem. Our upper bound concerns sequences with small entries. Tropp \cite[Theorem 5]{Tropp} proves random paving for the fixed logarithmic powers in Theorem~\ref{edges}, choosing a sufficiently small density for a prescribed norm bound. Here we fix the density and determine the optimal universal bound.
+
+The distinction between convergence of the empirical law and convergence of the edges arises in matrix completion. Vu, Chunikhina and Raich \cite[Conjecture 1]{VCR} predict the local convergence rate of an iterative algorithm from the lower MANOVA edge. In Section~\ref{random} we prove their prediction for independent Haar singular spaces. We also construct deterministic spaces with constant leverage scores for which the empirical law is unchanged but the smallest eigenvalue tends to zero arbitrarily fast. The example satisfies the concentration condition of \cite{VCR} for every fixed nonreal spectral parameter.
+
+\subsection{Outline}
+Delete one uniformly chosen coordinate at a time. Along a characteristic of free compression, the change in spectral parameter cancels the leading conditional drift of the resolvent. The remaining fluctuations depend on products of two entries in the deleted column and row. Section~\ref{rows} controls these products by keeping track of the large entries of each row, including those already removed.
+
+The resulting diagonal error is too large to exclude outliers directly. In Section~\ref{filter} we take divided differences across a gap. The part of the resolvent coming from the bulk is analytic there and nearly disappears. Iteration shows that each coordinate has spectral mass $o(1/\log N)$ in the gap. This is the scale needed in Section~\ref{transport} to follow a moving interval with an exponentially localized test function.
+
+\section{Resolvents of nested minors}\label{rows}
+
+Write $L=\log N$. By decreasing $a_N$ if necessary, \eqref{rate} takes the form
+\[
+ \eta_N\le L^{-1-\epsilon},\qquad
+ \epsilon=\epsilon_N\to0,\qquad \epsilon^2\log L\to\infty .
+\]
+The last condition lets us absorb factors $\exp(O(1/\epsilon))=L^{o(\epsilon)}$. We use the following scales throughout:
+\[
+ r=L^{-1-\epsilon/2},\quad M_0=r\sqrt L,\quad
+ V=L^{-1-3\epsilon/4},\quad h=L^{-\epsilon/16}.
+\]
+In the martingale estimate, products of entries of size at most $2r$ give fluctuations of order $r\sqrt L=M_0$. We control larger entries separately. Section~\ref{filter} uses resolvents at distance at most $h$ from the real axis to estimate spectral mass in a gap. The inequality $M_0^2/h^2=o(V)$ allows us to iterate the estimate down to $\exp(O(1/\epsilon))V=o(1/L)$, the bound needed in Section~\ref{transport}.
+
+\subsection{Characteristics}
+For $0<s\le1$ set $g^{(s)}(z)=\int(y-z)^{-1}\,d\mu_{s,q_N}(y)$, and put $g_0=g^{(1)}$. The free compression formulas \cite{NS,Huang} are
+\begin{equation}\label{free}
+ \Phi_s(w)=w+\frac{1-s}{g_0(w)},\quad
+ \omega_s(z)=z-\frac{1-s}{s g^{(s)}(z)},\quad
+ g_0(\omega_s(z))=s g^{(s)}(z).
+\end{equation}
+Here $\Phi_s(\omega_s(z))=z$. One can also check the formulas directly. Substitution of $g_0(w)=-(1-q_N)/w+q_N/(1-w)$ gives
+\[
+ sz(z-1)g^2+[q_N-s+(2s-1)z]g-(1-s)=0 .
+\]
+The branch $g\sim-1/z$ gives the stated density and atoms by Stieltjes inversion.
+
+Use an independent uniform ordering and let $H_n$ be the minor on the first $n$ labels, retaining the original labels. For a target size $m\ge s_0N$ with $s_0>0$ fixed and a nonreal point $z$, set
+\[
+ t=m/N,\quad w=\omega_t(z),\quad z_n=\Phi_{n/N}(w),\quad
+ g_n=Ng_0(w)/n\qquad(m\le n\le N).
+\]
+Thus $z_m=z$, $g_m=g^{(t)}(z)$ and
+\begin{equation}\label{step}
+ z_{n-1}-z_n=1/(ng_n),\qquad g_{n-1}-g_n=g_n/(n-1).
+\end{equation}
+We use trajectories satisfying, with uniform constants,
+\begin{equation}\label{regular}
+ |g_n|\asymp1,\quad |\Im z_n|\gg 1/\lambda,\quad
+ |\Im g_n|\ll |\Im z_n|,\quad
+ \operatorname{dist}(w,\{0,1\})\gg1,
+\end{equation}
+where $1\le\lambda=O(1/(\epsilon h))$. These hold on fixed compact subsets of the upper half-plane by \eqref{free}, since $z_n$ interpolates between $z$ and $w$ with $\Im w\ge\Im z$. Reflection covers the lower half-plane. Section~\ref{filter} verifies them near real gaps.
+
+\begin{proposition}\label{entries}
+Under \eqref{regular}, for every fixed $D>0$, except with probability $O_D(N^{-D})$,
+\[
+ \max_{m\le n\le N}\max_{ij}|[(H_n-z_n I)^{-1}]_{ij}-g_n\delta_{ij}|
+ \le C_D M_0 .
+\]
+\end{proposition}
+
+\subsection{One deletion}
+We first compute the drift. The shift in $z_n$ cancels the leading part of the change in the resolvent caused by deleting a row and column. The remaining drift is controlled by the current error.
+At size $n>m$ abbreviate
+\[
+ R=(H_n-z_n I)^{-1},\qquad T=(H_n-z_{n-1}I)^{-1}.
+\]
+Put $A=R-\diag R$, $U=T-\diag T$ and $g=g_n$.
+Write $M$ for the current maximum centered error, freezing each entry at its last value when either label dies. Initially $M=O(\eta_N)$ since the resolvent of a projection is affine in the projection. Work up to a stop at $M>K M_0$, including the crossing increment. A second stop will be specified below. Expectations $\E_n$ condition on the deletion history up to size $n$.
+
+Before stopping, all rows and columns of $R$ have bounded Euclidean norm by
+\[
+ \sum_j|R_{ij}|^2=\sum_j|R_{ji}|^2=\Im R_{ii}/\Im z_n
+\]
+and $\lambda M_0=o(1)$. Since $\|R\|+\|T\|\le C\lambda$,
+\[
+ \|T-R\|\le a=C\lambda^2/n,\qquad
+ \|T-R-R^2/(ng)\|\le C\lambda^3/n^2.
+\]
+Thus $T$ has bounded row and column norms and $|T_{ll}|\gg1$.
+
+If $l$ is deleted, the Schur complement gives the centered increment
+\begin{equation}\label{inc}
+ Y_{ij}=\mathbf1_{\{l\notin\{i,j\}\}}D_{ij}-U_{il}U_{lj}/T_{ll},
+ \qquad D=T-R-(g_{n-1}-g)I .
+\end{equation}
+With $b_{ij}=|\{i,j\}|$ the exact drift is
+\begin{equation}\label{drift}
+ n\E_nY_{ij}=(n-b_{ij})D_{ij}
+ -(T\diag(1/T_{ll})T)_{ij}+b_{ij}T_{ij}.
+\end{equation}
+The last term restores the excluded labels. Now $nD=R^2/g-gI+O(\lambda^3/n)$ in operator norm. Replacing $R^2$ by $T^2$ here costs $O(\lambda^3/n)$. The remaining product $T\diag(1/g-1/T_{ll})T$ has entries $O(M+a)$ and row and column norms $O(\lambda(M+a))$. In particular
+\begin{equation}\label{bounds}
+ n|\E_nY_{ij}|\le C(M+\lambda^3/n),\qquad
+ \|(n\E_nY_{ij}-2A_{ij})_{j\ne i}\|_2
+ \le C(\lambda M+\lambda^3/n).
+\end{equation}
+
+
+\subsection{A truncated power}
+The product in \eqref{inc} has small variance when both factors are at most $2r$ in modulus. If either is larger, we will sum the absolute values of the products instead. This requires a bound on the large entries of a row over its entire lifetime. We record part of the contribution of each deleted entry so that the same bound controls past deletions and the entries still present.
+
+Put
+\[
+ P_0=2\lceil20/\epsilon\rceil+2,\qquad
+ b_N=L^{-1-3\epsilon/5},\qquad b_{n-1}=b_n\exp(C_1P_0/n).
+\]
+For every fixed $C_1$ we have $b_n\le r$ eventually. At radius $b$ write
+\[
+ H(x)=\min(1,(x/b)^{P_0-2}),\quad f(x)=x^2H(x),\quad
+ F(x)=2\int_0^x tH(t)\,dt .
+\]
+Thus $2f/P_0\le F\le f$.
+
+For each live row of $A$ take the sum of $F$ of its absolute entries at radius $b_n$, plus half the contributions of all previously deleted entries at their deletion radii. Do the same for columns. Before each deletion increase the radius to $b_{n-1}$ on live entries only. Store the removed contribution at this radius and freeze the whole row or column if its own label dies. Let $Q$ be the maximum of all these sums, including frozen ones, before changing radius. Initially $Q=o(V)$ by the row and column bounds and $(CL^{-2\epsilon/5})^{P_0-2}=o(V)$.
+
+Stop also when $Q>BV$, where $B=\exp(C_2P_0)$. Below, constants are uniform in $N$ for fixed stopping parameters. Write $W=Q+V$ and use the new radius. For a row $v=A_{i,:}$ set $S_i=\sum_j f(|v_j|)$ and $Q_i'=\sum_j F(|v_j|)$. The change due to the radius alone satisfies
+\[
+ \Delta_i\le -C_1P_0(S_i-Q_i')/n .
+\]
+Indeed $\partial_{\log b} F=-2(f-F)$ and $(f-F)/b^2$ is nonincreasing in $b$, so integration gives the extra factor $2\exp(-2C_1P_0/n)\ge1$.
+
+Each row and column of $U$ has sum of $F$ at most $Q+Ca$ by $F'(x)\le2x$ and the shift bound. We use
+\[
+ H(x)y^2\le16 f(x)+C F(y),\qquad
+ xH(x)y\le C(f(x)+F(y)).
+\]
+For the first inequality separate $y\le4x$ and $y\ge2b$. In the remaining case $H(x)\le 2^{2-P_0}H(y)$. The second follows from the first.
+
+\subsection{Controlling the large entries}
+Let $Y$ denote row $i$ of \eqref{inc} with its diagonal set to zero. Write $u_j=v_jH(|v_j|)$ and $Z_l=2\Re\sum_j\overline{u_j}Y_j$. The increment of the row sum is at most
+\[
+ \Delta_i+Z_l+D_l'-\tfrac12 F(|v_l|),\qquad
+ D_l'=CP_0\sum_j |Y_j|^2(H(|v_j|)+V).
+\]
+Here $Y_l=0$. To verify the Taylor remainder, note that the Hessian of $F(|z|)$ has norm at most $CP_0 H(|z|)$ on either side of the join. We have $\|Y\|_\infty\le C(a+P_0W)$ since the squared entries of $U$ are $O(P_0W)$. For $t=bL^{-2/(P_0-2)}$ we have $H(t)=L^{-2}\le V$ and $P_0\|Y\|_\infty/t=o(1)$, since $V/b_N=L^{-3\epsilon/20}$ and $B=L^{o(\epsilon)}$. Hence $H(|v_j|+|Y_j|)\le2H(\max(|v_j|,t))$.
+
+The scalar inequalities give $\sum_j H(|v_j|)|U_{lj}|^2\le C(S_i+W)$. Therefore
+\[
+ D_l'\le CP_0(a^2+(S_i+W)|U_{il}|^2),\qquad
+ n\E_nD_l'\le CP_0(S_i+W).
+\]
+Also $\|u\|_2^2\le S_i$, so \eqref{bounds} gives $n|\E_n Z_l|\le C(S_i+V)$ since $\lambda M_0=o(\sqrt V)$.
+
+\emph{A one-sided bound.}
+Deleting $l$ releases half of $F(|v_l|)$. We use this amount to reduce positive increments, leaving negative increments unchanged. Put
+\[
+ J_l=Z_l-\min((Z_l)_+,F(|v_l|)/2)+D_l'.
+\]
+This retains an upper bound on the increment after adding $\Delta_i$. Taking $C_1$ sufficiently large absorbs the $S_i$ term, giving
+\begin{equation}\label{qdrift}
+ \Delta_i+\E_n J_l\le CP_0W/n .
+\end{equation}
+
+For the variance put $d_l=\sum_j U_{lj}\overline{u_j}$. Then $\|d\|_2\le C\lambda\sqrt{P_0W}$ and $\|d\|_\infty\le CP_0W$ by the second scalar inequality. The sum of $|U_{il}|^2$ over $|U_{il}|>r$ is at most $CP_0W$. Splitting there gives
+\[
+ n\E_n Z_l^2\le C(na^2P_0W+r^2\lambda^2P_0W+P_0^3W^3).
+\]
+For $D_l'$ multiply its mean bound by its maximum $O(P_0a^2+P_0^3W^2)$. Clipping decreases the absolute linear term. When $|v_l|>r$ the loss $F(|v_l|)/2\ge |v_l|^2/P_0$ absorbs the term $C|v_l|P_0W$ up to $CP_0^3W^2$. Thus
+\[
+ J_l\le C(a\sqrt{P_0W}+(r+a)P_0W+P_0^3W^2+P_0a^2).
+\]
+Since $r^2\lambda^2 L/V=O(\epsilon^{-2}L^{-\epsilon/8})$, $rL=L^{-\epsilon/2}$ and $VL=L^{-3\epsilon/4}$, every fixed power of $P_0,B$ is absorbed. Consequently $n\E_n J_l^2=o(V^2/L)$ and $J_l\le o(V/L)$. Centering preserves this one-sided bound by Cauchy--Schwarz.
+
+Only an upper bound on the centered jumps is needed. Freedman's inequality \cite[Theorem 1.1]{Freedman} gives a bound $V$ on every upper partial sum of the stopped centered increments, with failure $O_D(N^{-D})$ even after taking a union over rows and columns. For columns apply the argument to the transpose. Summing \eqref{qdrift} and using discrete Gronwall gives $Q\le V\exp(CP_0)$ through the crossing step. Choose $C_2$ larger than this constant in the exponent.
+
+\begin{proof}[Conclusion of Proposition~\ref{entries}]
+In \eqref{inc} separate the product whenever either factor in the numerator exceeds $2r$ in modulus. Its absolute value is then bounded by $C(F(|A_{il}|)+F(|A_{lj}|))$, since the larger unshifted entry exceeds $3r/2$. The sum of the conditional expectations of these absolute values is $O(BV)$ up to stopping. The actual sum is also $O(BV)$ on the preceding success event, by the stored half contributions. Both are $o(M_0)$.
+
+The remaining increments are bounded by $C(a+r^2)$ with conditional second moments $O(a^2+r^2/n)$ by the row norms. Apply Freedman's inequality to both signs of their centered real and imaginary parts. All partial sums are bounded by $C_D M_0$ with failure $O_D(N^{-D})$ after a union bound, since $M_0^2=Lr^2$. Adding the large terms and summing the full drift in \eqref{bounds} gives $M\le K_D M_0$ by Gronwall. Take $K>K_D$. Neither stopping threshold is crossed on simultaneous success. In particular, on the same event $Q\le BV$ at every step, including the contributions stored at past deletions. We will use this pathwise bound again in Section~\ref{filter}.
+\end{proof}
+
+In particular the diagonal spectral measures converge weakly to their comparisons, uniformly over labels and sizes $n\ge s_0N$. For any fixed tolerance in bounded Lipschitz distance, approximate a finite net of test functions on $[0,1]$ by linear combinations of constants and nonreal resolvents. These are dense by partial fractions, difference quotients and Stone--Weierstrass. A union bound over sizes gives failure $O_D(N^{-D})$.
+
+\section{Spectral mass in a gap}\label{filter}
+
+Fix a real gap point $x\notin\supp\mu_{p,q}$. For the limiting maps in \eqref{free}, $w_0=\omega_p(x)$ is real, lies outside $\{0,1\}$ and has $g_0(w_0)\ne0$, $\Phi_p'(w_0)>0$. Indeed a zero of $g^{(p)}$ would send $\omega_p$ to infinity, contradicting $g_0(w)\sim-1/w$ in \eqref{free}. Now $\omega_p'(x)>0$ by differentiation, and the local inverse extends $g_0$ analytically across $w_0$.
+
+Return to the finite maps. Choose $s_0<p$ and a closed interval $I$ about $w_0$ so that for $s_0\le s\le1$ the derivatives $\Phi_s'$ on $I$ are uniformly positive and $g_0$ is bounded away from zero there. This is possible since $\Phi_s'=1-(1-s)g_0'/g_0^2$ increases with $s$. The images $\Phi_s(I)$ are uniformly separated from the comparison supports. Indeed the local inverse maps a small upper half-disc into the upper half-plane and coincides with $\omega_s$ there. For $\Im z>0$ the map $w\mapsto z-(1-s)/g_0(w)$ has at most one interior fixed point by Schwarz's lemma. Thus the transform extends with real values across the image. Compactness gives uniform disks, including at $s=1$.
+
+\begin{proposition}\label{mass}
+On a fixed smaller interval $I'$ about $w_0$, except with probability $O_D(N^{-D})$,
+\[
+ \max_{n\ge s_0N}\max_i
+ [\mathbf1_{\Phi_{n/N}(I')}(H_n)]_{ii}
+ \le \exp(O_D(1/\epsilon))V=o(1/L).
+\]
+\end{proposition}
+
+\begin{proof}
+We first apply a positive rational filter to the diagonal resolvent. This gives a bound of order $\exp(O(1/\epsilon))M_0$ on the mass in the gap. To improve it, we apply the same filter to the increments along the whole trajectory. The mass bound from the preceding step controls the part of each increment coming from eigenvalues in the gap.
+
+Put $k=\lceil100/\epsilon\rceil$, $d=2k-1$. For each target size $m\ge s_0N$ and center $v=\Phi_t(w)$, $t=m/N$, use the $2k$ points $\zeta=v+hu_j$, where the $u_j$ are the numbers $\pm i l/k$, $1\le l\le k$, in increasing imaginary order. Here $i$ in the nodes denotes the imaginary unit. The trajectories
+\[
+ z_n(\zeta)=\Phi_{n/N}(\Phi_t^{-1}(\zeta)),\qquad
+ g_n(\zeta)=(N/n)g_0(\Phi_t^{-1}(\zeta))
+\]
+are uniformly analytic on a fixed disk at $v$ and satisfy \eqref{regular} at the nodes with $\lambda=O(k/h)$ by the positive derivatives. Throughout this proof $\exp(Ck)$ denotes a bound with $C$ uniform in $N$ and in the iteration step. Its value may change from line to line.
+
+\emph{A positive filter.}
+Write $[a,b]f$ for the divided difference of $f(v+hu_j)$ with respect to the scaled nodes $u_a,\ldots,u_b$, numbered from zero. At order $j=b-a$ the sum of absolute coefficients is at most $(2k)^j/j!\le\exp(2k)$ by the spacing. The product rule reads
+\[
+ [a,b](fg)=\sum_{l=a}^b[a,l]f\,[l,b]g.
+\]
+For a resolvent the full difference gives a positive kernel,
+\[
+ \frac{(k!)^2 h}{k^{2k}}[0,d]\frac1{y-\zeta}
+ =\prod_{l=1}^k\frac{l^2(h/k)^2}{(y-v)^2+l^2(h/k)^2}.
+\]
+This kernel is bounded below by $\exp(-\sum_{l\ge1}l^{-2})$ within $h/k$ of $v$ and is at most $(Ch)^{2k}$ on the comparison support. Cover each target interval by $O(k/h)$ balls of radius $h/k$ with centers inside it. If $E$ bounds $|[0,d]((H_m-\zeta I)^{-1}_{ii}-g_m)|$ at the target size $m$ for all these centers, the mass on the whole interval is at most
+\begin{equation}\label{cover}
+ C\frac{k}{h}\big(hE+(Ch)^{2k}\big)\le CkE+o(V).
+\end{equation}
+Indeed, the filter contributes a factor $h(k!)^2/k^{2k}\le h$ to the error at each center, and $(2k-1)\epsilon/16>12$ for large $N$. Proposition~\ref{entries} gives $E\le C_D\exp(2k)M_0$, proving the initial bound on $I$. All unions over nodes, centers, sizes and iteration steps have polynomial cardinality.
+
+\emph{Improving the estimate.}
+Use $b_*=\lceil\log_2(16/\epsilon)\rceil$ successive shrinkages of $I$, each removing a margin comparable to $1/b_*$ at either end and leaving a fixed interval about $w_0$. Suppose the current mass bound on $J$ is $D_0$ between $V$ and $\exp(Ck)M_0$. For centers in the next interval we prove the bound
+\begin{equation}\label{improve}
+ \exp(Ck)(V+M_0\sqrt{D_0}/h).
+\end{equation}
+Stop before a deletion if the current mass bound or the pre-deletion bounds of Section~\ref{rows} fail at any node. These checks use only the current history. We intersect the resulting martingale events with earlier success events afterwards.
+
+Set $\rho=k\sqrt{D_0}/h$ and $\theta=2C_3 b_*^2 h$ for a large fixed $C_3$. For every row or column of $T,U$ in Euclidean norm, and each reciprocal $1/T_{ll}$ and $1/(gT_{ll})$, the differences of order $j$ are bounded by
+\begin{equation}\label{analytic}
+ C((\theta/2)^j+\exp(2k)\rho).
+\end{equation}
+To see this, omit the spectral subspace of $H_n$ on $\Phi_{n/N}(J)$. Its contribution at the nodes to each row or column is $O(\rho)$ by the mass bound. On the complement the spectral distance at $z_{n-1}(v)$ is at least $c/b_*$ since the shift is $O(1/N)$. The derivative of the resolvent on this complement is thus $O(b_*^2)$ on a disk of radius $c'/b_*$. Starting at a node, its rows and columns have bounded norm and its diagonal stays away from zero on a smaller disk of radius $c''/b_*^2$. The same bounds hold for the reciprocal functions there.
+
+Cauchy's formula for divided differences gives the first term of \eqref{analytic}, and the coefficient bound gives the second, also for reciprocals by subtraction at the nodes.
+
+\emph{Drift.}
+For $X_i=R_{ii}-g$ track the maximum $H_n^*$ of $\theta^{d-j}|[a,b]X_i|$ over all labels and orders, freezing values upon deletion. Initially it is $O(\theta^d)$ by analyticity. For a live diagonal, \eqref{drift} gives
+\[
+ n\E_nY_{ii}=X_i+\sum_l T_{il}T_{li}\frac{X_l}{gT_{ll}}+O(\lambda^3/n).
+\]
+Here replacing $T_{ll}-g$ by $X_l$ costs $O(\lambda^2/n)$ by the row and column bounds. Apply the product rule with $j_0$ differences on $X_l$. The analytic terms of \eqref{analytic} on the other three factors cost at most $C2^{-(j-j_0)}H_n^*$ after weighting and summing by Cauchy--Schwarz. Summing over the allocations of the remaining differences costs a constant independent of $k$, since
+\[
+ \sum_{a'=0}^{\infty}\binom{a'+2}{2}2^{-a'}=8 .
+\]
+The remaining terms cost $\exp(Ck)\rho M_0$ since unweighted differences of $X_l$ are $O(\exp(2k)M_0)$ and $\exp(2k)\rho=o(1)$. Thus the weighted drift times $n$ is bounded by
+\[
+ C H_n^*+\exp(Ck)(\rho M_0+\lambda^3/n).
+\]
+
+\emph{Fluctuations.}
+In the random product in \eqref{inc} exclude a label $l$ whenever either $|U_{il}|$ or $|U_{li}|$ exceeds $2r$ at \emph{any} node. At every node the product on this set is bounded by a constant times the sum of the corresponding potentials over all nodes. The realized and predictable sums of these terms cost $\exp(Ck)V$ after taking differences, by the simultaneous bound $Q\le BV$ in Section~\ref{rows}.
+
+The set of remaining labels is the same at every node, so restriction to this set commutes with divided differences. Each difference of a $U$ factor there is bounded pointwise by $2r\exp(2k)$. In each product term one factor has order at least $j/3$. If this factor is an entry of $U$, use \eqref{analytic} in $\ell^2$ over $l$ and bound the other entry pointwise. If it is the reciprocal, apply \eqref{analytic} to it and take one $U$ factor in $\ell^2$ and the other pointwise. Since $d-j+j/3\ge d/3$, the weighted $\ell^2$ bound is
+\[
+ \exp(Ck)r(\theta^{d/3}+\rho).
+\]
+Thus the centered small increments, including the shift, have jumps at most $\exp(Ck)(r^2+\lambda^2/N)$ and total predictable variance at most
+$\exp(Ck)(r^2(\theta^{d/3}+\rho)^2+\lambda^4/N)$.
+Since $\theta\le L^{-\epsilon/32}$ eventually, $\theta^{d/3}\le V$. Freedman's inequality bounds the partial sums by $\exp(Ck)(V+M_0\rho)$ with the required probability, using $Lr^2\le V$. Gronwall's inequality gives the same bound on $H_m^*$. At order $d$ the weight is one. Applying \eqref{cover} and substituting $\rho=k\sqrt{D_0}/h$ gives \eqref{improve}.
+
+\emph{Iteration.}
+Starting at $\beta_0=1/2+\epsilon/2$, the bounds are $\exp(C'k)L^{-\beta_j}$ with
+\[
+ \beta_{j+1}=\min(1+3\epsilon/4,\ 1/2+7\epsilon/16+\beta_j/2).
+\]
+One constant $C'$ suffices because the previous coefficient enters under a square root. The affine recurrence has fixed point $1+7\epsilon/8$, so $2^{-b_*}\le\epsilon/16$ ensures that the cap is attained. This proves the proposition.
+\end{proof}
+
+
+\section{Following a gap by single deletions}\label{transport}
+
+\begin{proof}[Proof of Theorem~\ref{edges}]
+Weak convergence follows from Section~\ref{rows}. To exclude even a single eigenvalue near a gap point $x$, we track the trace of a function localized on the scale $1/\log N$ about a moving center. The trace detects individual eigenvalues, while Proposition~\ref{mass} controls its change under one deletion.
+
+\emph{The moving center.}
+With $w_0$ as in Section~\ref{filter} put
+\[
+ c_n=\Phi_{n/N}(w_0),\qquad a_n=1/g^{(n/N)}(c_n).
+\]
+Then $c_{n-1}-c_n=a_n/n$, $|a_n|\asymp1$ and $c_m\to x$ whenever $m/N\to p$. Choose $R_0>0$ so the interval of radius $3R_0$ about $c_n$ stays in the tube of Proposition~\ref{mass} and misses the comparison support. For $H=H_n$ put
+\[
+ E=\mathbf1_{[c_n-2R_0,c_n+2R_0]}(H),\qquad B=H|_{\im E}.
+\]
+On the event in Proposition~\ref{mass} we have $\max_i E_{ii}\le\mu=o(1/L)$ with a deterministic bound. For $|y-c_n|\le \rho\le R_0$ let $b_i(y)$ be the $i$th diagonal entry of the inverse of $H-yI$ on $\ker E$, extended by zero. A continuous cutoff and uniform diagonal weak convergence give $b_i(c_n)=1/a_n+o(1)$, since the omitted mass is $o(1)$. The derivative is bounded by $R_0^{-2}$. Hence for small fixed $\rho$ the sign agrees with that of $a_n$ and
+$|1/b_i(y)-a_n|\le\delta=C\rho+o(1)$.
+
+The weak convergence check can be made with deterministic tolerances tending to zero. For tolerance $1/j$ choose increasing thresholds $N_j$ beyond which the simultaneous failure probability in Section~\ref{rows} is at most $N^{-3}$. Use tolerance $1/j$ for $N_j\le N<N_{j+1}$. Each check at size $n$ depends only on the current minor.
+
+\emph{The effect of one deletion.}
+Write $N_A(y)$ for the number of eigenvalues strictly below $y$. For the minor $H'$ deleting $i$ and $u=Ee_i$,
+\begin{equation}\label{inertia}
+ N_{H'}(y)-N_H(y)+\mathbf1_{\{a_n<0\}}
+ =N_{B+b_i(y)^{-1}uu^*}(y)-N_B(y).
+\end{equation}
+Indeed, for the form $H-yI$ on $\ker E$ split off the line generated by the restricted inverse applied to $e_i$. Its form value is $b_i(y)$. The zero coordinate constraint fixes its coefficient at $-u^*v/b_i(y)$ for $v\in\im E$, giving the stated rank-one correction even at eigenvalues.
+
+\emph{A localized trace.}
+Take $f(y)=1/\cosh(k(y-c_{n-1}))$ with $k=K L$ for fixed $K$. We have $|f'|\le kf$ and $|f''|\le2k^2f$. Integrate \eqref{inertia} against $-f'$, replacing the varying coefficient by $a_n$. The tails outside the window cost $O(\exp(-k\rho))$ by interlacing and the constant term integrates to zero on the whole line. Inside, bracket the counts by those for $a_n\pm\delta$. Their nonnegative difference integrated against $kf$ over the whole line bounds the error by
+\[
+ k\int_{a_n-\delta}^{a_n+\delta} F(t)\,dt,\qquad
+ F(t)=\langle u,f(B+tuu^*)u\rangle ,
+\]
+by differentiating the trace of a primitive of $f$.
+
+For a smooth function $v$, the derivative of $\langle u,v(B+tuu^*)u\rangle$ integrates the first divided difference of $v$ against two copies of the spectral measure of $u$ at time $t$. This follows for polynomials by differentiation and then by approximation in $C^1$. For $v=f,f'$ the divided differences are bounded respectively by $Ck(f(y)+f(z))$ and $Ck^2(f(y)+f(z))$. Use the derivative bounds for $|y-z|\le1/k$ and the endpoint values otherwise. Since the measure has mass at most $\mu$, we have $|F'|\le Ck\mu F$, hence $F(t)\le2F(0)$ for bounded $t$. Applying the second estimate to the trace derivative yields
+\[
+ \tr f(H')-\tr f(H)=a_n\langle u,f'(B)u\rangle
+ +O((\delta+k\mu)kF(0)+\exp(-k\rho)).
+\]
+Average over $i$. The main term is $a_n\tr f'(H)/n$ up to the exponentially small tail. The shift $c_{n-1}-c_n=a_n/n$ contributes $-a_n\tr f'(H)/n$ to first order, canceling this term. With $f_n(y)=1/\cosh(k(y-c_n))$ and $X_n=\tr f_n(H_n)$, functional calculus and Taylor's formula give
+\[
+ \E_n X_{n-1}\le(1+(C_0\rho+o(1))k/n)X_n+C\exp(-k\rho).
+\]
+Here $C_0$ is independent of $\rho,K$ and the relative Taylor error is $O(k^2/n^2)$.
+
+\emph{Propagation.}
+Split the time range into finitely many intervals with $\sum 1/n\le1/(8(C_0+1))$ on each. Start with $\rho$ smaller than the initial gap radius and halve it after each interval. On each interval set the process to zero for the rest of that interval if the initial gap is absent or if the mass or weak convergence bound fails at the current minor. These tests are adapted to the deletion history. Since $X_n\ge0$, stopping in this way preserves the upper recurrence.
+
+Starting at $X_n\le2N\exp(-k\rho)$ it gives expectation at most $CN\exp(-3k\rho/4)$ throughout the interval. An eigenvalue within $\rho/2$ gives $X_n\ge\exp(-k\rho/2)$. A union bound costs at most $CN^2\exp(-k\rho/4)$ in probability. Choose $K$ using the smallest radius to make this summable. Induction over the intervals and Proposition~\ref{mass} give an empty neighborhood of $x$ eventually almost surely. A compact exhaustion and finite covers yield convergence of the spectra to the limiting support in Hausdorff distance.
+
+\emph{The endpoint atoms.}
+Hausdorff convergence alone does not exclude nontrivial eigenvalues approaching an atom at zero or one. To separate them from the atoms we also use the complementary mask.
+
+For $P=WW^*$ with orthonormal columns the matrices $W^*\Pi_S W$ and $W^*\Pi_{S^c}W$ sum to the identity and have the nonzero spectra of the respective compressions. If $p<q$ the spectrum stays away from zero. If $p>q$ the complementary spectrum stays away from one, giving full column rank and excluding stray positive eigenvalues below the band by reflection. Likewise if $p+q<1$ the spectrum stays away from one, and if $p+q>1$ the complementary compression is positive definite, giving unit multiplicity $Nq_N-|S^c|$. The reflected band has endpoints $1-b_\mp(1-p,q)=b_\pm(p,q)$. Weak convergence supplies mass just inside each edge, also on the critical lines.
+\end{proof}
+
+The proof applies unchanged to independent Bernoulli selectors of mean $p$. Take the first $m$ labels of the uniform ordering, where $m$ is an independent binomial count. Almost surely $m/N\to p$, and all the gap and diagonal estimates hold simultaneously along the ordering.
+
+\section{The logarithmic obstruction}\label{blocks}
+
+Bourgain and Tzafriri \cite[Example 2.2]{BT} exhibited an obstruction to random paving at entry size $O(1/\log N)$, as recalled by Tropp \cite[after Theorem 5]{Tropp}. In the frame example of Jiang and Xu \cite[Section 7.2]{JX}, a fully sampled block forces an eigenvalue at one. Here a partially sampled block produces an outlier strictly inside $(0,1)$, even for an arbitrarily small leading constant in the entry bound if we may choose $p$ afterwards.
+
+\begin{proposition}
+For any $q\in(0,1)$ and $c>0$ there exist $0<p<\min(q,1-q)$ and deterministic real projections with $q_N\to q$, $\eta_N\log N\to c$ and the MANOVA bulk law for which almost surely eventually
+\[
+ 0<\lambda_{\min}(P_S),\qquad b_+(p,q)+\delta<\lambda_{\max}(P_S)<1
+\]
+for some fixed $\delta>0$.
+\end{proposition}
+\begin{proof}
+Put $C=(1-q)/c$ and $a=K\sqrt p$ with $K>2\sqrt{q/(1-q)}$. For small enough fixed $p$,
+\[
+ C\log(1/p)>3,\quad Ca\log(1/p)<1,\quad
+ q+(1-q)a>b_+(p,q),\quad p<a<1 .
+\]
+Partition the coordinates into $B=\lfloor N/(C\log N)\rfloor$ nearly equal blocks of lengths $l_j=C\log N+O(1)$. Let $A$ project onto the span of their indicators. Add to $A$ a Haar projection of rank $k-B$ in $\ker A$, where $k=\lfloor qN\rfloor$. With $b=(k-B)/(N-B)$, Haar concentration \cite[Theorem 5.17]{Meckes} and a union bound give
+\[
+ \max_{ij}|(P-bI-(1-b)A)_{ij}|=O(\sqrt{\log N/N})
+\]
+almost surely. Since $k/N=b+(1-b)B/N$, the diagonal errors are $O((\log N)^{-2})$ and the within-block off-diagonal entries give the claimed limit.
+
+To see the bulk law, generate the Haar summand by projecting $k-B$ independent standard Gaussian columns onto $\ker A$. The resulting range of $P$ contains the original columns. Extend their span to a Haar $k$-plane by $B$ fresh columns. The projections differ by rank at most $2B=o(N)$, so interlacing and Theorem~\ref{edges} for the Haar plane give the assertion. For any mask containing no full block, projection onto $\ker A$ is injective on its coordinate space. Its image meets the Haar summand trivially almost surely since $|S|+k<N$. The intersection of the coordinate space with $\ker A$ also meets the complementary Haar plane trivially since $|S|\le k-B$. Thus neither endpoint occurs. There are finitely many masks per dimension. Fix realizations with these properties and the entry bound, using Fubini for the bulk law.
+
+The probability of a full block is at most $N^{1-C\log(1/p)+o(1)}$. Mark the first $\lceil a l_j\rceil$ coordinates of each block. Under Bernoulli sampling of mean $|S|/N$, failure to include any marked set has probability at most $\exp(-N^{1-Ca\log(1/p)+o(1)})$ by independence. Conditioning on the total costs at most $N+1$ since it is a mode. Both failures are summable. The normalized indicator of a selected marked set has Rayleigh quotient at least $b+(1-b)a-o(1)$ by the entry bound, proving the claim.
+\end{proof}
+
+For prescribed $p+q<1$ one may instead choose $C\log(1/p)<1$. A full block then occurs eventually almost surely. Perturb each range by a rotation of norm distance at most $1/N$ from the identity so that it meets every coordinate space of size $|S|$ trivially. This is possible by genericity for finitely many masks. The largest eigenvalue is now strictly below one and tends to one, with the same bulk and $\eta_N=O(1/\log N)$. Complementing both mask and projection covers $p+q>1$. Complementing the projection exchanges upper and lower obstructions.
+
+\section{Random paving}
+\begin{proof}[Proof of Theorem~\ref{paving}]
+Put $C=(I+A_N)/2$. For a unitary $U$ the following is a rank-$N$ projection:
+\[
+ P=\begin{pmatrix}
+ C & \sqrt{C(I-C)}U^*\\
+ U\sqrt{C(I-C)} & U(I-C)U^*
+ \end{pmatrix}.
+\]
+Indeed it is the range projection of the isometry with blocks $\sqrt C$ and $U\sqrt{I-C}$. Choose $U$ Haar. By concentration and a union bound, the cross entries and the deviations of the bottom block from $(1-\tr C/N)I$ are $O(\sqrt{\log N/N})$ almost surely. Fix such a sequence. The centered projection satisfies \eqref{rate}, decreasing $a_N$ if necessary.
+
+For $p<p'<1/2$ compress $P$ to $\lfloor 2p'N\rfloor$ coordinates. Except with exponentially small probability at least $|S|$ lie in the first block by hypergeometric concentration. Choose $S$ uniformly among these, using a fresh uniform sample on failure. By symmetry its marginal is correct. Theorem~\ref{edges} and interlacing bound the limiting upper norm of $2C_S-I$ by $2\sqrt{p'(1-p')}$. One can extend any given coupling of the $S$ by the conditional sampling law. Let $p'\downarrow p$ along a sequence. For $p=1/2$ the contraction bound suffices.
+
+For sharpness let $B=2P-I$ with $P$ a real Haar projection of rank $\lfloor N/2\rfloor$. Write $m=|S|$ and fix $t<2\sqrt{p(1-p)}$. For a fixed $S$,
+\[
+ m^{-1}\tr(B_S-tI)_+
+\]
+has expectation bounded away from zero by the Haar bulk law. As a function of the conjugating rotation it is $4/\sqrt m$-Lipschitz in Hilbert--Schmidt distance by Hoffman--Wielandt. Haar concentration bounds the probability of vanishing by $2\exp(-c_t Nm)$, absorbing all $2^N$ choices. Take a countable sequence of $t$ tending to the edge. Almost surely the entries are $O(\sqrt{\log N/N})$. Subtract the diagonal and divide by one plus its norm. This costs $o(1)$ in operator norm. Fixing a realization proves the lower bound.
+\end{proof}
+
+The lower bound also follows from the freeness of commutants in \cite[Theorem B]{JKE} and the free compression argument of \cite[Proposition 4.3]{PV}. In the eigenbasis of the first Haar unitary the diagonal ultraproduct lies in its commutant. A half-rank reflection in the eigenbasis of the second belongs to the other commutant. The direct argument above gives a simultaneous finite-dimensional estimate.
+
+\section{Kronecker projections and matrix completion}\label{random}
+Suppose the entries indexed by $S$ are missing from a low-rank matrix. Let $P,Q$ project onto the orthogonal complements of its column and row spaces. In column-major order the matrix governing local recovery is
+\[
+ H=(Q\otimes P)_{S,S}.
+\]
+The local linear factor of iterative hard thresholding is $1-\lambda_{\min}(H)$ when $H$ is positive definite \cite[Theorem 1]{VCR}. Vu, Chunikhina and Raich obtained the limiting empirical law under a concentration hypothesis and conjectured that its lower edge gives the limit of the least eigenvalue \cite[Theorem 3 and Conjecture 1]{VCR}.
+
+We show that this prediction holds for independent Haar spaces. We then change the spaces in a vanishing fraction of directions. The limiting law and concentration persist, but the least eigenvalue can approach zero arbitrarily fast. Both spaces can have constant leverage scores, and the number of small eigenvalues can grow almost as fast as the size of the matrix $H$.
 
 For a projection $B$ of order $N$ and $z\in\mathbb C\setminus[0,1]$ put
 \[
@@ -89,7 +497,18 @@ Put $q=\prod_a\alpha_a$, $r_B=\prod_a k_a$ and $|S|=\lfloor pN\rfloor$, $0<p<1$.
 \]
 \end{theorem}
 
-Ambient dimensions increase through distinct integers. No independence across dimensions is needed. The proofs allow bounded rounding errors in mask sizes.
+\begin{proof}
+By Haar concentration and a union bound, almost surely
+\[
+ \max_{i,j}|(P_a)_{ij}-(k_a/m_a)\delta_{ij}|=O(\sqrt{\log m_a/m_a})
+\]
+for each factor, with summable failure probabilities. Telescoping the tensor product gives polynomial decay, so Theorem~\ref{edges} applies conditionally on the factors. One can first use independent sampling across dimensions and then transfer the almost sure conclusion to arbitrary couplings by the two Borel--Cantelli lemmas applied to failures at each fixed tolerance.
+
+For \eqref{loo} take $J=A^c$, $u=1-z$. On $J$ the matrix $G_A(z)$ equals $-I-u(B_J-uI)^{-1}$ by the complementary Gram identity. Proposition~\ref{entries} applies to each complementary mask at a fixed nonreal point, with a union bound over the positions deleted from the ordered sample. For Haar inputs the estimates are uniform on the good entry event above. A countable dense set and resolvent derivative bounds give local uniformity off $[0,1]$.
+\end{proof}
+
+
+The columns selected in a tensor eigenbasis form a Cartesian product. This differs from independently sampling rows and columns as in \cite{J,JX}. For two equal dimensions, entries sharing one coordinate typically have size $N^{-1/4}$, outside the range of \cite[Theorem 4.1]{JX}. For earlier work on tensor truncations see \cite{FN}.
 
 \begin{theorem}[Deterministic factors]\label{det}
 Fix $\alpha,p\in(0,1)$ and put $q=\alpha^2$, $N=m^2$, $k=\lfloor\alpha m\rfloor$, $s=|S|=\lfloor pN\rfloor$. Suppose $p\ne q$ and $p+q\ne1$. Given sequences of nonnegative integers $h_m^-,h_m^+$ with $h_m^-+h_m^+=o(N)$ and any $\varepsilon_m\downarrow0$ with $\varepsilon_m>0$, there are deterministic rank-$k$ real projections $P_m,Q_m$ with diagonals identically $k/m$ such that almost surely:
@@ -103,203 +522,30 @@ If $p<q$ and $h_m^+=0$, the law, concentration, absence of zeros and lower outli
 \end{theorem}
 
 \begin{corollary}\label{completion}
-For $0<p<\alpha^2<1$ the local linear factor in \cite[(9)]{VCR} tends almost surely to $1-b_-(p,\alpha^2)$ for independent Haar complementary spaces of dimension $k$ in $\mathbb R^m$. There are deterministic rank-$(m-k)$ targets satisfying \eqref{loo}, with coherence one and all nonzero singular values one, for which the factor tends almost surely to one. The observation differential is eventually injective and the norm of its inverse on its image can exceed any prescribed diverging sequence. Thus Conjecture 1 of \cite{VCR} fails under the interpretation of (22) above.
+Let $0<p<\alpha^2<1$ and $k=\lfloor\alpha m\rfloor$. The local linear factor in \cite[(9)]{VCR} tends almost surely to $1-b_-(p,\alpha^2)$ for independent Haar complementary spaces of dimension $k$ in $\mathbb R^m$. For every sequence $a_m\to\infty$ there are deterministic rank-$(m-k)$ targets satisfying \eqref{loo}, with coherence one and all nonzero singular values one, for which the factor tends almost surely to one. Almost surely, for all sufficiently large $m$ the observation differential is injective and its inverse on its image has norm greater than $a_m$. Thus Conjecture 1 of \cite{VCR} fails under the interpretation of (22) above.
 \end{corollary}
 
-\subsection{Related work and method}
-The ordinary Haar case belongs to Jacobi ensemble theory \cite{Collins,Johnstone}. Farrell and Nadakuditi \cite{FN} studied local spectra of tensor-power truncations. The bulk law for matrix completion, including the independent Haar example, appears in \cite{VCR}. Kunisky \cite{Kun} gives general MANOVA criteria and poses edge questions for structured frames. Jiang \cite{JK} proves the two-projection edge criterion conjectured by Kunisky, using trace moments of centered alternating products of order growing faster than $\log N$. Our criterion uses entrywise resolvent estimates at fixed distance from the spectrum.
 
-Jiang \cite{J} samples both rows and columns of a flat unitary. Here the column set in a tensor eigenbasis has product structure. Jiang and Xu \cite{JX} prove edge convergence for projections with centered entries $O(N^{-1/2+1/32768})$. With two equal Haar factors, entries sharing one coordinate typically have size $N^{-1/4}$. Their example of vanishing coherence uses fully sampled blocks to force an eigenvalue at one. Our construction keeps the endpoint multiplicities minimal away from the critical lines and preserves \eqref{loo}. The exceptional eigenvalues remain strictly inside $(0,1)$. Kline \cite[Theorem 1]{Kline} uses a common random signed permutation in the conjugating matrices. The Cartesian column set here is not uniformly permuted. Erasure results for tensor codes \cite{PSZ} also concern ranks of restrictions. We need quantitative control of positive singular values.
+The proof of Theorem~\ref{det} is in Appendix~\ref{plant}.
 
-Belinschi, Bercovici, Capitaine and F\'evrier \cite{BBCF} locate outliers in deformed unitarily invariant models by free subordination. For uniform coordinate restrictions, we use the subordination map to track both gaps and the multiplicities of isolated eigenvalues. Section~\ref{gaps} turns estimates on a single exterior circle at each sampling density into control of real gaps. The key step counts eigenvalues after deleting a small fraction of coordinates. Section~\ref{random} supplies the exterior estimates. In Section~\ref{plant} we insert sparse directions and then balance the diagonals by coordinate scalings that preserve the small Rayleigh quotients.
+\begin{proof}[Proof of Corollary~\ref{completion}]
+Let $\mathcal T$ be the tangent space at a rank-$(m-k)$ matrix $M$. Its orthogonal projection is $X\mapsto X-PXQ$. This is the derivative at $M$ of nearest rank-$(m-k)$ approximation by the singular value gap. On missing coordinates the iteration therefore has derivative $I-H$, $H=(Q\otimes P)_S$. For $H>0$ the spectral radius is $1-\lambda_{\min}(H)$. This is a local linearization and gives no uniform basin of attraction.
 
-\section{Propagation of spectral gaps}\label{gaps}
-
-For a compactly supported probability law $\nu$ put $g_\nu(z)=\int(y-z)^{-1}\,d\nu(y)$. Write $\nu_t$ for its free compression to fraction $t\in(0,1]$, normalized in the compressed space, and $g_t=g_{\nu_t}$. Equivalently $\nu_t$ is the dilation of $\nu^{\boxplus 1/t}$ by $t$. We use the free compression and subordination formulas \cite{NS,Huang}
-\begin{equation}\label{free}
- \Phi_t(u)=u+\frac{1-t}{g_\nu(u)},\qquad
- \omega_t(z)=z-\frac{1-t}{t g_t(z)},\qquad
- g_\nu(\omega_t(z))=t g_t(z).
-\end{equation}
-
-Let $K_N$ be Hermitian with $\|K_N\|\le M$ and empirical law tending almost surely to $\nu$. For each fixed $s\in(0,1]$, let $S_s$ be a uniform sample of $N_s=sN+O(1)$ coordinates independent of $K_N$, with deterministic sizes and $N_1=N$, and write $H_s=(K_N)_{S_s}$. Allow deterministic probability laws $\nu_{s,N}$ on $[-M,M]$ tending weakly to $\nu_s$, with supports eventually in every neighborhood of $\supp\nu_s$. For one $R>M+1$, every fixed $s$ and every $A>0$, assume
-\begin{equation}\label{ext}
- \sum_N\Prob\left\{
- \sup_{|z|=R}\max_{i,j}
- \left|[(H_s-zI)^{-1}]_{ij}-\delta_{ij}g_{\nu_{s,N}}(z)\right|
- >(\log N)^{-A}\right\}<\infty .
-\end{equation}
-The comparison laws may equal $\nu_s$. Allowing them to vary accommodates arbitrarily slow convergence of the rank fractions.
-
-\begin{theorem}[Transport of gaps and isolated eigenvalues]\label{transport}
-Assume \eqref{ext}. Fix $0<t<1$ and $x\in\mathbb R\setminus\supp\nu_t$. Then $u=\omega_t(x)$ is real and outside $\supp\nu$, $g_\nu(u)\ne0$, $\Phi_t(u)=x$ and $\Phi_t'(u)>0$.
-
-If almost surely some neighborhood of $u$ is eventually free of eigenvalues of $K_N$, the same holds at $x$ for $H_t$. If instead such a neighborhood eventually contains exactly $r$ eigenvalues, all tending to $u$, then almost surely a neighborhood of $x$ eventually contains exactly $r$ eigenvalues of $H_t$, all tending to $x$.
-
-In particular, almost sure Hausdorff convergence of the spectra of $K_N$ to $\supp\nu$ implies that of the spectra of $H_t$ to $\supp\nu_t$.
-\end{theorem}
-
-\subsection{Two restriction estimates}
-Fix $s$, write $H=H_s$, $n=|S_s|$, and denote the supremum in \eqref{ext} by $a_N$. Almost surely $a_N=O((\log N)^{-A})$ for every $A>0$. By Cauchy's formula, for any polynomial $F$,
-\begin{equation}\label{poly}
- \max_{ij}\left|F(H)_{ij}-\delta_{ij}\int F\,d\nu_{s,N}\right|
- \le R a_N \sup_{|z|=R}|F(z)|.
-\end{equation}
-In particular the empirical law tends to $\nu_s$.
-
-For a closed interval $I$ separated from $\supp\nu_s$ and $E=\mathbf1_I(H)$,
-\begin{equation}\label{small}
- \max_i E_{ii}=O((\log N)^{-A})\qquad(A>0).
-\end{equation}
-Cover $I\cap[-M,M]$ by finitely many intervals $[v-\eta,v+\eta]$ with $v$ at distance greater than $2\eta$ from the support. For small fixed $c>0$, $1-c(y-v)^2$ is nonnegative on $[-M,M]$, at least $a>0$ on the small interval and eventually at most $b<a$ on $\supp\nu_{s,N}$. Its $j$th power divided by $a^j$ dominates the indicator of the small interval on $[-M,M]$, has integral at most $(b/a)^j$ and grows at most as $C^j$ on the circle. Take $j=\lceil B\log\log N\rceil$ with $B$ large, then use \eqref{poly} with a sufficiently high power of logarithmic decay.
-
-Let $J$ embed a uniform set $D$ of $dn+O(1)$ coordinates, conditionally uniform given $H$, for fixed $0<d<1$. Then almost surely
-\begin{equation}\label{bern}
- \|EJJ^*E-dE\|=o(1).
-\end{equation}
-First use independent Bernoulli selectors of mean $|D|/n$. The centered summands on $\im E$ have norms at most $\mu=\max_i E_{ii}$ and total variance at most $\mu I$. Matrix Bernstein \cite[Theorem 1.4]{Bern} gives failure probability at most $2n\exp(-c/\mu)$ for fixed tolerance when $\mu>0$. Conditioning on the total costs at most $n+1$ since $|D|$ is a mode. These bounds are summable on $\mu\le(\log n)^{-2}$, an eventual event by \eqref{small}. Apply Borel--Cantelli to failures intersected with this event at each dimension.
-
-For continuous real $F$ on $[-M,M]$ and each $\tau>0$, for all sufficiently small fixed $d$,
-\begin{equation}\label{pave}
- \left\|J^*F(H)J-\left(\int F\,d\nu_s\right)I\right\|\le\tau
- \quad\text{eventually almost surely}.
-\end{equation}
-Approximate $F$ within $\tau/8$ by a polynomial $P$ and center $P(H)$ at its integral against $\nu_{s,N}$, obtaining $L$. If $\|L\|\le\tau/4$ we are done by weak convergence. Otherwise $L/\|L\|$ has entries bounded by $(\log n)^{-2}$ eventually by \eqref{poly}. Tropp's random paving estimate \cite[Theorem 5]{Tropp} gives an arbitrarily small $L^{2\lceil\log n\rceil}$ bound for the norm of its Bernoulli restriction at density $1/l$ for a sufficiently large fixed integer $l$. Since $\|L\|$ is bounded, Markov's inequality gives failure probability $O(n^{-4})$ at threshold $\tau/2$ for the restriction of $L$. Couple smaller Bernoulli densities by inclusion, then condition at the mode for $d<1/(2l)$. As in \eqref{bern}, sum the conditional bounds on the good events. A finite uniform net gives a common density threshold for uniformly bounded equicontinuous families of $F$, independently of $s$.
-
-\subsection{Counting eigenvalues after deletion}
-Couple the masks by initial segments of a uniform ordering independent of the matrix. Given the desired final mask one may order it and its complement separately, preserving each marginal in \eqref{ext}. Write $n_s(y)$ for the number of eigenvalues of $H_s$ strictly below $y$.
-
-\begin{lemma}\label{step}
-Fix $s>0$, $x\notin\supp\nu_s$ real with $g_s(x)\ne0$, and $\epsilon>0$. For sufficiently small fixed $h>0$, put $d=h/s$, $D=S_s\setminus S_{s-h}$ and $y=x-d/g_s(x)$. Eventually almost surely
-\begin{equation}\label{count}
- n_s(y-\epsilon d)\le n_{s-h}(x)+|D|\mathbf1_{\{g_s(x)<0\}}
- \le n_s(y+\epsilon d).
-\end{equation}
-The upper bound on $h$ can be chosen uniformly when $s$, $|g_s(x)|$ and the distance from $x$ to $\supp\nu_s$ are bounded below by positive constants on a compact set.
-\end{lemma}
-
-\begin{proof}
-Choose $\eta>0$ so $[x-2\eta,x+2\eta]$ misses the support. Put $E=\mathbf1_{[x-\eta,x+\eta]}(H)$ and let $R_x$ invert $H-xI$ on $F=\im(I-E)$, with value zero on $\im E$. The defining scalar function is bounded above and below by continuous functions equal to $(y-x)^{-1}$ for $|y-x|\ge2\eta$. Use constants $\pm2/\eta$ on the inner interval and interpolate linearly to the reciprocal at the outer endpoints. Both integrals equal $g_s(x)$. By \eqref{pave}, for arbitrarily small fixed $\tau>0$ and sufficiently small $d$,
+Let $L=\Pi_{S^c}|_{\mathcal T}$ be the observation differential and $C=E_S^*|_{\mathcal T}$. In Euclidean norms,
 \[
- C=J^*R_xJ,\qquad \|C-g_s(x)I\|\le\tau .
+ CC^*=I-H,\qquad L^*L=I_{\mathcal T}-C^*C,\qquad
+ \sigma_{\min}(L)^2=\lambda_{\min}(H).
 \]
-Take $\tau<|g_s(x)|/2$. For the form $H-xI$, the space $F$ is the orthogonal sum of $W=F\cap\ker J^*$ and $\im R_xJ$, since the Gram matrix on the latter in these coordinates is $C$. Every vector in $\ker J^*$ is uniquely
+The last equality follows by taking norms of $C$. Thus $H>0$ gives a local embedding with inverse differential norm $\lambda_{\min}(H)^{-1/2}$ on the image, in the terminology of \cite{BV}.
+
+Apply Theorem~\ref{haar} with two equal dimensions for the first assertion. For the second, take Theorem~\ref{det} with $h_m^-=1$, $h_m^+=0$ and
 \[
- u-R_xJC^{-1}J^*u+w,\qquad u\in\im E,\quad w\in W.
+ \varepsilon_m=(1+m+\max_{i\le m}|a_i|)^{-2}.
 \]
-The two summands indexed by $u,w$ are orthogonal for the form. On $u$ the induced form is
-\[
- (H-xI)|_{\im E}+EJC^{-1}J^*E .
-\]
-The negative index on $W$ is that on $F$ less $|D|\mathbf1_{\{g_s(x)<0\}}$. By \eqref{bern},
-\[
- \left\|EJC^{-1}J^*E-\frac d{g_s(x)}E\right\|
- \le \frac{2\tau}{|g_s(x)|^2}(d+o(1))+o(1)<\epsilon d
-\]
-for small enough $\tau$ and large $N$. Both thresholds in \eqref{count} lie in the inner interval for small $d$. Counting negative directions gives \eqref{count}, including when $x$ is an eigenvalue. The continuous bounds above have a common modulus of continuity for a common $\eta$, giving the asserted uniform choice.
+Choose orthonormal bases $U,V$ of the two kernels and put $M=UV^*$. Its nonzero singular values equal one and both coherences equal $m(1-k/m)/(m-k)=1$. By \eqref{loo} the concentration assumption holds on the stated domain. Yet eventually $0<\lambda_{\min}(H)\le\varepsilon_m$ almost surely. For example $\alpha=1/2$, $p=1/8$ and $4\mid m$ give exact fractions in \cite[Conjecture 1]{VCR} with missing density $p$ and observed density $1-p$.
 \end{proof}
 
-\subsection{Following a gap}
-\begin{proof}[Proof of Theorem~\ref{transport}]
-If $g_t(x)=0$, then as $z$ approaches $x$ from above, $\omega_t(z)$ tends to infinity. Substituting $g_\nu(w)\sim-1/w$ into \eqref{free} would give $t=0$. Hence $\omega_t$ is real analytic near $x$ with
-$\omega_t'(x)=1+(1-t)g_t'(x)/(t g_t(x)^2)>0$.
-Its local inverse extends $g_\nu$ analytically with real values across $u$ by \eqref{free}. Stieltjes inversion gives $u\notin\supp\nu$, and $\Phi_t'(u)=1/\omega_t'(x)>0$.
-
-Conversely, at a real $v$ outside $\supp\nu$ with $g_\nu(v)\ne0$ and $\Phi_s'(v)>0$, the local inverse maps a small upper half-disc into the upper half-plane. It is the subordination branch. Indeed, for $\Im z>0$ the map $w\mapsto z-(1-s)/g_\nu(w)$ takes the upper half-plane into $\{\Im w\ge\Im z\}$ and so has at most one interior fixed point by Schwarz's lemma. Thus $\Phi_s(v)$ is outside $\supp\nu_s$, with $s g_s(\Phi_s(v))=g_\nu(v)$.
-
-For $t\le s\le1$,
-$\Phi_s'(v)=1-(1-s)g_\nu'(v)/g_\nu(v)^2\ge\Phi_t'(v)$.
-Choose a small closed interval $I$ about $u$ on which the latter is bounded below by $c>0$ and $g_\nu$ never vanishes. The analytic inverses just constructed persist for nearby parameters. Compactness gives a common neighborhood of the strip $(s,\Phi_s(v))$, $v\in I$, separated from the respective supports, with $|g_s|$ bounded below and $g_s'$ bounded. Uniformly for $x'=\Phi_{s-h}(v)$,
-\[
- x'-\frac{h}{s g_s(x')}=\Phi_s(v)+O(h^2),
-\]
-since $x'=\Phi_s(v)+h/g_\nu(v)$.
-
-Suppose $[u-r,u+r]\subset I$ is initially empty of eigenvalues eventually. Move its endpoints in the $v$ coordinate towards $u$ at speed $r/(2(1-t))$ as $s$ decreases from one to $t$. Use a finite mesh of equal steps $h$. Choose $\epsilon$ and then $h$ so the threshold errors $Ch^2+\epsilon h/t$ in \eqref{count} are smaller than $crh/(2(1-t))$. At each step the two thresholds at the new left endpoint lie to the right of the previous left endpoint in spectral coordinates, and conversely on the right. Subtract the bounds in \eqref{count}. The terms involving $|D|$ cancel because the sign is constant. The eigenvalue count in the moving half-open interval cannot increase.
-
-For an isolated cluster take two concentric intervals initially containing exactly the prescribed eigenvalues. Shrink the outer one and expand the inner one at small positive speeds, keeping them nested. With the opposite bounds in \eqref{count} the inner count cannot decrease. Hence the final count is exact. Taking countably many arbitrarily small initial radii proves convergence and allows sample-dependent initial neighborhoods. Only finitely many densities are needed for each comparison. Finally cover compact subsets outside $\supp\nu_t$ by finitely many gap neighborhoods and use \eqref{poly} for the reverse Hausdorff inclusion.
-\end{proof}
-
-\section{Exterior resolvents of Haar tensor products}\label{random}
-
-Use the notation of Theorem~\ref{haar}. Write $B=WW^*$ with $W^*W=I$, $q_N=r_B/N$ and $l_*=\min_a m_a$. Fix $s\in(0,1)$, $S=S_s$, $L=|S|$, $s_N=L/N$. Keeping the exact fraction $s_N$ allows us to use both $\lfloor pN\rfloor$ for the mask and $\lceil(1-p)N\rceil$ for its complement.
-
-\begin{lemma}\label{concentration}
-For $0<c<\gamma/4$ and each compact subset of $\mathbb C\setminus[0,1]$, the following estimates hold uniformly for $A=S$ and its one-index deletions, with failure probability $O(N^{-D})$ for each fixed $D>0$:
-\[
- \max_{i\ne j}|(G_A)_{ij}|=O(N^{-c}),\qquad
- \max_{j\notin A}|\xi_A(j,z)-a_{N,|A|}(z)|=O(N^{-c}).
-\]
-The deterministic means satisfy $a_{N,L}-a_{N,L-1}=O(N^{-1})$.
-\end{lemma}
-
-\begin{proof}
-For a fixed mask the entries are Lipschitz in the independent Haar matrices in product Hilbert--Schmidt distance, uniformly on the compact set. This follows by telescoping the tensor product of contractions, then using the resolvent identity. We may conjugate the reference projections by special orthogonal matrices since a reflection commuting with the reference projection exchanges the two components. Haar concentration \cite[Theorem 5.17]{Meckes}, applied to each factor, gives for every positive integer $b$
-\begin{equation}\label{mom}
- \E_B |(G_A)_{ij}-\E_B(G_A)_{ij}|^{2b}\le C_b l_*^{-b}.
-\end{equation}
-For $i\ne j$ choose a tensor coordinate in which they differ. Flipping one sign in that factor preserves the law and negates the entry. Thus its mean is zero, even conditional on the mask.
-
-For the diagonal we must also control variation of the mean with the mask. Fix $j$ and let $A$ be uniform of size $l=L$ or $L-1$ outside $j$. Set $F(A)=\E_B(G_A)_{jj}$ and $\gamma_i(A)=\E_B|(G_A)_{ji}|^2$ for $i\ne j$. By \eqref{mom} and the resolvent norm,
-\[
- \max_{i\ne j}\gamma_i\le C/l_*,\qquad
- \sum_{i\ne j}\gamma_i\le C,\qquad
- \sum_{i\ne j}\gamma_i^2\le C/l_* .
-\]
-For a swap $A'=A\setminus\{a\}\cup\{b'\}$ avoiding $j$,
-\begin{equation}\label{swap}
- |F(A')-F(A)|\le C(\gamma_a(A)+\gamma_{b'}(A)).
-\end{equation}
-Indeed, deleting $a$ adds $(G_A)_{ja}(G_A)_{aj}/(1-(G_A)_{aa})$ to the diagonal by rank-one inversion on $\im B$. The reciprocal denominator is $1+(G_{A\setminus\{a\}})_{aa}$. Adding $b'$ gives the analogous subtraction with reciprocal denominator $1-(G_{A'})_{b'b'}$. Both are bounded. The intermediate $(j,b')$ entry differs from $(G_A)_{jb'}$ by a bounded multiple of $(G_A)_{ja}(G_A)_{ab'}$. Transpose symmetry gives \eqref{swap}.
-
-The sum of squared swap differences at every $A$ is therefore $O(N/l_*)$. The Poincar\'e inequality on the slice \cite{BT}, with unnormalized Johnson graph gap $N-1$, gives
-\[
- \operatorname{Var} F\le\frac{1}{2(N-1)}\E_A
- \sum_{a\in A,\ b'\notin A\cup\{j\}}|F(A')-F(A)|^2 .
-\]
-For a centered real or imaginary part $Y$ of $F$, apply this to $|Y|^b$. By swap symmetry and
-$||u|^b-|v|^b|^2\le b^2|u-v|^2(|u|^{2b-2}+|v|^{2b-2})$,
-\[
- \operatorname{Var}(|Y|^b)\le C_b l_*^{-1}\E |Y|^{2b-2}.
-\]
-Since $(\E |Y|^b)^2\le \E |Y|^{2b-2}\E Y^2$, induction gives $\E|Y|^{2b}\le C_b l_*^{-b}$. Tensor coordinate permutations act transitively, so the mean $a_{N,l}=\E_A F(A)$ is independent of $j$.
-
-Deletions can be realized by removing each position of an ordered uniform list in turn. Each remaining mask is uniform of size $L-1$. Conditional on avoiding $j$ it has exactly the slice law above. Combine the moment bounds with Markov's inequality, using $l_*\ge N^\gamma$ and arbitrarily large $b$. A union bound over indices, masks and a polynomial-size mesh in $z$ suffices by uniform derivative bounds. Finally couple the two slice sizes by adding a uniform unused index other than $j$. The rank-one formula and the bounded squared row sum give an expected change $O((N-L)^{-1})$.
-\end{proof}
-
-\begin{proposition}\label{circle}
-For sufficiently large fixed $R$, condition \eqref{ext} holds with $K_N=B$ and $\nu_{s,N}=\mu_{s_N,q_N}$, also at $s=1$ with $s_N=1$.
-\end{proposition}
-
-\begin{proof}
-Take $s<1$, $W_S=E_S^*W$, $T=N^{-1}\tr(W_S^*W_S-zI)^{-1}$ and $a=a_{N,L-1}(z)$. For $i\in S$, $(G_S)_{ii}=\xi_{S\setminus\{i\}}(i,z)/(1+\xi_{S\setminus\{i\}}(i,z))$. Taking traces of $G_S$ and $\Pi_S G_S$ and using Lemma~\ref{concentration} yields
-\[
- T=s_N\frac a{1+a}+(1-s_N)a+O(N^{-c}),\qquad
- q_N+zT=s_N\frac a{1+a}+O(N^{-c}).
-\]
-Thus
-\[
- q_N=(1-z)s_N\frac a{1+a}-z(1-s_N)a+O(N^{-c}).
-\]
-In the exact equation substitute $g=-1/[z(1+a)]$. This gives
-\[
- s_N z(z-1)g^2+[q_N-s_N+(2s_N-1)z]g-(1-s_N)=0.
-\]
-The branch $g\sim-1/z$ is the transform of $\mu_{s_N,q_N}$ by \eqref{free} applied to $(1-q_N)\delta_0+q_N\delta_1$. Both $a$ and the exact solution $a_*=-1/(zg)-1$ are $O(1/R)$ on the circle. The difference quotient in the equation for $a$ is
-$(1-z)s_N/[(1+a)(1+a_*)]-z(1-s_N)=-z+O(1)$.
-Hence $a-a_*=O(N^{-c})$. Now
-\[
- (B_S-zI)^{-1}=-z^{-1}I+z^{-1}E_S^*G_S E_S .
-\]
-The diagonal entries equal $g+O(N^{-c})$ and the off-diagonal entries are $O(N^{-c})$ with summable failure probabilities. At $s=1$ the resolvent is affine in $B$, and \eqref{mom} with symmetry gives the assertion directly.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{haar}]
-The finite comparison laws converge to $\mu_{s,q}$. Their supports approach the limit support since disappearing atoms can occur only where the continuous band touches the corresponding endpoint. At $s=1$ the spectrum is exactly $\{0,1\}$ eventually. Proposition~\ref{circle} and Theorem~\ref{transport} give Hausdorff convergence, and \eqref{poly} gives weak convergence.
-
-If $p<q$ the spectrum stays away from zero, and if $p+q<1$ it stays away from one. To exclude stray nontrivial eigenvalues near an atom, write $B=WW^*$. The matrices $W^*\Pi_S W$ and $W^*\Pi_{S^c}W$ sum to the identity and have the same nonzero spectra as the respective compressions. Hence the nontrivial spectra pair by $\lambda\mapsto1-\lambda$. If $p>q$, the complementary compression stays away from one, so $B_S$ has rank $r_B$ and its least nontrivial eigenvalue tends to $1-b_+(1-p,q)=b_-(p,q)$. If $p+q>1$, the complementary compression is positive definite, giving unit multiplicity $r_B-|S^c|$ and upper limit $1-b_-(1-p,q)=b_+(p,q)$. On a critical line every small open interval just inside the corresponding endpoint has positive limiting mass, which suffices for that edge. Lemma~\ref{concentration} gives \eqref{loo}.
-\end{proof}
-
+\appendix
 \section{Deterministic factors with exceptional eigenvalues}\label{plant}
 
 We prove Theorem~\ref{det}. A sparse direction nearly in the kernel of one factor gives a small Rayleigh quotient whenever the mask contains its support in a single column. Two sparse directions nearly in the respective ranges give a quotient near one on a rectangle. We use both the mask and its complement so the quotients are tested on the side without a forced eigenvalue at the endpoint in question.
@@ -325,7 +571,7 @@ Permute the first factor's coordinates uniformly to obtain disjoint supports of 
 Kernel rectangles are supports of $V$ paired with individual coordinates of the second factor. Range rectangles are products of supports of $U$ and $U'$. In Bernoulli sampling of mean $p_m$ the expected numbers of fully selected rectangles are $d_-m p_m^{L_-}$ and $d_+^2 p_m^{L_+^2}$. Replace $p_m$ by $1-p_m$ for fully unselected rectangles. Each active count is a sum of independent indicators with total expectation at least $4H$. Chernoff's bound and conditioning on the binomial mode give failure probability $O((m^2+1)e^{-c'H})$ for obtaining at least $h^-+h^+$ rectangles of each required kind. This is summable.
 
 \begin{lemma}\label{tests}
-Let $V$ consist of normalized indicators of $d$ disjoint uniformly permuted supports of common size $L\to\infty$ with $L=O(\log m)$ and $dL=o(m)$. For any independent family $\mathcal X$ of at most $Cm^4$ matrices with $m$ rows and Frobenius norms at most $C$, almost surely $\max_{X\in\mathcal X}\|V^*X\|_F=o(1)$.
+Let $V$ consist of normalized indicators of $d$ disjoint uniformly permuted supports of common size $L\to\infty$ with $L=O(\log m)$ and $dL=o(m)$. Let $\mathcal X$ be a family of at most $Cm^4$ matrices with $m$ rows and Frobenius norms at most $C$. Suppose that $\mathcal X$ is independent of the random supports defining $V$. Then almost surely $\max_{X\in\mathcal X}\|V^*X\|_F=o(1)$.
 \end{lemma}
 
 \begin{proof}
@@ -361,7 +607,7 @@ Identify vectors with matrices by column stacking. On the span of kernel rectang
 $\|X-P(t)XQ(t)\|_F\le C_\alpha t\|X\|_F$
 by separating the left and right errors. On rectangles contained in the mask these squared relative errors bound the Rayleigh quotients of the compression and its complement to the identity, respectively.
 
-At $t=1$ the required maximal ranks on $S,S^c$ hold eventually by Theorem~\ref{haar}. For each fixed mask a nonzero minor at one remains nonzero outside a null set by real analyticity on $t>0$. There are finitely many masks per dimension. Draw $T$ independently with a density on $(0,\min(1,c_0\sqrt{\varepsilon_m}))$ for a sufficiently small fixed $c_0>0$. Almost surely every required rank attained at one persists at $T$.
+At $t=1$ the required maximal ranks on $S,S^c$ hold eventually by Theorem~\ref{haar} applied at densities $p$ and $1-p$, with $|S^c|=\lceil(1-p)m^2\rceil$ as allowed by Theorem~\ref{edges}. For each fixed mask a nonzero minor at one remains nonzero outside a null set by real analyticity on $t>0$. There are finitely many masks per dimension. Draw $T$ independently with a density on $(0,\min(1,c_0\sqrt{\varepsilon_m}))$ for a sufficiently small fixed $c_0>0$. Almost surely every required rank attained at one persists at $T$.
 
 \subsection{Preserving concentration}
 Set $B=Q\otimes P$, $\widetilde B=Q(T)\otimes P(T)$ and $\Delta=\widetilde B-B$. For $x=\operatorname{vec} X$, \eqref{localized} gives
@@ -443,29 +689,12 @@ The final tensor range is the image of the previous one under $X\mapsto D_L^{-1}
 All these diagonal maps preserve supports. For kernel rectangles take $Y=D_L X$. Then $\|P_*YQ_*\|_F\le\|D_L\|\|P(T)X\|_F\le C_\alpha T\|Y\|_F$. For range rectangles use $Y=D_L^{-1}XD_R^{-1}$, whose distance to the final range is at most $\|D_L^{-1}\|\|D_R^{-1}\|$ times the original distance. By minimax the endpoint errors are $O_\alpha(T^2)$, hence at most $\varepsilon_m$ by the choice of $c_0$.
 
 \subsection{Which rectangles to use}
-For lower outliers use kernel rectangles in $S$ if $p<q$. If $p>q$ use range rectangles in $S^c$, where there are no unit eigenvalues since $1-p+q<1$. For upper outliers use range rectangles in $S$ if $p+q<1$ and kernel rectangles in $S^c$ if $p+q>1$. In each case the chosen endpoint has no forced eigenvalues on the test mask. Complementary nontrivial eigenvalues pair as in Section~\ref{random}. For lower outliers alone with $p<q$, only $L_-$ is needed and the upper critical line causes no difficulty.
+For lower outliers use kernel rectangles in $S$ if $p<q$. If $p>q$ use range rectangles in $S^c$, where there are no unit eigenvalues since $1-p+q<1$. For upper outliers use range rectangles in $S$ if $p+q<1$ and kernel rectangles in $S^c$ if $p+q>1$. In each case the chosen endpoint has no forced eigenvalues on the test mask. Complementary nontrivial eigenvalues pair as in Section~\ref{transport}. For lower outliers alone with $p<q$, only $L_-$ is needed and the upper critical line causes no difficulty.
 
 Finally choose independent masks across dimensions. The balancing iteration is measurable. In exceptional dimensions where the construction cannot be performed use any constant-diagonal rank-$k$ projection, available by Schur--Horn. Almost surely this substitution occurs only finitely often. Fubini fixes a deterministic sequence of all geometric choices, including the parameters $T$, for which the conclusions hold almost surely. With these choices fixed, failures at each fixed tolerance depend only on the mask at that dimension. Independence and the second Borel--Cantelli lemma give summability. The first lemma now gives the same conclusions under any coupling, using countably many tolerances, a compact exhaustion for \eqref{loo} and a metric for weak convergence. This proves Theorem~\ref{det}.
 
-\section{Local conditioning in matrix completion}
-
-\begin{proof}[Proof of Corollary~\ref{completion}]
-Let $\mathcal T$ be the tangent space at a rank-$(m-k)$ matrix $M$. Its orthogonal projection is $X\mapsto X-PXQ$. This is the derivative at $M$ of nearest rank-$(m-k)$ approximation by the singular value gap. On missing coordinates the iteration therefore has derivative $I-H$, $H=(Q\otimes P)_S$. For $H>0$ the spectral radius is $1-\lambda_{\min}(H)$. This is a local linearization and gives no uniform basin of attraction.
-
-Let $L=\Pi_{S^c}|_{\mathcal T}$ be the observation differential and $C=E_S^*|_{\mathcal T}$. In Euclidean norms,
-\[
- CC^*=I-H,\qquad L^*L=I_{\mathcal T}-C^*C,\qquad
- \sigma_{\min}(L)^2=\lambda_{\min}(H).
-\]
-The last equality follows by taking norms of $C$. Thus $H>0$ gives a local embedding with inverse differential norm $\lambda_{\min}(H)^{-1/2}$ on the image, in the terminology of \cite{BV}.
-
-Apply Theorem~\ref{haar} with two equal dimensions for the first assertion. For the second, take Theorem~\ref{det} with $h_m^-=1$, $h_m^+=0$. Choose orthonormal bases $U,V$ of the two kernels and put $M=UV^*$. Its nonzero singular values equal one and both coherences equal $m(1-k/m)/(m-k)=1$. By \eqref{loo} the concentration assumption holds on the stated domain. Yet eventually $0<\lambda_{\min}(H)\le\varepsilon_m$ almost surely. For example $\alpha=1/2$, $p=1/8$ and $4\mid m$ give exact fractions in \cite[Conjecture 1]{VCR} with missing density $p$ and observed density $1-p$.
-\end{proof}
-
 \begin{thebibliography}{99}
-\bibitem{BBCF} S. T. Belinschi, H. Bercovici, M. Capitaine and M. F\'evrier, \href{https://doi.org/10.1214/16-AOP1144}{Outliers in the spectrum of large deformed unitarily invariant models}, Ann. Probab. \textbf{45} (2017), 3571--3625.
-
-\bibitem{BT} S. G. Bobkov and P. Tetali, Modified logarithmic Sobolev inequalities in discrete settings, J. Theoret. Probab. \textbf{19} (2006), 289--336.
+\bibitem{BT} J. Bourgain and L. Tzafriri, On a problem of Kadison and Singer, J. Reine Angew. Math. \textbf{420} (1991), 1--43.
 
 \bibitem{BV} P. Breiding and N. Vannieuwenhoven, Sensitivity of low-rank matrix recovery, Numer. Math. \textbf{152} (2022), 725--759.
 
@@ -475,6 +704,8 @@ Apply Theorem~\ref{haar} with two equal dimensions for the first assertion. For 
 
 \bibitem{Huang} H.-W. Huang, Supports of measures in a free additive convolution semigroup, Int. Math. Res. Not. (2015), 4269--4292.
 
+\bibitem{JKE} D. Jekel and S. Kunnawalkam Elayavalli, \href{https://arxiv.org/abs/2404.17114}{Upgraded free independence phenomena for random unitaries}, arXiv:2404.17114 (2024).
+
 \bibitem{J} K. Jiang, \href{https://github.com/LabmemJiang/farrell-fourier-minors/blob/617493b8375b821df531f6ca0f1efc6f31c418bc/main.tex}{Spectral edges of random restrictions of flat unitary matrices}, preprint, 2026, revision 617493b.
 
 \bibitem{JK} K. Jiang, \href{https://github.com/LabmemJiang/kunisky-projection-edges/blob/c5e9fe7c4c7ffa0944baa22ebdcf6c77fd822893/main.tex}{A trace criterion for the MANOVA edges of two projections}, preprint, 2026, revision c5e9fe7.
@@ -483,19 +714,19 @@ Apply Theorem~\ref{haar} with two equal dimensions for the first assertion. For 
 
 \bibitem{Johnstone} I. M. Johnstone, Multivariate analysis and Jacobi ensembles: largest eigenvalue, Tracy--Widom limits and rates of convergence, Ann. Statist. \textbf{36} (2008), 2638--2716.
 
-\bibitem{Kline} J. Kline (contributor), Strong asymptotic freeness with less randomness, \href{https://hexagonmath.org/2612.03894v1}{Hexagon 2612.03894v1}, 2026.
+\bibitem{Kline} J. Kline, \href{https://hexagonmath.org/2612.03894v1}{Strong asymptotic freeness with less randomness}, Hexagon 2612.03894v1 (2026).
 
-\bibitem{Kun} D. Kunisky, Generic MANOVA limit theorems for products of projections, \href{https://arxiv.org/abs/2301.09543}{arXiv:2301.09543}, 2023.
+\bibitem{Kun} D. Kunisky, \href{https://arxiv.org/abs/2301.09543}{Generic MANOVA limit theorems for products of projections}, arXiv:2301.09543 (2023).
 
 \bibitem{Meckes} E. S. Meckes, \emph{The Random Matrix Theory of the Classical Compact Groups}, Cambridge Tracts in Mathematics 218, Cambridge University Press, 2019.
 
 \bibitem{NS} A. Nica and R. Speicher, \emph{Lectures on the Combinatorics of Free Probability}, London Mathematical Society Lecture Note Series 335, Cambridge University Press, 2006.
 
-\bibitem{PSZ} H. D. Pfister, O. Sprumont and G. Z\'emor, Classical tensor codes and quantum Tanner codes achieve capacity on erasure channels, \href{https://arxiv.org/abs/2611.14087}{arXiv:2611.14087}, 2026.
+\bibitem{PV} S. Popa and S. Vaes, \href{https://arxiv.org/abs/1507.01072}{On the optimal paving over MASAs in von Neumann algebras}, in \emph{Operator Algebras and Their Applications: A Tribute to Richard V. Kadison}, Contemp. Math. \textbf{671} (2016), 199--208.
 
 \bibitem{Tropp} J. A. Tropp, The random paving property for uniformly bounded matrices, Studia Math. \textbf{185} (2008), 67--82.
 
-\bibitem{Bern} J. A. Tropp, User-friendly tail bounds for sums of random matrices, Found. Comput. Math. \textbf{12} (2012), 389--434.
+\bibitem{Freedman} J. A. Tropp, \href{https://arxiv.org/abs/1101.3039}{Freedman's inequality for matrix martingales}, Electron. Commun. Probab. \textbf{16} (2011), 262--270.
 
 \bibitem{VCR} T. Vu, E. Chunikhina and R. Raich, \href{https://doi.org/10.1109/TSP.2022.3229644}{On local linear convergence rate of iterative hard thresholding for matrix completion}, IEEE Trans. Signal Process. \textbf{70} (2022), 5940--5953.
 \end{thebibliography}
