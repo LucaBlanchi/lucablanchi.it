@@ -24,7 +24,7 @@
 \keywords{Higman's embedding theorem, HNN extensions, recursively presented groups}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We give a short proof of Higman's embedding theorem. Given a recursively enumerable subset $R$ of a free group $F$ of finite rank, we construct two finitely generated subgroups $D$ and $L$ of a finitely presented group and a homomorphism $D\to F$ carrying $D\cap L$ onto $\langle R\rangle$. The construction simulates a Turing machine in an HNN extension. By recording the sequence of instructions, we can let the machine write directly in $F$ and avoid a separate decoding of the relators.
+We give a short proof of Higman's theorem that every finitely generated recursively presented group embeds in a finitely presented group. Given a recursively enumerable subset $R$ of a free group $F$ of finite rank, we construct two finitely generated subgroups $D$ and $L$ of a finitely presented group and a homomorphism $D\to F$ carrying $D\cap L$ onto $\langle R\rangle$. The construction simulates a Turing machine in an HNN extension. By recording the sequence of instructions, we can let the machine write directly in $F$ and avoid a separate decoding of the relators.
 \end{abstract}
 \maketitle
 
@@ -130,7 +130,7 @@ Let $\pi:W\to G$ be the quotient map. By \eqref{goal}, $\pi\phi$ on $D$ and the 
 \[
  \{(j,1):j\in J\},\qquad \{(j,\psi(j)):j\in J\}
 \]
-are isomorphic by projection to the first factor. Adjoin a stable letter $s$ conjugating the first onto the second by this isomorphism. The resulting group contains $G$ by Britton's lemma.
+are isomorphic by projection to the first factor. Adjoin a stable letter $s$ conjugating the first onto the second by this isomorphism. The resulting group $\widehat G$ contains $G$ by Britton's lemma.
 
 It remains to show that the relators of $G$ can be omitted. Take a finite presentation of $P$, a disjoint copy $X'$ of $X$ and the letter $s$. For $w\in W$ let $w'$ denote the corresponding word on $X'$. In addition to the relations of $P$, impose the commutation of $X'$ with the generators of $P$, the relators $R$ on $X'$ and
 \begin{equation}\label{last}
@@ -140,7 +140,12 @@ for a finite generating set of $D$. This presents the HNN extension because $D$ 
 
 Even without the relators $R$ on $X'$, both relations in \eqref{last} hold for all $d\in D$. For the first, the map $d\mapsto d\,\phi(d)'$ is a homomorphism by the commutation relations. For the second, $s$ centralizes the generators of $D^r$. If $d\in D\cap L$, then $d^r=d$ already in $P$, so \eqref{last} forces $\phi(d)'=1$. By \eqref{goal} this recovers every omitted relator and leaves a finite presentation.
 
-Conversely, given words generating a subgroup of a finitely presented group, enumerate all words in the subgroup generators that become trivial after substitution, by enumerating products of conjugates of the defining relators and their inverses in parallel. This gives a recursive presentation of the subgroup and proves Theorem~\ref{main}.
+Conversely, the words in the subgroup generators that become trivial after substitution are recursively enumerable, by enumerating products of conjugates of the ambient relators and their inverses. This proves Theorem~\ref{main}.
+
+\medskip
+\noindent\emph{Remark.}
+For every $N\triangleleft G$, the natural map $G/N\to\widehat G/\langle\!\langle N\rangle\!\rangle_{\widehat G}$ is injective, reflects conjugacy of elements and induces a bijection on conjugacy classes of finite subgroups. Indeed, quotienting replaces $G$ by $G/N$ in the last HNN extension and composes $\psi$ with the quotient map. Both copies of $J$ still embed by the first coordinate, so Britton's lemma applies.
+In the Bass--Serre tree \cite{Serre}, each nonidentity element of $G/N$ fixes only the base vertex, since $G/N$ is normal in $P\times(G/N)$ and meets both associated subgroups trivially. Thus any conjugator between nontrivial elements or subgroups of $G/N$ lies in the base group and acts on $G/N$ by an inner automorphism. Every finite subgroup fixes a vertex, hence is conjugate into $P\times(G/N)$ and then lies in $G/N$ since $P$ is torsion-free by successive applications of the same fixed point property.
 
 \begin{thebibliography}{9}
 \bibitem{A} S. Aanderaa, \href{https://www.sciencedirect.com/science/article/pii/S0049237X08719013}{A proof of Higman's embedding theorem using Britton extensions of groups}, in \emph{Word Problems}, Stud. Logic Found. Math. \textbf{71}, North-Holland, Amsterdam, 1973, 1--18.
@@ -156,5 +161,6 @@ Conversely, given words generating a subgroup of a finitely presented group, enu
 \bibitem{Higman} G. Higman, \href{https://doi.org/10.1098/rspa.1961.0132}{Subgroups of finitely presented groups}, Proc. Roy. Soc. London Ser. A \textbf{262} (1961), 455--475.
 
 \bibitem{LS} R. C. Lyndon and P. E. Schupp, \emph{Combinatorial Group Theory}, Springer, Berlin, 1977.
+\bibitem{Serre} J.-P. Serre, \emph{Trees}, Springer, Berlin, 1980.
 \end{thebibliography}
 \end{document}
