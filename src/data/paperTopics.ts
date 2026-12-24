@@ -60,6 +60,7 @@ const topics: Record<string, string[]> = {
     "mahler-measures-monomial-specialization",
     "ordered-factorizations",
     "critical-moments-ordered-factorizations",
+    "sokal-chromatic-root-density",
     "derived-sets-addition-chain-defects",
     "largest-classes-tropical-matrix-identities",
   ],
