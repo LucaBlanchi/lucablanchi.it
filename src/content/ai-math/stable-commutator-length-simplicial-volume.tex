@@ -32,9 +32,9 @@
 \keywords{Stable commutator length, simplicial volume, finitely presented groups, bounded cohomology, right-computable numbers}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We construct a finitely presented superperfect group into which every finitely generated recursively presented group embeds preserving stable commutator length on all homologically trivial real chains. This answers a question of Heuer. As a consequence, the finite stable commutator lengths of elements in finitely presented groups and the simplicial volumes of closed connected oriented four-manifolds are both precisely the nonnegative right-computable reals.
+We construct a finitely presented superperfect group into which every finitely generated recursively presented group embeds preserving stable commutator length on homologically trivial real chains. This answers a question of Heuer. The finite stable commutator lengths in finitely presented groups are precisely the nonnegative right-computable reals. These are also exactly the simplicial volumes of closed connected oriented four-manifolds with one fixed fundamental group.
 
-Restricting stable commutator length in our group to free abelian subgroups with computably specified bases yields exactly the uniformly right-computable seminorms. We deduce a classification of homology seminorms for prescribed integral second homology. In degree two the images of the comparison map from bounded to ordinary cohomology of finitely presented groups are precisely the subspaces with a computable basis.
+We classify the homology seminorms in degree two for finitely presented groups with prescribed integral second homology. To obtain the fixed fundamental group, we construct a single seminorm on five-dimensional space whose values on the integer lattice are all the nonnegative right-computable reals.
 \end{abstract}
 \maketitle
 
@@ -58,7 +58,7 @@ We use the extension to homologically trivial real chains modulo conjugacy and p
 For chains of nonzero real homology class, the convention $\scl=\infty$ requires a different target. The map $g\mapsto(\iota(g),[g])$ into $U\times G_{\mathrm{ab}}$ preserves all values by projection to the first factor for finite values and to the second for infinite ones.
 
 \subsection{The two spectra}
-A real number is right-computable if it is the limit of a computable nonincreasing sequence of rationals. Let $\RC$ be the set of nonnegative right-computable reals. Calegari \cite[Question 5.48]{Ca} asked which values occur as stable commutator lengths in finitely presented groups. Heuer and Löh \cite[p.~765]{HL2} asked the corresponding question for simplicial volume.
+A real number is right-computable if it is the limit of a computable nonincreasing sequence of rationals. Let $\RC$ be the set of nonnegative right-computable reals. Calegari \cite[Question 5.48]{Ca} asked which values occur as stable commutator lengths in finitely presented groups. Heuer and Löh \cite[p.~764]{HL2} asked the corresponding question for simplicial volume.
 
 \hypertarget{volume}{}\textbf{Corollary A.}
 \emph{The finite stable commutator lengths of elements in finitely presented groups and the simplicial volumes of closed connected oriented four-manifolds both form the set $\RC$.}
@@ -69,7 +69,7 @@ In a finite presentation one can enumerate proofs that $g^n$ is a product of $k$
 Heuer and Löh \cite[Theorem E]{HL2} proved that simplicial volumes belong to $\RC$. Given $v\in\RC$, take $g\in U$ with $\scl_U(g)=v/48$. Since $U$ is finitely presented and superperfect, their realization theorem \cite[Theorem F]{HL} gives a four-manifold of simplicial volume $48\scl_U(g)=v$.
 \end{proof}
 
-The fundamental group may vary with $g$. Earlier examples include all nonnegative rationals, certain transcendental values \cite{HL,HL2} and algebraic irrationals \cite{FFL}. Corollary A gives every nonnegative algebraic integer, as asked in \cite[Question 6.11]{FFL}.
+In this proof the fundamental group may vary with $g$. Earlier examples include all nonnegative rationals, certain transcendental values \cite{HL,HL2} and algebraic irrationals \cite{FFL}. Corollary A gives every nonnegative algebraic integer, as asked in \cite[Question 6.11]{FFL}.
 
 \subsection{From values to seminorms}
 On commuting elements, stable commutator length is subadditive and homogeneous. Which seminorms can one obtain by choosing a family of commuting elements in $U$?
@@ -99,10 +99,16 @@ Prescribing integral homology alone is classical by work of Baumslag, Dyer and M
 \]
 \emph{are exactly the computable subspaces in coordinates dual to a basis modulo torsion. All occur for perfect groups.}
 
+\subsection{A fixed fundamental group}
+Let $\mathrm{SV}_\Gamma(4)$ denote the set of simplicial volumes of closed connected oriented four-manifolds with fundamental group isomorphic to $\Gamma$. Löh \cite[Question 1.2]{Lo} asked about gaps at zero when $H_4(\Gamma;\R)$ is finite-dimensional. A linear group with a finite classifying space can have dense spectrum \cite[Theorem 1]{Bl}. If we require only finite presentability, we can realize the whole spectrum at once.
+
+\hypertarget{fixed}{}\textbf{Theorem D.}
+\emph{There is a finitely presented group $\Gamma$ with $\mathrm{SV}_\Gamma(4)=\RC$. One may choose $\Gamma$ with no nontrivial amenable quotient.}
+
 \subsection{Outline of the proof}
 To preserve stable commutator length it suffices to extend homogeneous quasimorphisms without increasing their defects. The obstruction is the arbitrary embedding supplied by Higman's theorem. In Section~4 we take two copies of a quasimorphism. Their difference vanishes on the diagonal, so it extends by zero across the prescribed embedding. To obtain a finite presentation we need to lift the two copies through a central extension. This is why we first kill second homology in Section~3.
 
-Section~5 uses a different description of a seminorm, as the support function of a symmetric convex set. We realize linear functionals by translation numbers of circle maps and impose successive upper bounds by restricting the parameter set. Section~6 passes from these seminorms to homology and bounded cohomology.
+Section~5 uses a different description of a seminorm, as the support function of a symmetric convex set. We realize linear functionals by translation numbers of circle maps and impose successive upper bounds by restricting the parameter set. Section~6 passes from these seminorms to homology and bounded cohomology. Section~7 constructs a single seminorm taking all values in $\RC$ on $\Z^5$ and applies \hyperlink{homology}{Theorem C}.
 
 \section{Quasimorphisms and amalgamated products}
 
@@ -434,6 +440,46 @@ The kernel assertion also follows from Le Roux and Ziegler \cite[Theorem 5.2]{LZ
 
 The choice of coordinates and $B$ is nonuniform. Even knowing that the kernel is a line does not suffice to compute it from upper approximations alone. For a given machine use $|x|+2^{-s}|y|$ at stage $s$ until it halts. If it halts at step $h$, use $2^{-h}|y|$ from then on. These approximations decrease, but the limiting kernel is the $x$-axis if the machine halts and the $y$-axis otherwise. A uniform procedure would decide halting.
 
+\section{The spectrum with fixed fundamental group}
+
+A norm takes only finitely many values below any given bound on a lattice in finite dimensions. We therefore project the lattice onto a dense subgroup. To prescribe the values of a norm there, we cut the Euclidean unit ball in separate directions, one cut for each of a countable family of short intervals.
+
+\begin{lemma}\label{lattice}
+There is a uniformly right-computable seminorm $N$ on $\R^5$ with one-dimensional kernel and $N(\Z^5)=\RC$.
+\end{lemma}
+\begin{proof}
+Put $\xi=2^{1/5}$ and $P(v,t)=v+t(\xi,\xi^2,\xi^3,\xi^4)$ for $v\in\R^4$ and $t\in\R$. By Kronecker's theorem $P\Z^5$ is dense in $\R^4$, since $1,\xi,\ldots,\xi^4$ are rationally independent. Its points have algebraic coordinates, so we can search it effectively.
+
+Enumerate pairs of a program and an integer $k$ by $e\ge1$. Starting at $2R_e$, where $R_e=2^k$, take running minima of the program's rational outputs clipped to $[R_e,2R_e]$. The limits $r_e$ range over all positive members of $\RC$, even if some programs never print anything.
+
+Partition $[R_e,2R_e]$ into $J$ equal subintervals, with $J$ chosen below. For each $[a,b]$ prescribe the value $s=\max\{a,\min\{b,r_e\}\}$ of a support function at one point of $P\Z^5$. This gives $r_e$ on at least one point without having to decide which interval contains it.
+
+Use the first three coordinates as a chart on the upper hemisphere of $S^3$. Reserve the disjoint open cubes $(2\ell,3\ell)\times(0,\ell)^2$ with $\ell=2^{-e-3}$. Subdivide each side into $m$ equal parts and take $J=m^3$, choosing $m$ effectively so large that
+\[
+ 2/\sqrt J < \ell/(4m).
+\]
+This is where we use the three dimensions of the chart. Pair the $J$ small cubes with the $J$ intervals in lexicographic order. For each pair search for $w=L u\in P\Z^5$ with $b<L<b+R_e/J$ and $u$ a unit vector in the upper hemisphere projecting into the concentric open cube of half the side length. This open set is nonempty, and $0<1-s/L<2/J$.
+
+Index all pairs over all $e$ by $i$. Intersect the closed unit ball of $\R^4$ with the strips $|\langle w_i,x\rangle|\le s_i$ to obtain $K$. If $i\ne j$, the first three coordinates of both $u_j$ and $-u_j$ lie outside the small cube for $i$ (use the first coordinate for $-u_j$). Hence, using the parameters for $i$,
+\[
+ \|u_i\pm u_j\|_2\ge\ell/(4m)>2/\sqrt J,\qquad
+ |\langle u_i,u_j\rangle|<1-2/J<s_i/L_i.
+\]
+Thus $(s_j/L_j)u_j$ belongs to $K$ and attains equality in strip $j$. The support function $h_K$ satisfies $h_K(w_j)=s_j$.
+
+As $K$ is symmetric and contains the ball of radius $1/2$, $N=h_K\circ P$ is a seminorm with kernel $\ker P$. At stage $n$ use just the first $n$ strips with their stage-$n$ upper bounds. The resulting compact sets decrease to $K$, so their support functions decrease pointwise to $h_K$. At any $Pv$ with $v\in\Z^5$, quantifier elimination gives rational upper bounds for these maxima within $2^{-n}$. Taking running minima proves uniform right-computability. All positive values in $\RC$ occur by construction, and $N(0)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem D]
+Apply \hyperlink{homology}{Theorem C} to $N/6$ from Lemma~\ref{lattice}. Write $\alpha_v\in H_2(D;\Z)$ for the class corresponding to $v\in\Z^5$. For a closed oriented surface $\Sigma$ of genus two put $G=D\times\pi_1(\Sigma)$. By Heuer and Löh \cite[Corollary 7.2]{HL},
+\[
+ \|\alpha_v\times[\Sigma]\|_1=6\|\alpha_v\|_1=N(v).
+\]
+Every integral four-class of a finitely presented group $H$ is the image of the fundamental class of a closed connected oriented four-manifold under a map to $BH$ inducing an isomorphism on $\pi_1$ \cite[Theorem 2.5]{Lo}, \cite[proof of Theorem 8.1]{HL} with $K_4=1$. By the mapping theorem its simplicial volume equals the seminorm of the class. Thus $\mathrm{SV}_G(4)=\RC$ by \hyperlink{volume}{Corollary A}.
+
+To impose the quotient condition, take a finitely presented group $Q$ with an element of infinite order and no nontrivial amenable quotient \cite[Proposition 1 and the following example]{Mo}. For generators $g_i$ of $G$, the elements $(g_i,1)$ and $(1,1)$ generate $G\times\Z$ and have infinite order. Amalgamate each of their cyclic subgroups with the chosen cyclic subgroup of a separate copy of $Q$. The resulting group $\Gamma$ is finitely presented, and every map to an amenable group kills all copies of $Q$, hence all generators. Inclusion from $G$ preserves the degree-four seminorm, first by retraction onto $G$ and then by duality, since bounded cohomology classes of the central vertex extend isometrically across the cyclic edges \cite[Theorem 1]{BB}. Applying the same realization to the images of the four-classes proves the assertion.
+\end{proof}
+
 \begin{thebibliography}{FFL}
 
 \bibitem[Bl]{Bl} L. Blanchi, \href{https://hexagonmath.org/abs/2612.03371v1}{Dense spectra of simplicial volume with fixed fundamental group}, Hexagon 2612.03371v1 (2026).
@@ -443,6 +489,8 @@ The choice of coordinates and $B$ is nonuniform. Even knowing that the kernel is
 \bibitem[Br2]{Br2} M. R. Bridson, \href{https://arxiv.org/abs/1907.08072}{The homology of groups, profinite completions, and echoes of Gilbert Baumslag}, arXiv:1907.08072.
 
 \bibitem[Bro]{Bro} R. Brooks, Some remarks on bounded cohomology, in \emph{Riemann Surfaces and Related Topics}, Ann. of Math. Stud. 97, Princeton University Press, 1981, 53--63.
+
+\bibitem[BB]{BB} M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti, \href{https://arxiv.org/abs/1305.2612}{Isometric embeddings in bounded cohomology}, arXiv:1305.2612.
 
 \bibitem[Ca]{Ca} D. Calegari, \emph{scl}, MSJ Memoirs 20, Mathematical Society of Japan, Tokyo, 2009.
 
@@ -467,5 +515,7 @@ The choice of coordinates and $B$ is nonuniform. Even knowing that the kernel is
 \bibitem[LZ]{LZ} S. Le Roux and M. Ziegler, \href{https://arxiv.org/abs/cs/0610080}{Computable closed Euclidean subsets with and without computable points}, arXiv:cs/0610080.
 
 \bibitem[Lo]{Lo} C. Löh, \href{https://doi.org/10.1007/s10711-022-00749-9}{The spectrum of simplicial volume with fixed fundamental group}, Geom. Dedicata 217 (2023), Paper No. 16.
+
+\bibitem[Mo]{Mo} N. Monod, \href{https://arxiv.org/abs/1604.05454}{Variations on a theme by Higman}, arXiv:1604.05454.
 \end{thebibliography}
 \end{document}
