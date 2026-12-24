@@ -24,7 +24,7 @@
 \keywords{Uniformization, Riemann surfaces, Dirichlet principle, slit mappings}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We give a short proof that every simply connected Riemann surface is conformally equivalent to the sphere, the plane or the unit disk. The Dirichlet principle gives a meromorphic function with one simple pole. By approximating its imaginary part in Dirichlet energy away from the pole, we use Stokes' theorem to prove injectivity without first establishing decay at infinity. The same approximations, restricted to horizontal lines in the image plane, show that the omitted set is empty, a point or a closed line segment.
+We give a short proof that every simply connected Riemann surface is conformally equivalent to the sphere, the plane or the unit disk. The Dirichlet principle gives a meromorphic function with one simple pole. We compute its multiplicity directly by Stokes' theorem, approximating the differential of its imaginary part in $L^2$ away from the pole. This proves injectivity without a boundary estimate. The same approximations show that the omitted set is empty, a point or a horizontal line segment.
 \end{abstract}
 \maketitle
 
@@ -32,27 +32,13 @@ We give a short proof that every simply connected Riemann surface is conformally
 Every connected simply connected Riemann surface is conformally equivalent to exactly one of $\widehat{\mathbb C}$, $\mathbb C$ and $\mathbb D$.
 \end{theorem}
 
-We follow the Dirichlet approach of Hilbert and Courant \cite{Hilbert,Courant}, also developed in the theory of principal functions \cite[Chapter III]{AS}. In Donaldson's proof for noncompact surfaces \cite[Chapter 10]{Donaldson}, one constructs a meromorphic function with a single simple pole, proves that its imaginary part tends to zero at infinity and computes the degrees of the resulting proper maps over the two half-planes.
+We follow the Dirichlet approach of Hilbert and Courant \cite{Hilbert,Courant}. Koebe \cite[pp. 61--65]{Koebe} used variations of the potential and the geometry of its level curves to prove injectivity. For the more general theory of parallel slits on planar surfaces see Ahlfors and Sario \cite[Chapter III, 11C--G]{AS}.
 
-We compute the multiplicity directly. In a primitive of a test area form pulled back by the meromorphic function, we replace the imaginary part by a function that vanishes outside a compact set. Convergence in energy then suffices to pass to the limit in Stokes' theorem. The argument applies equally to compact and noncompact surfaces. For a proof using Green functions and dipole Green functions see Marshall \cite{Marshall}.
+Our starting point is Donaldson's construction of a meromorphic function $f=w+iu$ with one simple pole \cite[Chapter 10, Proposition 31 and Lemma 15]{Donaldson}. In the noncompact case Donaldson proves that $u$ tends to zero at infinity and computes the degrees of the proper maps over the two half-planes. We instead pull back a primitive $H(x,y)\,dy$ of a test area form and approximate only the factor $du$ in $H(w,u)\,du$. Stokes' theorem then gives the same multiplicity formula on compact and noncompact surfaces. For a different proof using Green functions and dipole Green functions see Marshall \cite{Marshall}.
 
 \section{A meromorphic function with one simple pole}
 
 Let $X$ be the surface. The $L^2$ norm of a real one-form is independent of the choice of conformal metric. In a conformal coordinate $z=x+iy$ we use $*dx=dy$ and $*dy=-dx$, so that $d{*}dh=(h_{xx}+h_{yy})\,dx\wedge dy$.
-
-\begin{lemma}\label{approx}
-If $d\phi_j$ converges in $L^2$ for $\phi_j\in C_c^\infty(X;\mathbb R)$, there are $v_j\in C_c^\infty(X;\mathbb R)$ and $v\in H^1_{\mathrm{loc}}(X)$ such that $v_j\to v$ in $H^1_{\mathrm{loc}}$ and $dv_j\to dv$ in $L^2$, with $dv=\lim_j d\phi_j$.
-\end{lemma}
-
-\begin{proof}
-Let $m_j$ be the mean of $\phi_j$ on a fixed relatively compact coordinate square. Pass to a subsequence on which $m_j$ converges or $|m_j|\to\infty$. In the first case take $v_j=\phi_j$. In the second, choose $k_j$ with $|m_{k_j}|\ge j|m_j|$ and $m_{k_j}\ne0$, and set
-\[
- v_j=\phi_j-\frac{m_j}{m_{k_j}}\phi_{k_j}.
-\]
-This normalizes the means to zero while preserving compact support. Since the $d\phi_j$ are bounded in $L^2$, we have $\|dv_j-d\phi_j\|_2\to0$.
-
-In either case the Poincaré inequality makes $v_j$ Cauchy in $H^1$ on the square. For this inequality one can average the squared difference of the values at two points, joining them by a horizontal and a vertical segment and applying Cauchy--Schwarz on each. On an overlapping square, apply the inequality to $v_j-v_l$ and control its mean by the $L^2$ norm on a relatively compact open subset of the overlap and the gradient norm on the new square. Finitely many such chains reach any compact set. The local limits agree, and their weak differential is the given $L^2$ limit.
-\end{proof}
 
 Fix $p\in X$ and a coordinate $z$ centered at $p$. Choose a smooth cutoff $\chi$ equal to one near $p$ and supported in a relatively compact square in the chart. On $X\setminus\{p\}$ put
 \[
@@ -60,12 +46,15 @@ Fix $p\in X$ and a coordinate $z$ centered at $p$. Choose a smooth cutoff $\chi$
 \]
 extending both by zero outside the chart. The form $\rho=d{*}ds$ on the punctured surface extends by zero across $p$. Its integral is zero by Stokes' theorem outside a small coordinate disk, since $\operatorname{Im}(1/z)$ has zero flux across the circle.
 
-The functional $d\phi\mapsto\int_X\phi\rho$ on $dC_c^\infty(X;\mathbb R)$ is well defined and bounded in $L^2$. Indeed, subtract the mean of $\phi$ on the square and apply Poincaré and Cauchy--Schwarz. By the Riesz representation theorem on the closure of this space and Lemma~\ref{approx}, there is a function $v$ with approximants $v_j$ as in the lemma such that
+The functional $d\phi\mapsto\int_X\phi\rho$ on $dC_c^\infty(X;\mathbb R)$ is well defined and bounded in $L^2$. Indeed, subtract the mean of $\phi$ on the square and apply Poincaré and Cauchy--Schwarz. By the Riesz representation theorem on the closure of this space there is a real one-form $\alpha$ in that closure with
 \[
- \int_X d\phi\wedge *dv=\int_X\phi\rho
- \quad(\phi\in C_c^\infty(X;\mathbb R)),\qquad d{*}dv=-\rho.
+ \int_X d\phi\wedge *\alpha=\int_X\phi\rho
+ \qquad(\phi\in C_c^\infty(X;\mathbb R)).
 \]
-Thus $u=s+v$ is weakly harmonic off $p$, and $v$ is weakly harmonic near $p$.
+
+Choose $\phi_j\in C_c^\infty(X;\mathbb R)$ with $d\phi_j\to\alpha$ in $L^2$. Subtracting the mean on the same square gives functions $v_j$ constant outside compact sets. By Poincaré's inequality they are Cauchy in $H^1$ on the square. On an overlapping coordinate square the gradient again controls $v_j-v_l$ up to its mean, and the $L^2$ norm on the overlap controls the remaining constant. Finite chains of such squares reach every compact set. Thus $v_j\to v$ in $H^1_{\mathrm{loc}}(X)$ with $dv=\alpha$.
+
+It follows that $d{*}dv=-\rho$ weakly. Hence $u=s+v$ is weakly harmonic off $p$, and $v$ is weakly harmonic near $p$.
 
 Both functions are smooth wherever they are weakly harmonic. Indeed, convolve locally with smooth radial approximate identities. The convolutions are harmonic on smaller disks and converge in local $L^2$. The mean-value property and Cauchy--Schwarz make them uniformly Cauchy on still smaller disks. The limit has the mean-value property and is smooth since it agrees locally with its convolution with any sufficiently small smooth radial kernel of integral one. In particular $v$ is smooth on $X$.
 
@@ -75,7 +64,7 @@ Near $p$ we have $dt=-*ds$. Hence $-*du-dt$ extends smoothly across $p$ as $-*dv
 \]
 is meromorphic with just one pole, of principal part $1/z$ at $p$. Outside every neighborhood of $p$ both $du$ and $dw=-*du$ have finite $L^2$ norm.
 
-Replace $v_j$ by $\lambda v+(1-\lambda)v_j$ for a fixed smooth compactly supported cutoff $\lambda$ equal to one near $p$. The product rule and local $H^1$ convergence preserve both limits in Lemma~\ref{approx}. Thus $u_j=s+v_j$ agrees with $u$ on a fixed punctured neighborhood of $p$ and vanishes outside a compact set. We have $du_j\to du$ in $L^2$ outside every neighborhood of $p$ and $u_j\to u$ in $H^1_{\mathrm{loc}}$ off $p$. Pass to a subsequence with almost everywhere convergence.
+Replace $v_j$ by $\lambda v+(1-\lambda)v_j$ for a fixed smooth compactly supported cutoff $\lambda$ equal to one near $p$. Local $H^1$ convergence controls the extra term $(v-v_j)d\lambda$ in $L^2$. Thus $u_j=s+v_j$ agrees with $u$ on a fixed punctured neighborhood of $p$ and equals a constant $c_j$ outside a compact set. We have $u_j\to u$ in $H^1_{\mathrm{loc}}$ off $p$ and $du_j\to du$ in $L^2$ outside every neighborhood of $p$.
 
 \section{Multiplicity by Stokes' theorem}
 
@@ -90,28 +79,24 @@ In particular $f$ is injective.
 \begin{proof}
 Choose $R$ large enough that $\operatorname{supp}a\subset\{|z|<R\}$ and the local inverse at the simple pole maps $\{|z|>R\}\cup\{\infty\}$ onto a disk $B$ about $p$ with $u_j=u$ near $\overline B\setminus\{p\}$. On $Y=X\setminus B$ put
 \[
- \beta(x,y)=-\int_0^y a(x,r)\,dr,\qquad \eta_j=\beta(w,u_j)\,dw.
+ H(x,y)=\int_0^x a(t,y)\,dt,\qquad \eta_j=H(w,u)\,du_j.
 \]
-Since $\beta(x,0)=0$, the form $\eta_j$ has compact support in $Y$. Moreover,
+Both first derivatives of $H$ are bounded since $a$ has compact support. Thus $d(H\circ f)\in L^2(Y)$. Each $\eta_j$ has compact support in $Y$ because $du_j$ does. By Stokes' theorem,
 \[
- d\eta_j=a(w,u_j)\,dw\wedge du_j
- \longrightarrow a(w,u)\,dw\wedge du\quad\text{in }L^1(Y).
-\]
-Indeed, the term containing $du_j-du$ has $L^1$ norm at most $\|a\|_\infty\|dw\|_2\|du_j-du\|_2$ on $Y$. For the remaining difference use dominated convergence with bound $2\|a\|_\infty|dw||du|$.
-
-Stokes' theorem and agreement near $\partial Y$ give
-\[
- \int_Y d\eta_j
- =\int_{\partial Y}\beta(w,u)\,dw
- =\int_{|z|=R}\beta(x,y)\,dx
+ \int_Y d(H\circ f)\wedge du_j
+ =\int_{\partial Y} H(w,u)\,du
+ =\int_{|z|=R}H(x,y)\,dy
  =\int_{\mathbb C}a\,dx\,dy.
 \]
-The circle has positive orientation because the interior side of $Y$ maps locally to $|z|<R$. The last equality uses $d(\beta\,dx)=a\,dx\wedge dy$. Taking the limit proves \eqref{mass}, since the pullback vanishes on $B\setminus\{p\}$.
+The circle has positive orientation because the interior side of $Y$ maps locally to $|z|<R$. The last equality uses $d(H\,dy)=a\,dx\wedge dy$. Since
+\[
+ \left|\int_Y d(H\circ f)\wedge(du_j-du)\right|
+ \le \|d(H\circ f)\|_2\,\|du_j-du\|_2\longrightarrow0,
+\]
+the left side of the preceding identity converges to the integral of $f^*(a\,dx\wedge dy)$ over $Y$. The pullback vanishes on $B\setminus\{p\}$, proving \eqref{mass}.
 
 If two distinct points had the same finite image, the local normal form of a holomorphic map would give two inverse branches on a small disk of nearby values, with disjoint images. Choose a nonnegative, nonzero $a$ supported in that disk. The two branches alone contribute twice the right side of \eqref{mass}, and the pullback is nonnegative everywhere. This is impossible. The pole is unique.
 \end{proof}
-
-More generally, suppose a meromorphic function has finitely many poles of total order $N$, both differentials have finite energy off neighborhoods of the poles, and its imaginary part admits the approximations above at all poles. The boundary circles then cover a large circle with total degree $N$. The right side of \eqref{mass} acquires a factor $N$, so no value has more than $N$ preimages counted with multiplicity.
 
 \section{The omitted set}
 
@@ -123,17 +108,17 @@ If nonempty, $K$ is connected. Indeed, suppose $K=A\sqcup B$ for disjoint nonemp
 \]
 over it is $2\pi i$ by the winding numbers of the squares. Yet the form is holomorphic on $D$, including at infinity, so it has a primitive there by simple connectedness.
 
-On $D\cap\mathbb C$ put $U_j=u_j\circ f^{-1}$ and extend by zero on $K$. This is smooth on $\mathbb C$ because $u_j$ vanishes outside a compact subset of $X$ containing $p$, whose image is disjoint from $K$. Write $y=\operatorname{Im}z$. On every bounded rectangle $Q$,
+We use horizontal sections as in Courant \cite[Chapter II, pp. 58--60]{Slits}. Put $U_j=u_j\circ f^{-1}$ on $D\cap\mathbb C$ and extend it by $c_j$ on $K$. This extension is smooth because $u_j=c_j$ outside a compact set whose image is disjoint from $K$. Write $y=\operatorname{Im}z$. On every bounded rectangle $Q$,
 \begin{equation}\label{horizontal}
  \|\partial_x U_j\|_{L^2(Q)}\longrightarrow0.
 \end{equation}
 Indeed, $\partial_x U_j$ vanishes on $K$. On $Q\cap D$ it equals $\partial_x(U_j-y)$, whose $L^2$ norm is bounded by the Dirichlet norm of $u_j-u$ on $f^{-1}(Q\cap D)$ by conformal invariance. This preimage avoids a neighborhood of $p$. Also $U_j\to y$ in $L^2$ on compact subsets of $D\cap\mathbb C$ by local convergence.
 
-Suppose the vertical projection of $K$ contains two distinct points. By connectedness it contains a nondegenerate closed interval $I$ avoiding zero. Choose a bounded closed interval $J$ containing the horizontal projection of $K$ in its interior and a nondegenerate closed subinterval $J_0\subset J$ with $(J_0\times I)\cap K=\varnothing$. For each $y\in I$ the function $U_j$ vanishes somewhere on $J\times\{y\}$. Thus for $x\in J_0$,
+If the vertical projection of $K$ contains two distinct points, it contains a nondegenerate closed interval $I$ by connectedness. Choose a bounded closed interval $J$ containing the horizontal projection of $K$ in its interior and a nondegenerate closed subinterval $J_0\subset J$ disjoint from that projection. On each $J\times\{y\}$ with $y\in I$, the function $U_j$ takes the value $c_j$ somewhere. Hence for $x\in J_0$,
 \[
- |U_j(x,y)|^2\le |J|\int_J|\partial_x U_j(r,y)|^2\,dr.
+ |U_j(x,y)-c_j|^2\le |J|\int_J|\partial_x U_j(r,y)|^2\,dr.
 \]
-Integrating over $J_0\times I$ and using \eqref{horizontal} gives $U_j\to0$ in $L^2$ there, contradicting convergence to $y$.
+Integrating over $J_0\times I$ and using \eqref{horizontal} gives $U_j-c_j\to0$ in $L^2$ there. But $U_j\to y$ on the same rectangle in $L^2$, and a nonconstant function cannot be an $L^2$ limit of constants.
 
 Consequently $K$ is empty, a point or a closed horizontal segment. The first two cases give the sphere and the plane. In the last case an affine change sends the segment to $[-1,1]$. The map
 \[
@@ -146,9 +131,13 @@ takes $\mathbb D$ conformally onto $\widehat{\mathbb C}\setminus[-1,1]$. Indeed,
 
 \bibitem{Courant} R. Courant, \emph{Über die Anwendung des Dirichletschen Prinzipes auf die Probleme der konformen Abbildung}, Math. Ann. \textbf{71} (1912), 145--183.
 
+\bibitem{Slits} R. Courant, \href{https://doi.org/10.1007/978-1-4612-9917-2}{\emph{Dirichlet's Principle, Conformal Mapping, and Minimal Surfaces}}, Interscience, 1950.
+
 \bibitem{Donaldson} S. K. Donaldson, \href{https://webusers.imj-prg.fr/~julien.marche/M2/Riemann/Donaldson_Riemann_Surfaces.pdf}{\emph{Riemann Surfaces}}, lecture notes, 2004, Chapter 10.
 
 \bibitem{Hilbert} D. Hilbert, \emph{Zur Theorie der konformen Abbildung}, Nachr. Ges. Wiss. Göttingen, Math.-Phys. Kl. (1909), 314--323.
+
+\bibitem{Koebe} P. Koebe, \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN252457811_1910/LOG_0008.pdf}{\emph{Ueber die Hilbertsche Uniformisierungsmethode}}, Nachr. Ges. Wiss. Göttingen, Math.-Phys. Kl. (1910), 59--74.
 
 \bibitem{Marshall} D. E. Marshall, \href{https://sites.math.washington.edu/~marshall/preprints/uniformizationII.pdf}{\emph{The Uniformization Theorem}}, lecture notes.
 \end{thebibliography}
