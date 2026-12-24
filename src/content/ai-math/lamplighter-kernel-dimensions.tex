@@ -24,7 +24,7 @@
 \keywords{$L^2$-Betti numbers, Atiyah problem, lamplighter groups, central extensions}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We give an elementary proof of the theorem of Grabowski and of Pichot, Schick and \.{Z}uk that every nonnegative real number occurs as an $L^2$-Betti number. We realize every $x\in[0,1/8]$ as the von Neumann dimension of the kernel of a single fixed element of $\mathbb Z F_3$ by varying the quotient of $F_3$. All these quotients are central extensions of $(C_2\times C_2)\wr\mathbb Z$ by $C_2$. The proof reduces to a recurrence on finite intervals whose boundary conditions encode the binary digits of $8x$.
+We give an elementary proof of the algebraic realization theorem of Grabowski and of Pichot, Schick and \.{Z}uk. We realize every $x\in[0,1/8]$ as the von Neumann dimension of the kernel of a single fixed element of $\mathbb Z F_3$ by varying the quotient of $F_3$. All these quotients are central extensions of $(C_2\times C_2)\wr\mathbb Z$ by $C_2$. The proof reduces to a recurrence on finite intervals whose boundary conditions encode the binary digits of $8x$.
 \end{abstract}
 \maketitle
 
@@ -32,7 +32,7 @@ We give an elementary proof of the theorem of Grabowski and of Pichot, Schick an
 
 Following Grabowski \cite{Grabowski}, we call $\dim_G\ker M$ an $L^2$-Betti number arising from $G$ if $M$ is a matrix over $\mathbb Q G$ acting by left convolution on copies of $\ell^2(G)$. Clearing denominators leaves the kernel unchanged. We take the trace of the kernel projection, summing diagonal traces with $\operatorname{tr}_G(E)=\langle E\delta_1,\delta_1\rangle$.
 
-Austin \cite{Austin} obtained irrational values. Grabowski \cite[Theorem 1.3]{Grabowski} and, independently, Pichot, Schick and \.{Z}uk \cite[Theorem 11.1]{PSZ} realized every nonnegative real number over finitely generated groups. We deduce their theorem from the following scalar case.
+Austin \cite{Austin} obtained irrational values. Grabowski \cite[Theorem 1.3]{Grabowski} and, independently, Pichot, Schick and \.{Z}uk \cite[Theorem 11.1]{PSZ} realized every nonnegative real number over finitely generated groups. We deduce the algebraic part of their result from the following scalar case.
 
 \begin{theorem}\label{main}
 There is an element $T\in\mathbb Z F_3$ such that for every $x\in[0,1/8]$ the free group $F_3$ has a quotient $G$ fitting into a central extension
@@ -43,9 +43,9 @@ There is an element $T\in\mathbb Z F_3$ such that for every $x\in[0,1/8]$ the fr
 for which the image $T_G$ satisfies $\dim_G\ker T_G=x$.
 \end{theorem}
 
-To realize $r\ge0$, take $x=(r-\lfloor r\rfloor)/8$. Eight copies of $T_G$ and a zero block of size $\lfloor r\rfloor$ give a block diagonal matrix of kernel dimension $r$. The lamp parities and the shift modulo two give a quotient $C_2^3$, so three generators are necessary.
+To realize $r\ge0$, take $x=(r-\lfloor r\rfloor)/8$. Eight copies of $T_G$ and a zero block of size $\lfloor r\rfloor$ give a block diagonal matrix of kernel dimension $r$. Each such $G$ requires three generators, since the lamp parities and shift modulo two give a quotient $C_2^3$.
 
-Grabowski \cite[Sections 5a and 6c, Lemma 6.4]{Grabowski} encodes a set of integers in a group action and recovers its indicator sequence with a scalar operator. The acting group can be taken amenable \cite[proof of Theorem 5.2]{GS}. Here one family of lamps cuts the line into intervals as in Dicks and Schick \cite[Section 3]{DS}. A second supplies an involution at each end. Intervals of length $m$ contribute $2^{-m}/8$ if the two involutions commute and zero otherwise. For earlier uses of boundary conditions and local patterns see \cite[Section 4]{Austin} and \cite[Lemma 6.1 and Remarks 13.5--13.6]{PSZ}.
+Grabowski's scalar operator already admits a fixed expression, with the digits encoded in the action \cite[arXiv, Sections 5a and 6c, Lemma 6.4]{Grabowski}. The acting group can be amenable \cite[proof of Theorem 5.2]{GS}. Here one family of lamps cuts the line into intervals \cite[Section 3]{DS}. On an interval of length $m$, the commutator of two boundary involutions from the second family reads the $m$th digit of $8x$. Such intervals contribute $2^{-m}/8$ if the involutions commute and zero otherwise. For earlier uses of boundary conditions and local patterns see \cite[Section 4]{Austin} and \cite[Lemma 6.1 and Remarks 13.5--13.6]{PSZ}.
 
 \section{The group and the operator}
 
@@ -104,7 +104,7 @@ Finally, on $q_m\mathcal H$ we have $Bu=a_0u$. Hence
 \[
  W_m=\frac1{\sqrt m}\sum_{r=0}^{m-1}t^{-r}a_0^r q_m
 \]
-maps $q_m\mathcal H$ onto the kernel in the $m$th block. Its summands have orthogonal ranges, so $W_m^*W_m=q_m$. The kernel projection is the orthogonal sum of the $W_mW_m^*$. By traciality,
+maps $q_m\mathcal H$ onto the kernel in the $m$th block. Each $t^{-r}a_0^r q_m$ has initial projection $q_m$ and range in $p_{m,r}\mathcal H$. The ranges are orthogonal, so $W_m^*W_m=q_m$. The kernel projection is the orthogonal sum of the $W_mW_m^*$. By traciality,
 \[
  \dim_G\ker T_G=\sum_{m\ge1}\operatorname{tr}_G(q_m)
  =\frac18\sum_{m\ge1}b_m2^{-m}=x .
