@@ -32,9 +32,9 @@
 \keywords{Stable commutator length, simplicial volume, finitely presented groups, bounded cohomology, right-computable numbers}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We prove that every finitely generated recursively presented group embeds in a fixed finitely presented superperfect group by an embedding that preserves stable commutator length on all homologically trivial real chains. This answers a question of Heuer. As a consequence, the finite values of stable commutator length in finitely presented groups and the simplicial volumes of closed connected oriented four-manifolds are both precisely the nonnegative right-computable reals.
+We construct a finitely presented superperfect group into which every finitely generated recursively presented group embeds preserving stable commutator length on all homologically trivial real chains. This answers a question of Heuer. As a consequence, the finite stable commutator lengths of elements in finitely presented groups and the simplicial volumes of closed connected oriented four-manifolds are both precisely the nonnegative right-computable reals.
 
-We also characterize the seminorms that arise by restricting stable commutator length to free abelian subgroups of a fixed finitely presented group. This yields a complete description of the possible homology seminorms in degree two with prescribed integral second homology. In particular, the images of the comparison map from bounded to ordinary cohomology in degree two are exactly the subspaces admitting a basis with computable coordinates.
+Restricting stable commutator length in our group to free abelian subgroups with computably specified bases yields exactly the uniformly right-computable seminorms. We deduce a classification of homology seminorms for prescribed integral second homology. In degree two the images of the comparison map from bounded to ordinary cohomology of finitely presented groups are precisely the subspaces with a computable basis.
 \end{abstract}
 \maketitle
 
@@ -61,7 +61,7 @@ For chains of nonzero real homology class, the convention $\scl=\infty$ requires
 A real number is right-computable if it is the limit of a computable nonincreasing sequence of rationals. Let $\RC$ be the set of nonnegative right-computable reals. Calegari \cite[Question 5.48]{Ca} asked which values occur as stable commutator lengths in finitely presented groups. Heuer and Löh \cite[p.~765]{HL2} asked the corresponding question for simplicial volume.
 
 \hypertarget{volume}{}\textbf{Corollary A.}
-\emph{The finite values of stable commutator length in finitely presented groups and the simplicial volumes of closed connected oriented four-manifolds both form the set $\RC$.}
+\emph{The finite stable commutator lengths of elements in finitely presented groups and the simplicial volumes of closed connected oriented four-manifolds both form the set $\RC$.}
 
 \begin{proof}
 In a finite presentation one can enumerate proofs that $g^n$ is a product of $k$ commutators. For $g$ of finite order in the abelianization the successive minima of $k/n$ converge to $\scl(g)$. Conversely, Heuer \cite[Theorem A]{He} realizes every member of $\RC$ in a finitely generated recursively presented group. By \hyperlink{main}{Theorem A} all these values occur in $U$.
@@ -82,6 +82,8 @@ Let $I$ be finite or countably infinite, with a fixed enumeration. Call a semino
  \scl_U\left(\prod_i a_i^{v_i}\right)=N(v)\qquad(v\in\Z^{(I)}).
 \]
 \emph{From a program for the approximations and an index $i$ one can compute a word for $a_i$ in fixed generators of $U$.}
+
+Conversely, given a computable sequence of words $a_i$, the enumeration in Corollary A applies uniformly to their products since $U$ is perfect.
 
 Thus even a seminorm with a nontrivial kernel is realized on a direct summand of $A_*$. Doubling $U$ along a finite-rank summand converts the restriction of stable commutator length into the homology seminorm in degree two.
 
@@ -118,7 +120,7 @@ Thus extending every $q$ without increasing defect gives the reverse of the usua
 Let $q_v$ be quasimorphisms of defect at most $d$ on the vertex groups of a graph of groups. If the two restrictions to each edge group agree, then the $q_v$ extend simultaneously to the fundamental group with defect at most $d$.
 \end{lemma}
 \begin{proof}
-Suppose the sum $c$ of vertex chains $c_v$ is homologically trivial in the fundamental group. By Chen and Heuer \cite[Theorem 4.2]{CH}, $\scl(c)$ is the infimum of $\sum_v\scl(c'_v)$ over adjustments of the $c_v$ by edge chains. An adjustment adds the two images of an edge chain with opposite signs at its ends. A vertex term with nonzero real homology class has infinite cost. Hence
+Suppose the sum $c$ of vertex chains $c_v$ is homologically trivial in the fundamental group. By Chen and Heuer \cite[Theorem 4.2]{CH}, $\scl(c)$ is the infimum of $\sum_v\scl(c'_v)$ over adjustments of the $c_v$ by edge chains. An adjustment adds the two images of an edge chain with opposite signs at its ends. For each adjustment of finite cost, all vertex terms are homologically trivial, so
 \[
  \left|\sum_v q_v(c_v)\right|
  =\left|\sum_v q_v(c'_v)\right|\le 2d\sum_v\scl(c'_v).
@@ -151,7 +153,7 @@ We will lift embeddings through central extensions in Section~4. To remove the o
 Put $S_g=\pi_1(\Sigma_g)$ for the closed oriented surface of genus $g$ and $S=S_2$. We first allow a loss in the defect bound. Averaging over several copies of the input group will absorb this loss.
 
 \begin{lemma}\label{cap}
-There is a finitely presented perfect group $V$ containing $S$ in which $[\Sigma_2]$ dies. For a fixed generating set $X$ of $S$, every homogeneous quasimorphism $p$ on $S$ extends to $Q$ on $V$ with
+There is a finitely presented perfect group $V$ containing $S$ in which $[\Sigma_2]$ dies. For a fixed finite generating set $X$ of $S$, every homogeneous quasimorphism $p$ on $S$ extends to $Q$ on $V$ with
 \[
  D(Q)\le C\bigl(D(p)+\max_{s\in X}|p(s)|\bigr)
 \]
@@ -168,15 +170,15 @@ Hull and Osin \cite[Theorem 4.2 and proof of Corollary 1.9]{HO} extend quasimorp
 Every perfect group with an effective presentation embeds in an effectively presented superperfect group. The embedding is computable on words and every quasimorphism extends without increase of defect.
 \end{proposition}
 \begin{proof}
-Let $P$ be the given perfect group. Consider first $x=f_*[\Sigma_2]$ for any homomorphism $f:S\to P$. By enumerating commutator expressions and proofs of equality find $k\ge1$ with $\cl_P(f(s))\le k$ for $s\in X$. Put $m=2Ck$.
+Let $P$ be perfect and $x=f_*[\Sigma_2]$ for $f:S\to P$. Enumerate commutator expressions and proofs of equality to find $k\ge1$ with $\cl_P(f(s))\le k$ on $X$. Set $m=2Ck$.
 
 Use a star of groups with centre $P^m\times V$ and $m$ leaves isomorphic to $V$. Writing $j:S\hookrightarrow V$ and $\eta_i:P\to P^m$ for the inclusions, attach edge $i$ by
 \[
  s\longmapsto(\eta_i f(s),j(s)),\qquad s\longmapsto j(s).
 \]
-The second coordinate makes the first map injective even when $f$ has a kernel. The resulting group is perfect. By Künneth the second homology of the central vertex is the direct sum of those of its factors. The two images of the surface class at edge $i$ are $\eta_{i*}x$ and zero. Thus every $\eta_{i*}x$ dies. Their sum is the image of $x$ under the diagonal embedding of $P$.
+Both maps are injective regardless of $\ker f$. All vertices are perfect, hence so is the amalgam. By Künneth, $H_2(P^m\times V)$ splits over the factors. Each edge kills $\eta_{i*}x$. Their sum is the diagonal image of $x$.
 
-On $P^m\times V$ take the average of the $m$ pullbacks of $q$ from $P$. It restricts to $q$ on the diagonal and to $qf/m$ on each edge. Since $|q(f(s))|\le kD(q)$ on $X$, Lemma~\ref{cap} extends $qf$ to $Q$ on $V$ with $D(Q)\le C(1+k)D(q)$. Use $Q/m$ on the leaves. Now $C(1+k)\le m$, so Lemma~\ref{glue} gives the required extension.
+Given $q$ on $P$, average its $m$ pullbacks to $P^m\times V$, obtaining $q$ on the diagonal and $qf/m$ on each edge. For $s\in X$, the defect inequality applied to at most $k$ commutators gives $|q(f(s))|\le kD(q)+(k-1)D(q)=(2k-1)D(q)$. Since $D(qf)\le D(q)$, Lemma~\ref{cap} extends $qf$ to $Q$ on $V$ with $D(Q)\le 2CkD(q)=mD(q)$. Use $Q/m$ on every leaf and apply Lemma~\ref{glue} with defect bound $D(q)$.
 
 \smallskip
 \noindent\emph{Higher genus.}
@@ -412,7 +414,7 @@ Embed $T$ in a second copy of $U$ by \hyperlink{main}{Theorem A}. Using the two 
 \]
 The vertices are superperfect by Künneth. Thus $D_T$ is finitely presented and perfect, with $H_2(D_T;\Z)\cong A$. Inclusion and projection on the first factor induce $D\to D_T\to D$ with composite the identity. By naturality of the boundary map the first map on second homology is $\Z^r\hookrightarrow A$. Over $\R$ it is an isomorphism and isometric by retraction.
 
-Conversely, a finitely presented group has a classifying space with finite two-skeleton, so its second homology is finitely generated. Fix integral bar cycles for a basis modulo torsion. For any integer combination, enumerate rational three-chains and add their boundaries to the corresponding cycle. Successive minima of the resulting $\ell^1$-norms converge to its real seminorm by rational approximation. Enumerate also finite proofs of identifications of bar simplices and combine coefficients accordingly. Every true finite set of cancellations eventually appears, even if the word problem is undecidable.
+Conversely, a finitely presented group has a classifying space with finite two-skeleton, so its second homology is finitely generated. We may compute the seminorm in the bar complex. The comparison maps in both directions have norm at most one, sending bar simplices to their characteristic singular simplices and labelling singular edges by group elements using fixed paths from the basepoint to the vertices. Fix integral bar cycles for a basis modulo torsion. For any integer combination, enumerate rational three-chains and add their boundaries to the corresponding cycle. Successive minima of the resulting $\ell^1$-norms converge to its real seminorm by rational approximation. Enumerate also finite proofs of identifications of bar simplices and combine coefficients accordingly. Every true finite set of cancellations eventually appears, even if the word problem is undecidable.
 \end{proof}
 
 \subsection{The comparison image}
