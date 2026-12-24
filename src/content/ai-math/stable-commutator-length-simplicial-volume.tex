@@ -32,9 +32,9 @@
 \keywords{Stable commutator length, simplicial volume, finitely presented groups, bounded cohomology, right-computable numbers}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We construct a finitely presented superperfect group into which every finitely generated recursively presented group embeds preserving stable commutator length on homologically trivial real chains. This answers a question of Heuer. The finite stable commutator lengths in finitely presented groups are precisely the nonnegative right-computable reals. These are also exactly the simplicial volumes of closed connected oriented four-manifolds with one fixed fundamental group.
+We embed every finitely generated recursively presented group into a single finitely presented superperfect group, preserving stable commutator length on homologically trivial real chains. This answers a question of Heuer. The key is to extend quasimorphisms without increasing their defect by amalgamating along a diagonal.
 
-We classify the homology seminorms in degree two for finitely presented groups with prescribed integral second homology. To obtain the fixed fundamental group, we construct a single seminorm on five-dimensional space whose values on the integer lattice are all the nonnegative right-computable reals.
+The finite stable commutator lengths in finitely presented groups are exactly the nonnegative right-computable reals. Answering a question of Heuer and Löh, we realize this same spectrum as the simplicial volumes of closed oriented connected four-manifolds with one fixed fundamental group. The proof uses a classification of degree-two homology seminorms and a seminorm on $\mathbb R^5$ taking all these values on the integer lattice.
 \end{abstract}
 \maketitle
 
@@ -55,7 +55,9 @@ We use the extension to homologically trivial real chains modulo conjugacy and p
   \scl_U(\iota_*c)=\scl_G(c)\qquad(c\in B_1^H(G)).
 \]
 
-For chains of nonzero real homology class, the convention $\scl=\infty$ requires a different target. The map $g\mapsto(\iota(g),[g])$ into $U\times G_{\mathrm{ab}}$ preserves all values by projection to the first factor for finite values and to the second for infinite ones.
+Palmer and Wu \cite[Corollary 0.4]{PW} embed the same groups in a single finitely presented acyclic group. Their group is uniformly perfect \cite[p.~2, (6)]{PW}, so its stable commutator length is identically zero.
+
+If we assign infinite length to chains of nonzero real homology class, the embedding $g\mapsto(\iota(g),[g])$ into $U\times G_{\mathrm{ab}}$ preserves all values. Project to $U$ for finite values and to $G_{\mathrm{ab}}$ for infinite ones.
 
 \subsection{The two spectra}
 A real number is right-computable if it is the limit of a computable nonincreasing sequence of rationals. Let $\RC$ be the set of nonnegative right-computable reals. Calegari \cite[Question 5.48]{Ca} asked which values occur as stable commutator lengths in finitely presented groups. Heuer and Löh \cite[p.~764]{HL2} asked the corresponding question for simplicial volume.
@@ -69,12 +71,12 @@ In a finite presentation one can enumerate proofs that $g^n$ is a product of $k$
 Heuer and Löh \cite[Theorem E]{HL2} proved that simplicial volumes belong to $\RC$. Given $v\in\RC$, take $g\in U$ with $\scl_U(g)=v/48$. Since $U$ is finitely presented and superperfect, their realization theorem \cite[Theorem F]{HL} gives a four-manifold of simplicial volume $48\scl_U(g)=v$.
 \end{proof}
 
-In this proof the fundamental group may vary with $g$. Earlier examples include all nonnegative rationals, certain transcendental values \cite{HL,HL2} and algebraic irrationals \cite{FFL}. Corollary A gives every nonnegative algebraic integer, as asked in \cite[Question 6.11]{FFL}.
+Alternatively, \hyperlink{norms}{Theorem B} applied to $t\mapsto r|t|$ on $\R$ realizes each $r\in\RC$ as a stable commutator length in $U$. The four-manifold construction above allows the fundamental group to vary. Earlier examples include all nonnegative rationals, certain transcendental values \cite{HL,HL2} and algebraic irrationals \cite{FFL}. Corollary A gives every nonnegative algebraic integer, as asked in \cite[Question 6.11]{FFL}.
 
 \subsection{From values to seminorms}
 On commuting elements, stable commutator length is subadditive and homogeneous. Which seminorms can one obtain by choosing a family of commuting elements in $U$?
 
-Let $I$ be finite or countably infinite, with a fixed enumeration. Call a seminorm $N$ on the space $\R^{(I)}$ of finitely supported vectors uniformly right-computable if one algorithm gives decreasing rational upper approximations on all integer vectors.
+Let $I$ be finite or countably infinite, with a fixed enumeration. For finite $I$ we include its size in the input and ignore all further coordinates. Call a seminorm $N$ on the space $\R^{(I)}$ of finitely supported vectors uniformly right-computable if one algorithm gives decreasing rational upper approximations on all integer vectors.
 
 \hypertarget{norms}{}\textbf{Theorem B.}
 \emph{There is a free abelian subgroup $A_*\le U$ with a fixed basis such that for every uniformly right-computable $N$ one can choose distinct elements $a_i$ of this basis with}
@@ -100,15 +102,15 @@ Prescribing integral homology alone is classical by work of Baumslag, Dyer and M
 \emph{are exactly the computable subspaces in coordinates dual to a basis modulo torsion. All occur for perfect groups.}
 
 \subsection{A fixed fundamental group}
-Let $\mathrm{SV}_\Gamma(4)$ denote the set of simplicial volumes of closed connected oriented four-manifolds with fundamental group isomorphic to $\Gamma$. Löh \cite[Question 1.2]{Lo} asked about gaps at zero when $H_4(\Gamma;\R)$ is finite-dimensional. A linear group with a finite classifying space can have dense spectrum \cite[Theorem 1]{Bl}. If we require only finite presentability, we can realize the whole spectrum at once.
+Let $\mathrm{SV}_\Gamma(4)$ denote the set of simplicial volumes of closed connected oriented four-manifolds with fundamental group isomorphic to $\Gamma$. Löh \cite[Question 1.2]{Lo} asked about gaps at zero when $H_4(\Gamma;\R)$ is finite-dimensional. Earlier constructions \cite[Theorems 1 and 2]{Bl} give dense spectra for linear groups with finite classifying spaces and exact spectra of the form $\{c\|Mv\|_\infty:v\in\Z^r\}$ for matrices over certain coefficient groups. Those matrix examples have type $F_\infty$. If we require only finite presentability, one group suffices for the entire spectrum.
 
 \hypertarget{fixed}{}\textbf{Theorem D.}
 \emph{There is a finitely presented group $\Gamma$ with $\mathrm{SV}_\Gamma(4)=\RC$. One may choose $\Gamma$ with no nontrivial amenable quotient.}
 
 \subsection{Outline of the proof}
-To preserve stable commutator length it suffices to extend homogeneous quasimorphisms without increasing their defects. The obstruction is the arbitrary embedding supplied by Higman's theorem. In Section~4 we take two copies of a quasimorphism. Their difference vanishes on the diagonal, so it extends by zero across the prescribed embedding. To obtain a finite presentation we need to lift the two copies through a central extension. This is why we first kill second homology in Section~3.
+We preserve stable commutator length by extending homogeneous quasimorphisms without increasing their defects. In Section~4 we take the difference of two copies of a quasimorphism. It vanishes on the diagonal, so we can extend it by zero across Higman's embedding. To obtain a finite presentation we lift through a central extension, which requires the vanishing of second homology established in Section~3.
 
-Section~5 uses a different description of a seminorm, as the support function of a symmetric convex set. We realize linear functionals by translation numbers of circle maps and impose successive upper bounds by restricting the parameter set. Section~6 passes from these seminorms to homology and bounded cohomology. Section~7 constructs a single seminorm taking all values in $\RC$ on $\Z^5$ and applies \hyperlink{homology}{Theorem C}.
+Section~5 realizes a seminorm as a supremum of translation numbers by restricting a family of circle maps to successively smaller parameter sets. Section~6 passes to homology and bounded cohomology. Section~7 applies \hyperlink{homology}{Theorem C} to a seminorm taking all values in $\RC$ on $\Z^5$.
 
 \section{Quasimorphisms and amalgamated products}
 
@@ -116,7 +118,7 @@ All groups are discrete. Write $C_1^H(G)$ for the real vector space on $G$ modul
 \[
  D(q)=\sup_{g,h}|q(g)+q(h)-q(gh)|.
 \]
-It is additive on commuting elements and satisfies $|q([g,h])|\le D(q)$, where $[g,h]=ghg^{-1}h^{-1}$. Generalized Bavard duality \cite[Chapter 2]{Ca} gives
+It is additive on commuting elements and satisfies $|q([g,h])|\le D(q)$, where $[g,h]=ghg^{-1}h^{-1}$. Generalized Bavard duality \cite[Theorem 2.79]{Ca} gives
 \[
  2\scl_G(c)=\sup_{D(q)\le1}|q(c)|\qquad(c\in B_1^H(G)).
 \]
@@ -207,7 +209,7 @@ Every integral two-class is represented by a map of a closed oriented surface. P
 
 At each stage enumerate tuples of words with proofs of the surface relations. For genus $n+1$ use the Reidemeister--Schreier presentation of the kernel of $S\to C_n$ taking one standard generator to a generator and all others to zero. This also supplies the rewriting of $h_{s,i}$. Either orientation suffices. Dovetail the lists over all stages, carrying each tuple forward to the current group before killing its class. Use a trivial tuple at idle steps.
 
-All maps on words are computable with the fixed data of Lemma~\ref{cap}. The union is perfect, and every finite bar cycle occurs at a finite stage, so its second homology vanishes. The successive extensions of $q$ agree on overlaps and retain the same defect bound.
+With $V,j,C$ of Lemma~\ref{cap} fixed, the maps on words are computable. Present the union by the disjoint stage presentations, identifying each generator with its image at the next stage. The union is perfect, and every finite bar cycle occurs at a finite stage, so its second homology vanishes. The successive extensions of $q$ agree on overlaps and retain the same defect bound.
 \end{proof}
 
 \section{Isometric embeddings into finitely presented groups}
@@ -289,7 +291,7 @@ Apply Lemma~\ref{perfect} to this amalgam. The character subtracted there restri
 
 \smallskip
 \noindent\emph{Computing images of words.}
-At the first amalgam search through proofs of equality to express each word in the finite generating list. The embedding supplied by Higman and the final finite attachments use only fixed finite data. In each central extension the projection is given on generators. To compute the homomorphic lift on $E$, first find a proof that the input word is a product of commutators. Lift the images of their factors by searching for words with the correct projections. Their commutators are independent of these choices because the kernel is central. Their product therefore gives the value of the unique lift. This proves computability for the fixed construction.
+At the first amalgam search through proofs of equality to express each word in the finite generating list. Fix words for the generator images under Higman's embedding. The final attachments likewise use only fixed finite data. In each central extension the projection is given on generators. To compute the homomorphic lift on $E$, first find a proof that the input word is a product of commutators. Lift the images of their factors by searching for words with the correct projections. Their commutators are independent of these choices because the kernel is central. Their product therefore gives the value of the unique lift. This proves computability for the fixed construction.
 \end{proof}
 
 \begin{proof}[Proof of Theorem A]
@@ -315,7 +317,7 @@ We first describe groups in which the maximum of the absolute displacement of a 
 \subsection{Translation numbers in families}
 Identify $\R\mathbb P^1$ with $\R/\Z$ by dividing the angle by $\pi$. Let $P=\mathrm{PSL}_2(\R)$ and let $\widetilde P$ be the group of lifts of its action to $\R$. Write $z$ for translation by one. The translation number
 $\rho(u)=\lim_{n\to\infty}u^n(0)/n$
-is a homogeneous quasimorphism of defect at most one \cite[Chapter 2]{Ca}. Let $\sigma(A)$ be the lift with $\sigma(A)(0)\in[0,1)$, and define $e(A,B)$ by
+is a homogeneous quasimorphism of defect at most one \cite[Proposition 2.92]{Ca}. Let $\sigma(A)$ be the lift with $\sigma(A)(0)\in[0,1)$, and define $e(A,B)$ by
 \[
  \sigma(A)\sigma(B)=z^{e(A,B)}\sigma(AB).
 \]
@@ -371,7 +373,7 @@ Projection $X_{j+1}\to X_j$ induces a pullback $E_{X_j}\to E_{X_{j+1}}$ carrying
 \begin{proof}[Proof of Theorem B]
 Enumerate all programs printing rational strips as above with nonnegative bounds. Allow each program also to announce positive integers $M_i$, keeping only its first announcement for each index. Ignore malformed outputs. The construction of $X_j$ works for every program, even a partial one, since the relaxed constraints always leave a neighbourhood of zero.
 
-At stage $j$ take the product for the first $j$ programs, using pullback on old factors and the identity in the new one. The direct limit $G_*$ is perfect and effectively presented by the stage multiplication tables and the identifications under pullback.
+At stage $j$ take the product for the first $j$ programs, mapping each old factor by pullback and setting the new component equal to the identity element. The direct limit $G_*$ is perfect and effectively presented by the stage multiplication tables and the identifications under pullback.
 
 For each program $p$ and each $i$ for which it announces $M_i$, take $r_{p,i}^{2M_i}$ in its factor. These elements commute and freely generate an abelian group. Indeed, for any nonzero exponent vector, project to a factor with a nonzero exponent. At every sufficiently late stage the product has positive stable commutator length there by the interior condition. It therefore cannot become trivial in the limit.
 
@@ -384,7 +386,7 @@ Given the upper approximations for $N$, compile a program $p$ printing the strip
 Finally apply Proposition~\ref{pass} to this one group $G_*$, obtaining $G_*\hookrightarrow V$, and apply \hyperlink{main}{Theorem A} to $V$ to obtain $V\hookrightarrow U$. Both maps preserve $\scl$ on all chains of their domains, since $G_*$ and $V$ are perfect. The first map is computable on words. For the second, fix the images of a finite generating set of $V$ once and for all. Substitution then gives the required words in $U$ for every input program. The image of the freely generated abelian group above is $A_*$.
 \end{proof}
 
-For instance, let $\lambda_i$ run through $\RC$ by taking successive minima of a positive integer bound and the nonnegative rational outputs of a program, over all such pairs. The seminorm $\max_i\lambda_i|v_i|$ gives a single family of basis elements realizing the entire spectrum.
+For a uniform enumeration $(\lambda_i)$ of $\RC$ by decreasing approximations, pair each program with each positive integer bound and take running minima with its nonnegative rational outputs. The seminorm $\max_i\lambda_i|v_i|$ realizes the spectrum on basis elements.
 
 \section{Homology seminorms and bounded cohomology}
 
@@ -475,7 +477,7 @@ Apply \hyperlink{homology}{Theorem C} to $N/6$ from Lemma~\ref{lattice}. Write $
 \[
  \|\alpha_v\times[\Sigma]\|_1=6\|\alpha_v\|_1=N(v).
 \]
-Every integral four-class of a finitely presented group $H$ is the image of the fundamental class of a closed connected oriented four-manifold under a map to $BH$ inducing an isomorphism on $\pi_1$ \cite[Theorem 2.5]{Lo}, \cite[proof of Theorem 8.1]{HL} with $K_4=1$. By the mapping theorem its simplicial volume equals the seminorm of the class. Thus $\mathrm{SV}_G(4)=\RC$ by \hyperlink{volume}{Corollary A}.
+For any finitely presented group $H$, every integral class in $H_4(H;\R)$ is the image of the real fundamental class of a closed connected oriented four-manifold under a map to $BH$ inducing an isomorphism on $\pi_1$ \cite[Theorem 2.5]{Lo}, \cite[proof of Theorem 8.1]{HL} with $K_4=1$. By the mapping theorem its simplicial volume equals the seminorm of the class. Thus $\mathrm{SV}_G(4)=\RC$ by \hyperlink{volume}{Corollary A}.
 
 To impose the quotient condition, take a finitely presented group $Q$ with an element of infinite order and no nontrivial amenable quotient \cite[Proposition 1 and the following example]{Mo}. For generators $g_i$ of $G$, the elements $(g_i,1)$ and $(1,1)$ generate $G\times\Z$ and have infinite order. Amalgamate each of their cyclic subgroups with the chosen cyclic subgroup of a separate copy of $Q$. The resulting group $\Gamma$ is finitely presented, and every map to an amenable group kills all copies of $Q$, hence all generators. Inclusion from $G$ preserves the degree-four seminorm, first by retraction onto $G$ and then by duality, since bounded cohomology classes of the central vertex extend isometrically across the cyclic edges \cite[Theorem 1]{BB}. Applying the same realization to the images of the four-classes proves the assertion.
 \end{proof}
@@ -486,11 +488,11 @@ To impose the quotient condition, take a finitely presented group $Q$ with an el
 
 \bibitem[Br]{Br} M. R. Bridson, \href{https://arxiv.org/abs/0810.0390}{Decision problems and profinite completions of groups}, J. Algebra 326 (2011), 59--73.
 
-\bibitem[Br2]{Br2} M. R. Bridson, \href{https://arxiv.org/abs/1907.08072}{The homology of groups, profinite completions, and echoes of Gilbert Baumslag}, arXiv:1907.08072.
+\bibitem[Br2]{Br2} M. R. Bridson, \href{https://arxiv.org/abs/1907.08072}{The homology of groups, profinite completions, and echoes of Gilbert Baumslag}, in \emph{Elementary Theory of Groups and Group Rings, and Related Topics}, De Gruyter, 2020, 11--28.
 
 \bibitem[Bro]{Bro} R. Brooks, Some remarks on bounded cohomology, in \emph{Riemann Surfaces and Related Topics}, Ann. of Math. Stud. 97, Princeton University Press, 1981, 53--63.
 
-\bibitem[BB]{BB} M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti, \href{https://arxiv.org/abs/1305.2612}{Isometric embeddings in bounded cohomology}, arXiv:1305.2612.
+\bibitem[BB]{BB} M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti, \href{https://arxiv.org/abs/1305.2612}{Isometric embeddings in bounded cohomology}, J. Topol. Anal. 6 (2014), 1--25.
 
 \bibitem[Ca]{Ca} D. Calegari, \emph{scl}, MSJ Memoirs 20, Mathematical Society of Japan, Tokyo, 2009.
 
@@ -498,7 +500,7 @@ To impose the quotient condition, take a finitely presented group $Q$ with an el
 
 \bibitem[FFL]{FFL} F. Fournier-Facio and Y. Lodha, \href{https://arxiv.org/abs/2111.07931}{Second bounded cohomology of groups acting on $1$-manifolds and applications to spectrum problems}, Adv. Math. 428 (2023), 109162.
 
-\bibitem[FMP]{FMP} R. Frigerio, B. Martelli and C. Petronio, \href{https://arxiv.org/abs/math/0211425}{Small hyperbolic $3$-manifolds with geodesic boundary}, arXiv:math/0211425.
+\bibitem[FMP]{FMP} R. Frigerio, B. Martelli and C. Petronio, \href{https://arxiv.org/abs/math/0211425}{Small hyperbolic $3$-manifolds with geodesic boundary}, Exp. Math. 13 (2004), 171--184.
 
 \bibitem[FS]{FS} R. Frigerio and A. Sisto, \href{https://doi.org/10.5802/ahl.164}{Central extensions and bounded cohomology}, Ann. H. Lebesgue 6 (2023), 225--258.
 
@@ -510,12 +512,13 @@ To impose the quotient condition, take a finitely presented group $Q$ with an el
 
 \bibitem[Hi]{Hi} G. Higman, Subgroups of finitely presented groups, Proc. Roy. Soc. London Ser. A 262 (1961), 455--475.
 
-\bibitem[HO]{HO} M. Hull and D. Osin, \href{https://arxiv.org/abs/1203.5436}{Induced quasi-cocycles on groups with hyperbolically embedded subgroups}, arXiv:1203.5436.
+\bibitem[HO]{HO} M. Hull and D. Osin, \href{https://arxiv.org/abs/1203.5436}{Induced quasicocycles on groups with hyperbolically embedded subgroups}, Algebr. Geom. Topol. 13 (2013), 2635--2665.
 
 \bibitem[LZ]{LZ} S. Le Roux and M. Ziegler, \href{https://arxiv.org/abs/cs/0610080}{Computable closed Euclidean subsets with and without computable points}, arXiv:cs/0610080.
 
 \bibitem[Lo]{Lo} C. Löh, \href{https://doi.org/10.1007/s10711-022-00749-9}{The spectrum of simplicial volume with fixed fundamental group}, Geom. Dedicata 217 (2023), Paper No. 16.
 
-\bibitem[Mo]{Mo} N. Monod, \href{https://arxiv.org/abs/1604.05454}{Variations on a theme by Higman}, arXiv:1604.05454.
+\bibitem[Mo]{Mo} N. Monod, \href{https://arxiv.org/abs/1604.05454}{Variations on a theme by Higman}, Expo. Math. 35 (2017), 226--235.
+\bibitem[PW]{PW} M. Palmer and X. Wu, \href{https://arxiv.org/abs/2510.16879}{Embedding groups into acyclic groups}, arXiv:2510.16879 (2025).
 \end{thebibliography}
 \end{document}
