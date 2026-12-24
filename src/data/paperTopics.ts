@@ -46,6 +46,7 @@ const topics: Record<string, string[]> = {
     "stable-simplicial-volume-three-manifolds",
     "torsion-arithmetic-simplicial-volume",
   ],
+  "Topological groups": ["hilbert-fifth-problem"],
   "Combinatorial group theory": ["higman-embedding-theorem"],
   "Group growth and stability": [
     "baumslag-solitar-stability",
