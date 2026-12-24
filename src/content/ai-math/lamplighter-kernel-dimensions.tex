@@ -24,7 +24,7 @@
 \keywords{Atiyah problem, von Neumann dimension, lamplighter groups, central extensions}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We construct an element of the integral group ring of the free group on four generators whose kernel has prescribed von Neumann dimension in $[0,1/16]$ in a suitable quotient. All the quotients are central extensions of $(C_2\times C_2)\wr\mathbb Z$ by $C_2$. The construction encodes the binary digits of the prescribed number in the commutation relations between pairs of involutions. This gives a short proof of the theorem of Grabowski and of Pichot, Schick and \.{Z}uk that every nonnegative real number occurs as the kernel dimension of an integral group ring matrix over a finitely generated group.
+A single element of the integral group ring of the free group on three generators realizes every von Neumann kernel dimension in $[0,1/8]$ on quotients that are central extensions of $(C_2\times C_2)\wr\mathbb Z$ by $C_2$. For a prescribed dimension $x$, a recurrence on finite intervals reads the binary digits of $8x$ from commutators of involutions. This gives a short proof of the theorem of Grabowski and of Pichot, Schick and \.{Z}uk that every nonnegative real number is the kernel dimension of an integral group ring matrix over a finitely generated group.
 \end{abstract}
 \maketitle
 
@@ -32,92 +32,84 @@ We construct an element of the integral group ring of the free group on four gen
 
 Let a discrete group $G$ act on $\ell^2(G)$ by left translation. For $T\in\mathbb C G$ write $\dim_G\ker T$ for the trace of the orthogonal projection onto its kernel, where $\operatorname{tr}_G(E)=\langle E\delta_1,\delta_1\rangle$. For matrices we sum the diagonal traces.
 
-Austin \cite{Austin} constructed a rational group ring element with irrational kernel dimension. Grabowski \cite[Theorem 1.3]{Grabowski} and Pichot, Schick and \.{Z}uk \cite[Theorem 11.1]{PSZ} independently obtained all nonnegative real numbers using matrices over integral group rings of finitely generated groups. Realization by amenable groups also follows from Grabowski and Schick \cite[Theorem 5.4]{GS}. We give a direct calculation in which the operator is fixed and only the commutation relations in the group vary.
+Austin \cite{Austin} obtained irrational kernel dimensions for rational group ring elements. Grabowski \cite[Theorem 1.3]{Grabowski} and Pichot, Schick and \.{Z}uk \cite[Theorem 11.1]{PSZ} independently realized all nonnegative reals using matrices over integral group rings of finitely generated groups.
 
 \begin{theorem}\label{main}
-There is an element $T\in\mathbb Z F_4$ such that for every $x\in[0,1/16]$ the free group $F_4$ has a quotient $G$ fitting into a central extension
+There is an element $T\in\mathbb Z F_3$ such that for every $x\in[0,1/8]$ the free group $F_3$ has a quotient $G$ fitting into a central extension
 \[
  1\longrightarrow C_2\longrightarrow G\longrightarrow
  (C_2\times C_2)\wr\mathbb Z\longrightarrow 1
 \]
-for which the image $T_G$ of $T$ satisfies $\dim_G\ker T_G=x$.
+for which the image $T_G$ satisfies $\dim_G\ker T_G=x$.
 \end{theorem}
 
-For any $r\ge0$, take $x=(r-\lfloor r\rfloor)/16$. The direct sum of sixteen copies of $T_G$ and a zero block of size $\lfloor r\rfloor$ has kernel dimension $r$.
+Three generators are necessary for any such extension. The two total lamp parities and the shift modulo two give a quotient $C_2^3$. For any $r\ge0$, take $x=(r-\lfloor r\rfloor)/8$. Eight copies of $T_G$ and a zero block of size $\lfloor r\rfloor$ give a block diagonal matrix of kernel dimension $r$.
 
-One family of lamps cuts the line into intervals as in Dicks and Schick \cite[Section 3]{DS}. The other supplies an involution at each end. Intervals of length $m$ contribute $2^{-m}/16$ to the trace if the two involutions commute and zero otherwise. Their commutation relation thus determines the $m$th binary digit of $16x$. Compare the use of local patterns in \cite[Remarks 13.5--13.6]{PSZ}.
+Grabowski \cite[Sections 5a and 6c, Lemma 6.4]{Grabowski} encodes a set of integers in a group action and reads off its indicator sequence with a scalar operator. The acting group can be taken amenable \cite[proof of Theorem 5.2]{GS}. Here one family of lamps cuts the line into intervals as in Dicks and Schick \cite[Section 3]{DS}. A second supplies the boundary involutions. Intervals of length $m$ contribute $2^{-m}/8$ if these commute and zero otherwise. For earlier uses of boundary conditions and local patterns see \cite[Section 4]{Austin} and \cite[Lemma 6.1 and Remarks 13.5--13.6]{PSZ}.
 
 \section{The group and the operator}
 
-Fix $S\subseteq\{1,2,\ldots\}$ and put $d_m=0$ for $m\in S$ and $d_m=1$ otherwise. We use the central extensions of $C_2\wr\mathbb Z$ described by Fournier-Facio and Genevois \cite[Section 3]{FG}, in the coordinates of Bodart \cite[Proposition 1.1]{Bodart}.
+Choose $b_m\in\{0,1\}$ with $8x=\sum_{m\ge1}b_m2^{-m}$, using all ones for $8x=1$. Set $d_1=1$ and $d_{m+1}=1-b_m$ for $m\ge1$. We use the central extensions of $C_2\wr\mathbb Z$ described by Fournier-Facio and Genevois \cite[Section 3]{FG}, in the coordinates of Bodart \cite[Proposition 1.1]{Bodart}.
 
 Write $V=\bigoplus_{i\in\mathbb Z}\mathbb F_2 e_i$. Give $H=V\times\mathbb F_2$ the multiplication
 \[
  (u,z)(v,w)=\left(u+v,z+w+\sum_{i<j}d_{j-i}u_i v_j\right).
 \]
-The sum is finite and bilinear, so multiplication is associative. The identity is $(0,0)$ and every square lies in the central subgroup generated by $c=(0,1)$. The involutions $a_i=(e_i,0)$ generate $H$ together with $c$ and satisfy
+The sum is finite and bilinear, so multiplication is associative. The identity is $(0,0)$ and every square lies in the central subgroup generated by $c=(0,1)$. The involutions $a_i=(e_i,0)$ satisfy
 \begin{equation}\label{commute}
  a_i a_j=c^{d_{j-i}}a_j a_i\qquad(i<j).
 \end{equation}
 The shift $e_i\mapsto e_{i+1}$ preserves the group law and fixes $c$.
 
-Let $L=\bigoplus_{i\in\mathbb Z} C_2$ have generators $\ell_i$. Form
-\[
- G=(L\times H)\rtimes\langle t\rangle,\qquad
- t\ell_i t^{-1}=\ell_{i+1},\qquad ta_i t^{-1}=a_{i+1},
-\]
-where $t$ generates an infinite cyclic group and fixes $c$ by conjugation. Then $G/\langle c\rangle=(C_2\times C_2)\wr\mathbb Z$ and $G$ is generated by $\ell=\ell_0$, $a=a_0$, $c$ and $t$.
+Let $L=\bigoplus_{i\in\mathbb Z} C_2$ have generators $\ell_i$. Form $G=(L\times H)\rtimes\langle t\rangle$, where $t$ generates an infinite cyclic group acting by the shift on both families. Factoring out $\langle c\rangle$ gives $(C_2\times C_2)\wr\mathbb Z$. Since $d_1=1$, we have $c=[a_0,a_1]$, so $\ell=\ell_0$, $a=a_0$ and $t$ generate $G$.
 
-The equation $D_1 f=0$ makes the components of $f$ agree along each interval after translation. The second equation restricts $f$ to the $-1$ eigenspace of $c$, and the last two impose invariance under the left and right endpoint involutions. Explicitly, in the group ring of the free group on $\ell,a,c,t$ put
+In the free group on $\ell,a,t$ write $\ell_i=t^i\ell t^{-i}$, $a_i=t^iat^{-i}$ and $c=[a_0,a_1]$, with $[u,v]=uvu^{-1}v^{-1}$. In its rational group ring set
 \[
- \begin{aligned}
- D_1&=(1+\ell)(t-1), &D_2&=1+c,\\
- D_3&=(1-t^{-1}\ell t)(1-a), &D_4&=(1-\ell)(1-tat^{-1}).
- \end{aligned}
+ P_i=(1+\ell_i)/2,\qquad Q_i=1-P_i,\qquad B=\frac{1-c}{2}a_0 .
 \]
-Set $T=\sum_{i=1}^4 D_i^*D_i$, where the involution sends each group element to its inverse. Denoting the images of the $D_i$ by the same letters, we have $\ker T_G=\bigcap_{i=1}^4\ker D_i$. We will prove
-\begin{equation}\label{digits}
- \dim_G\ker T_G=\frac1{16}\sum_{m\in S}2^{-m}.
+Our element is $T=4A$, where
+\begin{equation}\label{operator}
+ A=P_0t-t^{-1}P_0-Q_{-1}B+Q_0a_2 .
 \end{equation}
-Theorem~\ref{main} follows by taking $S$ to be the positions of the ones in a binary expansion of $16x$, using all positive integers when $16x=1$.
+The factor four clears the denominators. From now on we use the same letters for the images in $\mathbb Q G$.
 
-\section{The contribution of an interval}
+\section{The kernel on an interval}
 
-Put $\mathcal H=\ell^2(G)$, $P_i=(1+\ell_i)/2$ and $Q_i=1-P_i$. These projections commute. For $m\ge1$ put
+On $\mathcal H=\ell^2(G)$ the $P_i,Q_i$ are commuting orthogonal projections. For $m\ge1$ put
 \[
  p_m=Q_{-1}P_0\cdots P_{m-2}Q_{m-1},\qquad
  p_{m,r}=t^{-r}p_m t^r\quad(0\le r<m),
 \]
-with $p_1=Q_{-1}Q_0$. The two $Q$ factors mark consecutive cuts, one strictly to the left of zero and one at or to its right. Distinct choices of the cuts prescribe both $P_i$ and $Q_i$ at some site $i$, so the $p_{m,r}$ are pairwise orthogonal. Each has trace $2^{-m-1}$ by independence of the $m+1$ lamp generators. Since
-\[
- \sum_{m\ge1}\sum_{r=0}^{m-1}\operatorname{tr}_G(p_{m,r})
- =\sum_{m\ge1}m2^{-m-1}=1,
-\]
-their orthogonal sum is the identity. Indeed, the complementary projection annihilates $\delta_1$ and commutes with right translations.
+with $p_1=Q_{-1}Q_0$. The two $Q$ factors mark consecutive cuts, one strictly to the left of zero and one at or to its right. Distinct choices prescribe opposite values at some site, so the $p_{m,r}$ are pairwise orthogonal. Each has trace $2^{-m-1}$ since the $m+1$ lamps are independent. As $\sum_{m\ge1}m2^{-m-1}=1$, their orthogonal sum is the identity. Indeed, the complementary projection annihilates $\delta_1$ and commutes with right translations.
 
-Write $p_{m,r}f=t^{-r}u_{m,r}$ with $u_{m,r}\in p_m\mathcal H$. On the range of $p_{m,r}$, the projection $P_0$ is the identity for $r<m-1$ and zero for $r=m-1$. In the first case $p_{m,r}t=tp_{m,r+1}$. Thus $D_1f=0$, or equivalently $P_0(t-1)f=0$, says exactly that
+Fix $m$ and write a vector in $\bigoplus_{r=0}^{m-1}p_{m,r}\mathcal H$ as $\sum_{r=0}^{m-1}t^{-r}u_r$ with $u_r\in p_m\mathcal H$. On a summand $t^{-r}u_r$ the first two terms of $A$ give
 \[
- u_{m,0}=u_{m,1}=\cdots=u_{m,m-1}=:u_m .
+ t^{1-r}P_{r-1}u_r-t^{-1-r}P_ru_r .
 \]
-The other three operators commute with every $p_{m,r}$. For fixed $m$, $Q_{-1}$ selects just the first component and $Q_0$ just the last. Hence $D_2f=D_3f=D_4f=0$ becomes
-\[
- cu_m=-u_m,\qquad a_0u_m=u_m,\qquad a_mu_m=u_m .
-\]
-Indeed the last condition follows by applying $t^{m-1}$ to $(1-a_1)t^{-(m-1)}u_m=0$. For $m=1$ both end conditions act on the same component.
+The first term vanishes at $r=0$, the second at $r=m-1$. Otherwise the respective projections act as the identity. Both $B$ and $a_2$ commute with the lamp projections. The factors $Q_{-1}$ and $Q_0$ select the first and last components, respectively. On the last component conjugating $a_2$ by $t^{m-1}$ gives $a_{m+1}$.
 
-If $m\notin S$, applying \eqref{commute} to $u_m$ gives $u_m=-u_m$. Set $q_m=0$ in this case. If $m\in S$, the three involutions commute and the projection onto the permitted values of $u_m$ is
+Thus $A$ preserves the block. With the auxiliary values $u_{-1}=Bu_0$ and $u_m=a_{m+1}u_{m-1}$, the kernel equation becomes
 \[
- q_m=p_m\frac{(1-c)(1+a_0)(1+a_m)}8 .
+ u_{r+1}=u_{r-1}\qquad(0\le r<m).
 \]
-The eight products of $c,a_0,a_m$ are distinct since $a_0,a_m$ have independent images in $V$ and $c\ne1$. They belong to $H$, whereas $p_m$ is supported in $L$. Taking the coefficient of the identity gives $\operatorname{tr}_G(q_m)=2^{-m-1}/8$.
+The even terms equal $u=u_0$ and the odd terms equal $Bu$. The right boundary condition reads $Bu=a_{m+1}u$ for odd $m$ and $u=a_{m+1}Bu$ for even $m$. Since $a_{m+1}^2=1$, both give the same equation, including for $m=1$ when the two boundary terms act on the same component.
 
-Finally put $W_m=m^{-1/2}\sum_{r=0}^{m-1}t^{-r}q_m$. The ranges of the summands lie in the mutually orthogonal spaces $p_{m,r}\mathcal H$, so $W_m^*W_m=q_m$. The component equations show that the kernel projection is the orthogonal sum of the $W_mW_m^*$. By traciality,
+Applying $(1+c)/2$ to $Bu=a_{m+1}u$ gives $a_{m+1}(1+c)u=0$, so $cu=-u$. Thus the boundary condition is equivalent to $cu=-u$ and $U_m u=u$, where $U_m=a_{m+1}a_0$. By \eqref{commute}, $U_m^2=c^{d_{m+1}}$. If $b_m=0$, this forces $u=0$ and we set $q_m=0$. If $b_m=1$, the projection onto the admissible initial values is
 \[
- \dim_G\ker T_G
- =\sum_{m\ge1}\operatorname{tr}_G(W_m^*W_m)
- =\sum_{m\in S}\frac{2^{-m-1}}8 .
+ q_m=p_m\frac{(1-c)(1+U_m)}4 .
 \]
-This proves \eqref{digits}.
+Indeed $c$ and $U_m$ are commuting involutions. The elements $1,c,U_m,cU_m$ of $H$ are distinct since $c\ne1$ and $U_m$ maps to $e_{m+1}+e_0\ne0$ in $V$. As $p_m$ is supported in $L$, the coefficient of the identity gives $\operatorname{tr}_G(q_m)=2^{-m-1}/4$ in this case.
+
+Finally, on $q_m\mathcal H$ we have $Bu=a_0u$. Hence
+\[
+ W_m=\frac1{\sqrt m}\sum_{r=0}^{m-1}t^{-r}a_0^r q_m
+\]
+maps $q_m\mathcal H$ onto the kernel in the $m$th block. Its summands have orthogonal ranges, so $W_m^*W_m=q_m$. The kernel projection is the orthogonal sum of the $W_mW_m^*$. By traciality,
+\[
+ \dim_G\ker T_G=\sum_{m\ge1}\operatorname{tr}_G(q_m)
+ =\frac18\sum_{m\ge1}b_m2^{-m}=x .
+\]
+This proves Theorem~\ref{main}.
 
 \begin{thebibliography}{9}
 \bibitem{Austin} T. Austin, Rational group ring elements with kernels having irrational dimension, Proc. Lond. Math. Soc. (3) \textbf{107} (2013), 1424--1448.
