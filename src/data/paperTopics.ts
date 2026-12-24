@@ -33,6 +33,7 @@ const topics: Record<string, string[]> = {
     "non-normal-towers-p-adic-approximation",
     "p-adic-betti-numbers",
     "simplicial-volume-fixed-fundamental-group",
+    "stable-commutator-length-simplicial-volume",
   ],
   "Knot theory": ["alexander-quandle-colorings"],
   "Simplicial volume": [
