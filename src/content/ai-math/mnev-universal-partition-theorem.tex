@@ -7,7 +7,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={A Short Proof of Mnëv's Universal Partition Theorem}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Mnëv's Universal Partition Theorem with One Triple per Polynomial}}
 \raggedbottom
 \addtolength{\textheight}{24pt}
 \addtolength{\topmargin}{-12pt}
@@ -17,22 +17,22 @@
 \setlength{\emergencystretch}{1.5em}
 \newtheorem{theorem}{Theorem}
 \begin{document}
-\title[Mnëv's universal partition theorem]{A Short Proof of Mnëv's Universal Partition Theorem}
+\title[Mnëv's universal partition theorem]{Mnëv's Universal Partition Theorem with One Triple per Polynomial}
 \author{Luca Blanchi}
 \date{December 24, 2026}
 \subjclass[2020]{Primary 52C40; Secondary 14P10, 52C35}
 \keywords{Oriented matroids, realization spaces, universal partition theorem, stable equivalence}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Mnëv's universal partition theorem realizes the sign conditions of a finite family of integer polynomials simultaneously as realization spaces of planar point configurations, up to stable equivalence. We give a short proof in the formulation of Richter-Gebert. In his construction a triple of points can become collinear while all the polynomial signs stay fixed. We exhibit this in his worked example and modify the construction by comparing two labeled points on a line, allowing them to coincide at equality. The same determinant expansions that control the orientations give rational sections of the auxiliary projections.
+We prove Mnëv's universal partition theorem in the formulation of Richter-Gebert. Given integer polynomials in $n$ variables, we construct a family of planar configurations in which each polynomial sign is read from the orientation of one triple. These triples are pairwise disjoint. All other orientations are fixed, and the points remain distinct even at zeros. A single Nash embedding identifies the normalized realization spaces with the corresponding sign conditions times a common Euclidean space. The proof avoids an extra collinearity in Richter-Gebert's construction by recording one endpoint of a segment as the intersection of two lines, with no separate label.
 \end{abstract}
 \maketitle
 
 \section{The partition theorem}
 
-Mnëv's universality theorem \cite{M88} concerns a single primary basic semialgebraic set. His partition theorem \cite{M91} asks for a common construction for all the sign conditions of a polynomial system. In particular, the changes of coordinates must fit together across the zero sets. Günzel \cite{G} proved a version allowing an additional smooth factor of uncontrolled topology. We consider the stable equivalence of families in \cite[Theorem 2.5]{RG}.
+Mnëv's universality theorem \cite{M88} concerns a single primary basic semialgebraic set. His partition theorem \cite{M91} asks for a common construction for all sign conditions of a polynomial system. The same change of coordinates must work on both sides of each zero set and on the zero set itself.
 
-For a finite label set $E$ and an alternating map $\chi:E^3\to\{-1,0,1\}$, let $\mathcal R(\chi,B)$ consist of the planar configurations with these orientation signs, normalized by placing the three labels of a positive basis $B$ at $(0,0),(1,0),(0,1)$, respectively. Distinct labels may denote the same point.
+For a rank-three chirotope $\chi$ on a finite label set $E$, write $\mathcal R(\chi,\mathcal B)$ for the space of labeled planar configurations with these orientation signs, normalized by placing a positive basis $\mathcal B$ at $(0,0),(1,0),(0,1)$, respectively. We fix the overall sign by this convention.
 
 \begin{theorem}\label{thm:partition}
 Let $f_1,\ldots,f_m\in\mathbb Z[x_1,\ldots,x_n]$ and put
@@ -40,12 +40,25 @@ Let $f_1,\ldots,f_m\in\mathbb Z[x_1,\ldots,x_n]$ and put
  X_\sigma=\{x\in\mathbb R^n:\operatorname{sgn} f_i(x)=\sigma_i
  \text{ for all }i\},\qquad \sigma\in\{-1,0,1\}^m.
 \]
-There are alternating maps $\chi_\sigma$ on a common label set with a common positive basis $B$ such that the families $(X_\sigma)_\sigma$ and $(\mathcal R(\chi_\sigma,B))_\sigma$ are stably equivalent.
+There are simple acyclic rank-three chirotopes $\chi_\sigma$ on a common set $E$ with a common positive basis $\mathcal B$ and pairwise disjoint ordered triples $T_1,\ldots,T_m$ such that
+\[
+ \chi_\sigma(T_i)=\sigma_i.
+\]
+Up to permutation, every other triple has a fixed sign. The families $(X_\sigma)_\sigma$ and $(\mathcal R(\chi_\sigma,\mathcal B))_\sigma$ are stably equivalent. Moreover, for some $N$ there is a Nash embedding
+\[
+ \Phi:\mathbb R^n\times\mathbb R^N\longrightarrow (\mathbb R^2)^E,
+ \qquad \Phi(X_\sigma\times\mathbb R^N)=\mathcal R(\chi_\sigma,\mathcal B)
+\]
+for every $\sigma$, with rational inverse on its image.
 \end{theorem}
 
-Stable equivalence is generated by rational equivalences and stable projections. A rational equivalence is a homeomorphism of the unions, rational in both directions, carrying each member onto its counterpart. A stable projection forgets variables whose nonempty fibres are defined by a common finite system of linear equations and strict inequalities in those variables, with polynomial coefficients in the retained coordinates. The ground field for these formulas is $\mathbb Q$. We clear denominators by positive factors. To use affine conditions under the homogeneous convention of \cite{RG}, first adjoin a free $s>0$, then replace $y$ by $w=sy$ and project out $(w,s)$. Thus $Ay+b$ becomes $Aw+bs$.
+Here Nash means real analytic and semialgebraic. The embedding is defined on the whole product, even when individual sign conditions are singular. An impossible sign vector gives a nonrealizable oriented matroid.
 
-The proof retains Richter-Gebert's arithmetic blocks and four-point configurations. We explain first why the comparison step needs care.
+The stable equivalence is that of Richter-Gebert \cite[Theorem 2.5]{RG}. It is generated by rational homeomorphisms of the unions, rational in both directions, and projections, each map taking every member onto its counterpart. The fibres of a stable projection are given by a common system of linear equations and strict inequalities in the forgotten variables with polynomial coefficients in the retained coordinates. We work over $\mathbb Q$. For the homogeneous convention of \cite{RG}, adjoin a free $s>0$, set $w=sy$ and project out $(w,s)$. An affine expression $Ay+b$ becomes $Aw+bs$.
+
+Günzel \cite[pp.~123--124, 144--145]{G} obtained a simultaneous smooth embedding with an auxiliary manifold whose topology his proof leaves undetermined. In his unnormalized spaces, allowing both orientations of the basis, our factor is $\operatorname{Aff}(2,\mathbb R)\times\mathbb R^N$, by the unique affine change of frame. We do not address the additional adjacency requirement for uniform strata in \cite[\S9]{M91}.
+
+We retain Richter-Gebert's arithmetic blocks and four-point configurations. The main issue is to keep every unintended orientation fixed as the inputs vary.
 
 \section{An extra collinearity}
 
@@ -63,13 +76,17 @@ Thus $CD$ meets the base at $-gh/(h-g)$, or in the original coordinates at
 \[
  X-\frac{g^2}{h-g}.
 \]
-For $x_1=2$ and $h=11,12,13$ this point lies successively to the left of, at, and to the right of $y_{14}$. The polynomial stays negative. The collinearity at $h=12$ is independent of the anchors and survives every projective change of coordinates.
+In particular, the determinant of $(y_{14},C,D)$ in these representatives is $s(h-g-g^2)$. At $(x_1,x_2)=(2,19),(3,20),(4,21)$ it is respectively $7s,0,-9s$. Even the original input $x_1-x_2$ of \cite[Lemma 3.2]{RG} stays fixed. The middle collinearity is independent of the anchors and survives every projective change of coordinates.
 
-We shall use the four-point construction only for equalities. Each comparison will take place on the base line itself.
+Our comparison uses a line whose intersection with the base stays inside a single block. Only one marked point lies inside that block.
 
 \section{Arithmetic on the base line}
 
-Replace $x_i$ by $p_i-q_i$ with $p_i,q_i>1$. In coordinates $(x,q)$ this adds the inequalities $q_i>1$ and $q_i>1-x_i$, with section $q_i=2+x_i^2$. Write $f_i(p-q)=F_i-G_i$ with nonnegative integral coefficients in both polynomials and constant terms at least two. Compute $F_i,G_i,F_i+G_i$ from $1,p,q$ by additions and multiplications, omitting products by $1$ (compare Shor \cite{Shor}). Every value other than the unit exceeds one. Adjoining the graph of this calculation is a rational equivalence.
+Replace $x_i$ by $p_i-q_i$ with $p_i,q_i>1$. In coordinates $(x,q)$ this adds the inequalities $q_i>1$ and $q_i>1-x_i$, with section $q_i=2+x_i^2$. Represent each quantity by a pair $(a,b)$ of values greater than one, with value $a-b$. Start with $(p_i,q_i)$ and $(3,2)$ for the variables and the constant one. Use $(2,2)$ for zero. Add componentwise, negate by interchanging entries and multiply by
+\[
+ (a,b)(c,d)=(ac+bd,ad+bc).
+\]
+Thus, as in the reduction to positive arithmetic in \cite{Shor}, we obtain by additions and multiplications pairs $(F_i,G_i)$ with $F_i-G_i=f_i(p-q)$. Compute $F_i+G_i$ as well. Form $2,3$ by addition from the unit and omit products by one. Adjoining the graph of the calculation is a rational equivalence.
 
 On the base line we use two relations on intervals with $x<y$, $u<v$ and $x<u$,
 \begin{equation}\label{eq:copy}
@@ -80,7 +97,7 @@ On the base line we use two relations on intervals with $x<y$, $u<v$ and $x<u$,
 \end{equation}
 Begin with an interval $[0,\lambda]$, $\lambda>0$. Multiply the local coordinates of each successive block by $\lambda$ and translate its first label to the last label of the preceding block, identifying the two labels.
 
-For every value $s>1$, including the inputs, use the block
+For each input component and each gate output $s>1$ use a separate block, even when values agree numerically. Its local coordinates are
 \[
  0,\quad 1/s,\quad 1,\quad s.
 \]
@@ -92,13 +109,17 @@ For $x+y=z$ use $(0,y,z)$ and copy the lengths $y,x,z$ of the two successive int
 \]
 Copy all four positive coordinates and impose \eqref{eq:ratio} on $(1/x,1)$ and $(y,z)$ with $t=0$. This gives $(z-y)/x=(1-1/x)y$.
 
-Finally use one block per comparison,
+For each comparison append a block with just three marked positions
 \[
- 0,\quad F_i,\quad G_i,\quad F_i+G_i.
+ u,\qquad r=u+\lambda F_i,\qquad w=u+\lambda(F_i+G_i).
 \]
-Copy the three positive coordinates separately. Only the two middle labels can exchange order or coincide. Crucially, no single relation uses both of them.
+Copy the two distances from $u$. Reserve an earlier interval $[x,y]$ of length $\lambda G_i$ in the value block for $G_i$. Define
+\[
+ v=u+(y-x)=u+\lambda G_i.
+\]
+Give $v$ no separate label. Both $r$ and $v$ lie strictly between $u$ and $w$, and $r-v=\lambda f_i(p-q)$. The position $r$ occurs in no further arithmetic operation.
 
-Let $Y_\sigma$ be the line coordinates satisfying these relations and the prescribed orders, with the two middle labels equal when $\sigma_i=0$. Subtracting the left endpoint of each value block and dividing by $\lambda$ recovers the calculation. Conversely the calculation and $\lambda$ determine all labels. This identifies $(Y_\sigma)_\sigma$ rationally with the graphs above times $(0,\infty)$.
+The marked coordinates have a fixed strict order. They determine the calculation by subtracting the left endpoint of each value block and dividing by $\lambda$. Conversely, the calculation and $\lambda$ determine all marked coordinates rationally.
 
 \section{Orientations and stable projections}
 
@@ -125,10 +146,21 @@ and hence
 \[
  d_C-d_B=P_y/g,\qquad d_D-d_B=P_v/h.
 \]
-The remaining difference $d_D-d_C$ is $(u-x)I/g$ for \eqref{eq:copy} and $(1/h-1/g)P_t$ for \eqref{eq:ratio}. In the latter case $h/g=(u-t)/(x-t)>1$. Thus each difference is a nonzero multiple of a marked base point with fixed sign of the multiplier.
+The remaining difference $d_D-d_C$ is $(u-x)I/g$ for \eqref{eq:copy} and $(1/h-1/g)P_t$ for \eqref{eq:ratio}. In the latter case $h/g=(u-t)/(x-t)>1$. Thus each difference is a nonzero multiple of a base point with known multiplier sign.
+
+\subsection{One triple for a comparison}
+For the unmarked endpoint $v$ use the copy construction with $h=g=y-x$, but prescribe
+\[
+ C=AP_x\cap BP_y,\qquad D=AP_u\cap CI.
+\]
+Indeed, $CI$ fixes the first coordinate of $D$ at $\delta/g$ in the chart $Y=1$. Hence $D-B=\delta P_v/g$ without requiring a separate label at $P_v$. For $S=P_r$ the ordered triple $T_i=(S,D,B)$ satisfies
+\[
+ [S,D,B]=\frac{\delta}{g}(r-v)=\frac{\delta\lambda}{g}f_i(p-q).
+\]
+The triples are disjoint since every block has its own interior label and its own comparison quadruple.
 
 \subsection{Choosing the orientations}
-Insert the quadruples one at a time, starting with $V$ and the base line. Two kinds of signs are automatic. A triple with at least two base points is determined by the order on $\ell$. For one base point and two members of a single quadruple, subtract the two corresponding columns and use the direction just computed. These signs may vary with $\sigma$ but impose no restrictions on $a,\delta$. We show inductively that all other signs can be fixed across the family, keeping the points off $\ell$ distinct.
+Insert the quadruples one at a time, starting with $V$ and the base line. Two kinds of signs are automatic. A triple with at least two base points is determined by the order on $\ell$. For one base point and two members of a single quadruple, subtract the two corresponding columns and use the direction just computed. Only the direction $P_v$ of a comparison can pass a marked point, and the only such point is $S$. None of these signs restricts $a,\delta$. We show inductively that all other signs can be fixed across the family, keeping the points off $\ell$ distinct.
 
 First choose $a>0$. For distinct old labels $E,F$ prescribe the sign of
 \[
@@ -147,26 +179,68 @@ With two new points the expansion is
  [E,A+\delta d_i,A+\delta d_j]
  =\delta[E,A,d_j-d_i]+\delta^2[E,d_i,d_j].
 \]
-For $E$ off $\ell$ the linear coefficient has fixed sign by the choice of $A$, since the direction is a signed multiple of a base point. The quadratic coefficient also has fixed sign, even when the linear term vanishes. Its two directions belong to the same relation and cannot represent both middle labels of a comparison. With three new points the determinant reduces to
+For $E$ off $\ell$ the linear coefficient has fixed sign by the choice of $A$ whenever the direction is marked. For the unmarked direction let $L$ be the last finite base coordinate. If $E=V$, then $[E,A,P_j]=a$. Otherwise
 \[
- \delta^2[A,d_j-d_i,d_k-d_i]
+ [E,V,P_j]<0\quad(j=0,L)
 \]
-because the directions lie in a two-dimensional vector space. Its sign is fixed for the same reason.
+because at the insertion of $E$ the constant term in its separation parameter was $-a_E$, where $a_E$ was its anchor parameter. The choice of $A$ preserves both strict signs in $[E,A,P_j]$. Affinity in $j$ gives the same sign at $v$.
+
+The quadratic coefficient compares two of $0,-I,P_x/g,P_u/h$ and has fixed sign since $x<u$. With three new points the determinant reduces to
+\[
+ \delta^2[A,d_j-d_i,d_k-d_i].
+\]
+Indeed the directions lie in a two-dimensional vector space. The sign follows from the order of the two directions out of $i$, since even the unmarked $v$ has fixed order relative to $x,y,u$ and $I$.
 
 All prescriptions hold for sufficiently small $\delta>0$. Such a choice gives distinct points off $\ell$, since the differences are nonzero and $A$ is distinct from the old points. Distinctness persists for every admissible choice, as each distinct pair has nonzero determinant with some basis point. This completes the induction. The bounds on each new parameter may depend on all preceding choices.
 
-\subsection{The fibres and the converse}
-After division by the displayed powers of $\delta$, each nonautomatic sign condition is affine in the parameter being chosen. Its coefficients are rational in the retained coordinates with positive denominators. At each step, with $z$ denoting $a$ or $\delta$, discard identities and inequalities with zero constant term, which hold for every $z>0$. The remaining inequalities, including $a-\delta>0$ at the second step, have the form $\alpha_i+\beta_i z>0$ with $\alpha_i>0$. The set of discarded indices is the same throughout the family. A common rational section is
+\section{The sign tables and their realization spaces}
+
+\subsection{Impossible sign conditions}
+For every $\sigma$, keep the fixed signs just constructed and assign $\sigma_i$ to $T_i$, extending by alternation. We check the chirotope axioms even when no input has these signs. In rank three it suffices to realize the signs on each set of at most six labels, since the basis exchange axiom for chirotopes involves two triples \cite[Chapter~3]{OM}.
+
+Start with any actual calculation. In a restriction to six or fewer labels, retain $V$ and the base points as references. Repeat the insertions with successively small parameters, keeping only selected members of each quadruple. We need only modify comparisons whose entire triple $S,D,B$ is selected.
+
+If $C$ is absent, choose $v'$ in $(u,w)$ with $\operatorname{sgn}(r-v')=\sigma_i$ and put
 \[
- z=\frac{1}{1+\sum_i(\beta_i/\alpha_i)^2},
+ D'=A+\frac{\delta}{v'-u}P_u=B+\frac{\delta}{v'-u}P_{v'}.
 \]
-since $1+r^2>|r|$. Straight-line interpolation in the fibres gives a deformation retraction onto the section, as in \cite[p.~6]{ZAK}.
+If $C$ is present but $A$ is absent, use instead
+\[
+ D'=B+\frac{\delta}{g}P_{v'},\qquad D'-C=\frac{\delta}{g}(v'-y)I.
+\]
+Here $v'>u\ge y$. In both cases the retained directions other than $BD'$ are unchanged up to positive factors. In the one-point expansion the first coordinate of $(D'-A)/\delta$ is still positive, which is all that matters when the constant term vanishes. For two points the direction $BD'$ is covered by the same endpoint argument as before. In the second case the quadratic term for $C,D'$ keeps its sign because $v'-g>x$. The internal triangles $ABD'$ or $BCD'$ keep their signs as well, by $u<v'$ or $y<v'$.
 
-For nonempty $Y_\sigma$ let $\chi_\sigma$ be the signs just constructed. In any realization normalized at $U,V,I$, determinants with two basis points give the prescribed barycentric signs. Normalize finite base points by their first coordinate and points off $\ell$ by their second. This recovers the ordered base coordinates and the parameters $a,\delta$ from $A,B$. The incidences force $C,D$ and both types of arithmetic relation. Thus every realization yields admissible parameters, and the inverse construction is rational even where comparison labels coincide. The signs with $V$ distinguish different comparison outcomes.
+If both $A$ and $C$ are present, five labels are already used. Move $r$ within $(u,w)$ to the desired side of $v$, or to $v$ itself. At most one other label is present, so no pair from the quadruple copying $F_i$ can constrain $S$. The only direction in the selected quadruple inside this block is $BD$. Finally, two selected comparison triples exhaust six labels and the first case applies to both. This proves local realizability.
 
-For an empty stratum choose an unrealizable alternating map with positive basis, for instance by requiring one further label to lie on all three sides of the basis triangle. We have obtained a rational equivalence of families followed by successive stable projections onto $(Y_\sigma)_\sigma$. This proves Theorem~\ref{thm:partition}.\qed
+Every pair extends to a basis using one of $U,V,I$, since none of the changed triples involves these labels. Thus the matroid is simple. It is acyclic since each circuit has at most four elements and its signs can be read in a planar restriction by extending a maximal independent subset of the circuit to a basis.
+
+\subsection{Recovering the parameters}
+In any realization normalized at $\mathcal B=(U,V,I)$, determinants with two basis points give the prescribed barycentric signs. Normalize finite base points by their first coordinate and points off $\ell$ by their second. This recovers the ordered base coordinates and the parameters $a,\delta$ from $A,B$, with $0<\delta<a$ by the signs with $U,V$. The incidences force $C,D$ and both arithmetic relations. In each comparison $CI$ forces $D$, so the sign of $T_i$ recovers the sign of $f_i$. In particular an impossible sign table has no realization.
+
+Conversely, an input and any admissible sequence of parameters give a realization. All formulas in both directions are rational on the respective unions. No denominator vanishes when $r=v$.
+
+\subsection{The common Euclidean factor}
+After division by the displayed powers of $\delta$, each nonautomatic sign condition is affine in the parameter being chosen. For $z=a$ or $\delta$, discard identities and conditions with zero constant term that hold for all $z>0$. The discarded indices are fixed throughout the family. Besides $z>0$ the remaining inequalities have the form $\alpha_j+\beta_jz>0$ with $\alpha_j>0$, including $a-\delta>0$ at the second step. Their coefficients are rational in the preceding coordinates with positive denominators. Clearing these gives stable projections with common rational sections
+\[
+ z=\frac{1}{1+\sum_j(\beta_j/\alpha_j)^2},
+\]
+since $1+t^2>|t|$. Together with the sections for $q_i$ and $\lambda$ this gives fibrewise deformation retractions by straight-line interpolation \cite[p.~6]{ZAK} and proves stable equivalence.
+
+To trivialize each open interval fibre, use its full list of strict inequalities $\ell_j(z)=\alpha_j+\beta_jz>0$, including positivity when imposed. Put
+\[
+ T(z)=z-\sum_j\frac{\beta_j}{\ell_j(z)},\qquad
+ T'(z)=1+\sum_j\frac{\beta_j^2}{\ell_j(z)^2}>0.
+\]
+Each active term $-\beta_j/\ell_j(z)$ tends to $-\infty$ at a finite left endpoint or $+\infty$ at a finite right endpoint. At an infinite endpoint the linear term dominates. Thus $T$ maps the interval bijectively onto $\mathbb R$. Its inverse is analytic in the new coordinate and all preceding parameters by the implicit function theorem, and semialgebraic by its graph.
+
+Apply this change successively to the $q_i$, to $\lambda$ and to each pair $a,\delta$. For $k$ quadruples this gives the asserted map with $N=n+1+2k$. Its inverse on the image recovers the parameters and evaluates the rational functions $T$. These formulas extend to an open neighborhood of the image, so the map is an immersion as well as a homeomorphism onto its image. This proves Theorem~\ref{thm:partition}.\qed
+
+\subsection{Computing the chirotope}
+This gives a circuit version of the polynomial-time construction envisaged in \cite[\S7]{G}. Let $L$ be the description length of a division-free integer circuit with binary gates, including the input and output lists. Build constants by binary doubling and addition, and reuse each output wherever needed. The pair calculation has constant cost per gate, giving $O(L)$ labels in all. The orientation rules use the order of the labels, the prescribed comparison signs and previously computed signs. In particular, when a leading coefficient vanishes the next sign is determined by the direction formulas, without evaluating the circuit. Given $\sigma$, processing triples in insertion order takes $O(L^3)$ table operations on signs and indices of $O(\log(L+2))$ bits.
 
 \begin{thebibliography}{9}
+\bibitem{OM} A. Björner, M. Las Vergnas, B. Sturmfels, N. White and G. M. Ziegler, \emph{Oriented Matroids}, 2nd ed., Encyclopedia of Mathematics and its Applications \textbf{46}, Cambridge University Press, 1999.
+
 \bibitem{G} H. Günzel, \emph{The universal partition theorem for oriented matroids}, Discrete Comput. Geom. \textbf{15} (1996), 121--145.
 
 \bibitem{M88} N. E. Mnëv, \emph{The universality theorems on the classification problem of configuration varieties and convex polytopes varieties}, in Topology and Geometry---Rohlin Seminar, Lecture Notes in Math. \textbf{1346}, Springer, 1988, 527--544.
