@@ -23,6 +23,7 @@ const topics: Record<string, string[]> = {
     "radical-rule-polynomial-calculus",
   ],
   "Realization of Mathematical Invariants": [
+    "mnev-universal-partition-theorem",
     "lamplighter-kernel-dimensions",
     "ehrhart-periods-mcmullen-indices",
     "spectral-multiplicities-ergodic-transformations",
