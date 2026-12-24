@@ -33,7 +33,7 @@ We give a short proof of Nash's theorem that every smooth Riemannian manifold em
 
 Write $g_u=du\cdot du$ for the metric induced by a Euclidean-valued immersion $u$. In solving $g_{u+w}=g_u+h$, the quadratic term $dw\cdot dw$ costs a derivative. Nash \cite{Nash} overcame this loss by an iteration with smoothing. Günther \cite{Gunther} used an inverse Laplacian to reduce the problem to a contraction. See also Yang \cite{Yang} and Petrunin \cite{Petrunin}.
 
-Hörmander \cite{Hormander} approached the problem by paradifferential calculus. Tao \cite{Tao} explains Günther's method in terms of interactions between high and low frequencies. We use a paraproduct obtained by taking the difference of two consecutive smoothed products. The key estimate, including at the highest integer derivative, follows from Taylor's formula and telescoping. The contraction then takes place in $C^k$ itself.
+Hörmander \cite{Hormander} used paradifferential calculus to construct an approximate right inverse. In explaining Günther's method, Tao \cite[discussion of (7)]{Tao} suggested using paraproducts to separate high and low frequencies. We follow this suggestion. For the quadratic term, the standard telescoping formula for paralinearization \cite[(3.6)]{AS} gives an exact decomposition. Taylor's formula and a second telescoping sum at the highest derivative let us work directly in the classical space $C^k$, even for $k=3$.
 
 \begin{theorem}\label{main}
 Let $M$ be a second countable smooth manifold without boundary of dimension $n\ge1$, and let $g$ be a Riemannian metric of class $C^k$, where $k\ge3$ is an integer or $k=\infty$. Put $B=n(3n+11)/2$. Then $(M,g)$ admits a $C^k$ isometric embedding into any prescribed open ball in
@@ -91,7 +91,12 @@ If $|\gamma|\ge1$ derivatives fall on $A_\ell a$, put all but one on its kernel.
  \|a\|_{C^1}\|b\|_{C^k}
  \le C2^{-\ell}\|a\|_{C^1}\|b\|_{C^k}.
 \]
-The term at $\ell=0$ is bounded directly. This proves the claim.
+The partial sums $T_L$ are therefore bounded in $C^k$ and, for $L>J\ge0$,
+\[
+ \|T_L-T_J\|_{C^k}\le C\|a\|_{C^1}
+ \bigl(\|(S_L-S_J)b\|_{C^k}+2^{-J}\|b\|_{C^k}\bigr).
+\]
+Since $S_L b\to b$ in $C^k$, this proves the claim.
 
 Set $v_\ell=S_\ell v$, $w_\ell=D_\ell v$ and $m_\ell=A_\ell v$. Then
 \[
@@ -100,11 +105,11 @@ Set $v_\ell=S_\ell v$, $w_\ell=D_\ell v$ and $m_\ell=A_\ell v$. Then
  =\partial_i m_\ell\cdot\partial_j w_\ell+
    \partial_j m_\ell\cdot\partial_i w_\ell .
 \]
-Summing and applying the product rule gives \eqref{identity} with
+Applying the product rule, summing and passing to the limit in $C^{k-1}$ gives \eqref{identity} with
 \[
  q_i(v)=T(\partial_i v,v),\qquad r_{ij}(v)=-2T(\partial_{ij}v,v).
 \]
-Here $k\ge3$ ensures that both first arguments belong to $C^1$. All the operators commute with translations.
+Both first arguments lie in $C^1$ since $k\ge3$. Translation invariance is immediate.
 \end{proof}
 
 \section{Perturbing a free embedding}
@@ -144,7 +149,7 @@ With the same notation for the extensions, solve
 \end{equation}
 on the torus. By Lemma~\ref{decomp} and the algebra property of $C^k$, the quadratic term has Lipschitz constant $O(\varepsilon)$ on the ball of radius $\varepsilon$ in $C^k$. For small $\varepsilon$ and $\|H\|_{C^k}\le\varepsilon/2$ this gives a contraction of the ball into itself. Restriction gives \eqref{cancel}, and a sufficiently small $C^1$ perturbation of a compact embedding remains an embedding.
 
-For smooth data work in $C^3$. By the implicit function theorem the small solution depends smoothly on $(H,A)$, since the quadratic term has derivative of norm less than one. By translation invariance $v(\cdot+t)$ solves \eqref{fixed} for the translated data, which vary smoothly in $C^3$ with $t$. Evaluation at zero gives smoothness of $v$.
+For smooth data work in $C^3$. By the implicit function theorem the small solution depends smoothly on $(H,A)$, since the quadratic term has derivative of norm less than one. By translation invariance $v(\cdot+t)$ solves \eqref{fixed} for the translated data, which vary smoothly in $C^3$ with $t$. As $v(\cdot+t)\to v$ in $C^3$ when $t\to0$, local uniqueness identifies these translates with the smooth solution branch. Evaluation at each point gives smoothness of $v$.
 \end{proof}
 
 \section{Two dimension counts}
@@ -163,7 +168,7 @@ Take a smooth embedding $e:M\to\mathbb R^P$ as in Lemma~\ref{perturb} and put $\
 \[
  Q(d\phi_j,d\phi_j)=0\qquad(1\le j\le m).
 \]
-Normalize $Q$ to norm one in an auxiliary metric. The pair $(x,Q)$ has $n+d-1=m-1$ parameters. For fixed $(x,Q)$ each equation is a nonzero quadratic form in $a_j$, since $de_x^*$ is surjective. At a regular zero use the equation itself. At a singular zero the matrix of the form annihilates $a_j$, so a nonzero row gives a linear equation. Choosing a nonzero derivative or row locally for each $j$ covers the bad incidence set by countably many submanifolds of codimension $m$, since the $a_j$ blocks are disjoint. Their dimensions are at most $mP-1$. Their projections to the $mP$ parameters have measure zero, as one sees by covering compact coordinate boxes by small cubes.
+Normalize $Q$ to norm one in an auxiliary metric. The pair $(x,Q)$ has $n+d-1=m-1$ parameters. For fixed $(x,Q)$ each equation is a nonzero quadratic form in $a_j$, since $de_x^*$ is surjective. Fix the set of indices $j$ at which the zero is singular. At each remaining index keep the quadratic equation. At a singular zero the matrix of the form annihilates $a_j$, so a nonzero row gives a linear equation. On the open set where the chosen rows and the gradients of the retained quadratics are nonzero, the $m$ equations have independent differentials in the disjoint $a_j$ blocks. Varying the index set, rows and charts covers the bad incidence set by countably many submanifolds of codimension $m$. Their dimensions are at most $mP-1$. Their projections to the $mP$ parameters have measure zero, as one sees by covering compact coordinate boxes by small cubes.
 
 For the second assertion $E=(e,e\otimes e)$ is free. In a vanishing combination of its first and second derivatives the first block vanishes. The product rule then reduces the second block to a combination of the symmetrized products of the $\partial_i e$. Their independence forces all second-derivative coefficients to vanish, and the first block now forces the rest to vanish.
 
@@ -228,7 +233,7 @@ After fixing the $b_j$, take $\lambda$ large. Both $h=g-g_u-g_y$ and $a=-|y|^2=-
 
 \section{The noncompact case}
 
-Nash \cite[Part D]{Nash} used $n+1$ families of disjoint coordinate neighborhoods. We use two families of relatively compact sets of unrestricted topology. The choice of radii below ensures global injectivity, the issue in Nash's proof pointed out by Solovay \cite[Section 3.9]{DeLellis}. For other reductions and sharper dimension bounds see Gromov \cite[Section 3.1]{Gromov}.
+Nash \cite[Part D]{Nash} used $n+1$ families of disjoint coordinate neighborhoods. We use two families of relatively compact sets of unrestricted topology. The choice of radii below ensures global injectivity, the issue in Nash's proof pointed out by Solovay (see De Lellis \cite[Sections 3.1 and 3.9]{DeLellis}). For other reductions and sharper dimension bounds see Gromov \cite[Section 3.1]{Gromov}.
 
 \begin{proof}[Proof of the noncompact assertions]
 Let $\tau:M\to[0,\infty)$ be a smooth proper exhaustion. Take a smooth bump $\eta$ positive on $(-1,1)$ and zero elsewhere. For $j=0,1,\ldots$ set
@@ -241,7 +246,11 @@ These functions have compact support and $\sum_j\chi_j^2=1$. At most two consecu
 \]
 satisfies $g'\ge g/2$.
 
-For each $j$ double a compact sublevel of $\tau$ at a regular value large enough that the interior contains $\operatorname{supp}\chi_j$. Such values exist by Sard's theorem. Extend $g'$ from a neighborhood of this support to the double using a cutoff and an auxiliary metric. The compact case gives an isometric embedding $F_j$ of the double into $S^B(R_j)$. Extend $\chi_jF_j$ by zero and put
+By Sard's theorem choose a regular value $c_j>j+1$ of $\tau$. The double
+\[
+ D_j=\{(x,t)\in M\times\mathbb R:\tau(x)+t^2=c_j\}
+\]
+is a compact smooth manifold without boundary. Its sheet $t>0$ projects diffeomorphically onto $\{\tau<c_j\}$, which contains $\operatorname{supp}\chi_j$. Extend $g'$ from a neighborhood of this support to the double using a cutoff and an auxiliary metric. The compact case gives an isometric embedding $F_j$ of the double into $S^B(R_j)$. Extend $\chi_jF_j$ by zero and put
 \[
  F=\left(\sum_{j\ \mathrm{even}}\chi_jF_j,\,
           \sum_{j\ \mathrm{odd}}\chi_jF_j\right)\in\mathbb R^{2B+2}.
@@ -265,7 +274,9 @@ For $n=1$ we can use $B=7$ coordinates. Each connected component is a circle or,
 This is an embedding with speed at least $\varepsilon$, so its arclength parameter ranges over all of $\mathbb R$. Place the countably many components in disjoint small balls inside the prescribed ball.
 \end{proof}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
+\bibitem{AS} T. Alazard and C. Shao, \href{https://doi.org/10.1017/fms.2026.10207}{\emph{KAM via standard fixed point theorems}}, Forum Math. Sigma \textbf{14} (2026), e72.
+
 \bibitem{Andrews} B. Andrews, \emph{Notes on the isometric embedding problem and the Nash--Moser implicit function theorem}, in Surveys in Analysis and Operator Theory, Proc. Centre Math. Appl. Austral. Nat. Univ. \textbf{40} (2002), 157--208.
 
 \bibitem{DeLellis} C. De Lellis, \emph{The masterpieces of John Forbes Nash Jr.}, in The Abel Prize 2013--2017, Springer, 2019, 391--499.
