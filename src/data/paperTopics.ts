@@ -68,6 +68,7 @@ const topics: Record<string, string[]> = {
     "largest-classes-tropical-matrix-identities",
   ],
   "Numerical analysis": ["kronecker-spectral-edges", "optimal-gaussian-kernel-quadrature"],
+  "Differential geometry": ["nash-isometric-embedding-theorem"],
   "Spectral theory": ["narrow-passages", "eccentric-annuli", "transverse-dirichlet-bounds", "dirichlet-eigenvalues"],
   "Information theory": ["countable-catalysts"],
 };

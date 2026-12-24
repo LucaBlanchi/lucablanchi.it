@@ -1,0 +1,287 @@
+% date: 2026-12-24
+% subject: math.DG
+% cross-list: math.AP
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={A Short Proof of Nash's Isometric Embedding Theorem}}
+\raggedbottom
+\addtolength{\textheight}{24pt}
+\addtolength{\topmargin}{-12pt}
+\setlength{\textwidth}{400pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\title[Nash's isometric embedding theorem]{A Short Proof of Nash's Isometric Embedding Theorem}
+\author{Luca Blanchi}
+\date{December 24, 2026}
+\subjclass[2020]{Primary 53C42; Secondary 53B20, 58J05}
+\keywords{Isometric embeddings, Nash's theorem, free maps, paraproducts}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We give a short proof of Nash's theorem that every smooth Riemannian manifold embeds isometrically in a Euclidean space. For a metric of class $C^k$, with $k\ge 3$ an integer, the embedding is of class $C^k$. By telescoping the metrics induced by successive dyadic smoothings, we reduce the perturbation of a free embedding to a contraction in $C^k$ without elliptic estimates. For compact manifolds the same argument gives embeddings into round spheres of arbitrarily small radius. We use these spherical embeddings to pass to noncompact manifolds by gluing in two orthogonal subspaces.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $g_u=du\cdot du$ for the metric induced by a Euclidean-valued immersion $u$. In solving $g_{u+w}=g_u+h$, the quadratic term $dw\cdot dw$ costs a derivative. Nash \cite{Nash} overcame this loss by an iteration with smoothing. Günther \cite{Gunther} used an inverse Laplacian to reduce the problem to a contraction. See also Yang \cite{Yang} and Petrunin \cite{Petrunin}.
+
+Hörmander \cite{Hormander} approached the problem by paradifferential calculus. Tao \cite{Tao} explains Günther's method in terms of interactions between high and low frequencies. We use a paraproduct obtained by taking the difference of two consecutive smoothed products. The key estimate, including at the highest integer derivative, follows from Taylor's formula and telescoping. The contraction then takes place in $C^k$ itself.
+
+\begin{theorem}\label{main}
+Let $M$ be a second countable smooth manifold without boundary of dimension $n\ge1$, and let $g$ be a Riemannian metric of class $C^k$, where $k\ge3$ is an integer or $k=\infty$. Put $B=n(3n+11)/2$. Then $(M,g)$ admits a $C^k$ isometric embedding into any prescribed open ball in
+\[
+ \mathbb R^B \quad\text{if $M$ is compact or $n=1$},\qquad
+ \mathbb R^{2B+2}\quad\text{otherwise}.
+\]
+If $M$ is compact, it also admits a $C^k$ isometric embedding into the round sphere $S^B(R)\subset\mathbb R^{B+1}$ for every $R>0$.
+\end{theorem}
+
+For compact $M$ we follow Nash's construction with two embeddings \cite[Part C]{Nash}, using normal oscillations as in \cite[Sections 2--3]{Andrews}. Prescribing the squared norm in the perturbation step gives the spherical assertion. In the noncompact case the radii of the spheres will distinguish the pieces of the embedding.
+
+\section{A quadratic decomposition}
+
+\begin{lemma}\label{decomp}
+On the flat torus $\mathbb T^p$, for each integer $k\ge3$ there are continuous quadratic maps
+\[
+ q:C^k(\mathbb T^p,\mathbb R^N)\to C^k(\mathbb T^p,(\mathbb R^p)^*),\qquad
+ r:C^k(\mathbb T^p,\mathbb R^N)\to C^k(\mathbb T^p,\operatorname{Sym}^2(\mathbb R^p)^*)
+\]
+that commute with translations and satisfy
+\begin{equation}\label{identity}
+ \partial_i v\cdot\partial_j v
+ =\partial_i q_j(v)+\partial_j q_i(v)+r_{ij}(v).
+\end{equation}
+Both are diagonal values of bounded bilinear maps.
+\end{lemma}
+
+\begin{proof}
+Choose a smooth compactly supported kernel $\rho$ on $\mathbb R^p$ of integral one with vanishing moments of orders $1,\ldots,k-1$. A linear combination of $k$ distinct dilates of a unit-integral bump works by the Vandermonde identity. For periodic functions put
+\[
+ S_\ell f(x)=\int\rho(y)f(x-2^{-\ell}y)\,dy\quad(\ell\ge0),\qquad S_{-1}=0,
+\]
+and write $D_\ell=S_\ell-S_{\ell-1}$, $A_\ell=(S_\ell+S_{\ell-1})/2$. For $\ell\ge1$, integers $0\le s\le k$ and $|\alpha|\le k$ we have
+\begin{equation}\label{diff}
+ \|\partial^\alpha D_\ell f\|_\infty
+ \le C2^{\ell(|\alpha|-s)}\|f\|_{C^s}.
+\end{equation}
+For $|\alpha|<s$ apply Taylor's formula to $\partial^\alpha f$ and use the vanishing moments of the difference kernel. Otherwise put $s$ derivatives on $f$ and the rest on the kernel. Also $S_\ell f\to f$ in $C^s$ for $f\in C^s$.
+
+We claim that
+\[
+ T(a,b)=\sum_{\ell\ge0} A_\ell a\cdot D_\ell b
+\]
+is bounded from $C^1\times C^k$ to $C^k$. For $|\beta|\le k$, the terms in $\partial^\beta T$ with all derivatives on the second factor sum to
+\[
+ a\cdot\partial^\beta b+
+ \sum_{\ell\ge0}(A_\ell a-a)\cdot\partial^\beta D_\ell b.
+\]
+The first term comes from telescoping. Even for $|\beta|=k$ the remaining series converges uniformly by \eqref{diff} and
+$\|A_\ell a-a\|_\infty\le C2^{-\ell}\|a\|_{C^1}$ for $\ell\ge1$.
+If $|\gamma|\ge1$ derivatives fall on $A_\ell a$, put all but one on its kernel. The corresponding term is bounded for $\ell\ge1$ by
+\[
+ C2^{\ell(|\gamma|-1)}2^{\ell(|\beta|-|\gamma|-k)}
+ \|a\|_{C^1}\|b\|_{C^k}
+ \le C2^{-\ell}\|a\|_{C^1}\|b\|_{C^k}.
+\]
+The term at $\ell=0$ is bounded directly. This proves the claim.
+
+Set $v_\ell=S_\ell v$, $w_\ell=D_\ell v$ and $m_\ell=A_\ell v$. Then
+\[
+ \partial_i v_\ell\cdot\partial_j v_\ell-
+ \partial_i v_{\ell-1}\cdot\partial_j v_{\ell-1}
+ =\partial_i m_\ell\cdot\partial_j w_\ell+
+   \partial_j m_\ell\cdot\partial_i w_\ell .
+\]
+Summing and applying the product rule gives \eqref{identity} with
+\[
+ q_i(v)=T(\partial_i v,v),\qquad r_{ij}(v)=-2T(\partial_{ij}v,v).
+\]
+Here $k\ge3$ ensures that both first arguments belong to $C^1$. All the operators commute with translations.
+\end{proof}
+
+\section{Perturbing a free embedding}
+
+A smooth map $u:M\to\mathbb R^N$ is \emph{free} if the vectors $\partial_i u$ ($1\le i\le n$) and $\partial_{ij}u$ ($1\le i\le j\le n$) are linearly independent at each point in local coordinates. The chain rule makes this condition independent of the coordinates.
+
+\begin{lemma}\label{perturb}
+Let $u$ be a smooth free embedding of a compact manifold $M$. For an integer $k\ge3$ and every sufficiently small symmetric tensor $h$ in $C^k$, there is a $C^k$ embedding $u+w$ with $g_{u+w}=g_u+h$. If the position vector $u$ and the first and second derivatives above are jointly independent at every point, we may also prescribe $|u+w|^2=|u|^2+a$ for any sufficiently small $a$ in $C^k$.
+
+In both cases $w$ tends to zero in $C^k$ with the data. For smooth data we may take $w$ smooth, with smallness required only in $C^3$.
+\end{lemma}
+
+\begin{proof}
+Choose an auxiliary smooth embedding $\iota:M\to\mathbb T^p$ and a smooth torsion-free connection $\nabla$ on $M$. For the embedding take finitely many chart bumps $\chi$ positive on a smaller cover. The functions $(\chi,\chi x_1,\ldots,\chi x_n)$ in these charts, extended by zero, together embed $M$ into Euclidean space. Scale the image into a coordinate ball of a torus.
+
+For $v:\mathbb T^p\to\mathbb R^N$ put $w=v\circ\iota$ and take $q=q(v)$, $r=r(v)$ from Lemma~\ref{decomp}. Write $(\operatorname{sym}\nabla b)_{ij}=\nabla_i b_j+\nabla_j b_i$. The chain rule with the flat connection on the torus and the product rule give
+\begin{align*}
+ g_w&=\operatorname{sym}\nabla(\iota^*q)+\iota^*r-2q\cdot\nabla d\iota,\\
+ g_{u+w}-g_u&=\operatorname{sym}\nabla(du\cdot w)-2\nabla du\cdot w+g_w.
+\end{align*}
+Thus the differentiated terms cancel if we solve
+\begin{equation}\label{cancel}
+ du\cdot w=-\iota^*q,\qquad
+ -2\nabla du\cdot w=h-\iota^*r+2q\cdot\nabla d\iota .
+\end{equation}
+Freeness makes $J_x w=(du\cdot w,-2\nabla du\cdot w)$ surjective. For the radial constraint append $2u\cdot w$ to $J_x w$ and add $2u\cdot w=a-|w|^2$ to \eqref{cancel}. The extra independence gives surjectivity again.
+
+Choose smooth bundle metrics. Applying the smooth right inverse $J_x^*(J_xJ_x^*)^{-1}$ gives a sufficient equation
+\[
+ w(x)=H(x)+A(x)Q(v)(\iota(x)),\qquad Q(v)=(q(v),r(v),|v|^2),
+\]
+where $H$ is linear in the data and $A$ is a smooth matrix, with zero last column in the unconstrained case. Extend $H,A$ from $\iota(M)$ to the torus by local graph projections, cutoffs and a partition of unity. This extension is bounded in $C^k$ and preserves smoothness.
+
+With the same notation for the extensions, solve
+\begin{equation}\label{fixed}
+ v=H+AQ(v)
+\end{equation}
+on the torus. By Lemma~\ref{decomp} and the algebra property of $C^k$, the quadratic term has Lipschitz constant $O(\varepsilon)$ on the ball of radius $\varepsilon$ in $C^k$. For small $\varepsilon$ and $\|H\|_{C^k}\le\varepsilon/2$ this gives a contraction of the ball into itself. Restriction gives \eqref{cancel}, and a sufficiently small $C^1$ perturbation of a compact embedding remains an embedding.
+
+For smooth data work in $C^3$. By the implicit function theorem the small solution depends smoothly on $(H,A)$, since the quadratic term has derivative of norm less than one. By translation invariance $v(\cdot+t)$ solves \eqref{fixed} for the translated data, which vary smoothly in $C^3$ with $t$. Evaluation at zero gives smoothness of $v$.
+\end{proof}
+
+\section{Two dimension counts}
+
+In this section and the next $M$ is compact. Put
+\[
+ d=n(n+1)/2,\qquad m=d+n,\qquad N_0=d+2n.
+\]
+
+\begin{lemma}\label{generic}
+There are smooth functions $\phi_1,\ldots,\phi_m$ on $M$ such that the tensors $d\phi_j\otimes d\phi_j$ span $\operatorname{Sym}^2 T_x^*M$ at every $x$. Moreover, every smooth map $f:M\to\mathbb R^{N_0}$ can be approximated arbitrarily closely in $C^r$, for any finite $r$, by smooth free embeddings.
+\end{lemma}
+
+\begin{proof}
+Take a smooth embedding $e:M\to\mathbb R^P$ as in Lemma~\ref{perturb} and put $\phi_j=a_j\cdot e$ for $a_j\in\mathbb R^P$. Failure of spanning gives a point $x$ and a nonzero symmetric form $Q$ on $T_x^*M$ with
+\[
+ Q(d\phi_j,d\phi_j)=0\qquad(1\le j\le m).
+\]
+Normalize $Q$ to norm one in an auxiliary metric. The pair $(x,Q)$ has $n+d-1=m-1$ parameters. For fixed $(x,Q)$ each equation is a nonzero quadratic form in $a_j$, since $de_x^*$ is surjective. At a regular zero use the equation itself. At a singular zero the matrix of the form annihilates $a_j$, so a nonzero row gives a linear equation. Choosing a nonzero derivative or row locally for each $j$ covers the bad incidence set by countably many submanifolds of codimension $m$, since the $a_j$ blocks are disjoint. Their dimensions are at most $mP-1$. Their projections to the $mP$ parameters have measure zero, as one sees by covering compact coordinate boxes by small cubes.
+
+For the second assertion $E=(e,e\otimes e)$ is free. In a vanishing combination of its first and second derivatives the first block vanishes. The product rule then reduces the second block to a combination of the symmetrized products of the $\partial_i e$. Their independence forces all second-derivative coefficients to vanish, and the first block now forces the rest to vanish.
+
+Perturb $f$ to $f+LE$, where $L$ is linear with target $\mathbb R^{N_0}$. Failure of freeness specifies a point in a chart and a unit vector of $m$ derivative coefficients, giving $n+m-1=N_0-1$ parameters. For fixed parameters this imposes $N_0$ independent affine constraints on $L$, by freeness of $E$. Likewise, coincident values at $x\ne y$ impose $N_0$ independent constraints since $E(x)\ne E(y)$, with only $2n<N_0$ parameters. The same dimension argument gives arbitrarily small $L$ avoiding both failures.
+\end{proof}
+
+\section{The compact case}
+
+We first approximate the metric in $C^0$. The second embedding will make the remaining error small in $C^k$ after the free embedding has been fixed.
+
+\begin{lemma}\label{approx}
+For any continuous Riemannian metric $g'$ on $M$, smooth free embeddings into $\mathbb R^{N_0}$ with image in an arbitrarily small ball about zero induce metrics arbitrarily close to $g'$ in $C^0$.
+\end{lemma}
+
+\begin{proof}
+By smoothing in charts and using a partition of unity we may take $g'$ smooth. Choose a smooth embedding $f_0:M\to\mathbb R^{N_0}$ by Lemma~\ref{generic} and scale it so that its image is small and $g'-g_{f_0}$ is positive definite.
+
+Every smooth positive definite tensor is a finite sum of terms $a^2\,d\phi\otimes d\phi$ with $a$ smooth and compactly supported in a coordinate ball and $\phi$ smooth there. Indeed, the squares of the coordinate covectors $e_i$ and of $e_i+e_j$ for $i<j$ form a basis whose sum is positive definite. By a linear coordinate change this sum agrees with the tensor at the center. The coefficients therefore remain positive nearby. A partition of unity of the form $\sum_l\chi_l^2=1$ and square roots of the local coefficients give the decomposition.
+
+For a smooth immersion $f$ choose two smooth orthonormal normal fields $\nu_1,\nu_2$ on the ball, possible since $N_0-n\ge2$. For instance, along each radial segment the normal projection $P$ satisfies $[[P',P],P]=P'$. Thus the orthogonal solution of $U'=[P',P]U$, $U(0)=I$, transports two initial normals. Set
+\[
+ f_\lambda=f+\lambda^{-1}a\bigl(\nu_1\cos(\lambda\phi)+\nu_2\sin(\lambda\phi)\bigr),
+\]
+extending the added term by zero. The leading term of $df_\lambda-df$ is the normal-valued form $a(-\nu_1\sin(\lambda\phi)+\nu_2\cos(\lambda\phi))d\phi$. The remaining terms are $O(\lambda^{-1})$ in $C^0$, so
+\[
+ g_{f_\lambda}=g_f+a^2\,d\phi\otimes d\phi+O(\lambda^{-1})\quad\text{in }C^0.
+\]
+Apply this successively to the terms of $g'-g_{f_0}$, choosing each frequency after the preceding ones. The intermediate target metrics dominate $g_{f_0}$, so sufficiently small accumulated errors preserve immersion. Finally use Lemma~\ref{generic} with $r=1$ to obtain a free embedding. All changes to the map can be arbitrarily small in $C^0$.
+\end{proof}
+
+\begin{proof}[Proof of the compact assertions]
+Scale the functions of Lemma~\ref{generic} so that $\gamma=\sum_j d\phi_j\otimes d\phi_j<g$. The surjective bundle map
+\[
+ (c_j)\longmapsto\sum_j c_j\,d\phi_j\otimes d\phi_j
+\]
+has a smooth right inverse as in Lemma~\ref{perturb}. Applying it to the difference from $\gamma$ and adding the vector of ones represents any tensor sufficiently close to $\gamma$ in $C^0$ with positive coefficients of the regularity of the tensor.
+
+By Lemma~\ref{approx} choose a smooth free embedding $z:M\to\mathbb R^{N_0}$ with small image and $g_z$ close in $C^0$ to $g-\gamma$. For the Euclidean target take $u=z$. For a sphere of radius $R$ take
+\[
+ u=\frac{R(z,R)}{\sqrt{R^2+|z|^2}}\in\mathbb R^{N_0+1}.
+\]
+The ratios to the last coordinate recover $z$. The position and first and second derivatives of $(z,R)$ are independent by freeness, and multiplication by a nonvanishing function preserves this independence by the product rule. Differentiation gives
+\[
+ 0\le g_z-g_u\le 2|z|^2g_z/R^2.
+\]
+Thus in either case we can arrange
+\[
+ g-g_u=\sum_{j=1}^m c_j\,d\phi_j\otimes d\phi_j,\qquad c_j>0,\quad c_j\in C^k.
+\]
+
+Fix $u$, hence also the smallness threshold in Lemma~\ref{perturb}. For finite $k$ approximate $c_j$ in $C^k$ by smooth positive functions $b_j$. For $k=\infty$ take $b_j=c_j$. Define $y:M\to\mathbb R^{2m}$ by its coordinate pairs
+\[
+ y_j=\lambda^{-1}\sqrt{b_j}\bigl(\cos(\lambda\phi_j),\sin(\lambda\phi_j)\bigr).
+\]
+Direct differentiation gives
+\[
+ g_y=\sum_j b_j\,d\phi_j\otimes d\phi_j+
+ \lambda^{-2}\sum_j d\sqrt{b_j}\otimes d\sqrt{b_j}.
+\]
+After fixing the $b_j$, take $\lambda$ large. Both $h=g-g_u-g_y$ and $a=-|y|^2=-\lambda^{-2}\sum_j b_j$ can thus be made arbitrarily small in $C^k$ (in $C^3$ for smooth data). Lemma~\ref{perturb} gives an embedding $u+w$ inducing $g_u+h$ and, in the spherical case, satisfying $|u+w|^2=R^2+a$. Hence $(u+w,y)$ is an isometric embedding into $\mathbb R^B$ or $S^B(R)$, since $N_0+2m=3d+4n=B$. In the Euclidean case $z,w,y$ can all be taken arbitrarily small in $C^0$, and we may translate the image.
+\end{proof}
+
+\section{The noncompact case}
+
+Nash \cite[Part D]{Nash} used $n+1$ families of disjoint coordinate neighborhoods. We use two families of relatively compact sets of unrestricted topology. The choice of radii below ensures global injectivity, the issue in Nash's proof pointed out by Solovay \cite[Section 3.9]{DeLellis}. For other reductions and sharper dimension bounds see Gromov \cite[Section 3.1]{Gromov}.
+
+\begin{proof}[Proof of the noncompact assertions]
+Let $\tau:M\to[0,\infty)$ be a smooth proper exhaustion. Take a smooth bump $\eta$ positive on $(-1,1)$ and zero elsewhere. For $j=0,1,\ldots$ set
+\[
+ \chi_j=\frac{\eta(\tau-j)}{(\sum_{l\ge0}\eta(\tau-l)^2)^{1/2}}.
+\]
+These functions have compact support and $\sum_j\chi_j^2=1$. At most two consecutive indices are active at each point. Choose $R_j>0$ strictly decreasing to zero with $R_j^2|d\chi_j|_g^2\le1/4$. Since $d\chi_j$ vanishes at every zero of $\chi_j$, the metric
+\[
+ g'=g-\sum_j R_j^2\,d\chi_j\otimes d\chi_j
+\]
+satisfies $g'\ge g/2$.
+
+For each $j$ double a compact sublevel of $\tau$ at a regular value large enough that the interior contains $\operatorname{supp}\chi_j$. Such values exist by Sard's theorem. Extend $g'$ from a neighborhood of this support to the double using a cutoff and an auxiliary metric. The compact case gives an isometric embedding $F_j$ of the double into $S^B(R_j)$. Extend $\chi_jF_j$ by zero and put
+\[
+ F=\left(\sum_{j\ \mathrm{even}}\chi_jF_j,\,
+          \sum_{j\ \mathrm{odd}}\chi_jF_j\right)\in\mathbb R^{2B+2}.
+\]
+The sums are locally finite. Within each parity at most one summand can have nonzero value or derivative at any point. Since $F_j\cdot dF_j=0$,
+\[
+ g_F=\sum_j\bigl(\chi_j^2 g'+R_j^2\,d\chi_j\otimes d\chi_j\bigr)=g.
+\]
+
+If $\tau(x)=j$, then $|F(x)|=R_j$. If $j<\tau(x)<j+1$, then
+\[
+ |F(x)|^2=R_j^2\chi_j(x)^2+R_{j+1}^2\chi_{j+1}(x)^2
+ \in(R_{j+1}^2,R_j^2).
+\]
+Thus $|F(x)|$ determines the active indices and, since the squared weights sum to one, both positive weights in the two-index case. Equal images therefore give equal values of an active $F_j$ after division by $\chi_j$, proving injectivity. Finally $0<|F|\le R_0$ and $F$ tends uniformly to zero as $\tau\to\infty$. Hence $F$ is proper into the punctured target and is an embedding. We may choose $R_0$ arbitrarily small.
+
+For $n=1$ we can use $B=7$ coordinates. Each connected component is a circle or, in arclength coordinates, an open interval. The compact case covers circles. For an interval restrict the arclength parametrization of
+\[
+ t\longmapsto\varepsilon(\cos t,\sin t,\tanh t).
+\]
+This is an embedding with speed at least $\varepsilon$, so its arclength parameter ranges over all of $\mathbb R$. Place the countably many components in disjoint small balls inside the prescribed ball.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Andrews} B. Andrews, \emph{Notes on the isometric embedding problem and the Nash--Moser implicit function theorem}, in Surveys in Analysis and Operator Theory, Proc. Centre Math. Appl. Austral. Nat. Univ. \textbf{40} (2002), 157--208.
+
+\bibitem{DeLellis} C. De Lellis, \emph{The masterpieces of John Forbes Nash Jr.}, in The Abel Prize 2013--2017, Springer, 2019, 391--499.
+
+\bibitem{Gromov} M. Gromov, \emph{Geometric, algebraic, and analytic descendants of Nash isometric embedding theorems}, Bull. Amer. Math. Soc. \textbf{54} (2017), 173--245.
+
+\bibitem{Gunther} M. Günther, \emph{Zum Einbettungssatz von J. Nash}, Math. Nachr. \textbf{144} (1989), 165--187.
+
+\bibitem{Hormander} L. Hörmander, \emph{The Nash--Moser theorem and paradifferential operators}, in Analysis, et Cetera, Academic Press, 1990, 429--449.
+
+\bibitem{Nash} J. Nash, \emph{The imbedding problem for Riemannian manifolds}, Ann. of Math. (2) \textbf{63} (1956), 20--63.
+
+\bibitem{Petrunin} A. Petrunin, \emph{Nash's theorem via Günther's trick}, Algebra i Analiz \textbf{38} (2026), no. 5, 116--133.
+
+\bibitem{Tao} T. Tao, \href{https://terrytao.wordpress.com/2016/05/11/notes-on-the-nash-embedding-theorem/}{\emph{Notes on the Nash embedding theorem}}, What's New, 11 May 2016.
+
+\bibitem{Yang} D. Yang, \emph{Gunther's proof of Nash's isometric embedding theorem}, \href{https://arxiv.org/abs/math/9807169}{arXiv:math/9807169} (1998).
+\end{thebibliography}
+\end{document}
