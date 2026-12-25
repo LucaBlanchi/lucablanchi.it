@@ -47,7 +47,6 @@ const topics: Record<string, string[]> = {
     "torsion-arithmetic-simplicial-volume",
   ],
   "Topological groups": ["hilbert-fifth-problem"],
-  "Combinatorial group theory": ["higman-embedding-theorem"],
   "Group growth and stability": [
     "baumslag-solitar-stability",
     "lef-growth-wreath-products",
@@ -70,7 +69,7 @@ const topics: Record<string, string[]> = {
   ],
   "Numerical analysis": ["kronecker-spectral-edges", "optimal-gaussian-kernel-quadrature"],
   "Complex analysis": ["uniformization-theorem"],
-  "Differential geometry": ["nash-isometric-embedding-theorem", "atiyah-singer-index-theorem"],
+  "Differential geometry": ["nash-isometric-embedding-theorem"],
   "Spectral theory": ["narrow-passages", "eccentric-annuli", "transverse-dirichlet-bounds", "dirichlet-eigenvalues"],
   "Information theory": ["countable-catalysts"],
 };
