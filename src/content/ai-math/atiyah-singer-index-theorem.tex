@@ -6,7 +6,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={A Semiclassical Proof of the Atiyah--Singer Index Theorem}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={A Short Semiclassical Proof of the Atiyah--Singer Index Theorem}}
 \raggedbottom
 \addtolength{\textheight}{24pt}
 \addtolength{\topmargin}{-12pt}
@@ -18,7 +18,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
-\title[The Atiyah--Singer index theorem]{A Semiclassical Proof of the Atiyah--Singer Index Theorem}
+\title[The Atiyah--Singer index theorem]{A Short Semiclassical Proof of the Atiyah--Singer Index Theorem}
 \author{Luca Blanchi}
 \date{December 25, 2026}
 \subjclass[2020]{Primary 58J20; Secondary 35S05, 19L10}
@@ -42,9 +42,11 @@ The operator $D:H^m(M,E)\to L^2(M,F)$ is Fredholm and
 
 We follow the embedding proof of Atiyah and Singer \cite{AS}. We define an index on symbols, show that it agrees with the Fredholm index and compute it after embedding $M$ in Euclidean space. The main issue is why adding the normal directions leaves the index unchanged.
 
-Mathai, Melrose and Singer \cite[Sections 7--8, especially Lemma 8]{MMS} quantize projections and use two semiclassical parameters to treat iterated fibrations. The reduction of the Bott oscillator to its Gaussian kernel by dilation appears in Trout \cite[Appendix B, Lemma B.20]{Trout}. For a tangent groupoid proof for Dirac operators see Higson \cite[Section 6]{Higson}.
+For compact fibres Atiyah and Singer \cite[Section 9]{AS} use a sum of squares to reduce the index calculation to the vertical kernel and cokernel. In the Dirac case Higson \cite[Lemma 6.6 and pp.~253--254]{Higson} uses the spectral gap above the Gaussian ground state. Mathai, Melrose and Singer \cite[Lemmas 8--9 and Section 9]{MMS} treat the normal bundle as an iterated fibration, using two semiclassical parameters. See also Melrose \cite[Section 12.11]{Melrose} and Mathai and Melrose \cite[Theorem 5.1 and Propositions 10--12]{MM}.
 
-Here we quantize the base and normal variables at the same scale $h$. On the normal fibres let $G$ be the graph projection of the Bott oscillator $B_h$ and $q_0$ the projection onto odd forms. Write $\Delta=G-q_0$. For a selfadjoint horizontal operator $P$ commuting with $G$ and $q_0$, the key identity is
+Trout \cite[Theorem 2.9, Corollary 2.10 and Lemma B.20]{Trout} proves invariance under vector bundle modification by dilating the Bott oscillator. For a trivial bundle his construction already uses a common scale for the base and fibre. Here we use parallel transport to compare the quantized product projection in norm with a global operator at a single scale $h$. We then deform its horizontal factor while keeping the oscillator fixed.
+
+On the normal fibres let $G$ be the graph projection of the Bott oscillator $B_h$ and $q_0$ the projection onto odd forms. Write $\Delta=G-q_0$. For a selfadjoint horizontal operator $P$ commuting with $G$ and $q_0$, the key identity is
 \[
  \left(q_0+P\Delta-\tfrac12\right)^2
  =\tfrac14(1-\Delta^2)+(P-\tfrac12)^2\Delta^2,
@@ -111,7 +113,7 @@ Let $P_h$ be the selfadjoint part of $Q_h(p)$. Then $P_h-p_0$ is compact and $P_
  I_M([p]-[p_0])=\operatorname{ind}(p_0:\operatorname{ran}\widehat P_h\to\operatorname{ran}p_0).
 \end{equation}
 
-For orthogonal projections $P,Q$ differing by a compact operator, $Q:\operatorname{ran}P\to\operatorname{ran}Q$ has inverse modulo compacts given by $P$ on the second range. Its index is additive under direct sums and locally constant for norm-continuous pairs, since projections at distance less than one identify their ranges by restriction. The kernels for $p-p_0$ vary continuously in norm for $h>0$, so \eqref{idx} is independent of sufficiently small $h$. The estimates are uniform along smooth homotopies on compact parameter intervals. Thus the index respects homotopy and stabilization and is independent of the quantization choices, by interpolation or Lemma~\ref{calculus}.
+For orthogonal projections $P,Q$ differing by a compact operator, $Q:\operatorname{ran}P\to\operatorname{ran}Q$ has inverse modulo compacts given by $P$ on the second range. Its index is additive under direct sums and locally constant for norm-continuous pairs, since projections at distance less than one identify their ranges by restriction. The kernels for $p-p_0$ vary continuously in norm for $h>0$, so \eqref{idx} is independent of sufficiently small $h$. We take smooth homotopies of pairs on $[0,1]$ with $p_t-p_{0,t}$ supported in a common compact set. The estimates are then uniform in $t$. Thus the index respects homotopy and stabilization and is independent of the quantization choices, by interpolation or Lemma~\ref{calculus}.
 
 We also use \emph{excision}. If $p-p_0$ is supported in a compact subset of $T^*U$ for an open $U\subset M$, choose the cutoff so both variables of its kernel lie in $U$. On the complement the corrected projection equals the reference projection and contributes zero. Thus the index is the same on $U$ and $M$. Transporting the choices gives invariance under diffeomorphisms. The argument works on a noncompact base since the difference involves only finitely many charts.
 
@@ -119,7 +121,7 @@ We also use \emph{excision}. If $p-p_0$ is supported in a compact subset of $T^*
 For $D$ as in Theorem~\ref{main}, $I_M([\sigma(D)])=\operatorname{ind}D$.
 \end{lemma}
 \begin{proof}
-Put $w=(1+|\xi|_g^2)^{1/2}$. The two products of $Q_h(w^m)$ and $Q_h(w^{-m})$ are $I+O(h)$ on $L^2$ and $H_h^m$, respectively. Thus $Q_{h_0}(w^{-m}):L^2\to H^m$ is an isomorphism for fixed small $h_0$. The bounded operator $h_0^m DQ_{h_0}(w^{-m})$ has homogeneous principal symbol $|\xi|_g^{-m}\sigma_m(D)$. This positive scalar normalization preserves the symbol class. Extend the normalized symbol smoothly from large $|\xi|$ to an order-zero symbol $a$. For each fixed $h$, $A=Q_h(a)$ differs from the bounded operator above by an operator of order $-1$, hence by a compact operator. A symbol equal to $a^{-1}$ near infinity gives an inverse modulo compacts by Lemma~\ref{calculus}. Thus $A$ and $D$ are Fredholm of equal index.
+In dimension zero both indices are the sum over $M$ of $\dim E_x-\dim F_x$. Suppose $\dim M>0$ and put $w=(1+|\xi|_g^2)^{1/2}$. The two products of $Q_h(w^m)$ and $Q_h(w^{-m})$ are $I+O(h)$ on $L^2$ and $H_h^m$, respectively. Thus $Q_{h_0}(w^{-m}):L^2\to H^m$ is an isomorphism for fixed small $h_0$. The bounded operator $h_0^m DQ_{h_0}(w^{-m})$ has homogeneous principal symbol $|\xi|_g^{-m}\sigma_m(D)$. This positive scalar normalization preserves the symbol class. Extend the normalized symbol smoothly from large $|\xi|$ to an order-zero symbol $a$. For each fixed $h$, $A=Q_h(a)$ differs from the bounded operator above by an operator of order $-1$, hence by a compact operator. A symbol equal to $a^{-1}$ near infinity gives an inverse modulo compacts by Lemma~\ref{calculus}. Thus $A$ and $D$ are Fredholm of equal index.
 
 Take a smooth real scalar cutoff $c$ of compact support positive wherever $a$ fails to be invertible. The column $u=(c,a)^{\mathrm T}$ is injective and $u^*u=c^2+a^*a$ is uniformly positive. Put
 \[
@@ -186,11 +188,19 @@ For every $\alpha\in K_c^0(T^*M)$ we have $I_\nu(\alpha\beta_\nu)=I_M(\alpha)$.
 \end{proposition}
 \begin{proof}
 \emph{The product projection.}
-Write $\alpha=[p]-[p_0]$. Horizontal and vertical matrices act on different tensor factors. The product is represented by
+Write $\alpha=[p]-[p_0]$. Horizontal and vertical matrices act on different tensor factors. Consider the projections
 \[
  R=q_0+p(q_L-q_0),\qquad S=q_0+p_0(q_L-q_0),
 \]
-since $R=pq_L+(1-p)q_0$ and similarly for $S$. To make the reference constant, put
+where $R=pq_L+(1-p)q_0$ and similarly for $S$. Thus in ordinary K-theory their difference is $([p]-[p_0])([q_L]-[q_0])$.
+
+To check the relative class, compactify $T^*M$ and $\nu\oplus\nu^*$ fibrewise by one point. Let $Z$ be the fibre product of the compactifications and $A$ the union of the two faces at infinity. On $A$ we have $R=S$. Every unitary matrix function $g$ on $A$ extends to $Z$ by the formula
+\[
+ (u,v)\longmapsto g(u,\infty)\,g(\infty,\infty)^{-1}\,g(\infty,v)
+\]
+in each fibre. Hence $K^{-1}(Z)\to K^{-1}(A)$ is surjective by the clutching description of $K^{-1}$. Exactness for the pair makes $K^0(Z,A)\to K^0(Z)$ injective, so the calculation above identifies $(R,S)$ with $\alpha\beta_\nu$ in $K_c^0(T^*\nu)$.
+
+To make the reference constant, put
 \[
  W_S=\begin{pmatrix}S&1-S\\1-S&S\end{pmatrix},\qquad
  e=W_S\operatorname{diag}(R,1-S)W_S .
@@ -209,7 +219,12 @@ Let $L_h(a)$ denote horizontal quantization on the bundle of vertical $L^2$ spac
 \[
  E(X)=W_{S'}\operatorname{diag}(R(X),1-S')W_{S'} .
 \]
-Here $S'$ is a projection. The selfadjoint operator $E(P)$ differs compactly from $e_0$. Indeed, the middle difference in \eqref{product} becomes $(P-P_0)\Delta$. On each finite oscillator level $P-P_0$ has a smooth kernel on the compact base, and the norms of the restrictions of $\Delta$ tend to zero by \eqref{graph}.
+Here $S'$ is a projection. The selfadjoint operator $E(P)$ differs compactly from $e_0$. Indeed, the middle difference in \eqref{product} becomes $(P-P_0)\Delta$. On each oscillator level $P-P_0$ has a smooth kernel acting on a finite-rank bundle over the compact base. If $\Pi_{\le m}$ projects onto the levels of $B_h^2$ with eigenvalues at most $2hm$, then \eqref{graph} gives
+\[
+ \|(P-P_0)\Delta(1-\Pi_{\le m})\|
+ \le \frac{\|P-P_0\|}{\sqrt{1+2h(m+1)}}.
+\]
+For fixed $h>0$ the right side tends to zero as $m\to\infty$.
 
 To compare $E(P)$ with $Q_h(e)$ use the retraction
 \[
@@ -225,20 +240,19 @@ Apply \eqref{sep} to \eqref{product}. Replace vertical products by products of q
 \begin{equation}\label{bound}
  \left\|\tfrac12(Q_h(e)+Q_h(e)^*)-E(P)\right\|\le C_Lh+C/L .
 \end{equation}
-The constant in $C/L$ is independent of $L$ by uniform boundedness of the fixed number of vertical factors. Choose $L$ large, then $h$ small, so that the right side is below $1/8$ and the selfadjoint quantization is within $1/8$ of its corrected projection. The straight segment from that projection to $E(P)$ stays within $1/4$ of the projection. Spectral correction at $1/2$ along the segment therefore preserves the relative index.
+The constant in $C/L$ is independent of $L$ by uniform boundedness of the fixed number of vertical factors. Choose $L$ large, then $h$ small, so that the right side is below $1/8$ and the selfadjoint quantization is within $1/8$ of its corrected projection. The straight segment from that projection to $E(P)$ stays within $1/4$ of the projection, so its spectrum stays at least $1/4$ from $1/2$. Spectral correction at $1/2$ along the segment therefore preserves the relative index.
 
 \emph{Removing the positive levels.}
 For any bounded selfadjoint $X$ commuting with $G$ and $q_0$, the identity $(q_0+\Delta)^2=q_0+\Delta$ gives
 \[
  R(X)^2-R(X)=(X^2-X)\Delta^2.
 \]
-Completing the square yields
+Completing the square and using \eqref{graph} gives
 \begin{equation}\label{gap}
- (R(X)-\tfrac12)^2=\tfrac14(1-\Delta^2)+(X-\tfrac12)^2\Delta^2 .
+ (2R(X)-1)^2=1-\Delta^2+(2X-1)^2\Delta^2
+ =\bigl(B_h^2+(2X-1)^2\bigr)(1+B_h^2)^{-1}.
 \end{equation}
-Both summands are positive. Let $\Pi$ project onto the fibrewise Gaussian line. On its orthogonal complement $B_h^2\ge2h$, so by \eqref{graph} the right side is at least $h/(2(1+2h))$ times the identity.
-
-Keep $h$ fixed. For $0\le s\le1$ put
+Let $\Pi$ project onto the fibrewise Gaussian line. On its orthogonal complement $B_h^2\ge2h$, so the spectrum of $R(X)$ there stays at least $\tfrac12\sqrt{2h/(1+2h)}$ from $1/2$. This bound is uniform in $X$ but tends to zero with $h$. We have already completed the comparison in norm and now keep $h$ fixed. For $0\le s\le1$ put
 \[
  X_s=P+s(1-\Pi)(P_0-P).
 \]
@@ -262,7 +276,7 @@ Choose increasing finite-rank projections $F_j$ commuting with $A_0$ and converg
 \[
  A_0+F_j(A(y)-A_0)F_j\longrightarrow A(y)
 \]
-uniformly in norm, by a finite net in the compact set of differences. Correct the left side at $1/2$ and discard the common summand on the complement of $F_j$. This gives a finite-dimensional pair on $Y$. Any two sufficiently close approximations give homotopic pairs by linear interpolation and correction on the sum of their finite-dimensional ranges. The same construction is uniform for homotopies and for $h$ in any closed interval of sufficiently small positive values. It respects direct sums, proving the assertion.
+uniformly in norm, by a finite net in the compact set of differences. Correct the left side at $1/2$ and discard the common summand on the complement of $F_j$. This gives a finite-dimensional pair on $Y$. Any two sufficiently close approximations give homotopic pairs by linear interpolation and correction on the sum of their finite-dimensional ranges. The same construction is uniform for homotopies with common compact support and for $h$ in any closed interval of sufficiently small positive values. It respects direct sums, proving the assertion.
 
 For classes $a,b$ on the first and second factors we claim
 \begin{equation}\label{partial}
@@ -276,22 +290,22 @@ Interchanging the two $\mathbb R^{2N}$ factors has determinant one and is joined
  a=I_{\mathbb R^N}(a)\beta_N.
 \end{equation}
 
-Embed $M$ in $\mathbb R^N$ and identify its normal bundle $\nu$ with a tubular neighborhood, first compressing the fibres radially to open disks. Use the induced identification of cotangent bundles to extend $\alpha\beta_\nu$ by zero to a class $a$ on $T^*\mathbb R^N$. By excision, Proposition~\ref{normal} and Lemma~\ref{analytic},
+Embed $M$ in $\mathbb R^N$ and identify $\nu$ with a tubular neighborhood by radial compression. Stabilize the product pair as in Section 2 so that its reference is constant. Under the cotangent identification we can now extend both projections by that reference, giving the extension by zero $a$ of $\alpha\beta_\nu$ to $T^*\mathbb R^N$. By excision, Proposition~\ref{normal} and Lemma~\ref{analytic},
 \begin{equation}\label{excision}
  I_{\mathbb R^N}(a)=I_\nu(\alpha\beta_\nu)=I_M(\alpha)=\operatorname{ind}D .
 \end{equation}
 Equations~\eqref{rotation} and \eqref{excision} give the K-theoretic index theorem.
 
 \subsection*{The cohomological formula}
-For a complex bundle $V$ the Koszul class satisfies
+For a complex bundle $V$ the Koszul class satisfies, in the cohomology of the disk and sphere bundle pair,
 \begin{equation}\label{thom}
  \operatorname{ch}(\beta_V)=u_V\operatorname{Td}(V)^{-1},
 \end{equation}
-where $u_V$ is the ordinary Thom class and base classes are pulled back. For a line bundle of first Chern class $x$, the Koszul class restricts on the zero section to $1-[V^*]$, and $u_V$ restricts to $x$. By the cohomological Thom isomorphism the character is $u_V f(x)$. On the universal line bundle multiplication by $x$ is injective, so $f(x)=(1-e^{-x})/x$. Naturality gives the formula for every line bundle. The Koszul class is multiplicative for direct sums since the two odd terms in the graded tensor product differential anticommute and their squares add. Multiplicativity of the ordinary Thom class and Chern character and the splitting principle now give \eqref{thom}.
+where $u_V$ is the ordinary Thom class and base classes are pulled back. For a line bundle of first Chern class $x$, the Koszul class restricts on the zero section to $1-[V^*]$, and $u_V$ restricts to $x$. By the cohomological Thom isomorphism the character is $u_V f(x)$. For the universal line bundle this gives $xf(x)=1-e^{-x}$ in $\mathbb Q[[x]]$, degree by degree on sufficiently large finite projective spaces. Hence $f(x)=(1-e^{-x})/x$ for every line bundle by naturality. The Koszul class is multiplicative for direct sums since the two odd selfadjoint Koszul operators on the graded tensor product anticommute and their squares add. Multiplicativity of the ordinary Thom class and Chern character and the splitting principle now give \eqref{thom}.
 
 In an orthonormal frame give the normal phase bundle $\nu\oplus\nu^*$ the complex coordinate $v=z-i\zeta$. It identifies with $V=\nu\otimes\mathbb C$ pulled back to $T^*M$. The symbol in \eqref{osc} is contraction by $v$ plus its adjoint on $\Lambda^* V^*$. Its complex orientation is $d\zeta_j\wedge dz_j$ in each pair, in agreement with $d\theta$. At the zero section the base and normal cotangent orientations therefore multiply to the ambient one, and the tubular identification preserves this orientation.
 
-In particular $\int_{\mathbb R^{2N}}\operatorname{ch}(\beta_N)=1$. By \eqref{rotation} and \eqref{excision}, integrating the Chern character of $a$ gives $\operatorname{ind}D$. Fibre integration in \eqref{thom} and $TM\oplus\nu\simeq M\times\mathbb R^N$ yield
+In particular $\int_{\mathbb R^{2N}}\operatorname{ch}(\beta_N)=1$. By \eqref{rotation} and \eqref{excision}, integrating the Chern character of $a$ gives $\operatorname{ind}D$. Multiplying the fibrewise compactly supported Thom class by $\operatorname{ch}(\alpha)$ gives compact support in all variables. Fibre integration in \eqref{thom} and $TM\oplus\nu\simeq M\times\mathbb R^N$ yield
 \[
  \operatorname{ind}D
  =\int_{T^*M}\operatorname{ch}(\alpha)\,\pi^*\operatorname{Td}(\nu\otimes\mathbb C)^{-1}
@@ -300,10 +314,19 @@ In particular $\int_{\mathbb R^{2N}}\operatorname{ch}(\beta_N)=1$. By \eqref{rot
 This proves Theorem~\ref{main}.
 
 \begin{thebibliography}{9}
+
 \bibitem{Atiyah} M. F. Atiyah, Bott periodicity and the index of elliptic operators, \emph{Quart. J. Math. Oxford Ser.} (2) \textbf{19} (1968), 113--140.
+
 \bibitem{AS} M. F. Atiyah and I. M. Singer, The index of elliptic operators: I, \emph{Ann. of Math.} (2) \textbf{87} (1968), 484--530.
+
 \bibitem{Higson} N. Higson, The tangent groupoid and the index theorem, in \emph{Quanta of Maths}, Clay Math. Proc. \textbf{11}, American Mathematical Society, 2010, 241--256.
+
+\bibitem{MM} V. Mathai and R. B. Melrose, \href{https://doi.org/10.1016/j.aim.2025.110679}{Index and small bundle gerbes}, \emph{Adv. Math.} \textbf{483} (2025), 110679. \href{https://arxiv.org/abs/2306.13234v3}{arXiv:2306.13234v3}.
+
 \bibitem{MMS} V. Mathai, R. B. Melrose and I. M. Singer, The index of projective families of elliptic operators: the decomposable case, \emph{Ast\'erisque} \textbf{328} (2009), 255--296. \href{https://arxiv.org/abs/0809.0028}{arXiv:0809.0028}.
+
+\bibitem{Melrose} R. B. Melrose, \href{https://math.mit.edu/~rbm/18-157-S14/iml.pdf}{\emph{From Microlocal to Global Analysis}}, MIT lecture notes, Chapter 12.
+
 \bibitem{Trout} J. Trout, Asymptotic morphisms and elliptic operators over $C^*$-algebras, \emph{K-Theory} \textbf{18} (1999), 277--315. \href{https://arxiv.org/abs/math/9906098v2}{arXiv:math/9906098v2}.
 \end{thebibliography}
 \end{document}
