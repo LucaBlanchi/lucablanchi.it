@@ -66,6 +66,7 @@ const topics: Record<string, string[]> = {
     "critical-moments-ordered-factorizations",
     "green-tao-relative-removal",
     "derived-sets-addition-chain-defects",
+    "unbounded-stabilization-gains",
     "largest-classes-tropical-matrix-identities",
   ],
   "Numerical analysis": ["kronecker-spectral-edges", "optimal-gaussian-kernel-quadrature"],
