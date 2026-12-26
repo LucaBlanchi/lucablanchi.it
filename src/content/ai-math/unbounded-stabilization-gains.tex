@@ -6,7 +6,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Unbounded Stabilization Gains and the Distribution of Addition Chain Lengths}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Stabilization and the Distribution of Addition Chain Lengths}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
@@ -20,18 +20,16 @@
 \newcommand{\suppfile}[2]{#2}
 \newcommand{\st}{\mathrm{st}}
 \begin{document}
-\title[Stabilization gains]{Unbounded Stabilization Gains and the Distribution of Addition Chain Lengths}
+\title[Stabilization and addition chain lengths]{Stabilization and the Distribution of Addition Chain Lengths}
 \author{Luca Blanchi}
 \date{December 26, 2026}
 \subjclass[2020]{Primary 11Y16; Secondary 05C38, 03E10}
 \keywords{Addition chains, stable length, doubling, binary expansions, Presburger arithmetic}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $\ell(n)$ denote the minimum length of an addition chain for $n$, and let $\ell_{\mathrm{st}}(n)=\min_{h\geq 0}(\ell(2^h n)-h)$ be its stable length. We show that the difference $\ell(n)-\ell_{\mathrm{st}}(n)$ is unbounded, answering a question of Altman. Its maximum over $n\leq X$ is at least $c\log\log X$, and every nonnegative integer occurs as a difference. The proof uses products with widely separated binary positions and a localization argument for nearly optimal addition chains.
+Let $\ell(n)$ be the length of a shortest addition chain for $n$ and put $\ell_{\mathrm{st}}(n)=\min_{h\ge0}(\ell(2^h n)-h)$. We prove that the saving $\ell(n)-\ell_{\mathrm{st}}(n)$ takes every nonnegative integer value on odd integers and that its maximum up to $X$ is at least $c\log\log X$. This answers a question of Altman. By controlling the reuse of intermediate values in chains for products, we construct examples in which large savings remain available even after nearly $\log_2 n$ doublings.
 
-We also show that Erd\H{o}s's almost-everywhere asymptotic for addition chain length holds for stable length, with the same leading constant in the second term. The proof rests on a counting estimate uniform in the number of doublings.
-
-Finally, we give an effective description of addition chains of bounded excess in Presburger arithmetic. We deduce that the order isomorphism between the set of addition chain defects and $\omega^\omega$ is computable in both directions, answering a second question of Altman. We also obtain rational limiting proportions for stabilization gains at fixed stable excess.
+A counting estimate uniform in $h$ shows that, for almost all $n$, both lengths exceed $\log_2 n$ by $(1+o(1))\log_2 n/\log_2\log_2 n$. At fixed stable excess $\ell_{\mathrm{st}}(n)-\lfloor\log_2 n\rfloor$, the saving has a limiting distribution with rational probabilities, and the first minimizing shift divided by $\log_2 n$ has a limiting distribution with piecewise polynomial tail on $(0,1]$. We also count exceptions to the binary method at fixed binary weight and prove that the order isomorphism between addition chain defects and $\omega^\omega$ is computable in both directions.
 \end{abstract}
 \maketitle
 
@@ -42,9 +40,9 @@ An addition chain for $n$ is a sequence $1=a_0<a_1<\cdots<a_L=n$ in which each n
  \ell_{\st}(n)=\min_{h\ge0}(\ell(2^h n)-h),\qquad
  \Delta(n)=\ell(n)-\ell_{\st}(n).
 \]
-Write $K(n)$ for the first minimizing shift. Then $\Delta(2^h n)$ is the saving still available after $h$ doublings, and vanishes precisely for $h\ge K(n)$.
+We take shifts, bit positions, lengths, excesses and gains to be integers throughout. Write $K(n)$ for the first minimizing shift. Then $\Delta(2^h n)$ is the saving still available after $h$ doublings, and vanishes precisely for $h\ge K(n)$.
 
-Thurber \cite{thurber} constructed infinite families with $\ell(2n)=\ell(n)$. Altman \cite[Question 6.5.2]{thesis} asked, among other things, whether $\Delta(n)$ and $K(n)$ can be arbitrarily large. These are different questions. A single saving of one step can occur very late. Masierak \cite[Theorem 3.1 and Supplement S5]{mas} gave an effective stopping rule and studied late drops to four small steps. We address the total saving over all doublings.
+Thurber \cite{thurber} constructed infinite families with $\ell(2n)=\ell(n)$. Altman \cite[Question 6.5.2]{thesis} asked, among other things, whether $\Delta(n)$ and $K(n)$ can be arbitrarily large. A saving of just one step can occur arbitrarily late. Masierak \cite[Theorem 3.1 and Supplement S5]{mas} gave an effective stopping rule and studied late drops to four small steps. We ask how large the total saving can be. The natural density of unstable integers remains unknown. For the analogous problem with multiplication allowed, repeated squaring takes the place of doubling \cite{amchains}.
 
 \begin{theorem}\label{main}
 For some absolute $c>0$ and all sufficiently large $X$,
@@ -64,7 +62,7 @@ Fix $0<\eta<1$. For every sufficiently large fixed $d$ and all sufficiently larg
 for a constant $c_\eta>0$. These examples have $(1-\eta)N<K(n)<N$.
 \end{theorem}
 
-The count in Theorem~\ref{persistent} has the correct order even if we drop both conditions on instability, as we show in Section 3. The construction multiplies integers with eight binary digits equal to one. Each factor saves just one step. Concatenating chains gives upper bounds, but a chain for the product can reuse intermediate values across factors. To control this sharing we label paths in the chain by the bits to which they contribute. The labels depend linearly on the occurrences of distant operands along the path. With $g$ steps to spare, all but $O(g+1)$ factors can be isolated by exchanging parts of paths. A finite calculation then gives a lower bound for the length of each isolated interval.
+The count in Theorem~\ref{persistent} has the correct order even if we drop both conditions on instability, as we show in Section 3. The basic factor has eight nonzero binary digits and saves just one step. Concatenating chains gives upper bounds, but a chain for the product can reuse intermediate values across factors. To control this sharing we label paths in the chain by the bits to which they contribute. The labels depend linearly on the occurrences of distant operands along the path. With $g$ steps to spare, all but $O(g+1)$ factors can be isolated by exchanging parts of paths. A finite calculation then gives a lower bound for the length of each isolated interval.
 
 Section~\ref{count} uses only the elementary growth estimate of Section 3. It estimates the number of integers of bounded stable excess uniformly in the shift. In particular, for almost all $n$, with $N=\lambda(n)$,
 \[
@@ -122,6 +120,8 @@ Concatenating the chains above (scale each new chain by the previous endpoint) g
 Consider a shortest chain for $2^h n$ of length $L=m+h+j$ with $j\le s$. Fix its operands, using the immediate predecessor twice at an immediate doubling. Normalize as in \cite{prior} by $u_i=2^{-i}a_i$, so $1=u_0\ge\cdots\ge u_L\ge2^{-j}$. There are $B=O(s)$ steps other than immediate doublings. Indeed at each such step $a_i\le3a_{i-2}$, so two consecutive terms of the sum $\sum_i(1-\log(a_i/a_{i-1}))\le j$ contribute at least $\log(4/3)$.
 
 Call an operand at index $l$ used at step $i$ long if $i-l>T$, where $T=s+\lceil\log(s+1)\rceil+10$. Two long operands at a step would give $u_i<2^{-s}$. One gives $u_i/u_{i-1}\le(1+2^{s-T})/2$. Thus the number $q'$ of long occurrences is at most $j$, since $(s+1)\log(1+2^{s-T})<1$. Write $D_e$ for the index distance of a long occurrence $e$.
+
+The counterexample to the Scholz conjecture \cite[Section 4.1]{scholz} also groups paths by their choices of small summands. Here the separated bit positions of a product let us recover the contribution of each factor from these choices.
 
 Draw an edge from each operand to the sum using it. Give immediate doublings a single edge of weight two and all other operands separate edges of weight one. A path from $0$ to $L$ has weight the product of its edge weights and a mask $z\in\{0,1\}^{q'}$ recording its long edges. Its contribution to $u_L$ is
 \[
@@ -238,7 +238,7 @@ Then $B$ is a permutation matrix. The first two additions are at one level, with
 \begin{proof}
 Every monomial is squarefree. The possible rows of $B$, encoded by bit weights $1,2,4,8$ for $p,q,r,t$, are $1,2,4,8,5,10,12$, since no row can meet both members of a supported pair. Take all ordered quadruples of distinct such rows with nonzero determinant.
 
-For reproducibility here is the full enumeration rule. Start with current list $(1)$ and remote list $(1)$. At each stage either append $f+x_j h$ for every choice from the two lists, or, after at least one addition on this level, move to the next level. In the latter case append all current additions to the remote list, then append the chosen average and start the current list with that average. Mark additions by their level and averages by the run following it. This allows a run value even when there would be no intervening level, enlarging the search. After four additions test the last value and all final averages.
+For reproducibility here is the full enumeration rule. Start with current list $(1)$ and remote list $(1)$. At each stage either append $f+x_j h$ for every choice from the two lists, or, after at least one addition on this level, move to the next level. In the latter case append all current additions to the remote list, then append the chosen average and start the current list with that average. The old base is already on the remote list, either as the initial value or as a previous average. Mark additions by their level and averages by the run following it. This allows a run value even when there would be no intervening level, enlarging the search. After four additions test the last value and all final averages.
 
 Keep only supports $BS_0$, testing every matching $B$. All coefficients must be powers of two. Put $h_u=\log [x^{Be_u}]Q$. The singleton equations in \eqref{coeff} give $(B^TD^*)_u=u+h_u$. The remaining tests are
 \[
@@ -273,7 +273,7 @@ Let $\pi_i$ be the four corresponding columns of $\pi$. We first show
 \begin{equation}\label{inclusion}
  \pi_i B_i v=\iota_i v\qquad(v\in S_0),
 \end{equation}
-where $\iota_i$ inserts the local coordinates into block $i$ with zeros elsewhere. Take two paths with local labels zero and $v$. Exchange their tails at the left boundary and then at the right boundary. Both exchanges preserve all common label bits by the argument in Lemma~\ref{local}. The first path has thus acquired exactly the internal mask $B_i v$ in place of zero. Its local label must be $v$ by invertibility. Taking the difference of the two labels before and after this replacement gives \eqref{inclusion}.
+where $\iota_i$ inserts the local coordinates into block $i$ with zeros elsewhere. Take two paths with local labels zero and $v$. Exchange their tails at the left boundary and then at the right boundary. Both exchanges preserve all common label bits by the argument in Lemma~\ref{local}. The two exchanges leave the prefix and suffix of the first path unchanged. Between the cuts only edges of group $i$ can change their mask entries. The first path has thus acquired exactly the internal mask $B_i v$ in place of zero. Its local label must be $v$ by invertibility. Taking the difference of the two labels before and after this replacement gives \eqref{inclusion}.
 
 \emph{Internal weights.}
 Suppress every internal long edge except those of $i$. Use any internal path in this graph with any outside prefix and suffix pair occurring among the eight labels. Concatenation gives an actual path. Its change of mask is supported in group $i$, so by \eqref{inclusion} (applied to the singleton basis) only its local label can change. It therefore belongs to the same family. Conversely every path in the family decomposes uniquely in this way. Thus if $V(v)$ is the total raw weight of internal paths with mask $B_i v$, the weight of the full label is $V(v)$ times a common positive outside factor. By \eqref{mass},
@@ -286,7 +286,7 @@ There is a whole intervening group on either side of $i$. By the source ordering
 
 Compute the internal path sums by assigning one at the left boundary and zero at earlier indices. Keep these sums distinct from the maxima $M_j$ computed by deleting \emph{all} long operands in the original chain. The first retained step after the boundary creates a unique new maximum in the deleted chain. From there until the first active addition the internal sums divided by $M_j$ are constant: copies use the current maximum and retained steps average the normalized values. The constant is positive, since otherwise the zero-mask transfer $V(0)$ would vanish. All four active sources are after that first retained step.
 
-Divide out this constant and introduce variables for the four active edges. Inactive copies duplicate available polynomials. Between occupied levels the first retained step averages two polynomials and subsequent retained steps preserve this average. The normalized polynomial therefore follows the rules of Lemma~\ref{four}, with constant term one. Restoring each long-edge multiplier gives \eqref{coeff} by \eqref{ratio}.
+Divide out this constant and introduce variables for the four active edges. An inactive copy duplicates an available polynomial. If the output is still on the last occupied level, its polynomial must contain $x_4$, since the fourth row of $B_i$ is nonzero. It is therefore the fourth addition or a copy of it. Between occupied levels the first retained step averages two polynomials and subsequent retained steps preserve this average. The normalized polynomial therefore follows the rules of Lemma~\ref{four}, with constant term one. Restoring each long-edge multiplier gives \eqref{coeff} by \eqref{ratio}.
 
 Let $A$ be the level of the first two additions, $L_*$ the last target level and $L_0$ the level of the preceding group's last target. This last target is already beyond the first retained step, since it is at least one long distance from the left boundary. By source ordering and Lemma~\ref{four},
 \[
@@ -352,7 +352,7 @@ How much does stabilization save for a typical integer? Put
 and define $F_{\st}$ using $\ell_{\st}$. De Koninck, Doyon and Verreault \cite[Theorem 2]{dkv} proved the bounds below for $F$ when $s>N^{0.9}$. We adapt their division into growth classes and their encoding of small steps. The additional difficulty is that the chain for $2^h n$ can be arbitrarily long compared with $N$. We record approximate positions of additions and recover the endpoint by rounding.
 
 \begin{theorem}\label{countthm}
-For $N,s\ge1$ we have $F_{\st}(N,s)\le(CN)^s$ with an absolute constant $C$. For fixed $0<\eta<1$, sufficiently large $N$ and $1\le s\le(1-\eta)N/\log N$,
+For integers $N,s\ge1$ we have $F_{\st}(N,s)\le(CN)^s$ with an absolute constant $C$. For fixed $0<\eta<1$, sufficiently large $N$ and $1\le s\le(1-\eta)N/\log N$,
 \[
  (c_\eta N)^s\le F(N,s)\le F_{\st}(N,s)\le(CN)^s.
 \]
@@ -403,7 +403,7 @@ At a medium step both operands are at least $\delta a_i/(1+\delta)$. Hence $q\le
 \]
 No list is needed when $M=0$.
 
-For the small steps of a block record an unordered multiset of pairs of operands. If the block starts at $i$ and has size $b$, the larger operand has index at least $i-2$, since $a_{i-1}=2a_{i-2}$. Its rank and difference are known from its position within the block or the preceding two positions. For the other operand use Lemma~\ref{cells} or a truncation symbol. If $d$ steps are small, there are at most
+For the small steps of a block record an unordered multiset of pairs of operands. If the block starts at $i$ and has size $b$, the larger operand has index at least $i-1$. Otherwise the sum would be at most $2a_{i-2}=a_{i-1}$. Its position in the block or immediately before it determines its rank and doubling count. For the other operand use Lemma~\ref{cells} or a truncation symbol. If $d$ steps are small, there are at most
 \[
  \binom{C_1 bR+d-1}{d}\le (C_2 Rb/d)^d
 \]
@@ -499,7 +499,7 @@ This proves the assertion.
 
 \section{Sparse integers and the binary method}\label{sparse}
 
-The binary method gives $\ell(n)\le\lambda(n)+w(n)-1$. We first describe the typical equality case in the bound on long operands from Section 3.
+The binary method gives $\ell(n)\le\lambda(n)+w(n)-1$. For weight four, Knuth's classification \cite[Theorem 7.2]{altman} gives two families with two free gaps and further exceptional cases. We show that the same two relations among four bit positions account for the leading term at every fixed weight $w\ge4$. We begin with the typical case of equality in the bound on long operands from Section 3.
 
 \begin{lemma}\label{generic}
 Fix $d\ge1$ and $A\ge0$. Among odd $n$ of stable excess $d$ with $\lambda(n)\le H$, all but $O_{d,A}(H^{d-1})$ have the following property. In every shortest chain at the first stabilizing shift there are $d$ long occurrences, and distinct masks give distinct bits with gaps exceeding $A$. For $\lambda(n)=N$ and $d\ge2$ the exceptional count is $O_{d,A}(N^{d-2})$.
@@ -531,6 +531,8 @@ There are $w(n)-1$ tree edges. Hence outside the exceptional set in Lemma~\ref{g
  w(n)\le2^d,\qquad
  \ell(n)\le\lambda(n)+w(n)-\lceil(w(n)-1)/d\rceil.
 \]
+
+The weight bound $w(n)\le2^d$ also follows, without exceptions, from the Knuth--Stolarsky bound reported by Clift \cite{cliftks}, applied after stabilization. Here we need the distances between the bits as well.
 
 \begin{theorem}\label{weight}
 Fix $w\ge4$. For odd integers of weight $w$ with bit positions $0=x_0<\cdots<x_{w-1}\le L$, either of the conditions
@@ -578,7 +580,7 @@ Write $\delta(n)=\ell(n)-\log n$, $\delta_{\st}(n)=\ell_{\st}(n)-\log n$ and den
 For either defect set the order isomorphism onto $\omega^\omega$ and its inverse are computable. The order type below any rational threshold is computable as well. These statements also hold for star and Hansen chains.
 \end{theorem}
 
-We represent a defect by an odd part and an integer excess, and ordinals by Cantor normal forms. The key is that bounded excess permits the use of first-order formulas with addition and order on nonnegative integers (Presburger arithmetic).
+We represent a defect by an odd part and an integer excess, and ordinals by Cantor normal forms. Masierak \cite[Supplement S4.1]{mas} used Flammenkamp's description of bounded excess \cite[Theorem 4]{flam} to decide stability by linear constraints on binary carries. We leave both the bit positions and the shift free. This gives a formula in Presburger arithmetic, the first-order theory of addition and order on nonnegative integers. We give a direct construction that also covers star and Hansen chains.
 
 \begin{lemma}\label{predicate}
 For fixed $b\ge0$ the predicate
@@ -601,6 +603,8 @@ For star chains require an operand to be the previous term. For Hansen chains ea
 \begin{proof}[Proof of Theorem~\ref{ordinal}]
 Put $P_{-1}=\mathrm{false}$. For excess $j$, ordinary membership requires $\exists h\,(P_j(m,h)\land\neg P_{j-1}(m,h))$. Stable membership requires $(\exists h\,P_j(m,h))\land\neg(\exists h\,P_{j-1}(m,h))$. Use the distances $0=q_1<\cdots<q_w=\lambda(m)$ below the leading bit, padding to fixed dimension and recording $w$. The defect is $j-\log\sum_i2^{-q_i}\in(j-1,j]$. These codes are unique since the odd part is determined by the mantissa. Order first by $j$, then by decreasing mantissa using the lists. Comparison with a rational $a/b$ reduces to comparing $(\sum_i2^{-q_i})^b$ with $2^{bj-a}$ by the same finite carry test. Only bounded $j$ enter a bounded interval. By Lemma~\ref{predicate}, odd integers of arbitrarily large weight have unbounded stable defects. Thus every rational cut is a proper initial segment.
 
+The Cantor normal form of an automatic ordinal is computable \cite[Corollary 17]{km}. Since Presburger relations are automatic, this suffices here. We give the short argument directly in Presburger arithmetic.
+
 For any such definable initial segment of type less than $\omega^\omega$, start with equality $E_0$. Declare $xE_{i+1}y$ when the closed interval between them meets finitely many $E_i$-classes. Choose lexicographically least tuple representatives and test boundedness of the representatives of classes meeting the interval. This is a Presburger formula. The classes are successive blocks of length $\omega^i$, except possibly for a shorter final block, by induction on the quotient order.
 
 By decidability find the first $i$ with finitely many classes and count them by enumerating their representatives in a bounding box. For $i=0$ this finishes the computation. Otherwise, with $M$ classes the type is $\omega^i(M-1)+\beta$. The last class has type $\beta=\omega^i$ if it contains infinitely many $E_{i-1}$-classes. If not, recurse on it with $i-1$. This computes the rank below each code and the type below each rational threshold. For the inverse enumerate codes in increasing finite boxes and excess bounds until the required rank occurs, using \cite{altman} for termination.
@@ -608,7 +612,7 @@ By decidability find the first $i$ with finitely many classes and count them by 
 
 \section{Distributions at fixed stable excess}\label{laws}
 
-For $g\ge1$ put $T_g(n)=\min\{h\ge0:\Delta(2^h n)<g\}$, so $T_1=K$. For odd $m$ of stable excess $d$ the test $T_g(m)\le h$ is precisely $P_{d+g-1}(m,h)$. We use Woods's theorem \cite[Theorem 1.10]{woods} that finite Presburger counts are piecewise quasipolynomial. In one parameter they are eventually quasipolynomial.
+For an integer $g\ge1$ put $T_g(n)=\min\{h\ge0:\Delta(2^h n)<g\}$, so $T_1=K$. For odd $m$ of stable excess $d$ the test $T_g(m)\le h$ is precisely $P_{d+g-1}(m,h)$. We use Woods's theorem \cite[Theorem 1.10]{woods} that finite Presburger counts are piecewise quasipolynomial. In one parameter they are eventually quasipolynomial.
 
 \begin{theorem}\label{density}
 For fixed $d\ge1$ and $g\ge1$, the proportion with $\Delta(n)\ge g$ among integers of stable excess $d$ has the same rational limit in $[2^N,2^{N+1})$ and in $[1,X]$. It is positive for all sufficiently large $d$ at fixed $g$. In the uniform distribution on the same shell at excess $d$, $T_g(n)/N$ converges in distribution to a law supported on $[0,1]$. Its limiting tail on $(0,1]$ is continuous and piecewise polynomial with rational coefficients and breakpoints, with a possible rational mass at zero.
@@ -624,13 +628,13 @@ Since $T_g(2^a m)=\max(0,T_g(m)-a)$, for $H\ge1$ the count with $T_g(n)\ge H$ is
 \[
  C(N,H)=\#\{m\ \text{as above}:\lambda(m)+T_g(m)\ge N+H\}.
 \]
-The cumulative count of odd parts of excess $d$ with $\lambda(m)+T_g(m)\le R$ is also nondecreasing, eventually quasipolynomial and bounded by $B(R)$. Both cumulative counts therefore have first differences $O_{d,g}(R^{d-1})$. Changing either argument of $C$ by one costs $O_{d,g}(N^{d-1})$ for $H=O(N)$. In particular $C(N,1)$ has a common rational leading coefficient across residues. Division by $B(N)$ gives the shell limit. Summing complete shells gives the same ratio up to $X$, since the last partial shell contributes $O_d(N^d)$ against a total of order $N^{d+1}$. Positivity follows by applying Theorem~\ref{persistent} with $\eta=1/2$ to odd parts with exponents in $[3N/4,7N/8]$ and shifting to shell $N$.
+The cumulative count of odd parts of excess $d$ with $\lambda(m)+T_g(m)\le R$ is also nondecreasing, eventually quasipolynomial and bounded by $B(R)$. Both cumulative counts therefore have first differences $O_{d,g}(R^{d-1})$. Changing either argument of $C$ by one costs $O_{d,g}(N^{d-1})$ for $H=O(N)$. In particular $C(N,1)$ has a common rational leading coefficient across residues. Division by $B(N)$ gives the shell limit. The binary method and the bounded number of paths in Section 3 give $\Delta(n)\le w(n)-1=O_d(1)$, so these tail limits determine a probability distribution. Summing complete shells gives the same ratio up to $X$, since the last partial shell contributes $O_d(N^d)$ against a total of order $N^{d+1}$. Positivity follows by applying Theorem~\ref{persistent} with $\eta=1/2$ to odd parts with exponents in $[3N/4,7N/8]$ and shifting to shell $N$.
 
 For positive rational $x$, $C(N,\lceil xN\rceil)$ is eventually quasipolynomial, and the difference bound again forces a common degree-$d$ coefficient. The normalized limits extend continuously to real $x$ by that same bound, using $H=1$ for the right limit at zero. Between the finitely many rational boundary slopes of the polyhedral pieces for $C$, the homogeneous terms of degree $d$ evaluated at $(1,x)$ give the limiting polynomials before division by $c_d$. Higher degrees vanish by $C\le B$, and residue classes agree by comparing points at bounded distance inside each cone. Theorem~\ref{delay} gives zero tail above one, hence also at one. The complementary mass at zero is one minus the limiting proportion for $\Delta\ge g$.
 \end{proof}
 
 \begin{corollary}
-For every $g\ge1$ and $0<\eta<1$, there exist $d=O_\eta(g+1)$ and rational $\rho>1-\eta$, $c>0$ such that a positive limiting proportion of integers of stable excess $d$ in $[1,X]$ satisfy
+For every integer $g\ge1$ and $0<\eta<1$, there exist $d=O_\eta(g+1)$ and rational $\rho>1-\eta$, $c>0$ such that a positive limiting proportion of integers of stable excess $d$ in $[1,X]$ satisfy
 \[
  K(n)\ge\rho\lambda(n),\qquad \Delta(2^u n)=g\quad(0\le u\le c\lambda(n)).
 \]
@@ -668,15 +672,11 @@ Every point of $F$ is realized by a chain, allowing nonminimal length: appending
 
 Choose $I$ disjoint from $F+j+1$. With $R=x+\rho$ and $T$ sufficiently large, $-\log V$ lies within $O_R(2^{-T})$ of the original defect, forcing $q\le j$. The bounded lists in Section 3 thus have at most $j$ free distances. For stable defects of odd parts of exponent at most $H$, take a shortest attaining chain. Every distance is at most $H+O_R(1)$ by carrying, giving the counting upper bound. For covering, replace contributions of operands beyond distance $A\ge T$ by zero. The same estimate gives defect error $O_R(2^{-A})$ and only $O_{R,T}((A+1)^j)$ possible values. Take $A=\lceil\log(1/\epsilon)\rceil+O_R(1)$.
 
-For the converse, if $B$ is stable of excess at most $s$, then $2^kB+1$ is stable of length $\ell(B)+k+1$ whenever $k>C_s(1+\lambda(B))$. Otherwise some shifted chain has length $h+k+c$ with $c\le\ell(B)$ and normalized endpoint
-\[
- B2^{-c}+2^{-(c+k)}.
-\]
-It has $O_s(1)$ nondoublings and paths. Terms carried into the upper block have normalized exponents at most $c+O_s(1)$, while those carried into the last bit have exponents at least $c+k$. Choose a threshold above $\ell(B)+O_s(1)$ whose product with the number of nondoublings is less than $k$. Deleting longer operands removes exactly the paths to the last bit. The result computes $2^{h+k}B$ with at least one fewer step, contradicting stability.
+For the converse, if $B$ is stable of excess at most $s$, then $2^kB+1$ is stable of length $\ell(B)+k+1$ whenever $k>C_s(1+\lambda(B))$. Otherwise a chain for $2^h(2^kB+1)$ has length $h+k+c$ with $c\le\ell(B)$ and normalized endpoint $B2^{-c}+2^{-(c+k)}$. It has $O_s(1)$ nondoublings and paths. By carrying, path exponents are at most $c+O_s(1)$ in the upper block and at least $c+k$ for the last bit. Choose $T$ above the former bound with $fT<k$, where $f$ counts nondoublings. Deleting operands of distance above $T$ removes exactly the paths to the last bit, computing $2^{h+k}B$ in fewer steps than stability permits.
 
 Start with stable $B_0$ of defect $x-j$ and set $B_i=2^{k_i}B_{i-1}+1$ for $1\le i\le j$. Choose $k_i$ in fixed positive intervals $[\alpha_i H,\beta_i H]$ with $\sum_i\beta_i<1$ and $\alpha_i>C_s\sum_{l<i}\beta_l$, where $s=s_{\st}(B_0)+j$. Such intervals exist by geometric growth and rescaling. For large $H$ we get stable odd endpoints of exponent at most $H$ with defects tending uniformly to $x$ from below. Successively subtracting one and removing powers of two recovers the gaps (using the known valuation of $B_0$ at the last step), giving $\gg H^j$ endpoints. For $j=0$ use the odd part of $B_0$. For $j>0$ these endpoints have the same excess $s$, since each appended bit raises the excess by one. Distinct odd mantissas lie on the grid $2^{-H}\mathbb Z$ in $[1,2)$, so their defects are separated by at least $2^{-H}/(2\ln 2)$. Taking $H=\lfloor\log(1/\epsilon)\rfloor-2$ proves the covering lower bound.
 
-For $[0,R]$ use the global bound on $q$ and start the lower construction at one with $j=\lfloor R\rfloor$. The binary method gives the counting lower bound for either length using all odd integers with $j+1$ bits.
+On $[0,R]$ use the global bound on $q$ and start at one with $j=\lfloor R\rfloor$. Odd integers of weight $j+1$ give both lower counts by the binary method.
 \end{proof}
 
 
@@ -686,10 +686,16 @@ For $[0,R]$ use the global bound on $q$ and start the lower construction at one 
 H. J. Altman. \href{https://hjaltman.github.io/thesis-FIXED.pdf\#page=195}{Integer complexity, addition chains, and well-ordering}. Ph.D. thesis, University of Michigan, 2014.
 
 \bibitem{altman}
-H. Altman. \href{https://doi.org/10.1016/j.tcs.2017.12.002}{Internal structure of addition chains: Well-ordering}. \emph{Theoret. Comput. Sci.} \textbf{721} (2018), 54--69.
+H. Altman. \href{https://doi.org/10.1016/j.tcs.2017.12.002}{\href{https://arxiv.org/abs/1409.1627}{Internal structure of addition chains: Well-ordering}}. \emph{Theoret. Comput. Sci.} \textbf{721} (2018), 54--69.
+
+\bibitem{flam}
+H. Altman. \href{https://math.colgate.edu/~integers/s45/s45.pdf}{Integer complexity: Algorithms and computational results}. \emph{Integers} \textbf{18} (2018), A45.
 
 \bibitem{prior}
 L. Blanchi. \href{https://hexagonmath.org/2612.03038v1}{Self-similarity and order types of addition chain defects}. Hexagon 2612.03038v1 (2026).
+
+\bibitem{amchains}
+L. Blanchi. Addition--multiplication chains for integers and their squares. Manuscript (2026).
 
 \bibitem{clift}
 N. M. Clift. \href{https://www.additionchains.com/SmallStepEnumeration.html}{Small step enumeration}. \emph{Addition Chains}.
@@ -697,14 +703,23 @@ N. M. Clift. \href{https://www.additionchains.com/SmallStepEnumeration.html}{Sma
 \bibitem{cliftdouble}
 N. M. Clift. \href{https://additionchains.com/DoublingConjecture.html}{Doubling and trailing zeros}. \emph{Addition Chains}.
 
+\bibitem{cliftks}
+N. M. Clift. \href{https://www.additionchains.com/KnuthStolarsky.html}{The Knuth--Stolarsky theorem}. \emph{Addition Chains}.
+
 \bibitem{dkv}
 J.-M. De Koninck, N. Doyon and W. Verreault. \href{https://arxiv.org/abs/2609.28374}{On the distribution of the minimal length of addition chains}. arXiv:2609.28374 (2026).
 
 \bibitem{erdos}
 P. Erd\H{o}s. \href{https://www.renyi.hu/~p_erdos/1960-13.pdf}{Remarks on number theory III: On addition chains}. \emph{Acta Arith.} \textbf{6} (1960), 77--81.
 
+\bibitem{km}
+B. Khoussainov and M. Minnes. \href{https://pi.math.cornell.edu/~minnes/LCsurvey.pdf}{Three lectures on automatic structures}. In \emph{Logic Colloquium 2007}, Lecture Notes in Logic \textbf{35} (2010), 132--176.
+
 \bibitem{mas}
 P. Masierak. \href{https://arxiv.org/abs/2611.37265}{Effective stabilization of shortest addition chains under repeated doubling}. arXiv:2611.37265 (2026).
+
+\bibitem{scholz}
+\href{https://hexagonmath.org/2612.02444v1}{A counterexample to the Scholz conjecture on addition chains}. Hexagon 2612.02444v1 (2026).
 
 \bibitem{schon}
 A. Sch\"onhage. \href{https://doi.org/10.1016/0304-3975(75)90008-0}{A lower bound for the length of addition chains}. \emph{Theoret. Comput. Sci.} \textbf{1} (1975), 1--12.

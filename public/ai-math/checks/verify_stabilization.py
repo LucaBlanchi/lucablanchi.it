@@ -1,4 +1,4 @@
-"""Unbounded Stabilization Gains and the Distribution of Addition Chain Lengths. Python 3.9+.
+"""Stabilization and the Distribution of Addition Chain Lengths. Python 3.9+.
 Polynomials map masks to coefficients scaled by 16.
 """
 from collections import Counter, defaultdict
