@@ -35,7 +35,15 @@
 \keywords{Quantum query complexity, Boolean functions, nonadaptive algorithms, sums of squares}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-How many quantum queries are needed to compute a single Boolean output with error at most $\varepsilon$? For every fixed $0<\varepsilon_0<1/10$, the maximum over total $n$-bit Boolean functions is $n/2+\Theta(\min\{n,\sqrt{n\log(1/\varepsilon)}\})$, uniformly for $0<\varepsilon\le\varepsilon_0$. For $q$ parallel queries, put $\gamma=\Pr[\operatorname{Bin}(n,1/2)>q]$. As $\gamma\to0$ with $q<n$, the maximum over functions of the optimal worst-input error is asymptotic to $\gamma/2$. Almost every function attains this asymptotic even on uniform inputs. The same holds for some functions computable exactly with $o(n)$ adaptive queries. We also show that for almost every function both level sets have indicators that are sums of squares of polynomials of degree at most $n/2+O(\sqrt{n\log n})$.
+We prove that the maximum quantum query complexity of a total Boolean function on $n$ bits is $n/2+\Theta(\sqrt n)$ for every fixed positive error below $1/10$, answering a question of Deng et al. More generally, the maximum is
+\[
+ \frac n2+\Theta\!\left(\min\left\{n,\sqrt{n\log(1/\varepsilon)}\right\}\right)
+\]
+uniformly for $0<\varepsilon\leq\varepsilon_0<1/10$.
+
+For a budget of $q$ queries, let $\gamma=\Pr[\operatorname{Bin}(n,1/2)>q]$. As $\gamma\to0$ with $q<n$, the largest optimal error among total Boolean functions is asymptotic to $\gamma/2$ for parallel queries and of order $\gamma^2$ for the sum-of-squares relaxation. For unrestricted queries the error lies between $\gamma^2/32$ and $\gamma$.
+
+Almost every Boolean function attains the parallel asymptotic even under uniformly distributed inputs. We also construct functions attaining it that admit exact adaptive algorithms using $o(n)$ queries.
 \end{abstract}
 \maketitle
 
