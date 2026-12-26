@@ -1,0 +1,594 @@
+% date: 2026-12-24
+% subject: math.NT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Galois Groups of Random Polynomials and Their Simultaneous Perturbations}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\title[Galois groups of simultaneous perturbations]{Galois Groups of Random Polynomials and Their Simultaneous Perturbations}
+\author{Luca Blanchi}
+\date{December 24, 2026}
+\subjclass[2020]{Primary 11R32; Secondary 11R09, 11C08, 60C05}
+\keywords{Galois groups, random polynomials, simple ramification, discriminants, linear disjointness}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+
+\begin{abstract}
+Let $P$ be a random monic polynomial of degree $n$ with bounded integer coefficients and a fixed nonzero constant term. Suppose the interior coefficients are independent and their largest atoms are uniformly bounded away from one. We prove that the Galois group is $S_n$ with probability $1-O(1/\log n)$. For $r$ independent samples the joint group is $S_n^r$ with probability $1-O(r/\log n)$.
+
+For a fixed number $m$ of distinct deterministic shifts of bounded height and degree below $n$, with nonzero shifted constant terms, we obtain $S_n^m$ with high probability if the pairwise differences have bounded degree. We find a prime for each shift at which inertia acts by a transposition on that factor alone.
+
+These results do not use the extended Riemann hypothesis. Using it, we prove that for arbitrary such shifts, without a degree bound on the differences, the joint group contains $A_n^m$ with high probability whenever $m=o(\sqrt n)$. This range is sharp uniformly over the shifts.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Suppose that $P$ and $P+x$ both have Galois group $S_n$. Their splitting fields could still share a quadratic field, or even coincide. We study these two obstructions for several shifts of one random polynomial. We also compare the result with what happens for independent samples.
+
+Fix an integer $H\ge1$ and $0<\tau\le 2H/(2H+1)$. Let
+\[
+ P(x)=x^n+\sum_{j=1}^{n-1}\xi_j x^j+a_0,\qquad
+ a_0\in\mathbb Z,\quad 0<|a_0|\le H,
+\]
+where the $\xi_j$ are independent with laws $\mu_j$ on $[-H,H]\cap\mathbb Z$ satisfying $\|\mu_j\|_\infty\le1-\tau$. Both $a_0$ and the laws may vary with $n$. Throughout, $n$ is sufficiently large, in particular $n\ge3$. Write $G$ for the Galois group of $P$ over $\mathbb Q$ acting on its roots.
+
+\begin{theorem}\label{galois}
+Uniformly in this model, for some $c=c(H,\tau)>0$,
+\[
+ \Pr(P\text{ reducible})\le\Pr(G\not\supseteq A_n)\ll_{H,\tau}n^{-c},\qquad
+ \Pr(G\ne S_n)\ll_{H,\tau}1/\log n .
+\]
+Polynomials with repeated roots count as failures in both estimates.
+\end{theorem}
+
+For example, start with any monic integer polynomial of bounded height and nonzero constant term. Add an independent fair bit to each interior coefficient. The estimates hold uniformly in the initial polynomial.
+
+\subsection{Two proofs of the alternating group estimate}
+For a common interior law, Breuillard and Varj\'u \cite[Theorem 2]{BV} obtained the alternating group on the roots of the irreducible noncyclotomic part. The extended Riemann hypothesis for Dedekind zeta functions (ERH) used in their proof is established in \cite{OAI}. Containment of the alternating group alone leaves two questions. Does the group contain an odd permutation? Can one act on the roots of one polynomial while fixing the roots of all the others?
+
+We indicate by \emph{ERH} the results whose proofs use that theorem. The only invocation is the prime ideal estimate in Section~\ref{orbits}. There we adapt the orbit count of \cite{BV} to varying laws, even allowing randomness in just one block of consecutive coefficients. This gives a shorter proof of the alternating group estimate in Theorem~\ref{galois} and identifies the contribution of the linear factors.
+
+Our first proof avoids ERH. It starts with the direct irreducibility estimate of \cite[Theorem 1.1]{Irr} and uses the random walk estimates of \cite{BV}.
+
+\emph{Primitivity.}
+Bary-Soroker, Koukoulopoulos and Kozma \cite[Theorem 6]{BKK} proved containment of $A_n$ for several classes of laws. Their permutation argument uses information about divisors modulo a prime. In our setting the available range of degrees may stop at a small fraction of $n$. For a bounded number of blocks we instead exclude subfields of bounded degree by testing for roots modulo large primes (Section~\ref{fields}). For more blocks we show that the shorter range suffices. The same modular factorization supplies a permutation of small support, forcing a primitive group to contain $A_n$ (Section~\ref{blocks}).
+
+\emph{Simple ramification.}
+Blachar, Breuillard and Kozma \cite[Theorem 1.1]{BBK} used simple ramification to bound the probability of a square discriminant by $O(1/\log n)$ for a common bounded law of R\'enyi entropy of order two greater than $12$. The sieve in \cite{SR} treats common laws with two sufficiently frequent atoms and gives $S_n$ under ERH for binary models including sparse and fixed-weight cases. In a different regime, Bary-Soroker and Goldgraber \cite[Theorem 1.1]{Gold} obtain $S_n$ for uniform coefficients in $[-L,L]\cap\mathbb Z$ as $L$ tends to infinity arbitrarily slowly with $n$. Section~\ref{ram} adapts the sieve to varying laws and simultaneous shifts. Our hypotheses exclude the sparse and fixed-weight regimes.
+
+For separable polynomials $U_1,\ldots,U_r$ write $G(U_1,\ldots,U_r)$ for the Galois group over $\mathbb Q$ of the compositum of their splitting fields, acting on the respective root sets. Repeated roots count as failure.
+
+\subsection{Several shifts of one polynomial}
+To separate the factors of the joint group we look for a prime at which just one polynomial ramifies.
+
+Fix distinct deterministic shifts $R_i\in\mathbb Z[x]$ of degree less than $n$ and height at most $H$, with $a_0+R_i(0)\ne0$. Write $P_i=P+R_i$.
+
+\begin{theorem}\label{full}
+Suppose $m\ge1$. Let $W$ be the maximum of $\deg U-\operatorname{ord}_0 U$ over differences $U=R_i-R_j$, $i\ne j$, with $W=0$ for $m=1$. Then
+\[
+ \Pr(G(P_1,\ldots,P_m)\ne S_n^m)
+ \ll_{H,\tau} \frac{m\log(2+m(W+1))}{\log n}.
+\]
+If each difference has at most $\log n/(\log\log n)^3$ nonzero coefficients, regardless of degree, the same probability is $O_{H,\tau}(m/\log\log n)$.
+\end{theorem}
+
+For example, one can take all $2^k$ binary shifts in any interval of $k$ interior indices, with $k=\lfloor(1-\delta)\log_2\log n\rfloor$ and $0<\delta<1$. The first bound tends to zero. The second bound allows widely separated indices. Neither estimate gives the full symmetric product for arbitrary dense shifts of large degree.
+
+Theorem~\ref{full} uses no ERH. The proof finds a prime for each shift at which inertia interchanges two roots of that polynomial and fixes all roots of the others. For general shifts we compare root counts at much larger primes. Using ERH for the individual groups, we can then isolate the entire obstruction to the full product.
+
+\begin{theorem}[ERH]\label{joint}
+Put $X_n=\sqrt n/\log n$. Write $P_i=\Phi_i Q_i$ with $\Phi_i$ the product of all monic cyclotomic factors counted with multiplicity, and put $d_i=\deg Q_i$. Except with probability $O(m^2 e^{-cX_n})$,
+\[
+ d_i\ge n-X_n\quad(1\le i\le m),\qquad
+ G(Q_1,\ldots,Q_m)\supseteq\prod_i A_{d_i}.
+\]
+For the original polynomials,
+\[
+ \Pr\bigl(G(P_1,\ldots,P_m)\not\supseteq A_n^m\bigr)
+ \ll m/\sqrt n +m^2 e^{-cX_n}.
+\]
+The constants depend only on $H,\tau$.
+\end{theorem}
+
+Thus the first conclusion holds simultaneously for $\lfloor\exp(aX_n)\rfloor$ prescribed shifts for sufficiently small $a>0$. On that event the degree of the compositum for the $Q_i$ is exactly
+\[
+ 2^r\prod_i(d_i!/2),
+\]
+where $r$ is the rank of their discriminant classes in $\mathbb Q^\times/\mathbb Q^{\times2}$. Indeed the fixed field of the product of the alternating groups is generated by the square roots of the discriminants, by the Vandermonde formula. The same description applies before removal whenever the second containment holds.
+
+The scale $\sqrt n$ in the second assertion is necessary. Take fair independent signs and $a_0=1$. Include the zero shift and the shifts $\pm\sum_{j=1}^t x^j$ for $1\le t\le\lfloor\sqrt n\rfloor$. With probability bounded away from zero, $|P(1)|\le\sqrt n$ by the central limit theorem. Some shifted polynomial then vanishes at $1$.
+
+\subsection{Choosing the shifts}
+We now reverse the order of the choices. Given the starting polynomials, we seek small perturbations that make the splitting fields linearly disjoint. An interior index is an integer between $1$ and $n-1$.
+
+\begin{theorem}[ERH]\label{construct}
+Fix $H\ge1$ and $0<\eta<1$. For all sufficiently large $n$ let $n^\eta\le d<n$ and
+\[
+ m\le c_{H,\eta}\,d/(\log n)^2
+\]
+with $c_{H,\eta}>0$ sufficiently small. For each $i\le m$ let $F_i$ be a monic integer polynomial of degree $n$ and height at most $H$ with nonzero constant term. Prescribe an interval $I_i$ of $d$ interior indices. There exist
+\[
+ R_i=\sum_{j\in I_i}\varepsilon_{ij}x^j,\qquad \varepsilon_{ij}\in\{0,1\},
+\]
+such that the Galois group of $\prod_i(F_i+R_i)$ over $\mathbb Q$ is $S_n^m$ in its action on the respective root sets.
+\end{theorem}
+
+In particular one may take all $F_i$ equal and use the same interval for each. The proof assigns a distinct prime to each polynomial. At its assigned prime the polynomial has discriminant of valuation one, while the other discriminants are units. The local conditions are rare individually but mutually exclusive for a given polynomial. This lets us discard the choices with small Galois group while retaining nearly all the primes.
+
+Bary-Soroker \cite[Proposition 3.1]{BS} obtained the full symmetric product for distinct shifts of a generic polynomial over a finite field. Here the base field is $\mathbb Q$, the height stays bounded and the degree grows. For Theorem~\ref{construct} we use primes almost as large as the number of free coefficients. We adapt the recurrence argument of \cite[Proposition 24]{BV} to conditions on values and derivatives over prime powers. The construction of independent discriminant classes uses no ERH. We use ERH to obtain the individual alternating groups when the random block is short.
+
+\subsection{Independent samples}
+Even when each splitting field has group $S_n$, the discriminants may satisfy a multiplicative relation modulo squares. For independent samples we exclude such relations by comparing the largest primes in the sieve range dividing the respective discriminants.
+
+\begin{theorem}\label{samples}
+Let $U_1,\ldots,U_r$ be independent polynomials in the model of Theorem~\ref{galois}, with common bounds $H,\tau$ but possibly different laws and constant terms. Then
+\[
+ \Pr\bigl(G(U_1,\ldots,U_r)\ne S_n^r\bigr)\ll_{H,\tau}r/\log n .
+\]
+\end{theorem}
+
+In particular, the splitting fields are jointly linearly disjoint with high probability for $r=o(\log n)$.
+
+For comparison, \cite[Section 5]{Fields} treats the fields generated by a single root of each polynomial. These can be jointly linearly disjoint even when the splitting fields share quadratic subfields.
+
+\subsection{Guide to the proofs}
+Sections~\ref{fields} and~\ref{blocks} pass from irreducibility to the alternating group. Simple ramification then gives the full symmetric group in Section~\ref{ram}, and the same sieve handles independent samples in Section~\ref{indep}.
+
+Starting with Lemma~\ref{targets}, one can go directly to Section~\ref{orbits} and count Galois orbits using the prime ideal estimate under ERH. Sections~\ref{separate} and~\ref{choose} apply this argument to prescribed shifts and to the choice of perturbations, respectively.
+
+\section{Subfields of bounded degree}\label{fields}
+
+Suppose that $P$ is irreducible, with root $\alpha$. A system of $r$ blocks for the Galois action corresponds to a field $K\subseteq\mathbb Q(\alpha)$ of degree $r$: the stabilizer of the block containing $\alpha$ contains the point stabilizer and has index $r$. We first exclude bounded $r$ by looking for a root modulo a prime at which $K$ has no prime of degree one.
+
+\subsection{A common estimate for modular evaluations}
+We will use one estimate both to exclude small subfields and later to compare the Galois actions of distinct shifts. Let $U$ have a block of $d$ consecutive independent integer coefficients in $[-B,B]$ with largest atoms at most $1-\sigma$, all other coefficients fixed. Here $B$ and $\sigma>0$ are fixed. Put $X=\sqrt d/\log d$.
+
+Call a primitive irreducible integer polynomial with positive leading coefficient exceptional if its degree is at most $60X$ and its Mahler measure is at most $e^{\kappa/6}$. Here $M(J)$ denotes the absolute leading coefficient times the product of $\max(1,|\alpha|)$ over the roots. Choose $\kappa>0$ sufficiently small that there are at most $e^{X/10}$ exceptional polynomials, as in the proof of \cite[Lemma 36]{BV}. They are monic.
+Let $\mathcal A_p$ consist of the elements of $\mathbb F_p$ that are not roots of exceptional polynomials. Thus $0\notin\mathcal A_p$ and at most $60Xe^{X/10}$ residues are omitted.
+
+\begin{lemma}\label{targets}
+For one or two distinct primes in $[e^{X/2},e^X]$ put $V=\prod_p\mathbb F_p^{r_p}$ with $1\le r_p\le6$. Let $y$ run over any set of tuples in $V$ whose coordinates at each prime are distinct members of $\mathcal A_p$. For arbitrary targets $t(y)\in V$,
+\[
+ \sum_y\left|\Pr(U(y)=t(y))-|V|^{-1}\right|\ll e^{-cX}.
+\]
+\end{lemma}
+
+\begin{proof}
+Divide out the common power of $x$ in the block to put its indices at $1,\ldots,d$, absorbing every fixed term into the targets. Put $D=\operatorname{lcm}(1,\ldots,2B)$, $\lambda=\sigma/(2D^2)$ and
+$\nu=(1-\lambda)\delta_0+\lambda(\delta_D+\delta_{-D})/2$.
+For each block law $\mu$,
+\[
+ |\widehat\mu(t)|\le 1-\lambda(1-\cos(2\pi Dt))=\widehat\nu(t).
+\]
+Indeed two independent copies differ with probability at least $\sigma$, and for each possible nonzero difference $h$,
+$1-\cos(2\pi Dt)\le D^2(1-\cos(2\pi ht))$. Apply this to $1-|\widehat\mu(t)|^2$.
+
+Let $V_\nu(x)$ have independent coefficients of law $\nu$ on $1,\ldots,d$ and zero elsewhere. Fourier inversion bounds each summand by
+$\Pr(V_\nu(y)=0)-|V|^{-1}$, since each nontrivial character contributes a nonnegative majorant. Sum and apply \cite[Proposition 23]{BV} as in their Lemma~36. Indeed $3\max r_p\log(\prod p)\le36X$, so our tuples are admissible with parameter $\kappa/6$. The support lies in $(-p/2,p/2)$, $\|\nu\|_2^2<1-\lambda/2$, and $X(\log X)^3=o(d)$. Their estimate is $O(\exp(-cd/(X\log^2 d)))$, as required.
+\end{proof}
+
+\subsection{Excluding small subfields}
+\begin{lemma}\label{fieldslemma}
+For each fixed $R\ge2$, the probability that $P$ is irreducible and $\mathbb Q(\alpha)$ contains a field of degree between $2$ and $R$ is $O_R(\exp(-c_R\sqrt n/\log n))$.
+\end{lemma}
+
+\begin{proof}
+Write $L=\mathbb Q(\alpha)$ and $r=[K:\mathbb Q]$. By the discriminant formula in towers and Hadamard's inequality on the Vandermonde matrix,
+\[
+ |D_K|^{n/r}\le |D_L|\le|\operatorname{disc}P|
+ \le n^n M(P)^{2n-2}\le n^{O_H(n)}.
+\]
+Thus $|D_K|\le n^{O_{H,R}(1)}$. There are only polynomially many possibilities for $K$ up to isomorphism. Indeed Minkowski's second theorem on the lattice of integers of $K$ gives $r$ independent integers with all conjugates polynomially bounded, since each nonzero integer has a conjugate of modulus at least one. Some linear combination with coefficients in $\{0,\ldots,r^2\}$ separates the embeddings: each pair excludes at most a fraction $1/(r^2+1)$ of this grid. The resulting primitive element has a minimal polynomial of polynomially bounded height. Its conjugates generate the normal closure $M$, of degree at most $R!$. Products of their powers with exponents below $r$ span $M$, so the discriminant of a basis chosen from these products gives $|D_M|\le n^{O_{H,R}(1)}$ as well.
+
+Fix $K$. In the transitive action on its embeddings the mean number of fixed points is one by the orbit-counting lemma. Since the identity fixes $r>1$ points, some conjugacy class fixes none. Use $d=n-1$ and $X=\sqrt d/\log d$ as above. The set $\mathcal Q$ of primes in $[e^{X/2},e^X]$ unramified in $M$ with this Frobenius class satisfies
+\[
+ |\mathcal Q|\ge e^X n^{-O_{H,R}(1)}.
+\]
+Indeed, for $d=[M:\mathbb Q]$, the unconditional lower bound in \cite[(1-6)]{TZ} applies once $e^X\ge (|D_M|d^d)^B$ and loses at most a fixed power of $|D_M|d^d$ relative to the main term. Primes below $e^{X/2}$ are negligible. For bounded discriminants ordinary Chebotarev suffices by finiteness. No prime in $\mathcal Q$ has a degree-one prime above it in $K$.
+
+For $p\in\mathcal Q$ let $B_p$ count the roots of $P$ in $\mathcal A_p$. Taking one coordinate at each prime with target zero in Lemma~\ref{targets} gives, for distinct $p,q\in\mathcal Q$,
+\begin{equation}\label{rootmom}
+ \mathbb E B_p=1+O(\epsilon),\qquad
+ \mathbb E B_pB_q=1+O(\epsilon),\qquad
+ \epsilon=\exp(-cX).
+\end{equation}
+Indeed $|\mathcal A_p|/p=1+O(Xe^{-2X/5})$.
+
+For $Z=|\mathcal Q|^{-1}\sum_{p\in\mathcal Q}B_p$, using $B_p\le n$ on the diagonal gives
+\[
+ \mathbb E(Z-1)^2\ll\epsilon+n^2/|\mathcal Q|.
+\]
+If $P$ is irreducible and $K\subseteq L$, a root modulo $p\nmid\operatorname{disc}P$ would lift to a root in $\mathbb Q_p$, embedding $K$ in $\mathbb Q_p$. This is impossible for $p\in\mathcal Q$. At most $O_H(n\log n/X)$ primes in the interval divide the discriminant, so $Z=o(1)$ on this event. Chebyshev's inequality gives $O(\epsilon+n^2/|\mathcal Q|)$ for each field. Since $|\mathcal Q|\ge e^X n^{-O_{H,R}(1)}$ and $\log n=o(X)$, summing over the candidate fields still gives $O(e^{-c_R X})$.
+\end{proof}
+
+\section{Block systems and small supports}\label{blocks}
+
+We adapt the partition argument of \cite[Sections 11--12]{BKK}. The difficulty is that our estimate for divisors of prescribed degree stops at $\theta n$ for a possibly very small $\theta$. For intermediate numbers of blocks we force a cycle to visit fewer than a fraction $\theta$ of them. For many blocks we force a cycle to fill all the blocks it visits.
+
+Fix the least prime $p>2H$. Write $\rho$ for the multiset of degrees of irreducible factors of $P\bmod p$, with multiplicity. There is a fixed $0<\theta<1/4$ such that the following estimates hold.
+\begin{lemma}\label{parts}
+\begin{enumerate}
+\item For fixed $a,h>0$ and any deterministic set $\mathcal D\subseteq[1,n^{1-a}]\cap\mathbb Z$ with $\sum_{k\in\mathcal D}1/k\ge h\log n$, at least $(h/3)\log n$ distinct irreducible factors have degrees in $\mathcal D$, except with probability $O_{a,h}(n^{-c_{a,h}})$.
+\item For each $\sqrt n\le j\le\theta n$, the probability that a submultiset of $\rho$ sums to $j$ is $O(n^{-c_0})$, uniformly in $j$, for some $c_0>0$.
+\item Except with probability $O(n^{-c})$, any two distinct occurrences of parts at most $\theta n$ have gcd at most $n^{1/10}$, and every irreducible factor has multiplicity at most $(\log n)^3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the notation of \cite[Proposition 2.3]{BKK}, $\Delta_p(n;4\theta n)\ll e^{-n^{1/10}}$. Indeed, since $p>2H$, any two distinct atoms remain distinct modulo $p$. Compactness of the set of allowed laws gives a uniform bound $\beta<1$ on their nontrivial Fourier coefficients modulo $p$. Choose a fixed $s$ with $1+(p-1)\beta^s<p^{1/3}$ and take $4\theta<2/(3s)$. This discrepancy bounds the sum, over monic $F$ of degree at most $4\theta n$ prime to $x$, of the absolute errors in replacing $\Pr(F\mid P\bmod p)$ by $p^{-\deg F}$.
+
+For (1) apply \cite[Lemma 9.2(a)]{BKK} at $t=1/2$ with the additive function counting distinct factors of the specified degrees. Its value on any positive power of an irreducible is zero or one. The cutoff $\max\mathcal D$ is at most $2\theta n/\log n$, and the parameter in that lemma is $\sum_{k\in\mathcal D}1/k+O(1)$ by the prime polynomial theorem.
+
+For (2) a subsum is equivalent to a divisor of degree $j$. Apply \cite[Lemmas 9.3--9.4]{BKK} with one prime, $\lambda=9/10$, $\varepsilon=1/100$ and $m_0=j^{\lambda/2}$. The discrepancy is available through $\theta n+n^\lambda$, and $\Pr(p\mid\xi_i)\le1-\tau$. The exceptional probability is $O(m_0^{-c})$ and the remaining bound is
+$O((\log n)^2 j^{-\lambda(1-\log 2-\varepsilon)}/\tau)$.
+
+For (3) sum over products of two monic irreducibles, allowing squares. Each product occurs at most twice for ordered pairs. Apart from twice the discrepancy, the error is bounded by
+\[
+ \sum_{d>n^{1/10}}\left(\sum_{\substack{k\le\theta n\\d\mid k}}\frac1k\right)^2
+ \ll n^{-1/10}(\log n)^2,
+\]
+since there are at most $p^k/k$ irreducibles of degree $k$. A factor of multiplicity exceeding $(\log n)^3$ has degree at most $n/(\log n)^3$. Test divisibility by its $m$th power with $m=\lfloor(\log n)^2\rfloor$. These tests have degree at most $n/\log n$ and total uniform weight at most $\sum_{k\ge1}p^{-(m-1)k}$.
+\end{proof}
+
+Assume $P$ irreducible. Lift Frobenius at $p$ to an element $g$ of the decomposition group in the splitting field. Above a degree-$k$ factor of multiplicity $e$, the cycle lengths are $km_i$ with $\sum_i m_i=e$: reduction maps each cycle onto the residue orbit of length $k$, with $e$ roots over each point in total. Thus every $g$-invariant set has size a subsum of $\rho$, even at ramified primes \cite[Lemma 11.3]{BKK}.
+
+\subsection{Intermediate numbers of blocks}
+Fix $0<\delta<\min(1/4,c_0/3)$. For $r\mid n$ with $R<r\le n^\delta$, take
+\[
+ \mathcal D_r=\{k\in[\sqrt n,n^{2/3}]\cap\mathbb Z:
+       \text{ no divisor of } k\text{ lies in }[\theta r,r]\}.
+\]
+For $R$ sufficiently large these sets have harmonic sum $\gg\log n$ uniformly. Indeed, by Ford \cite[(1.1)]{Ford} the number of integers up to $x$ with a divisor in $(y,2y]$ is $o(x)$ uniformly as $y\to\infty$ with $y\le\sqrt x$. Cover $[\theta r,r]$ by $O_\theta(1)$ such intervals with $y\asymp_\theta r$. Since $r\le n^\delta$, in every dyadic interval $(x/2,x]$ inside the degree range at least $x/4$ integers remain.
+
+By Lemma~\ref{parts}(1),(3) we obtain a simple factor of degree $k\in\mathcal D_r$, hence a $k$-cycle. If $G$ preserves $r$ blocks, this cycle visits an orbit of $u$ blocks with $u\mid k$, so $u<\theta r$. Their union has size $j=nu/r\in[\sqrt n,\theta n]$. The probability of this subsum is $O(n^{-c_0})$ per possible pair $(r,u)$ by Lemma~\ref{parts}(2). There are at most $n^{\delta+o(1)}$ pairs and only $n^{o(1)}$ choices of $r$ for the first estimate, by the divisor bound.
+
+\subsection{Isolated prime divisors}
+We use the following observation twice, following \cite[Lemmas 12.8--12.9]{BKK}. Suppose Lemma~\ref{parts}(1) supplies $\gg\log n$ factors of degrees $k=\ell t$ with $\ell>n^{1/10}$ prime and $t<\ell$. Under (3) each is simple and no other part up to $\theta n$ is divisible by its $\ell$. The larger parts eliminate at most $10/\theta$ candidates since each has at most ten such prime divisors. Hence some $\ell$ divides just one cycle length of $g$: the multipliers $m_i\le(\log n)^3$ cannot introduce it.
+
+For $n^\delta<r<n$ with $r\mid n$ let $b=n/r\ge2$ be the block size. Use all degrees
+\[
+ k=\ell t,\qquad n^{1-\delta/2}\le\ell\le n^{1-\delta/4},
+ \qquad 1\le t\le n^{\delta/8},\quad b\nmid t ,
+\]
+with $\ell$ prime. They are at most $n^{1-\delta/8}$ and represented uniquely since $t<\ell$. Their harmonic sum is $\gg_\delta\log n$ by Mertens' theorem: the sum of $1/\ell$ is bounded below and deleting multiples of $b$ removes at most half the harmonic sum over $t$. Apply the observation, taking a union bound over $n^{o(1)}$ possible $b$.
+
+The resulting cycle visits $u$ blocks and has $k/u\le b<\ell$ points in each. Thus $\ell\mid u$. Every cycle in the union of those blocks has length divisible by $u$, so there is just one. Hence $k=ub$, forcing $b\mid t$, a contradiction.
+
+\subsection{The alternating group}
+By \cite[Theorem 1.1]{Irr}, Lemma~\ref{fieldslemma} and the preceding two arguments, $G$ is primitive except with probability $O(n^{-c})$. Now take primes $n^{1/8}\le\ell\le n^{1/6}$ and $1\le t\le n^{1/12}$. Again the products $\ell t$ are unique and have harmonic sum $\gg\log n$. The observation gives a cycle of length $k=\ell t\le n^{1/4}$ with $\ell$ dividing no other cycle length. Raising $g$ to the least common multiple of the other lengths gives a nonidentity permutation moving at most $k$ points. For large $n$ this contradicts the lower bound $(\sqrt n-1)/2$ for the minimal degree of a primitive group not containing $A_n$ \cite[Lemma 12.7]{BKK}. This proves the first estimate of Theorem~\ref{galois}.
+
+\section{Simple ramification for prescribed shifts}\label{ram}
+
+We use the following local observation here and in Section~\ref{choose}. If a monic polynomial has just one double root $a$ and otherwise simple roots modulo an odd prime $q$, and its value at a lift of $a$ has valuation one, inertia contains a transposition and the discriminant has valuation one. Indeed Hensel factorization separates a quadratic, which after translation is $x^2+ux+v$ with $q\mid u$ and $v_q(v)=1$. Its discriminant has valuation one and the other roots lie in an unramified extension. The valuation condition is independent of the lift by Taylor expansion. If the other polynomials are squarefree modulo $q$, inertia acts trivially on them. Given individual projections containing $A_n$, one such prime per coordinate suffices for the full product: conjugating each isolated transposition gives all transpositions in that coordinate.
+
+\begin{lemma}\label{high}
+Let $q$ be prime and $K\ge1$ an integer. Suppose $U$ is monic of degree $n$ with $d$ consecutive independent interior coefficients of largest atom at most $1-\sigma$ modulo $q$, the other coefficients fixed. For $b=\lfloor d/q\rfloor$, the probability of a repeated irreducible factor modulo $q$ of degree above $K$ is at most
+\[
+ (1-\sigma)^{d-b-1}+n(1-\sigma)^{\min(K,b)}.
+\]
+\end{lemma}
+\begin{proof}
+Following the derivative argument of \cite[Lemmas 2.5--2.6]{Po}, expose the coefficients at indices not divisible by $q$. The derivative is now fixed and the first term bounds the probability that it is zero. Otherwise take a root $\alpha$ of any irreducible factor of the derivative of degree above $K$. Since $\alpha^q$ has the same degree, any $\min(K,b)$ consecutive powers of $\alpha^q$ are independent. Fixing all other coefficients, $U(\alpha)=0$ specifies at most one tuple of residues at those multiples of $q$. Sum over the factors.
+\end{proof}
+
+\subsection{The cost of coincident shifts}
+Set $z=n^{1/100}$, $K=\lceil(\log n)^2\rceil$ and fix $i$. At a prime $q>4H$ exclude the $s_q$ nonzero arguments at which some $R_i-R_j$, $j\ne i$, vanishes together with its derivative modulo $q$. Suppose $\max(4H,m)\le T<z$ and $\mathcal S$ is a set of primes in $(T,z]$ with
+\begin{equation}\label{loss}
+ \sum_{T<q\le z,\ q\notin\mathcal S}1/q+
+ \sum_{q\in\mathcal S}s_q/q^2\ll1
+\end{equation}
+where the first sum is over primes. We show that the probability of finding no isolated transposition for $i$ by the local observation is $O(\log(2T)/\log z)$, allowing dependence on the bound in \eqref{loss}.
+
+By Lemma~\ref{high} repeated factors of degree above $K$ in any of the $m$ reductions at any such prime cost $O_A(n^{-A})$ for each fixed $A$.
+Next take monic $M_q$ over $\mathbb Z/q^2\mathbb Z$ with unit constant term and degrees at most $L=2\lceil z\rceil$. For any subset of $\mathcal S$ with $U=\prod q^2\le z^{18}$, the joint remainders of $P$ modulo $M_q$ have point probabilities within a relative $O_A(n^{-A})$ of uniform. Indeed any $L$ consecutive powers of $x$ generate the additive product by the Chinese remainder theorem and invertibility of $x$. A nontrivial character therefore sees a nonzero phase $k/U$ in each full block of interior indices. All nonzero differences of coefficient values are units modulo $U$. Squaring the Fourier modulus as in Lemma~\ref{targets} gives a contraction $\exp(-c/U^2)$ at each such index. Fourier inversion bounds the relative error by
+\[
+ U^L\exp(-cn/(LU^2))=O_A(n^{-A}),
+\]
+since $L\log U\ll z\log z$ and $LU^2\ll z^{37}$.
+
+For $q\in\mathcal S$ let $A_q$ mean that at some nonexcluded nonzero $a$,
+\[
+ P_i(a)\equiv P_i'(a)\equiv0\pmod q,\qquad P_i(a)\not\equiv0\pmod{q^2}.
+\]
+Using $M_q=\prod_{a\ne0}(x-a)^2$ gives independent uniform pairs of values and derivatives in the uniform model. Thus the model probability is
+\[
+ g_q=1-(1-(q-1)/q^3)^{q-1-s_q}=1/q+O((1+s_q)/q^2)<1/2.
+\]
+Call a prime bad if any $P_j$ has a repeated irreducible factor of degree $2$ through $K$, if $P_i$ has a triple linear root, or if $P_i$ and some $P_j$ (possibly itself) have double roots at distinct arguments. These tests have total uniform weight
+\[
+ \ll m\sum_{r=2}^K q^r q^{-2r}+q q^{-3}+m q^2 q^{-4}\ll m/q^2 .
+\]
+Indeed each test prescribes the remainder of $P$ modulo a polynomial of degree at most $2K+4$, using coprime factors for distinct arguments. Zero cannot be a root. On $A_q$ the exclusions prevent a second polynomial from having a double root at the chosen argument.
+
+\subsection{The sieve}
+We recall the second moment argument of \cite[Section 3]{SR}. All primes in the products below belong to $\mathcal S$.
+
+Fix $T\le t\le z$. Let $C$ be one of the above divisibility tests at a prime $T<q_0\le t$, or the sure event, with uniform probability $w$. For squarefree $d\le z^4$ supported on our primes above $t$ put
+\[
+ Y_d=\prod_{q\mid d}\frac{g_q-\mathbf1_{A_q}}{1-g_q},\qquad
+ b_d=\prod_{q\mid d}\frac{g_q}{1-g_q},\qquad J=\sum_d b_d.
+\]
+Independence in the uniform model and the relative error bound with $U\le z^2(de)^2\le z^{18}$ give
+\[
+ \mathbb E[\mathbf1_C Y_dY_e]=w\mathbf1_{d=e}b_d+O_A(wn^{-A}),
+\]
+since $|Y_d|\le1$. When no $A_q$ occurs above $t$, $\sum_dY_d=J$. Summing the last estimate yields
+\[
+ \Pr(C,\ A_q^c\text{ for all }q>t)\ll w/J
+ \ll_H w\log(2t)/\log z .
+\]
+Indeed $J\prod_{q>t}(1-g_q)$ is the probability that the product of primes chosen independently with probabilities $g_q$ is at most $z^4$. The logarithm of the random product has expectation at most $\log z+O(1)$ by Mertens' theorem, so Markov's inequality gives a positive lower bound. Also $\prod_{q>t}(1-g_q)\ll_H\log(2t)/\log z$ by \eqref{loss} and the same theorem.
+
+Take $t=T$ for the event that no $A_q$ occurs. Otherwise, if no good prime works, the largest prime with $A_q$ must be bad, apart from the large-degree exception. Take this prime as $t$ and sum over its tests. The resulting bound is
+\[
+ \ll\frac{\log(2T)+m\sum_{q>T} q^{-2}\log(2q)}{\log z}
+ \ll\frac{\log(2T)}{\log z}
+\]
+since $T\ge m$.
+
+\subsection{One polynomial and several shifts}
+For $m=1$ and $R_1=0$ take $T=4H$ and all primes in $(T,z]$. There are no exclusions. The sieve supplies a transposition except with probability $O_{H,\tau}(1/\log n)$. Combined with the alternating group estimate from Section~\ref{blocks}, this proves the second bound of Theorem~\ref{galois}.
+
+\begin{proof}[Proof of Theorem~\ref{full}]
+In the first case take $T=\max(4H,m(W+1))$. If $T\ge z$ the bound is trivial. Otherwise use every prime in the interval: $s_q\le(m-1)W$ gives \eqref{loss}.
+
+In the sparse case assume $m\le\log\log n$ and put $T=\exp(C\log n/\log\log n)$ for a sufficiently large absolute $C$. Omit primes with $\gcd(q-1,u)\ge\sqrt q$ for any positive difference $u$ of two exponents in the same $R_i-R_j$. For each $u$ the omitted reciprocal sum is at most
+\[
+ \sum_{\substack{h\mid u\\h\ge\sqrt T}}\,
+ \sum_{\substack{q\le z\\q\equiv1\bmod h}}\frac1q
+ \ll \frac{\log n}{\sqrt T}\exp(O(\log n/\log\log n)).
+\]
+Here the divisor bound follows by splitting the prime factors at $\sqrt{\log n}$: the smaller ones give at most $(1+\log_2 n)^{\sqrt{\log n}}$ choices and the larger ones have total multiplicity at most $2\log n/\log\log n$. There are only $(\log n)^{O(1)}$ differences to consider.
+
+At remaining primes a difference with $t\ge2$ terms has distinct exponents modulo $q-1$, and every multiplicative coset on which it vanishes has size below $\sqrt q$. Indeed two exponents must coincide modulo the coset size. By \cite[Theorems 2.2 and 2.3]{K} it has $O(q^{1-1/(2(t-1))})$ nonzero roots. Monomials have none. Thus $s_q/q\ll m\exp(-c(\log\log n)^2)$, proving \eqref{loss}. In both cases sum over $i$. The first estimate of Theorem~\ref{galois}, already proved in Section~\ref{blocks}, applies to each $P_i$ with height bound $2H$. The cost $O(mn^{-c})$ is absorbed in either bound. The local observation now gives the full product.
+\end{proof}
+
+For arbitrary dense shifts there is an obstruction to this sieve. The lists of values and derivatives modulo all primes up to $z$ have at most $\exp(O(z^2\log z))$ possibilities. Two of the $2^{n-1}$ binary interior shifts therefore have identical lists. Every candidate double root for one is then a double root for the other.
+
+\section{Independent samples}\label{indep}
+
+Use the sieve of Section~\ref{ram} with one polynomial $P$, zero shift and all primes in $(4H,z]$, where $z=n^{1/100}$. Write $\Delta=\operatorname{disc}P$. Let $D$ be the largest prime in this interval dividing $\Delta$, taking $D=1$ if there is none. For $\Delta=0$ we regard every prime as a divisor.
+
+\begin{lemma}\label{largest}
+For each prime $q$ in the interval,
+\[
+ \Pr(D=q)\ll\frac{\log(2q)}{q\log n},\qquad
+ \Pr(D=1\ \text{or}\ \Delta=0\ \text{or}\ D^2\mid\Delta)
+ \ll\frac1{\log n}.
+\]
+\end{lemma}
+\begin{proof}
+The event $D=1$ excludes every $A_p$ and costs $O(1/\log n)$ by the sieve. If $D=q$, there is a repeated factor at $q$ and no $A_p$ above $q$. By Lemma~\ref{high} we may discard repeated factors of degree above $\lceil\log^2 n\rceil$ at cost $O_A(n^{-A})$ for every fixed $A$. The remaining repeated-factor tests at $q$ have total uniform weight $O(1/q)$, including $q-1$ linear tests of weight $q^{-2}$ each. The sieve with $t=q$ gives the first bound.
+
+Outside the high-degree exception, if also $q^2\mid\Delta$, either $q$ is bad in the sense of Section~\ref{ram} or some nonzero $a$ satisfies $P'(a)=0\bmod q$ and $P(a)=0\bmod q^2$. Indeed, otherwise the local observation gives valuation one. The bad tests have total weight $O(q^{-2})$, and the extra tests add at most $(q-1)q^{-3}$. They use the same remainder modulus $(x-a)^2$ over $\mathbb Z/q^2\mathbb Z$ as the candidate tests. Applying the sieve again and summing $\log(2q)/(q^2\log n)$ proves the second bound.
+\end{proof}
+
+\subsection{From individual groups to a product}
+\begin{lemma}\label{subdirect}
+Let $G\subseteq\prod_i S_{d_i}$ have pairwise inequivalent coordinate actions, with $d_i\ge7$. If each projection contains $A_{d_i}$, then $G$ contains $\prod_i A_{d_i}$.
+\end{lemma}
+\begin{proof}
+The commutator subgroup of $G$ projects onto each $A_{d_i}$. A proper subdirect product of nonabelian simple groups identifies some pair by an isomorphism. Indeed, induct on the number of factors. If the projection onto all but the last is full, its kernel in the last factor is either full or trivial. In the latter case the last projection is a homomorphism from the preceding product, and just one factor maps onto the last, since the images are commuting normal subgroups.
+
+An identified pair must have equal degrees, and for degree at least seven every automorphism of the alternating group is induced by a permutation. Relabel so that the pair projection of the commutator subgroup is diagonal. Normality forces each pair of permutations from $G$ to induce the same conjugation on the alternating group. Its centralizer is trivial, contradicting inequivalence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{samples}]
+Assume $r\le\log n$, since otherwise the estimate is trivial. By Theorem~\ref{galois} and Lemma~\ref{largest}, at cost $O(r/\log n)$ all individual groups are symmetric and every $D_i$ is a prime of discriminant valuation one. Before conditioning, independence gives for each pair
+\[
+ \Pr(D_i=D_j>1)\ll\frac1{\log^2 n}
+ \sum_{a\ge2}\frac{\log^2(2a)}{a^2}\ll\frac1{\log^2 n}.
+\]
+Thus at additional cost $O(r^2/\log^2 n)$ the $D_i$ are distinct. Ordering them increasingly makes the matrix of discriminant valuations at these primes triangular with diagonal one. The discriminant classes are independent, so the splitting fields are pairwise distinct and the joint sign map is onto. The coordinate actions are therefore inequivalent. By Lemma~\ref{subdirect} the joint group contains $A_n^r$ and hence equals $S_n^r$.
+\end{proof}
+
+Lemma~\ref{largest} also bounds the probability that a discriminant class belongs to any prescribed subspace $V$ of dimension $s$ in $\mathbb Q^\times/\mathbb Q^{\times2}$:
+\[
+ \Pr(\Delta\ne0,\ [\Delta]\in V)\ll\frac{\log(2+s)}{\log n}.
+\]
+Indeed, project onto the valuations modulo two at the sieve primes in increasing order. At most $s$ positions can be the last nonzero coordinate of a projected vector, since vectors with distinct last positions are independent. Outside the exceptional event of Lemma~\ref{largest}, $D$ must occupy one of these positions. Sum its atom bound using Mertens' theorem up to $(s+2)^2$ and monotonicity for the remaining at most $s$ terms.
+
+\section{Alternating groups from a block of coefficients}\label{orbits}
+
+We return to the notation of Lemma~\ref{targets}. Counting orbits of ordered six-tuples replaces the irreducibility argument of \cite[Theorem 1.1]{Irr} and the exclusion of block systems in Sections~\ref{fields} and~\ref{blocks}. This proof needs the prime ideal theorem under ERH. It applies even when most coefficients are prescribed.
+
+Let $U$ be either a single $P_i$ or a polynomial $F_i+R_i$ from Theorem~\ref{construct} with independent fair bits. In the first case set $d=n-1$. In both cases write $B=2H+1$ for a height bound and $\sigma=\min(\tau,1/2)$ for a lower bound on one minus the largest atom in the random block (take $\sigma=1/2$ for fair bits). Put
+\[
+ X=\sqrt d/\log d,\qquad \mathcal P=\{p:e^X/2<p\le e^X,\ p\text{ prime}\}.
+\]
+In particular $\log n=o(X)$. Constants may depend on the fixed parameters, and $c>0$ may decrease from line to line.
+
+\begin{proposition}[ERH]\label{block}
+Write $U=\Phi Q$ as in Theorem~\ref{joint}. Except with probability $O(e^{-cX})$, $\deg\Phi\le X$, $Q$ is irreducible and its group contains $A_{\deg Q}$. Moreover
+\[
+ \Pr(\Phi\ne1)=\Pr(U(1)U(-1)=0)+O(d^{-1})\ll d^{-1/2}.
+\]
+\end{proposition}
+
+\subsection{Small factors and powers}
+A fixed monic divisor of degree $r$ with nonzero constant term costs at most $(1-\sigma)^{\min(r,d)}$ in probability. Indeed, any $\min(r,d)$ consecutive powers are independent modulo the divisor. There are at most $2n^2$ possible cyclotomic factors since $\varphi(k)\ge\sqrt{k/2}$. The number of cyclotomic products of degree at most $L$ is $\exp(o(L))$, as
+$\prod_{k\ge1}(1-e^{-u\varphi(k)})^{-1}$ converges for each $u>0$.
+If $\deg\Phi>X$, either a single factor has degree above $X$ or some subproduct has degree in $[X,2X]$. The two counts give the required exponential bound.
+
+For the finer estimate discard individual degrees $r>C\log n$ at cost $O(n^{-2})$. At a primitive $k$th root of degree $r$, leave free the indices of the random block in $r$ consecutive residue classes modulo $k$. Vanishing determines all $r$ sums separately. Each sum has largest atom $O(\sqrt{k/d})$. Indeed in each law two distinct atoms have masses bounded below in terms of $B,\sigma$. For a positive fraction of the summands the same two atoms work. Each such law is a mixture containing a fixed positive proportion of the fair law on that pair. Conditioning on the mixture choices gives the bound by the binomial estimate and an exponential tail. Summing $(Cr/\sqrt d)^r$ over at most $2r^2$ choices for each $2\le r\le C'\log n$ costs $O(d^{-1})$. The two linear factors give the asserted bound.
+
+With probability $1-O(e^{-cX})$ no noncyclotomic exceptional polynomial divides $U$.
+
+To see this, exclude $x$ and fix such a polynomial $J$. As in \cite[Lemmas 26 and 40]{BV}, choose a prime $\ell\asymp(\log n)^4$ for which the $\ell$th powers of its roots are distinct. For bounded degrees this follows directly since a field of bounded degree contains roots of unity of bounded order. By Dobrowolski's bound \cite{Dob}, $\log M(J)\gg(\log n)^{-3}$, so with a sufficiently large implied constant in the choice of $\ell$,
+$M(J)^\ell>2B\sqrt{n+1}$. Leave free one residue class modulo $\ell$ in the block. Two distinct completions divisible by $J$ would have difference $x^a S(x^\ell)$. Then $S$ vanishes at all those distinct powers, so $M(S)\ge M(J)^\ell$, whereas the coefficient norm gives $M(S)\le2B\sqrt{n+1}$. The cost per $J$ is at most $(1-\sigma)^{\lfloor d/\ell\rfloor}$.
+
+Finally, when $\deg\Phi\le X$ the event $U=\Phi L^k$ for monic integral $L$ and $k\ge2$ costs $O(e^{-cd})$. Fix $\Phi,k$. For $P_i$ the top $\deg L\le n/2$ coefficients below the leading term determine $L$ successively, leaving the remaining coefficients prescribed. For fair bits choose any prime $p\mid k$. In $\mathbb F_p[[x]]$ the quotient $U/\Phi$ is supported on multiples of $p$. Since $\Phi(0)=\pm1$, reading the block from left to right in increasing degree forces at least $\lfloor d/2\rfloor$ bits, even for $p=2$. Sum over at most $n\exp(o(X))$ choices.
+
+\subsection{Counting orbits}
+Let $B_p(U)$ count the roots in $\mathcal A_p$ and set $w_p=2e^{-X}\log p$. We use ERH here. The prime ideal theorem under ERH \cite[Proposition 9]{BV} gives
+\[
+ \sum_{p\in\mathcal P}w_p\,\#\{\mathfrak p\subset\mathcal O_K:N\mathfrak p=p\}
+ =1+O(e^{-cX})
+\]
+for fields $K$ generated by at most six roots of $U$, including $\mathbb Q$. For $\mathbb Q$ use the prime number theorem under RH directly. For the other fields the degree is at most $n^6$ and $\log|\operatorname{disc}K|\le n^{O(1)}$. Products of powers of the generators with exponents below $n$ span the field. A basis selected from them is integral with conjugates bounded by $(1+B)^{6n}$, giving the bound by its discriminant. Thus polynomial factors in the prime ideal error are absorbed by the exponential saving.
+
+Put $Y_p=(B_p(U))_6$, the falling factorial. Lemma~\ref{targets} gives $\mathbb E Y_p=1+O(e^{-cX})$ and the same estimate for $\mathbb E Y_pY_q$ when $p\ne q$. Indeed the uniform main term at $p$ is $(|\mathcal A_p|)_6/p^6$. Since $Y_p\le n^6$,
+\[
+ \mathbb E\left(\sum_{p\in\mathcal P}w_pY_p-1\right)^2\ll e^{-cX}.
+\]
+
+Outside the small-factor exceptions let $U_0$ be the squarefree part of $Q$. Remove primes dividing its discriminant or its resultants with exceptional polynomials. There are at most $n^{O(1)}e^{X/10}$ such primes by
+$|\operatorname{Res}(A,B)|\le2^{\deg A\deg B}M(A)^{\deg B}M(B)^{\deg A}$
+and the analogous product over root differences for the discriminant. Here $M(U_0)\le B\sqrt{n+1}$. At remaining primes $B_p(U)$ counts precisely the fixed roots of Frobenius on $U_0$, since every factor of $\Phi$ is exceptional.
+
+For each orbit of ordered distinct six-tuples of these roots take the field generated by a representative tuple. Its embeddings are the tuples of the orbit, so the fixed tuples count degree-one primes in that field. Summing the prime ideal estimate over at most $n^6$ orbits shows that $\sum w_pY_p$ differs from the orbit count by $O(e^{-cX})$, including the removed primes. By the second moment the count is one except with probability $O(e^{-cX})$. In particular there are at least six roots and the action is six-transitive, hence contains the alternating group by the classification of multiply transitive groups \cite[Section 9]{BV}. Transitivity makes $Q$ a power of one irreducible factor. The power estimate completes the proof of Proposition~\ref{block}.
+
+Taking $P_1=P$ gives in particular
+\[
+ \Pr(P\text{ reducible})\le\Pr(G\not\supseteq A_n)
+ \le\Pr(P(1)P(-1)=0)+O(n^{-1}).
+\]
+Since either linear root forces reducibility for $n>1$, both probabilities equal the linear-root probability up to $O(n^{-1})$. Combining this with Section~\ref{ram} recovers Theorem~\ref{galois} by the second route. For the arithmetic progressions of coefficients covered by \cite[Theorem 1.2]{Irr}, that theorem gives a smaller error for irreducibility after removal of all cyclotomic factors.
+
+\section{Separating the alternating groups}\label{separate}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+Use $d=n-1$ and the primes and weights of Section~\ref{orbits}. Fix $i\ne j$ and write $B_{i,p}=B_p(P_i)$. For $D_p=(B_{i,p}-B_{j,p})^2$ we claim
+\[
+ \mathbb E D_p=2+O(e^{-cX}),\qquad
+ \mathbb E D_pD_q=4+O(e^{-cX})\quad(p\ne q).
+\]
+Indeed the second moment of either count is $2+O(e^{-cX})$, by splitting into equal and distinct arguments. In the mixed moment, two distinct arguments prescribe two values of $P$ and contribute $1+O(e^{-cX})$ by Lemma~\ref{targets}. Equal arguments must be roots of $R_i-R_j$ modulo $p$, of which there are at most $n$ since $p>2H$. Their contribution is at most $n/p+O(e^{-cX})$. For two primes make the same split at each prime and apply the two-prime lemma. The main terms multiply.
+
+Normalize the weights by their sum, which tends to one by the ordinary prime number theorem. The weighted average of $D_p$ is within one of $2$ except with probability $O(e^{-cX})$, by the same variance estimate as before. On the good events in Proposition~\ref{block} and its proof, equivalent actions on the roots of $Q_i,Q_j$ would give equal counts outside the removed primes, whose total contribution is $o(1)$. This excludes equivalence for every pair at the stated cost.
+
+Apply Lemma~\ref{subdirect} to $G(Q_1,\ldots,Q_m)$. This proves the first assertion. Apply the cyclotomic estimate and a union bound for the second.
+\end{proof}
+
+
+There is also a version without ERH. For the original polynomials the failure probability for containment of $A_n^m$ is
+\[
+ \ll mn^{-c_1}+m^2 e^{-c_2 X_n}.
+\]
+Indeed, use the first bound of Theorem~\ref{galois} for each projection. On success each $P_i$ is irreducible of degree $n>60X$, hence coprime to every exceptional polynomial. The discriminant and resultant estimates of Section~\ref{orbits} therefore apply directly to $P_i$. The comparison of root counts above uses only Lemma~\ref{targets} and the ordinary prime number theorem.
+
+\section{Choosing the perturbations}\label{choose}
+
+Fix $H,\eta$ as in Theorem~\ref{construct} and assume $n^\eta\le d<n$ throughout this section. Let $U=F+\sum_{j\in I}\varepsilon_jx^j$ with independent fair bits on an arbitrary interval of $d$ interior indices. Until the proof of Theorem~\ref{construct}, $F$ can have arbitrary integer coefficients provided it is monic of degree $n$ and $0<|F(0)|\le H$. Put
+\[
+ K=\lceil30\log_2 n\rceil,\quad z=d/(100\log n),\quad
+ \mathcal Q=\{q:z/2<q\le z,\ q\text{ prime}\}.
+\]
+Let $E_q$ be the event that the local observation applies to $U$ at $q$ and $U$ is squarefree modulo every other prime in $\mathcal Q$.
+
+\begin{proposition}\label{assign}
+For fixed $H,\eta$ and $n^\eta\le d<n$, uniformly in $d,F,I$ and $q\in\mathcal Q$,
+$\Pr(E_q)=(1+o(1))/q$.
+\end{proposition}
+
+The small-prime Fourier estimate of Section~\ref{ram} loses a factor of the square of the modulus in the exponent. To work at scale $z$ we use two short polynomial relations instead. Only roots of small multiplicative order need a separate argument.
+
+\subsection{Remainders at roots of large order}
+Consider a product $\mathcal R$ of one or two rings
+\[
+ \mathcal R_i=(\mathbb Z/p_i^{e_i}\mathbb Z)[x]/(M_i),
+ \qquad p_i\in\mathcal Q,\quad e_i\in\{1,2\},
+\]
+where $M_i$ is monic of degree at most $2K+4$ and reduces to a positive power of a monic irreducible $f_i\ne x$. Require different $f_i$ if the primes agree. Write $E=\lceil C(\log n)^2\rceil$ with $C$ large enough that $2^E>|\mathcal R|$. Call a component regular if a root of $f_i$ has multiplicative order above $2E^2$.
+
+\begin{lemma}\label{ring}
+The law of $U$ in $\mathcal R$ differs in total variation by $O_A(n^{-A})$ for each fixed $A$ from the product of uniform measure on the regular components and the actual joint marginal on the remaining components.
+\end{lemma}
+
+\begin{proof}
+Let $\chi$ be an additive character nontrivial on some regular component. Denote the image of $x$ by $v$ and write $\chi(v^j)=\exp(2\pi i u_j)$ with $-1/2\le u_j<1/2$. We show that every block of $L=E^{10}$ consecutive indices contains an index with
+\[
+ |u_j|\ge 1/(2(E+1)).
+\]
+This adapts the recurrence argument of \cite[Proposition 24]{BV}. Choose a prime $\ell$ between $E^6$ and $2E^6$. Taking differences of equal subset sums, first among $1,v,\ldots,v^E$ and then among $1,v^\ell,\ldots,v^{\ell E}$, gives
+\[
+ A(v)=B(v^\ell)=0
+\]
+for monic polynomials $A,B$ of degrees at most $E$, with coefficients $0,\pm1$ and nonzero constant terms. We used invertibility of $v$ to remove initial powers.
+
+Suppose all phases in a block are small. For either relation, the corresponding linear combination of the $u_j$ is integral and has modulus below one whenever the indices lie in the block. Thus both polynomials annihilate the real sequence there under the forward shift. Their monic gcd $D(x)$ over $\mathbb Q$ is integral. By the Euclidean algorithm it is a linear combination of $A(x)$ and $B(x^\ell)$ with both products of degrees at most $E+\ell E$. Hence the recurrence for $D$ holds at least at the first $4K+8$ starting indices of the block.
+
+It follows that $\chi$ is trivial on $D(v)\mathcal R$. Indeed any $4K+8$ consecutive powers of $v$ generate $\mathcal R$ additively by the Chinese remainder theorem and invertibility. For equal primes the two monic lifts are comaximal modulo $p^2$ because they are comaximal modulo $p$, and we may first lift both to modulus $p^2$. Thus on a regular component where $\chi$ is nontrivial, $D(v)$ cannot be a unit, so $f_i$ divides $D$ modulo $p_i$.
+
+Yet every irreducible factor $J$ of $D$ is cyclotomic. Its roots have distinct $\ell$th powers: otherwise the field of two roots, of degree at most $E^2$, would contain a primitive $\ell$th root of unity. Consequently $M(J)^\ell\le M(B)\le\sqrt{E+1}$, impossible for a noncyclotomic $J$ by \cite{Dob}. The cyclotomic orders are at most $2E^2$ by the totient bound. Reduction gives a contradiction to regularity.
+
+Each complete block therefore contributes a factor at most $\exp(-c/E^2)$ to the modulus of the Fourier coefficient, by the fair-bit factor $|\cos(\pi u_j)|$. The other characters agree exactly with those of the asserted product measure. Fourier inversion gives total variation at most $|\mathcal R|\exp(-cd/(LE^2))$, which proves the lemma.
+\end{proof}
+
+\subsection{Small orders}
+For $p\in\mathcal Q$ at most $O(E^4)$ elements of $\overline{\mathbb F}_p^\times$ have order at most $2E^2$. Fix such an $\alpha$ of order $h$, and leave free just the $N\ge\lfloor d/h\rfloor$ bits at indices $j_0+rh$ in one residue class, $0\le r<N$. Vanishing of $U$ and $xU'$ at $\alpha$ specifies, if consistent, the residues modulo $p$ of
+\[
+ \sum_r\varepsilon_{j_0+rh},\qquad \sum_r r\varepsilon_{j_0+rh},
+\]
+since $p>h$. For a Fourier frequency $(a,b)$ with $b\ne0$, the first $M=\min(p,N)$ residues $a+br$ are distinct. Their squared distances after division by $p$ to the nearest integer sum to at least $cM^3/p^2$. This gives a Fourier bound $\exp(-cM^3/p^2)$, smaller than every inverse power of $n$ since $d\ge n^\eta$. For $b=0$ the sum of the moduli over $a$ is $O(1+p/\sqrt N)$ by summing $\exp(-cN\|a/p\|^2)$, where $\|\cdot\|$ denotes distance to the nearest integer. Thus the probability for this root is
+\[
+ \ll p^{-2}+(p\sqrt N)^{-1}.
+\]
+Even summed over all small orders this is $o(1/p)$.
+
+\subsection{Assigning distinct primes}
+\begin{proof}[Proof of Proposition~\ref{assign}]
+Lemma~\ref{high} bounds the probability of any repeated factor of degree above $K$ anywhere in $\mathcal Q$ by $O(n^{-15})$. At $q$ consider regular linear roots $a$ satisfying the double-root and valuation conditions of $A_q$, now with no exclusions. Lemma~\ref{ring} with modulus $(x-a)^2$ over $\mathbb Z/q^2\mathbb Z$ gives probability $(q-1)/q^3$ up to an error smaller than any inverse power. Two distinct such tests have joint probability $O(q^{-4})$ by the two-component case. There are $q-O(E^4)$ candidates, so their union has probability $(1+o(1))/q$ by the first two inclusion-exclusion bounds.
+
+Triples at regular linear roots cost $O(q^{-2})$ in total using $(x-a)^3$. Repeated regular factors of degrees $2$ through $K$ cost $O(\sum_{r=2}^K q^{-r})$ by using $f^2$. The small-order estimate covers all remaining nonzero roots. These arguments also show that at any $p\in\mathcal Q$ the sum of the probabilities of individual tests $f^2\mid U\bmod p$, $\deg f\le K$, is $O(1/p)$.
+
+For $p\ne q$ apply Lemma~\ref{ring} to a regular linear candidate at $q$ and one such test at $p$. The first component becomes uniform independently of the second, even if the second is irregular. Thus the total loss from other primes is
+\[
+ \ll q^{-1}\sum_{p\in\mathcal Q}p^{-1}+O(n^{-15})=o(1/q)
+\]
+by the prime number theorem. All uses of Lemma~\ref{ring} together involve at most $\exp(O(\log^2 n))$ tests, absorbed by the explicit exponential estimate in its proof. This proves the proposition.
+\end{proof}
+
+In particular, for arbitrary prescribed $F_i$ as above one can realize $|\mathcal Q|$ independent discriminant classes without ERH. Assign the primes bijectively and choose a perturbation realizing each corresponding event. The matrix of discriminant valuations modulo two is the identity.
+
+\begin{proof}[Proof of Theorem~\ref{construct}]
+Now impose the height bound. For each polynomial separately, Proposition~\ref{block} bounds the probability of failing to contain $A_n$ by $O(d^{-1/2})$. The events $E_q$ are disjoint and each has probability at least $1/(2z)$. Thus for each polynomial at most $O(z/\sqrt d)$ primes admit no choice with both $E_q$ and the alternating group. This is $o(|\mathcal Q|)$ since $|\mathcal Q|\sim z/(2\log z)$. Choose unused admissible primes successively for up to $|\mathcal Q|/2$ polynomials and realize the corresponding choices. The isolated transpositions give the assertion.
+\end{proof}
+
+When $d=n-1$, Theorem~\ref{galois} gives the same construction without ERH. The fair bits now perturb every interior coefficient, and the number of unusable primes per polynomial is $O(zn^{-c})=o(|\mathcal Q|)$.
+
+\begin{thebibliography}{BKK}
+\raggedright
+
+\bibitem[BS]{BS} L. Bary-Soroker, \href{https://arxiv.org/abs/1206.3930}{Hardy--Littlewood tuple conjecture over large finite fields}, \href{https://doi.org/10.1093/imrn/rns249}{Int. Math. Res. Not. IMRN 2014, 568--575}, arXiv:1206.3930.
+
+\bibitem[BGG]{Gold} L. Bary-Soroker and N. Goldgraber, \href{https://arxiv.org/abs/2404.13559}{Full Galois groups of polynomials with slowly growing coefficients}, arXiv:2404.13559 (2024).
+
+\bibitem[BKK]{BKK} L. Bary-Soroker, D. Koukoulopoulos and G. Kozma, \href{https://doi.org/10.1007/s00222-023-01193-6}{Irreducibility of random polynomials: general measures}, Invent. Math. 233 (2023), 1041--1120.
+
+\bibitem[BBK]{BBK} G. Blachar, E. Breuillard and G. Kozma, \href{https://arxiv.org/abs/2609.40123}{Galois groups of random polynomials of large degree}, arXiv:2609.40123 (2026).
+
+\bibitem[BF]{Fields} L. Blanchi, \emph{Number Fields Generated by Random Polynomials}, preprint (2026).
+
+\bibitem[BI]{Irr} L. Blanchi, \emph{Irreducibility and Autocorrelation of Random Polynomials with Independent Coefficients}, preprint (2026).
+
+\bibitem[BR]{SR} L. Blanchi, \href{https://hexagonmath.org/2612.03001v1}{Simple ramification and Galois groups of random polynomials}, Hexagon 2612.03001v1 (2026).
+
+\bibitem[BV]{BV} E. Breuillard and P. P. Varj\'u, \href{https://doi.org/10.4310/ACTA.2019.v223.n2.a1}{Irreducibility of random polynomials of large degree}, Acta Math. 223 (2019), 195--249.
+
+\bibitem[Dob]{Dob} E. Dobrowolski, \href{https://doi.org/10.4064/aa-34-4-391-401}{On a question of Lehmer and the number of irreducible factors of a polynomial}, Acta Arith. 34 (1979), 391--401.
+
+\bibitem[F]{Ford} K. Ford, \href{https://doi.org/10.1090/crmp/046/04}{Integers with a divisor in $(y,2y]$}, in Anatomy of Integers, CRM Proc. Lecture Notes 46 (2008), 65--80.
+
+\bibitem[K]{K} Z. Kelley, \href{https://arxiv.org/abs/1602.00208}{Roots of sparse polynomials over a finite field}, \href{https://doi.org/10.1112/S1461157016000334}{LMS J. Comput. Math. 19 (2016), suppl. A, 196--204}, arXiv:1602.00208.
+
+\bibitem[OAI]{OAI} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{The extended Riemann hypothesis for Dedekind zeta functions}, preprint, 11 December 2026. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean}{Lean formalization}, revision \texttt{0a7d702ba75d}.
+
+\bibitem[P]{Po} B. Poonen, \href{https://doi.org/10.4007/annals.2004.160.1099}{Bertini theorems over finite fields}, Ann. of Math. (2) 160 (2004), 1099--1127.
+
+\bibitem[TZ]{TZ} J. Thorner and A. Zaman, \href{https://msp.org/ant/2019/13-5/ant-v13-n5-p02-s.pdf}{A unified and improved Chebotarev density theorem}, Algebra and Number Theory 13 (2019), 1039--1068.
+\end{thebibliography}
+\end{document}

@@ -5,6 +5,8 @@ const topics: Record<string, string[]> = {
     "irreducibility-random-littlewood-polynomials",
     "biased-random-binary-polynomials",
     "irreducibility-independent-integer-coefficients",
+    "galois-groups-simultaneous-perturbations",
+    "number-fields-random-polynomials",
     "simple-ramification-random-polynomials",
     "galois-groups-projective-root-symmetries",
   ],
