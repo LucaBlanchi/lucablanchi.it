@@ -42,7 +42,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03939v2"
   },
   "finite-homomorphism-tests-subgroup-profiles": {
-    "hexagon": "https://hexagonmath.org/abs/2612.03179v1"
+    "hexagon": "https://hexagonmath.org/abs/2612.03179"
   },
   "galois-groups-projective-root-symmetries": {
     "hexagon": "https://hexagonmath.org/abs/2612.03094v1"
@@ -94,7 +94,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03008v1"
   },
   "p-adic-betti-numbers": {
-    "hexagon": "https://hexagonmath.org/abs/2612.03370v1"
+    "hexagon": "https://hexagonmath.org/abs/2612.03370"
   },
   "planar-block-gluing-entropies": {
     "hexagon": "https://hexagonmath.org/abs/2612.03383v1"
@@ -119,7 +119,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03026v1"
   },
   "quantum-query-bounds": {
-    "hexagon": "https://hexagonmath.org/abs/2612.02306v1",
+    "hexagon": "https://hexagonmath.org/abs/2612.02306",
     "lean": {
       "project": "quantum-query-bounds",
       "commit": "6ae8a05265497c20e02f1e38893f5a912b90247b"
@@ -149,7 +149,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03763v1"
   },
   "spectral-multiplicities-ergodic-transformations": {
-    "hexagon": "https://hexagonmath.org/abs/2612.03847v3"
+    "hexagon": "https://hexagonmath.org/abs/2612.03847"
   },
   "stable-simplicial-volume-three-manifolds": {
     "hexagon": "https://hexagonmath.org/abs/2612.05953v1"
@@ -161,7 +161,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03052v1"
   },
   "torsion-arithmetic-simplicial-volume": {
-    "hexagon": "https://hexagonmath.org/abs/2612.05964v2"
+    "hexagon": "https://hexagonmath.org/abs/2612.05964"
   },
   "transverse-dirichlet-bounds": {
     "hexagon": "https://hexagonmath.org/abs/2612.03994v1"
