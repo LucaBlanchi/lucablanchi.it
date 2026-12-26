@@ -50,6 +50,9 @@
   "homomorphism-counting-pushouts": {
     "hexagon": "https://hexagonmath.org/abs/2612.03139v1"
   },
+  "irreducibility-independent-integer-coefficients": {
+    "hexagon": "https://hexagonmath.org/abs/2612.08096v1"
+  },
   "irreducibility-random-littlewood-polynomials": {
     "hexagon": "https://hexagonmath.org/abs/2612.02151v1",
     "lean": {
