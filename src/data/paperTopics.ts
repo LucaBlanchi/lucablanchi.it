@@ -1,5 +1,7 @@
 import { papers } from "./papers";
 
+// List each topic in reading order, starting with the introductory paper.
+// The index displays it bottom-up so revisions never move an article.
 const topics: Record<string, string[]> = {
   "Random polynomials and Galois theory": [
     "irreducibility-random-littlewood-polynomials",
@@ -16,80 +18,87 @@ const topics: Record<string, string[]> = {
   ],
   "Quantum queries and proof complexity": [
     "quantum-query-bounds",
-    "amortized-quantum-query-complexity",
-    "quantum-direct-product-xor-exponents",
-    "amplifying-products-block-encoded-unitaries",
     "quantum-adaptivity-parallelism",
     "quantum-parity-composition",
     "weakly-unbounded-quantum-queries",
     "radical-rule-polynomial-calculus",
+    "amplifying-products-block-encoded-unitaries",
+    "amortized-quantum-query-complexity",
+    "quantum-direct-product-xor-exponents",
   ],
   "Realization of Mathematical Invariants": [
     "mnev-universal-partition-theorem",
     "lamplighter-kernel-dimensions",
-    "ehrhart-periods-mcmullen-indices",
-    "spectral-multiplicities-ergodic-transformations",
-    "cheeger-constants-random-walk-speeds",
-    "sofic-measure-entropy",
-    "planar-block-gluing-entropies",
-    "l2-torsion-polytopes",
-    "non-normal-towers-p-adic-approximation",
     "p-adic-betti-numbers",
+    "non-normal-towers-p-adic-approximation",
+    "l2-torsion-polytopes",
     "simplicial-volume-fixed-fundamental-group",
     "stable-commutator-length-simplicial-volume",
+    "cheeger-constants-random-walk-speeds",
+    "planar-block-gluing-entropies",
+    "sofic-measure-entropy",
+    "spectral-multiplicities-ergodic-transformations",
+    "ehrhart-periods-mcmullen-indices",
   ],
   "Knot theory": ["alexander-quandle-colorings"],
   "Simplicial volume": [
-    "product-inequalities-simplicial-volume",
-    "cap-products-simplicial-volume",
     "simplicial-volumes-projective-lens-spaces",
+    "cap-products-simplicial-volume",
+    "torsion-arithmetic-simplicial-volume",
+    "product-inequalities-simplicial-volume",
     "weightless-integral-simplicial-volume",
     "cohomology-rings-bounded-fundamental-cycles",
     "stable-simplicial-volume-three-manifolds",
-    "torsion-arithmetic-simplicial-volume",
   ],
   "Topological groups": ["hilbert-fifth-problem"],
   "Group growth and stability": [
-    "baumslag-solitar-stability",
-    "lef-growth-wreath-products",
     "subgroup-growth-virtually-free-groups",
+    "lef-growth-wreath-products",
+    "baumslag-solitar-stability",
   ],
   "Algebraic reconstruction": [
-    "finite-homomorphism-tests-subgroup-profiles",
     "homomorphism-counting-pushouts",
+    "finite-homomorphism-tests-subgroup-profiles",
     "joint-word-distributions",
     "strong-siblings-finite-p-groups",
   ],
   "Number theory and combinatorics": [
-    "mahler-measures-monomial-specialization",
-    "ordered-factorizations",
-    "critical-moments-ordered-factorizations",
-    "green-tao-relative-removal",
     "derived-sets-addition-chain-defects",
     "unbounded-stabilization-gains",
     "squaring-and-subtraction",
     "largest-classes-tropical-matrix-identities",
+    "mahler-measures-monomial-specialization",
+    "ordered-factorizations",
+    "critical-moments-ordered-factorizations",
+    "green-tao-relative-removal",
   ],
-  "Numerical analysis": ["kronecker-spectral-edges", "optimal-gaussian-kernel-quadrature"],
+  "Numerical analysis": [
+    "optimal-gaussian-kernel-quadrature",
+    "kronecker-spectral-edges",
+  ],
   "Complex analysis": ["uniformization-theorem"],
   "Differential geometry": ["nash-isometric-embedding-theorem"],
-  "Spectral theory": ["narrow-passages", "eccentric-annuli", "transverse-dirichlet-bounds", "dirichlet-eigenvalues"],
+  "Spectral theory": [
+    "dirichlet-eigenvalues",
+    "transverse-dirichlet-bounds",
+    "eccentric-annuli",
+    "narrow-passages",
+  ],
   "Information theory": ["countable-catalysts"],
 };
 
+const remaining = new Map(papers.map(paper => [paper.slug, paper]));
+
+export const paperTopics = Object.entries(topics).map(([title, slugs]) => {
+  const articles: typeof papers = [];
+  for (const slug of slugs) {
+    const paper = remaining.get(slug);
+    if (!paper) throw new Error("Unknown or duplicate paper in " + title + ": " + slug);
+    articles.push(paper);
+    remaining.delete(slug);
+  }
+  return { title, articles: articles.reverse() };
+});
+
 // Keep new papers visible before they are assigned a topic.
-const groups = new Map<string, typeof papers>();
-for (const title of Object.keys(topics)) groups.set(title, []);
-groups.set("Other topics", []);
-
-for (const paper of papers) {
-  const title = Object.keys(topics).find(key => topics[key].includes(paper.slug));
-  groups.get(title ?? "Other topics")!.push(paper);
-}
-
-// Read from general estimates to computations, finiteness and finite covers.
-const volumeOrder = topics["Simplicial volume"];
-groups.get("Simplicial volume")!.sort((a, b) => volumeOrder.indexOf(a.slug) - volumeOrder.indexOf(b.slug));
-
-export const paperTopics = Array.from(groups, ([title, articles]) => ({ title, articles }))
-  .filter(topic => topic.articles.length);
+if (remaining.size) paperTopics.push({ title: "Other topics", articles: [...remaining.values()] });
