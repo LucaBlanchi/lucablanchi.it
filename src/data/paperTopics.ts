@@ -67,6 +67,7 @@ const topics: Record<string, string[]> = {
     "green-tao-relative-removal",
     "derived-sets-addition-chain-defects",
     "unbounded-stabilization-gains",
+    "squaring-and-subtraction",
     "largest-classes-tropical-matrix-identities",
   ],
   "Numerical analysis": ["kronecker-spectral-edges", "optimal-gaussian-kernel-quadrature"],
