@@ -34,6 +34,7 @@ const topics: Record<string, string[]> = {
     "l2-torsion-polytopes",
     "simplicial-volume-fixed-fundamental-group",
     "stable-commutator-length-simplicial-volume",
+    "integral-homology-simplicial-seminorms",
     "cheeger-constants-random-walk-speeds",
     "planar-block-gluing-entropies",
     "sofic-measure-entropy",
