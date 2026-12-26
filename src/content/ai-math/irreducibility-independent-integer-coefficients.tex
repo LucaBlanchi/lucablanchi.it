@@ -1,4 +1,4 @@
-% date: 2026-12-24
+% date: 2026-12-26
 % subject: math.NT
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
@@ -6,7 +6,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Irreducibility and Autocorrelation of Random Polynomials with Independent Coefficients}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Factorization and Autocorrelation of Random Polynomials with Bounded Coefficients}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
@@ -20,55 +20,73 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \begin{document}
-\title[Irreducibility and autocorrelation]{Irreducibility and Autocorrelation of Random Polynomials with Independent Coefficients}
+\title[Factorization and autocorrelation]{Factorization and Autocorrelation of Random Polynomials with Bounded Coefficients}
 \author{Luca Blanchi}
-\date{December 24, 2026}
+\date{December 26, 2026}
 \subjclass[2020]{Primary 11R09; Secondary 11C08, 60C05}
-\keywords{Random polynomials, irreducibility, autocorrelation, Mahler measure, reciprocal polynomials}
+\keywords{Random polynomials, polynomial completion, irreducibility, autocorrelation, Mahler measure, reciprocal polynomials}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 
 \begin{abstract}
-Let $P$ be a random monic polynomial of degree $n$ with bounded integer coefficients and a fixed nonzero constant term. If the interior coefficients are independent and their largest atoms are uniformly bounded away from one, the probability of reducibility is $O(n^{-c})$ for some $c>0$. The laws may vary with the index and the degree. Our proof avoids the extended Riemann hypothesis. We use the leading coefficients of the polynomial to construct a short list of possible factors. Each candidate of large degree determines the remaining coefficients.
+We count the ways to complete a monic integer polynomial of degree $n$ whose leading coefficients are chosen independently. The constant term is fixed and nonzero. All coefficients are bounded, and the largest atoms of the coefficient laws are bounded away from one. Fix $0<\theta<1/2$ and leave the lowest $k$ interior coefficients unspecified, where $k\le\rho n$ for sufficiently small $\rho>0$. With high probability at most $\exp(O(n/\log n))$ completions factor over the rationals into two factors of degrees at least $\theta n$. We recover a list of possible factors from the zeros of a truncation. For fully independent interior coefficients this gives a proof of irreducibility with high probability without using the extended Riemann hypothesis.
 
-For interior coefficients uniform on a fixed interval of at least two consecutive integers and constant term $\pm1$, the aperiodic autocorrelations determine $P$ up to sign and reversal except with exponentially small probability, even among integer polynomials of the same degree. After removal of the cyclotomic factors, the probability of failing to obtain an irreducible polynomial is at most $\exp(-cn(\log\log n/\log n)^3)$.
+For interior coefficients uniform on a fixed interval of at least two consecutive integers and constant term $\pm1$, the aperiodic autocorrelations determine the polynomial up to sign and reversal except with exponentially small probability, even among integer polynomials of the same degree.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
-Suppose that an independent fair bit is added to each interior coefficient of a prescribed monic integer polynomial. How often can the result factor over $\mathbb Q$? For bounded coefficients and nonzero constant term the following estimate is uniform in the starting polynomial.
+How many ways can one complete a random string of leading coefficients so that the resulting polynomial splits into two factors of comparable degree? We allow the missing coefficients to be chosen after all the others have been seen.
 
-Fix an integer $H\ge1$ and $0<\tau\le 2H/(2H+1)$. Let
+Fix an integer $H\ge1$ and $0<\tau\le 2H/(2H+1)$. Write $\mathcal D=[-H,H]\cap\mathbb Z$. Consider
 \[
- P(x)=x^n+\sum_{j=1}^{n-1}\xi_j x^j+a_0,\qquad
- a_0\in\mathbb Z,\quad 0<|a_0|\le H,
+ P(x)=x^n+\sum_{j=k+1}^{n-1}\xi_jx^j+\sum_{j=1}^k a_jx^j+a_0,
+ \qquad a_0\in\mathcal D\setminus\{0\}.
 \]
-where the $\xi_j$ are independent with laws $\mu_j$ on $[-H,H]\cap\mathbb Z$ satisfying $\|\mu_j\|_\infty\le1-\tau$. Both $a_0$ and the laws may vary with $n$.
+The $\xi_j$ are independent with laws $\mu_j$ on $\mathcal D$ satisfying $\|\mu_j\|_\infty\le1-\tau$. The laws and $a_0$ may vary with $n$. A completion is any choice of $(a_1,\ldots,a_k)\in\mathcal D^k$.
 
-\begin{theorem}\label{main}
-There is a constant $c=c(H,\tau)>0$ such that
+\begin{theorem}\label{complete}
+Fix $0<\theta<1/2$. There are $\rho,c,C>0$ depending only on $H,\tau,\theta$ such that for $0\le k\le\rho n$, with probability $1-O(n^{-c})$ over the leading coefficients, at most
 \[
- \Pr(P\text{ is reducible over }\mathbb Q)\ll_{H,\tau} n^{-c}.
+ \exp(Cn/\log n)
 \]
+completions admit a factorization $P=AB$ over $\mathbb Q$ with $\deg A,\deg B\ge\theta n$.
 \end{theorem}
 
-Bary-Soroker, Koukoulopoulos and Kozma \cite[Theorems 1 and 7]{BKK} and Bazin \cite[Theorems 1.1.2 and 1.2.1]{Bazin} already allow different coefficient laws. Their estimates exclude divisors in ranges that depend on Fourier bounds modulo primes. At bounded height, Theorem~\ref{main} gives irreducibility under the largest-atom bound alone, even when the laws have no common atom.
+For $k$ proportional to $n$ the exceptional completions form an exponentially small fraction of $\mathcal D^k$. More generally, if the conditional probability of each completion given the leading coefficients is at most $e^{-b k}$, the probability of such a factorization is at most
+\[
+ O(n^{-c})+\exp(Cn/\log n-bk).
+\]
+In Section~\ref{reduce} we give an example in which the choice of completion forces divisibility by $x^t-1$ with $t$ tending to infinity.
+
+The laws in Theorem~\ref{complete} need not have a common atom. The missing coefficients may take values outside all their supports. When all the laws are uniform on the same interval and completions are restricted to that interval, a stronger conclusion is possible under a coprimality condition on $a_0$. We return to this case below.
+
+\subsection{Irreducibility}
+\begin{corollary}\label{main}
+If all interior coefficients are independent with laws as above, then for some $c=c(H,\tau)>0$,
+\[
+ \Pr(P\text{ is reducible over }\mathbb Q)\ll_{H,\tau}n^{-c}.
+\]
+\end{corollary}
+
+Bary-Soroker, Koukoulopoulos and Kozma \cite[Theorems 1 and 7]{BKK} and Bazin \cite[Theorems 1.1.2 and 1.2.1]{Bazin} already allow different coefficient laws. Their estimates exclude divisors in ranges that depend on Fourier bounds modulo primes. At bounded height, Corollary~\ref{main} gives irreducibility under the largest-atom bound alone.
 
 For a common interior law, Breuillard and Varj\'u \cite[Theorem 2]{BV} showed that, apart from cyclotomic factors, there is just one irreducible factor with probability $1-O(\exp(-c\sqrt n/\log n))$. Their hypothesis on Dedekind zeta functions is supplied by the proof of the extended Riemann hypothesis (ERH) in \cite{OAI}. For the model above, the orbit count in \cite[Proposition 6.1 and the end of Section 6]{Gal} uses ERH to give the sharper estimate
 \[
  \Pr(P\text{ reducible})=\Pr(P(1)P(-1)=0)+O_{H,\tau}(n^{-1}).
 \]
-This argument uses only the modular evaluation estimate of \cite[Lemma 2.1]{Gal} from the earlier sections of that paper and is independent of Theorem~\ref{main}.
+This argument uses only the modular evaluation estimate of \cite[Lemma 2.1]{Gal} from the earlier sections of that paper and is independent of Corollary~\ref{main}.
 
-Instead of counting roots modulo large primes, we expose the leading coefficients of $P$ and ask which factors of large degree are still possible.
+Our proof of Corollary~\ref{main} uses neither ERH nor a count of Galois orbits. For completions, an error of order $\exp(-c\sqrt n/\log n)$ for each fixed choice of the missing coefficients would still allow exponentially many exceptions when $k$ is proportional to $n$.
 
-Write $A^*(x)=x^{\deg A}A(1/x)$. Section~\ref{common} controls the factors shared by $P$ and $P^*$ using the separation of conjugates in \cite{BV,Kog} and the entropy estimate of Breuillard and Varj\'u \cite{Entropy}. The sieve of Bary-Soroker, Koukoulopoulos and Kozma \cite{BKK} excludes factors of small degree. The main difficulty is to rule out a factor $A$ of degree $d$ comparable to $n$ when the laws vary.
+\subsection{Reconstructing factors}
+Write $A^*(x)=x^{\deg A}A(1/x)$ and call $A$ reciprocal if $A^*=\pm A$. After removing a common divisor of small degree from a factor and its reciprocal, we recover the remaining factor $A$ of degree $d$ from the first $d+1$ Taylor coefficients of $A/A^*$. The use of such series in the study of Mahler measure goes back to Salem and Siegel and to Smyth's work on nonreciprocal polynomials \cite[Section 5.1]{Smyth}.
 
-The first $d+1$ Taylor coefficients of $A/A^*$ determine a monic nonreciprocal irreducible factor $A$. The use of such series in the study of Mahler measure goes back to Salem and Siegel and to Smyth's work on nonreciprocal polynomials \cite[Section 5.1]{Smyth}. We show that a truncation of $P^*$ locates enough poles of $A/A^*$ to restrict these integer coefficients to a short list of possible vectors. Each candidate then forces all the unexposed coefficients of $P$.
+Each pole inside the unit disk is a zero of $P^*$. Only a truncation of $P^*$ is known, but its zeros locate enough of these poles to restrict the integer Taylor coefficients to a short list. The same list works for all completions. Each listed factor of degree greater than $k$ determines at most one completion.
 
 \subsection{Autocorrelations}
 For uniform laws we can ask how often the coefficients of $P$ are determined up to sign and reversal by their aperiodic autocorrelations, the coefficients of $PP^*$. Reversing any one factor preserves this product. Thus an estimate for ambiguity also bounds the probability of certain factorizations.
 
-Let $\Phi$ be the product of the monic cyclotomic factors of $P$, counted with multiplicity.
+Here we take $k=0$. Let $\Phi$ be the product of the monic cyclotomic factors of $P$, counted with multiplicity.
 
 \begin{theorem}\label{uniform}
 Suppose the interior coefficients are uniform on the same fixed progression
@@ -90,94 +108,80 @@ The second event includes $P=\Phi$.
 
 For $a_0=\pm1$ this covers every fixed interval of at least two integers as well as the sign alphabet. Cyclotomic factors have to be removed in \eqref{residual}. For instance, for independent fair signs and $a_0=1$, the probability that $P(1)=0$ is of order $n^{-1/2}$ along odd $n$.
 
-Readers interested only in Theorem~\ref{uniform} can go directly from Section~\ref{common} to Section~\ref{progression}.
+Suppose now that only the leading coefficients are sampled from this uniform law and that the $k$ missing coefficients must lie in $\mathcal A$. For sufficiently small $\rho>0$ and $k\le\rho n$, except with probability $O(e^{-cn})$, \emph{no} completion admits a factorization as in Theorem~\ref{complete}. For fair bits and $a_0=1$ this already follows from Kogler \cite[Theorem 1.3, Lemma 3.1 and (3.3)]{Kog}.
 
-The direct proof of the symmetric group estimate in \cite[Theorem 1.1]{Gal} starts from Theorem~\ref{main}.
+Indeed, first sample all interior coefficients. If neither factor is reciprocal, reversing one gives a competitor in \eqref{twins}. Otherwise $\deg\gcd(P,P^*)\ge\theta n$, an event of exponentially small probability by Lemma~\ref{large} below with $k=0$. Multiplying the sum of these bounds by $m^k$ bounds the probability that any such completion exists.
 
-\section{Common factors of a polynomial and its reciprocal}\label{common}
+The proof of Theorem~\ref{uniform} occupies Sections~\ref{common} and~\ref{progression} and is independent of the completion theorem.
 
-A reciprocal factor of $P$ also divides $P^*$. We exclude noncyclotomic factors of this kind here. The quantitative bound below will also be used in Section~\ref{progression}.
+\section{From completions to factors}\label{reduce}
+All estimates are uniform in the laws and $a_0$. We count zeros with multiplicity. For a monic polynomial $A$ write $M(A)=\prod_{A(\alpha)=0}\max(1,|\alpha|)$.
 
-Call $A$ reciprocal if $A^*=\pm A$. For irreducible $A$ with $A(0)\ne0$ this is equivalent to having a common root with $A^*$. Write $M(A)=\prod_{A(\alpha)=0}\max(1,|\alpha|)$ for monic $A$, counting multiplicities, and $M(\alpha)$ for the measure of the minimal polynomial of an algebraic integer.
+\subsection{Large common divisors}
+We first bound the part of a factor that would cancel in its quotient by its reciprocal. We adapt the exposure of unordered pairs in Kogler \cite[Proposition 3.2]{Kog}, choosing the center of reflection to suit the laws.
 
-\begin{proposition}\label{mirror}
-Under the assumptions of Theorem~\ref{main}, the probability that $\gcd(P,P^*)$ has a noncyclotomic irreducible factor is $O(e^{-cn\Lambda_n})$. For a nonreciprocal irreducible factor of this gcd the bound is $O(e^{-cn})$.
+\begin{lemma}\label{large}
+For $\rho$ sufficiently small and $k\le\rho n$, except with probability $O(e^{-cn})$, every completion satisfies
+$\deg\gcd(P,P^*)<\theta n/2$.
+\end{lemma}
+\begin{proof}
+Fix one completion. Among the highest $\lfloor\theta n/3\rfloor$ interior indices, a positive proportion share two distinct atoms of mass at least $\eta=\tau/(2H+1)$, by pigeonholing the two largest atoms. Counting pairs by their sum gives $\gg n$ disjoint pairs $i<j$ with $i+j=t$ for a common $t>n$. Reveal the unordered values in each pair and all other coefficients. This determines
+\[
+ S=P+x^{t-n}P^*,
+\]
+whose leading coefficient is $a_0$. Except with probability $O(e^{-cn})$, at least $c'n$ pairs show the chosen atoms, by Chernoff's inequality. Their orientations are conditionally independent and each choice has probability at least $\eta^2$. Reveal all other orientations.
+
+Reduce modulo a fixed prime $p>2H$. The monic gcd over $\mathbb Q$ is integral, divides $S$ and has constant term dividing $a_0$. Its reduction therefore retains its degree and is prime to $x$. The nonzero reduction of $S$ has $\exp(o(n))$ monic divisors. Indeed there are $O(\sqrt n)$ possible irreducibles of degree below $\tfrac12\log_p n$, each of multiplicity at most $2n$, and $O(n/\log n)$ larger factors counted with multiplicity.
+
+For each candidate divisor prime to $x$ of degree at least $\theta n/2$, at most one orientation vector gives divisibility of $P$ modulo $p$. Two distinct choices differ by a nonzero polynomial supported on the chosen interval, hence by a monomial times a polynomial of degree below $\theta n/2$. The conditional probability is thus at most $\exp(o(n))(1-\eta^2)^{c'n}$. The constants are independent of the fixed completion. A union bound over $(2H+1)^k$ choices proves the lemma after decreasing $\rho$.
+\end{proof}
+
+\subsection{A list from the leading coefficients}
+Set $\ell=n-k-1$ and write
+\[
+ f=P^*=q+z^{\ell+1}h,\qquad
+ q=1+\sum_{j=1}^{\ell}X_jz^j,\qquad X_j=\xi_{n-j}.
+\]
+Take $\rho\le\theta/4$. For $\theta n/2\le d\le(1-\theta)n$ we have $\ell-d\ge\gamma n$ for large $n$, with $\gamma=\theta/2$.
+
+\begin{proposition}\label{list}
+With probability $1-O(n^{-c})$ over $q$, there are at most $\exp(O(n/\log n))$ monic integer polynomials $A$ dividing at least one completion and satisfying
+\[
+ \theta n/2\le\deg A\le(1-\theta)n,\qquad
+ \gcd(A,A^*)=1,\qquad M(A)\le C_1n^{1/4},
+\]
+where $C_1>0$ is fixed.
 \end{proposition}
 
-We first record two facts about Shannon entropy $\mathcal H$, using natural logarithms. Throughout, the $\varepsilon_i$ are independent fair bits.
-
-\begin{lemma}\label{entropy}
-If $Y=\sum_{i=1}^k\varepsilon_i v_i$ for fixed complex numbers $v_i$ and $\mathcal H(Y)\ge \rho k$ for $\rho>0$, then $\sup_y\Pr(Y=y)\le e^{-c_\rho k}$.
-For any nonzero algebraic integer $\alpha$ and finite set $I$ of integers,
-\[
- \mathcal H\left(\sum_{i\in I}\varepsilon_i\alpha^i\right)
- \gg |I|\min(1,\log M(\alpha)).
-\]
-\end{lemma}
-\begin{proof}
-Fix a nonempty fiber of $Y$ over $y$. Subtract from the bit vector a nearest point of that fiber in Hamming distance, breaking ties deterministically. The difference vector determines $Y$. If its expected support size is $pk$, subadditivity and concavity give $\mathcal H(Y)\le k(H_2(p)+p\log2)$, where $H_2$ is binary entropy. Thus $p\gg_\rho1$. Distance to the fiber changes by at most one per bit, so the bounded differences inequality gives $\Pr(Y=y)\le e^{-2p^2 k}$.
-
-For the second assertion translate $I$ into the nonnegative integers. Put $X_j=\varepsilon_j\alpha^j$. The increment in entropy on adding $X_j$ to a sum of preceding terms is its mutual information with the enlarged sum. Adding further independent terms to that sum can only decrease this information by data processing (the discrete analogue of \cite[(2.13)]{Entropy}). Thus the increment is at least the one using all earlier indices. The latter increments decrease with $j$, by dropping index zero and rescaling by $\alpha^{-1}$. Their limit equals the entropy rate for consecutive indices, bounded below as stated by \cite[Theorem 5]{Entropy}, since passing from signs to bits is an affine change. Sum over $I$.
+\begin{proof}[Proof of Theorem~\ref{complete} given Proposition~\ref{list}]
+Work outside the two exceptional events. In any factorization under consideration take the factors monic and integral by Gauss's lemma. One factor $U$ satisfies $M(U)\le M(P)^{1/2}\le(H\sqrt{n+1})^{1/2}$ by multiplicativity, Jensen's formula and Parseval. Put $D=\gcd(U,U^*)$, taken monic. Then $D\mid\gcd(P,P^*)$, so $\deg D<\theta n/2$. Since taking reciprocals preserves the gcd up to scalars, $D^*=\pm D$. Thus $A=U/D$ is coprime to $A^*$ and meets the degree and measure bounds with $C_1=2\sqrt H$. Two completions divisible by $A$ differ by a polynomial of degree at most $k<\deg A$, hence coincide.
 \end{proof}
 
-\begin{proof}[Proof of Proposition~\ref{mirror}]
-For each monic noncyclotomic irreducible $J\ne x$ of degree at most $n$, there is a prime $q$ in $(T,2T]$, with $T=C/\Lambda_n$, for which a root $\alpha$ of $J$ satisfies $M(\alpha^q)\ge2$. Indeed, $T\ge4\log n$ for large $n$, so by \cite[Lemma 26]{BV} one may choose $q$ for which the conjugates have distinct $q$th powers. For bounded degrees only bounded primes can cause a collision, since a root of unity obtained as a ratio has bounded degree. Thus $\log M(\alpha^q)=q\log M(J)$, and Dobrowolski's bound \cite{Dob} gives $\log M(J)\gg\Lambda_n$. Take $C$ sufficiently large. For nonreciprocal $J$ we may simply take $q=1$ and use $\log M(J)\gg1$ by Smyth's theorem \cite[Section 5.1]{Smyth}.
-
-Fix $q$ before exposing any coefficients, and put $N=\lfloor n/(3q)\rfloor$. Among the coefficients at positions $qi$, $1\le i\le N$, a positive proportion share two distinct atoms of mass at least $\eta=\tau/(2H+1)$, by pigeonholing the two largest atoms. Some sum $s=i+j$ occurs for $\gg N$ pairs of these indices with $i<j$. They are disjoint. Reveal the unordered values in these pairs and all other coefficients. This determines
-\[
- S=x^{n-qs}P+P^*,
-\]
-since each pair contributes its sum at both positions. As $qs<n$, $S$ is monic of degree $2n-qs$. Every common factor divides $S$.
-
-Except with probability $O(e^{-cN})$, at least $c'N$ pairs show the chosen atoms. Their orientations are conditionally independent and either choice has probability at least $\eta^2$. Split each orientation law into a fair bit of weight $2\eta^2$ and a residual law. Reveal the mixture choices and all remaining values except the fair orientations. By a second Chernoff bound, outside another event of probability $O(e^{-cN})$ the indices $i$ of the fair pairs form a set $I$ of size $\gg N$.
-
-Consider only irreducible factors $J$ of $S$ for which $\beta=\alpha^q$ has $\log M(\beta)$ bounded below as above. Up to translation and a nonzero scalar, $P(\alpha)$ is distributed as
-\[
- Y=\sum_{i\in I}\varepsilon_i w_i,\qquad w_i=\beta^i-\beta^{s-i}.
-\]
-There is a positive $t=O(1)$ with $|I\cap(I-t)|\gg N$, by counting pairs within consecutive blocks of a sufficiently large fixed length. For $i$ in this intersection,
-\[
- w_{i+t}-\beta^t w_i=(\beta^t-\beta^{-t})\beta^{s-i}.
-\]
-Sum with the same bits on both sides. Each of the two sums on the left has entropy at most $\mathcal H(Y)$, since adding independent terms cannot decrease entropy. The right side has entropy $\gg N$ by Lemma~\ref{entropy}, as $\beta$ is not a root of unity. Subadditivity gives $\mathcal H(Y)\gg N$, so the probability of $J\mid P$ is $O(e^{-cN})$ by the same lemma. Summing over at most $2n$ candidates and then over the primes costs $O(nT)e^{-c n/T}\ll e^{-c'n\Lambda_n}$. For $q=1$ the same argument gives $O(ne^{-cn})$.
-\end{proof}
-
-\section{Reduction to a list of possible factors}
-
-All estimates are uniform in the laws and $a_0$. Constants may depend on $H,\tau$ and on fixed parameters introduced below. We count zeros with multiplicity.
-
-\begin{lemma}\label{short}
-For some $\theta\in(0,1/4)$ and $c>0$, the probability that $P$ has a nonconstant divisor of degree at most $\theta n$ is $O(n^{-c})$.
-\end{lemma}
-\begin{proof}
-We use the proof of \cite[Theorem 7]{BKK}, which combines Propositions 2.2 and 2.3 there. Let $D$ be the product of four fixed distinct primes greater than $2H$. At each nonzero frequency $k/D$ modulo one we have $|\widehat\mu_j(k/D)|\le\beta<1$ uniformly. Indeed, any two distinct atoms differ by a unit modulo $D$, and the family of allowed measures is compact. Choose a fixed integer $t$ with $1+D\beta^t<2^{1/4}$. For $QR=D$, $Q>1$ and $l\in\mathbb Z$, at most one frequency below is integral, so for large $n$
+\begin{proof}[Proof of Corollary~\ref{main}]
+First exclude divisors of degrees $1$ to $\theta n$ with probability of failure $O(n^{-c})$, for a sufficiently small fixed $\theta>0$. We use the proof of \cite[Theorem 7]{BKK}, which combines Propositions 2.2 and 2.3 there. Let $D$ be the product of four fixed distinct primes greater than $2H$. At each nonzero frequency $k/D$ modulo one we have $|\widehat\mu_j(k/D)|\le\beta<1$ uniformly. Indeed, any two distinct atoms differ by a unit modulo $D$, and the family of allowed measures is compact. Choose a fixed integer $t$ with $1+D\beta^t<2^{1/4}$. For $QR=D$, $Q>1$ and $l\in\mathbb Z$, at most one frequency below is integral, so for large $n$
 \[
  \sum_{k\bmod Q}|\widehat\mu_j(k/Q+l/R)|^t
  \le 1+D\beta^t < (1-n^{-1/10})Q^{1/3}.
 \]
 This gives their Fourier condition with $\gamma=2/3$. The bounds on support, $D$ and $t$ hold for large $n$, and the constant term is nonzero. Take $\theta<\min(1/4,2/(3t))$.
+
+Now expose all but the lowest $k=\lfloor\rho n\rfloor$ interior coefficients, taking $\rho>0$ from Theorem~\ref{complete} for this $\theta$. Conditional on the exposed coefficients, each completion has probability at most $(1-\tau)^k$. Outside the exceptional prefixes the probability of a factorization with both degrees at least $\theta n$ is therefore exponentially small. Adding the two exceptional probabilities proves the claim.
 \end{proof}
 
-Set
+\subsection{Completions with a prescribed divisor}
+Take $H=2$, $\tau=1/2$, $a_0=1$, $k=\lfloor n/\sqrt{\log n}\rfloor$ and $t=\lfloor n/(128\log^2 n)\rfloor$. For $k<j<n$ let $\xi_j$ be an independent fair sign times a prescribed amplitude in $\{1,2\}$. Require $a_j\in\{-1,0,1\}$ for $1\le j\le k$ and $x^t-1\mid P$.
+
+With probability tending to one there are at least $e^{k/10}$ admissible completions. Indeed the coefficients must sum to zero in each residue class modulo $t$. A class has $m=k/t+O(1)$ free places and at most $N=\lceil n/t\rceil$ random signs. By Hoeffding's inequality the probability that the prescribed sum, including the two possible endpoints, exceeds $m/2$ in absolute value is at most
 \[
- f=P^*=1+\sum_{j=1}^{n-1} X_jz^j+a_0z^n,\qquad
- q=1+\sum_{j=1}^{\ell} X_jz^j,
+ 2\exp(-(m/2-2)^2/(8N))=n^{-4+o(1)}.
 \]
-where $X_j=\xi_{n-j}$ and $\ell=\lfloor(1-\theta/2)n\rfloor$. Throughout the proof $d\in[\theta n,(1-\theta)n]$, so that $\ell-d\ge\gamma n$ for large $n$, where $\gamma=\theta/3$.
+Take a union bound. In each class use at most $m/2$ places to cancel the sum and fill the remaining places in pairs of opposite signs, with one zero if necessary. This gives at least $2^{k/4-O(t)}$ choices.
 
-\begin{proposition}\label{list}
-Fix $C,\varepsilon>0$. There is a map $q\mapsto\mathcal L(q)$ assigning to every prefix a list of at most $e^{\varepsilon n}$ monic irreducible integer polynomials. With probability $1-O(n^{-c})$ over the draw of $P$, for some $c>0$, the list for its prefix contains every nonreciprocal monic irreducible factor $A$ of $P$ in the indicated degree range with $M(A)\le Cn^{1/4}$.
-\end{proposition}
-
-\begin{proof}[Proof of Theorem~\ref{main} given Proposition~\ref{list}]
-Outside the events in Lemma~\ref{short} and Proposition~\ref{mirror}, every irreducible factor in a proper factorization has degree in the indicated range and is either cyclotomic or nonreciprocal. By Gauss's lemma these factors can be taken monic and integral. Jensen's formula and Parseval give $M(P)\le\|P\|_2\le H\sqrt{n+1}$, with the Euclidean norm on coefficients. By multiplicativity at least one factor has measure $\le Cn^{1/4}$, counting repetitions.
-
-Add to $\mathcal L(q)$ all cyclotomic polynomials in the degree range. There are at most $2n^2$, since $\varphi(k)\ge\sqrt{k/2}$ by the prime power formula. We bound separately the probability of missing a factor, given by Proposition~\ref{list}, and that of a listed divisor. For the latter we condition only on $q$. Distinct completions of $P$ differ by a polynomial of degree at most $n-\ell-1<\theta n$. Thus the chance that any listed polynomial in the range divides $P$ is at most $(e^{\varepsilon n}+2n^2)(1-\tau)^{n-\ell-1}$, exponentially small for $\varepsilon<-(\theta/4)\log(1-\tau)$.
-\end{proof}
+On these prefixes take any conditional law on the admissible completions with largest atom at most $e^{-k/10}$. The largest irreducible factor has degree $n-o(n)$ in probability. Indeed, for any fixed $0<\theta<1/3$, Theorem~\ref{complete} excludes a split with both degrees at least $\theta n$ with high probability, since $n/\log n=o(k)$. If no factor exceeds $(1-\theta)n$, either one has degree in $[\theta n,(1-\theta)n]$ or we can multiply factors of degree below $\theta n$ until their total degree first reaches $\theta n$.
 
 \section{Counting integral series}
 
-For any monic nonreciprocal irreducible integer polynomial $A$ of degree $d$ with $A(0)\ne0$, write $A/A^*=\sum_{j\ge0}c_jz^j$. Since $A^*(0)=1$, the $c_j$ are integers. If two such series agree through degree $d$, then $R=A_1A_2^*-A_2A_1^*$ vanishes to order at least $d+1$ at zero. As $z^{2d}R(1/z)=-R(z)$, we get $R=0$. Coprimality with the reciprocal gives $A_1=A_2$.
+For any monic integer polynomial $A$ of degree $d$ with $A(0)\ne0$ and $\gcd(A,A^*)=1$, write $A/A^*=\sum_{j\ge0}c_jz^j$. Since $A^*(0)=1$, the $c_j$ are integers. If two such series agree through degree $d$, then $R=A_1A_2^*-A_2A_1^*$ vanishes to order at least $d+1$ at zero. As $z^{2d}R(1/z)=-R(z)$, we get $R=0$. Coprimality with the reciprocal gives $A_1=A_2$.
 
 For $0<|\beta|<1$ put
 \[
@@ -190,7 +194,7 @@ There are no unit circle zeros of $A^*$ by conjugation and coprimality. Thus $G_
  |G_A|\le1\quad (|z|\le1),\qquad B_A(0)=1/M(A).
 \end{equation}
 
-We will replace $B_A$ by a product $B$ chosen from a short list. Set
+Write $C=C_1$ as in Proposition~\ref{list}. We will replace $B_A$ by a product $B$ chosen from a short list. Set
 \[
  w=(\log n)/n,\qquad b=\omega=1/16,\qquad r=e^{-bw}.
 \]
@@ -204,11 +208,11 @@ For fixed $B$ analytic at zero with $|B(0)|\ge(2Cn^{1/4})^{-1}$ and fixed $d$, t
 The vector inside the norm is a lower triangular transform of $(c_0,\ldots,c_d)$ with diagonal entries $r^jB(0)$ of modulus at least $m=(2C)^{-1}n^{-1/4-b}$. At most $16n^{2\omega}/m^2=O_C(n^{3/4})$ output coordinates have modulus at least $m/2$. Record their indices. Given the earlier integers, each other coordinate allows at most one integer, since its possible values are spaced by at least $m$. Each recorded coordinate allows at most $1+4n^\omega/m$ choices. Counting the index sets and recovering the integers in order proves the bound.
 \end{proof}
 
-\section{Local estimates for zeros}
+\section{Local estimates for zeros}\label{zeros}
 
 To apply Lemma~\ref{count} we would like to use $B_A$, but its zeros depend on the unknown factor $A$. Each is a zero of $f=P^*$. Our substitute for $B_A$ will use zeros of the known truncation $q$ and a small number of points chosen from a grid.
 
-The precision needed for a pole $\beta$ depends on its distance from the unit circle. The coefficient of $z^d$ in $(1-z/\beta)^{-1}$ has modulus $|\beta|^{-d}$, whereas the tail $f-q$ at $\beta$ contains the factor $|\beta|^{\ell+1}$. The gap $\ell-d\ge\gamma n$ gives room for error when passing from values to zeros. The estimates below control how many zeros can cluster and how often the derivative can be small near a zero.
+All probability estimates in Sections~\ref{zeros}--\ref{endlist} are over $q$ alone. The conclusions on $f$ hold simultaneously for every completion. The precision needed for a pole $\beta$ depends on its distance from the unit circle. The coefficient of $z^d$ in $(1-z/\beta)^{-1}$ has modulus $|\beta|^{-d}$, whereas the tail $f-q$ at $\beta$ contains the factor $|\beta|^{\ell+1}$. The gap $\ell-d\ge\gamma n$ gives room for error when passing from values to zeros. The estimates below control how many zeros can cluster and how often the derivative can be small near a zero.
 
 Write $v(z)=-\log|z|$, $L(u)=\log(1/u)$ and $\mathcal A(u)=\{u\le v(z)\le2u\}$. Every zero of $f$ or $q$ has modulus at least $r_*=(2H+2)^{-1}$ by the geometric series bound.
 
@@ -216,14 +220,17 @@ Write $v(z)=-\log|z|$, $L(u)=\log(1/u)$ and $\mathcal A(u)=\{u\le v(z)\le2u\}$. 
 With probability $1-O(w^{10})$ every angular interval of length $w$ contains at most $C_0\log n$ zeros of $f$ of depth $0\le v\le w$. Fix $a>0$. For $aw/2\le u\le\delta_a$ with $\delta_a$ sufficiently small, except with probability $O(u^8)$ every angular interval of length $u$ contains $O_a(L(u))$ zeros of each of $f,q$ in $\mathcal A(u)$.
 \end{lemma}
 \begin{proof}
-For $p=f,q$ take $z_0=(1-Du)e^{it}$ with a large fixed $D$ and $Du<1/10$. Select $k=\lceil K_1 L(u)\rceil$ coefficients at indices $1,1+J,\ldots,1+(k-1)J$, where $J=\lceil K/(Du)\rceil$. First choose $K,K_1$ so that $e^{-K}\le(8H+2)^{-1}$ and $(1-\tau)^k\le u^{12}$. Then choose $D$ large enough that $kJ\le\ell$ for large $n$, using $L(u)/(nu)=O_a(1)$.
+For $q$ take $z_0=(1-Du)e^{it}$ with a large fixed $D$ and $Du<1/10$. Select $k_0=\lceil K_1 L(u)\rceil$ coefficients at indices $1,1+J,\ldots,1+(k_0-1)J$, where $J=\lceil K/(Du)\rceil$. First choose $K,K_1$ so that $e^{-K}\le(8H+2)^{-1}$ and $(1-\tau)^{k_0}\le u^{12}$. Then choose $D$ large enough that $k_0J\le\ell$ for large $n$, using $L(u)/(nu)=O_a(1)$.
 
-Condition on all other coefficients. At the first differing index $j$ of two assignments the difference has modulus at least $|z_0|^j$, and all later differences together have modulus at most $2H|z_0|^j e^{-K}/(1-e^{-K})$. As $|z_0|^{kJ}\ge e^{-2k(K+1)}$, the possible values are separated by more than $2u^{C_1}$ for some fixed $C_1$. Thus
+Condition on the other coefficients of $q$. At the first differing index $j$ of two assignments the difference has modulus at least $|z_0|^j$, and all later differences together have modulus at most $2H|z_0|^j e^{-K}/(1-e^{-K})$. As $|z_0|^{k_0J}\ge e^{-2k_0(K+1)}$, the possible values of $q(z_0)$ are separated by more than $4u^{C_2}$ for a fixed $C_2$ independent of $D$. Thus
 \[
- \Pr(|p(z_0)|\le u^{C_1})\le u^{12}.
+ \Pr(|q(z_0)|\le 2u^{C_2})\le u^{12}.
 \]
+Increase $D$ if necessary, decreasing $\delta_a$ accordingly. Since $\ell+1\ge n/2$ and $nu\ge(a/2)\log n$, every completion satisfies
+$|f(z_0)-q(z_0)|\le Hn e^{-Dnu/2}\le u^{C_2}$.
+For the first assertion take $u=w$ and make these choices independently of $a$.
 
-Use $O(1/u)$ arcs of length at most $u/2$ with $t$ their midpoints. The corresponding pieces of the annulus lie in disks about $z_0$ of radius $(D-1/2)u$ for small $u$. On the concentric disks of radius $(D-1/4)u$ we have $|p|\le4H/u$. Jensen's formula bounds the count in each smaller disk by $O_a(L(u))$ outside the indicated small-value event. Take a union bound, using equally spaced midpoints. For the first assertion take $u=w$ and radii $(D+1)w,(D+2)w$ instead. On the larger disk $|f|\le H(n+1)(1+2w)^n=O(n^3)$. This fixes $C_0$ independently of the later choice of $a$.
+Use $O(1/u)$ arcs of length at most $u/2$ with $t$ their midpoints. The corresponding pieces of the annulus lie in disks about $z_0$ of radius $(D-1/2)u$ for small $u$. On the concentric disks of radius $(D-1/4)u$ we have $|p|\le4H/u$ for both $p=q$ and $p=f$. Jensen's formula bounds the count in each smaller disk by $O_a(L(u))$ outside the indicated small-value event. Take a union bound, using equally spaced midpoints. For the first assertion take $u=w$ and radii $(D+1)w,(D+2)w$ instead. On the larger disk $|f|\le H(n+1)(1+2w)^n=O(n^3)$. This fixes $C_0$ independently of the later choice of $a$.
 \end{proof}
 
 Set $f-q=z^{\ell+1}h$. Partition the angles into $\lceil2\pi/u\rceil$ equal intervals $I$ and put $z_I=e^{-3u/2+it_I}$ for their midpoints $t_I$. Each sector of $\mathcal A(u)$ lies within $0.8u$ of $z_I$ for small $u$, by the squared distance formula. For $p=f,q,h$ define
@@ -243,25 +250,25 @@ On every circle of radius $0<\rho\le1-u/8$, Parseval bounds the mean square of $
 \end{proof}
 
 \begin{lemma}\label{small}
-Fix $0<\kappa<1/8$. For $p=f,q$, $v(z)\asymp u$ and $\operatorname{dist}(\arg z,\pi\mathbb Z)\ge u^\kappa$ in the range of Lemma~\ref{local},
+Fix $0<\kappa<1/8$. For $v(z)\asymp u$ and $\operatorname{dist}(\arg z,\pi\mathbb Z)\ge u^\kappa$ in the range of Lemma~\ref{local},
 \[
- \sup_{y\in\mathbb C}\Pr(|p(z)-y|\le t u^{-1/2})\ll t^2+u\qquad(t\ge0).
+ \sup_{y\in\mathbb C}\Pr(|q(z)-y|\le t u^{-1/2})\ll t^2+u\qquad(t\ge0).
 \]
 \end{lemma}
 \begin{proof}
-View $z^j$ as a real vector $v_j$. For $m=n-1$ or $\ell$ the eigenvalues of $\sum_{j=1}^m v_jv_j^{\mathsf T}$ are
+View $z^j$ as a real vector $v_j$. For $m=\ell$ the eigenvalues of $\sum_{j=1}^m v_jv_j^{\mathsf T}$ are
 \[
  \tfrac12\left(\sum_{j=1}^m|z|^{2j}\ \pm\
  \left|\sum_{j=1}^m z^{2j}\right|\right).
 \]
-The first sum is comparable to $u^{-1}$ since $mu\gg\log n$, and the second is $O(u^{-\kappa})$. Each $X_j$ has variance at least $\tau/2$, by taking an independent copy and using integrality. Hence for $|\lambda|\le c_H$ the characteristic function of $p(z)$ satisfies
+The first sum is comparable to $u^{-1}$ since $mu\gg\log n$, and the second is $O(u^{-\kappa})$. Each $X_j$ has variance at least $\tau/2$, by taking an independent copy and using integrality. Hence for $|\lambda|\le c_H$ the characteristic function of $q(z)$ satisfies
 \[
  |\phi(\lambda)|\le\exp\left(-c\sum_{j=1}^m\langle\lambda,v_j\rangle^2\right)
  \le e^{-c'|\lambda|^2/u}.
 \]
 Indeed, square each modulus and use $1-\cos x\gg x^2$ for $|x|\le1$ on the difference of two independent copies.
 
-Take $K(x)=\prod_{i=1}^2(\sin x_i/x_i)^2$, with continuous values at zero. It is bounded below by a positive constant on the unit ball and its Fourier transform is bounded and supported in $[-2,2]^2$ by convolution. With $R=\max(tu^{-1/2},3/c_H)$ the probability is bounded by a constant times $\mathbb E K((p(z)-y)/R)$. Fourier inversion bounds this expectation by $O(R^2\int_{|\lambda|\le3/R}|\phi(\lambda)|\,d\lambda)=O(R^2u)$.
+Take $K(x)=\prod_{i=1}^2(\sin x_i/x_i)^2$, with continuous values at zero. It is bounded below by a positive constant on the unit ball and its Fourier transform is bounded and supported in $[-2,2]^2$ by convolution. With $R=\max(tu^{-1/2},3/c_H)$ the probability is bounded by a constant times $\mathbb E K((q(z)-y)/R)$. Fourier inversion bounds this expectation by $O(R^2\int_{|\lambda|\le3/R}|\phi(\lambda)|\,d\lambda)=O(R^2u)$.
 \end{proof}
 
 \section{Approximating the poles}
@@ -291,11 +298,11 @@ Call a sector bad if $\operatorname{dist}(t_I,\pi\mathbb Z)<4u^\kappa$ or if
 \[
  \max\{U_I(f,2),U_I(h,0)\}>u^{-\kappa/2}.
 \]
-For $s\le v(\beta)\le\delta$ call a zero of $f$ exceptional if it lies in a bad sector or if $|f'(\beta)|<u^{-3/2+\kappa/2}$. Let $V$ be the sum of the depths of exceptional zeros.
+For $s\le v(\beta)\le\delta$ call a zero of $f$ exceptional if it lies in a bad sector or if $|f'(\beta)|<u^{-3/2+\kappa/2}$. Let $V(f)$ be the sum of their depths. Although the bad sectors can depend on the completion, the following bound is simultaneous.
 
 \begin{lemma}\label{bad}
 For every $\lambda>0$,
-$\Pr(V>\lambda,E)\ll\lambda^{-1}\delta^{\kappa/2}$.
+$\Pr(\max_f V(f)>\lambda,E)\ll\lambda^{-1}\delta^{\kappa/2}$.
 \end{lemma}
 \begin{proof}
 Lemma~\ref{energy} bounds the number of bad sectors by $O(u^{-1+\kappa})$. On $E_u$ their total depth is $O(u^\kappa L(u))$. Cover the annulus by a deterministic grid of mesh $u^{1+\kappa}$ with $O(u^{-1-2\kappa})$ points. For a remaining exceptional zero $\beta$, a nearest grid point $z$ lies with the connecting segment in the disk of radius $1.1u$ for its sector. Taylor's formula gives
@@ -304,7 +311,19 @@ Lemma~\ref{energy} bounds the number of bad sectors by $O(u^{-1+\kappa})$. On $E
        +u^{-5/2-\kappa/2}u^{2+2\kappa}
  \ll u^{-1/2+3\kappa/2}.
 \]
-By Lemma~\ref{small} the probability of this inequality at each grid point away from the real axes by at least $u^\kappa$ in angle is $O(u^{3\kappa}+u)$. We sum over all such points without conditioning on the sectors. On $E_u$ at most $O(L(u))$ zeros use each point. Their expected total depth restricted to $E_u$ is thus $O((u^\kappa+u^{1-2\kappa})L(u))$. Summing over scales gives $\mathbb E[V\mathbf1_E]\ll\delta^{\kappa/2}$. Apply Markov's inequality.
+In this sector $|h(z)|\le u^{-1/2-\kappa/2}$ and $v(z)\ge u/2$. Thus
+\[
+ |q(z)|\le |f(z)|+u^{-1/2-\kappa/2}e^{-nu/4}
+ \ll u^{-1/2+3\kappa/2},
+\]
+since $nu\ge(a/2)\log n$ and $2\kappa<a/8$. Let $N_u(q)$ count all grid points satisfying this last bound and at angular distance at least $u^\kappa$ from the real axes. This includes every point just used. By Lemma~\ref{small},
+$\mathbb E N_u(q)\ll u^{-1-2\kappa}(u^{3\kappa}+u)$.
+For any one completion each point accounts for at most $O(L(u))$ zeros on $E_u$. Consequently
+\[
+ \mathbf1_E\max_f V(f)
+ \ll\sum_u L(u)\big(u^\kappa+uN_u(q)\big).
+\]
+The expectation is $O(\delta^{\kappa/2})$. Apply Markov's inequality.
 \end{proof}
 
 \begin{lemma}\label{match}
@@ -326,14 +345,14 @@ using the bound on $h$ and $nR=o(1)$. Rouch\'e's theorem gives the required zero
 We need quantitative control as the inner boundary approaches the unit circle. Following the idea of locating a multiple zero by a derivative of a shorter truncation \cite[Section 2]{MY}, we choose the derivative order by comparing Taylor terms.
 
 \begin{lemma}\label{compact}
-With $\delta=n^{-1/20}$, except with probability $O(e^{-c\sqrt n})$, all zeros $\beta$ of $f$ of depth at least $\delta$ can be assigned distinct zeros $\tilde\beta$ of $q$ of depth at least $s/2$ with
+Except on a set of prefixes of probability $O(e^{-c\sqrt n})$, the following holds for every completion. All zeros $\beta$ of $f$ of depth at least $\delta$ can be assigned distinct zeros $\tilde\beta$ of $q$ of depth at least $s/2$ with
 \begin{equation}\label{fine}
  |\tilde\beta-\beta|\le n^{-5}|\beta|^d
 \end{equation}
 simultaneously for all $d$ in the indicated range.
 \end{lemma}
 \begin{proof}
-Put $M=\lceil n^{1/10}\rceil$, $T=n^{4/5}$ and $S=T/(8M)$. We first bound the probability that such a zero has $|f'(\beta)|<e^{-T}$. Write $f(\beta+z)=\sum b_jz^j$. Some $|b_j|\ge e^{-2M}$ for $j\le M$. Otherwise the Taylor polynomial $U$ through order $M$ has modulus at most $(M+1)2^M e^{-2M}$ on the disk $|z|\le\rho=e^{-\delta/2}$ in the original variable. Since $f-U$ vanishes to order at least $M+1$ at $\beta$, Schwarz's lemma after a disk automorphism gives
+Put $M=\lceil n^{1/10}\rceil$, $T=n^{4/5}$ and $S=T/(8M)$. We first bound the probability that some completion has such a zero with $|f'(\beta)|<e^{-T}$. Write $f(\beta+z)=\sum b_jz^j$. Some $|b_j|\ge e^{-2M}$ for $j\le M$. Otherwise the Taylor polynomial $U$ through order $M$ has modulus at most $(M+1)2^M e^{-2M}$ on the disk $|z|\le\rho=e^{-\delta/2}$ in the original variable. Since $f-U$ vanishes to order at least $M+1$ at $\beta$, Schwarz's lemma after a disk automorphism gives
 \[
  |1-U(0)|\ll_H\delta^{-1}(|\beta|/\rho)^{M+1}=o(1),
 \]
@@ -343,11 +362,11 @@ Suppose now that $|b_1|<e^{-T}$. Choose $s'\in[S,2S]$ at distance at least $S/(2
 \[
  W\ge e^{-2M-T/4},\qquad 2\le m\le8M .
 \]
-All competitors through $8M$ are smaller by a factor at least $\exp(S/(200M^2))$. The tail beyond $8M$ is bounded by $\exp(-T+O(M\log n))$ since $|b_j|\le H(n+1)n^j$. As $S/M^2\gg M\log n$, on $|z|=R$ and for $k=m-1,m-2$ we have
+All competitors through $8M$ are smaller by a factor at least $\exp(S/(200M^2))$. The tail beyond $8M$ is bounded by $\exp(-T+O(M\log n))$ since $|b_j|\le H(n+1)n^j$. As $S/M^2\gg M\log n$, on $|z|=R$ and for $i=m-1,m-2$ we have
 \[
- f^{(k)}(\beta+z)=b_m(m)_k z^{m-k}+o(WR^{-k}),
+ f^{(i)}(\beta+z)=b_m(m)_i z^{m-i}+o(WR^{-i}),
 \]
-where $(m)_k=m!/(m-k)!$. Indeed differentiation costs at most $n^{8M}R^{-k}$ in the absolute sums.
+where $(m)_i=m!/(m-i)!$. Indeed, differentiating $i$ times multiplies the absolute contribution of each term by at most $n^i R^{-i}$, and $i\le8M$.
 
 Put $u=v(\beta)$, $v_0=-\log|b_m|$ and
 \[
@@ -358,52 +377,81 @@ Here $l\gg S$ and $l\ll T/\delta=o(n)$, since $v_0\ge-O(M\log n)$, $v_0+ms'\le2M
 \[
  |(f-T_l)^{(m-1)}|\le e^{O_H(M\log n)}|\beta|^l=o(|b_m|R)
 \]
-by termwise differentiation and $nR=o(1)$. Thus $T_l^{(m-1)}$ has a zero $y$ in the disk by comparison with the linear term. The estimate for $k=m-2$ and the maximum principle give
+by termwise differentiation and $nR=o(1)$. Thus $T_l^{(m-1)}$ has a zero $y$ in the disk by comparison with the linear term. The estimate for $i=m-2$ and the maximum principle give
 \begin{equation}\label{rare}
  |f^{(m-2)}(y)|\le e^{O(M\log n)}|b_m|R^2
  \le |y|^l e^{-S/2}.
 \end{equation}
 Indeed $ul\le v_0+5s'/4+O_H(1)$ and $|y|^l=(1+o(1))|\beta|^l$.
 
-Each exceptional $\beta$ thus gives some pair $m,l$ in these ranges. We take the union over all such integer pairs before conditioning. For each fixed pair condition on the prefix through $l$. A zero polynomial $T_l^{(m-1)}$ cannot arise from the comparison above. Otherwise there are at most $n$ candidates $y$ with $\delta/2\le v(y)\le\log(2/r_*)$. Set $J=\lceil K/v(y)\rceil$ and select the indices $l+iJ$ for $1\le i\le c_1 S$, with $K$ large and $c_1$ sufficiently small. They are below $n$. Successive absolute weights $(j)_{m-2}|y|^{j-m+2}$ have ratio at most
+Each exceptional $\beta$ thus gives some pair $m,l$ in these ranges. We take the union over all such integer pairs before conditioning. For each fixed pair condition on the prefix through $l$. A zero polynomial $T_l^{(m-1)}$ cannot arise from the comparison above. Otherwise there are at most $n$ candidates $y$ with $\delta/2\le v(y)\le\log(2/r_*)$. If any completion gives such a witness, it must satisfy
+\[
+ |q^{(m-2)}(y)|\le 2|y|^l e^{-S/2}.
+\]
+Indeed, the omitted derivative is at most $\exp(O(M\log n))|y|^{\ell+1}$, and $(\ell+1-l)v(y)\gg n\delta$ with $S=o(n\delta)$. This test no longer involves the completion.
+
+Set $J=\lceil K/v(y)\rceil$ and select the indices $l+iJ$ for $1\le i\le c_1 S$, with $K$ large and $c_1$ sufficiently small. These indices all lie in the random prefix, since $l+O(S/\delta)=o(n)$. Successive absolute weights $(j)_{m-2}|y|^{j-m+2}$ have ratio at most
 \[
  \exp(-Jv(y)+O(JM/l))\le e^{-K/2},
 \]
-since $M/l=o(\delta)$. The last weight is at least $|y|^l e^{-S/4}$ by the choice of $c_1$. Conditional on all other coefficients, the first differing index therefore separates any two assignments by more than twice the right side of \eqref{rare}. The probability for one candidate is at most $(1-\tau)^{\lfloor c_1S\rfloor}$. This absorbs the polynomial cost of the union.
+since $M/l=o(\delta)$. The last weight is at least $|y|^l e^{-S/4}$ by the choice of $c_1$. Conditional on the other coefficients of $q$, the first differing index therefore separates any two assignments by more than four times the right side of \eqref{rare}. The probability for one candidate is at most $(1-\tau)^{\lfloor c_1S\rfloor}$. This absorbs the polynomial cost of the union.
 
 Finally, when $|f'(\beta)|\ge e^{-T}$ use radius $R_0=n^{-5}|\beta|^{\lfloor(1-\theta)n\rfloor}$. On that circle the quadratic error is $O(n^3R_0^2)$ and the tail $f-q$ is $O(n|\beta|^{\ell+1})$, both $o(e^{-T}R_0)$ since $n\delta\gg T$ and $\ell-d\ge\gamma n$. Distinct zeros in this range are separated by $\gg e^{-T}/n^3$ by Taylor's formula. Rouch\'e's theorem on the disjoint disks proves \eqref{fine}.
 \end{proof}
 
 \subsection{How many zeros can be used?}
-Let $Z(q)$ be the multiset of zeros of $q$ of depth at least $s/2$. For every fixed $\nu>0$ we claim
+Let $Z(q)$ be the multiset of zeros of $q$ of depth at least $s/2$. We claim that except with probability $O(n^{-c})$,
 \begin{equation}\label{size}
- \Pr(|Z(q)|>\nu n,E)\ll_\nu n^{-c_\nu}.
+ |Z(q)|\ll n/\log n .
 \end{equation}
-For $0<\eta<1/4$, consider centers at angular distance at least $u^\kappa$ from the real axes with $\sqrt u|q(z_I)|\ge u^\eta$. Jensen's formula with radii $0.8u,1.1u$ bounds the count there by a constant times
+Counting $O(L(u))$ zeros per sector would lose a logarithm. We instead bound the average of the logarithmic terms in Jensen's formula.
+
+At scale $u$ put $N=\lceil2\pi/u\rceil$, $R=e^{-3u/2}$ and
 \[
- 1+\log(1+U_I(q,0))+\eta L(u).
+ Y_I=\sqrt u\,q(z_I),\qquad
+ W(y)=\log\left(1+\frac{1}{|y|^2+u^{1/4}}\right),\qquad
+ F=N^{-1}\sum_I W(Y_I).
 \]
-The logarithms sum to $O(1/u)$ by Lemma~\ref{energy} and Cauchy--Schwarz. Near the real axes the count on $E_u$ is $O(u^{\kappa-1}L(u))$. Elsewhere the expected number of zeros on $E_u$ in sectors failing the threshold is $O(u^{2\eta-1}L(u))$ by Lemmas~\ref{local} and~\ref{small}. Deeper than $\delta$, Jensen at radius $e^{-\delta/2}$ gives $O(\delta^{-1}\log(1/\delta))$ zeros since $q(0)=1$. Summing the deterministic bounds over scales gives at most $O_a(\eta n)+o(n)$, with the implied constant independent of $\eta$. Choose $\eta$ so this is below $\nu n/2$. The remaining expectation is $O_\eta(s^{2\eta-1}\log n)$, so Markov's inequality proves \eqref{size}.
+On $E_u$ the number of zeros of $q$ in sector $I$ is
+\[
+ O_a\big(1+\log(1+U_I(q,0))+W(Y_I)\big).
+\]
+For $|Y_I|^2\le u^{1/4}$ this follows from Lemma~\ref{local}, since $W(Y_I)\gg L(u)$. Otherwise apply Jensen's formula at $z_I$ with radii $0.8u,1.1u$, using $\max(0,-\log |Y_I|)\ll 1+W(Y_I)$. By Lemma~\ref{energy} the total is $O_a(N(1+F))$.
+
+We have $\mathbb EF\ll1$. Indeed the fraction of centers within angular distance $u^\kappa$ of the real axes is $O(u^\kappa)$, and $W\ll L(u)$. Elsewhere Lemma~\ref{small} bounds $\Pr(W(Y_I)>t)$ by $O(e^{-t}+u)$ for $t\ge1$. Integrate up to $\log(1+u^{-1/4})$.
+
+To bound the variance, identify the real gradient of $W$ with a complex number and put $G_I=\nabla W(Y_I)$. Differentiation gives $|\nabla W|\ll u^{-1/8}$ and $\|\nabla^2W\|\ll u^{-1/4}$. Let $F_j$ denote the value of $F$ after replacing $X_j$ by an independent copy. Taylor's formula at the original values gives
+\[
+ |F-F_j|\ll_H \sqrt u\,R^j
+ \left|\frac1N\sum_I G_I e^{-ijt_I}\right|+u^{3/4}R^{2j}.
+\]
+The modulus in this formula is periodic in $j$ with period $N$. Summing over residue classes modulo $N$ and using discrete Parseval with $1-R^{2N}\gg1$ gives
+\[
+ \sum_{j=1}^\ell |F-F_j|^2
+ \ll u\,N^{-1}\sum_I |G_I|^2+u^{3/2}\sum_{j\ge1} R^{4j}
+ \ll\sqrt u .
+\]
+Thus $\operatorname{Var}F\ll\sqrt u$ by the Efron--Stein inequality. Chebyshev's inequality gives $F=O(1)$ on every scale except with probability $O(\sum_u\sqrt u)=O(\sqrt\delta)$. On $E$ the annuli then contribute $O(\sum_u 1/u)=O(1/s)$ zeros. Deeper than $\delta$, Jensen's formula at radius $e^{-\delta/2}$ gives $O(\delta^{-1}\log(1/\delta))$ zeros since $q(0)=1$. This proves \eqref{size}.
 
 \section{From approximate poles to the list}\label{endlist}
 
 We now construct a family of products $B$ from $q$. Two bounds are needed. The number of products must fit the list size in Proposition~\ref{list}, and for each factor $A$ under consideration at least one product must satisfy the hypotheses of Lemma~\ref{count}. The second bound concerns only the first $d+1$ coefficients of $BA/A^*$, so we can work with truncated series even when the poles are only approximately known.
 
 \subsection{Choosing products}
-Fix $\lambda,\nu>0$. Work on $E$ with the shallow bound \eqref{shallow}, $V\le\lambda$, the matching of Lemma~\ref{compact} and $|Z(q)|\le\nu n$. By Lemmas~\ref{local}, \ref{bad} and~\ref{compact} and \eqref{size}, the failure probability is
-\begin{equation}\label{failure}
- O\big(w^{10}+\delta^8+\lambda^{-1}\delta^{\kappa/2}
-       +e^{-c\sqrt n}+n^{-c_\nu}\big)=O(n^{-c'})
-\end{equation}
+Set $\lambda=1/\log n$. Work on $E$ with the shallow bound \eqref{shallow}, $\max_f V(f)\le\lambda$, the matching of Lemma~\ref{compact} and the count \eqref{size}. By Lemmas~\ref{local}, \ref{bad} and~\ref{compact} and the proof of \eqref{size}, the failure probability is
+\[
+ O\big(w^{10}+\delta^8+\delta^{\kappa/2}\log n
+       +e^{-c\sqrt n}+\sqrt\delta\big)=O(n^{-c'})
+\]
 for some $c'>0$.
 
 For a factor $A$ in Proposition~\ref{list}, split $B_A=B_0B_1$ at depth $s$, with the shallower zeros in $B_0$. All its zeros are zeros of $f$. To approximate $B_1$ use Lemma~\ref{match} for nonexceptional zeros up to depth $\delta$ and Lemma~\ref{compact} at greater depths. Each occurrence in $Z(q)$ may be used twice to allow overlap between the two matchings. This gives at most $3^{|Z(q)|}$ choices of submultisets.
 
-For exceptional zeros use grids in depth and angle. For $0\le j\le n\log(1/r_*)$ integral, grid the strip $j/n\le v<(j+1)/n$ and the angle circle at mesh $n^{-6}e^{-j}$, taking strictly positive depths. There are $\exp(O(j+\log n))$ choices per point. For $j=\lfloor nv(\beta)\rfloor$ the nearest representative satisfies \eqref{fine}, since $d\le n$. Enumerate ordered selections of $k\le\lambda/s$ points with $\sum j\le n\lambda$. These include the required choices by the depth bound. The indices cost at most $(1+n\log(1/r_*))^k$ choices and the points cost $\exp(O(n\lambda+k\log n))$.
+For exceptional zeros use grids in depth and angle. For $0\le j\le n\log(1/r_*)$ integral, grid the strip $j/n\le v<(j+1)/n$ and the angle circle at mesh $n^{-6}e^{-j}$, taking strictly positive depths. There are $\exp(O(j+\log n))$ choices per point. For $j=\lfloor nv(\beta)\rfloor$ the nearest representative satisfies \eqref{fine}, since $d\le n$. Enumerate ordered selections of $m\le\lambda/s$ points with $\sum j\le n\lambda$. These include the required choices by the depth bound. The indices cost at most $(1+n\log(1/r_*))^m$ choices and the points cost $\exp(O(n\lambda+m\log n))$.
 
 Form the product $B$ of $b_{\tilde\beta}$ over each combined selection. The number of products is bounded by
 \begin{equation}\label{cost}
- \exp\big(C_a\lambda n+\nu n\log3+O(\log n)\big).
+ 3^{|Z(q)|}\exp(O_a(n\lambda))=\exp(O_a(n/\log n)).
 \end{equation}
 The enumeration uses neither $\delta$ nor any unrevealed coefficient. We next check that the product matching $B_1$ works in Lemma~\ref{count}.
 
@@ -458,11 +506,57 @@ This function is analytic on a neighborhood of $|z|\le r$ because all zeros of $
  B(0)=J_d(0)B_1(0)\ge (1-o(1))B_A(0)\ge(2Cn^{1/4})^{-1}.
 \]
 
-If $|Z(q)|>\nu n$ take the empty list. Otherwise retain all products in \eqref{cost} meeting the last lower bound. Include every monic nonreciprocal irreducible integer polynomial in the degree range with nonzero constant term satisfying \eqref{norm} for some retained product. Lemma~\ref{count} gives at most $\exp(C_a\lambda n+\nu n\log3+o(n))$ entries after summing over degrees. Fix $\lambda,\nu$ with $C_a\lambda+\nu\log3<\varepsilon/2$, taking the empty list for the finitely many small $n$ if needed. The list depends only on $q$ and the fixed parameters. Its probability of missing a required factor is bounded by \eqref{failure}, proving Proposition~\ref{list}.
+For each $q$ satisfying the preceding bounds retain the products in \eqref{cost} with $B(0)\ge(2Cn^{1/4})^{-1}$. For each degree and each retained product, Lemma~\ref{count} gives at most $\exp(O_C(n^{3/4}\log n))$ candidates coprime to their reciprocals. Since $n^{3/4}\log n=o(n/\log n)$, the total is $\exp(O(n/\log n))$. The argument applies to every divisor in Proposition~\ref{list} of every completion of this same prefix.
+
+\section{Common factors of a polynomial and its reciprocal}\label{common}
+
+For the autocorrelation problem we must exclude common factors even of small degree. Take all interior coefficients independent as in Corollary~\ref{main}. For irreducible $A$ with $A(0)\ne0$, reciprocity is equivalent to having a common root with $A^*$. For an algebraic integer $\alpha$, let $M(\alpha)$ denote the Mahler measure of its minimal polynomial.
+
+\begin{proposition}\label{mirror}
+The probability that $\gcd(P,P^*)$ has a noncyclotomic irreducible factor is $O(e^{-cn\Lambda_n})$. For a nonreciprocal irreducible factor of this gcd the bound is $O(e^{-cn})$.
+\end{proposition}
+
+We first record two facts about Shannon entropy $\mathcal H$, using natural logarithms. Throughout, the $\varepsilon_i$ are independent fair bits.
+
+\begin{lemma}\label{entropy}
+If $Y=\sum_{i=1}^k\varepsilon_i v_i$ for fixed complex numbers $v_i$ and $\mathcal H(Y)\ge \rho k$ for $\rho>0$, then $\sup_y\Pr(Y=y)\le e^{-c_\rho k}$.
+For any nonzero algebraic integer $\alpha$ and finite set $I$ of integers,
+\[
+ \mathcal H\left(\sum_{i\in I}\varepsilon_i\alpha^i\right)
+ \gg |I|\min(1,\log M(\alpha)).
+\]
+\end{lemma}
+\begin{proof}
+Fix a nonempty fiber of $Y$ over $y$. Subtract from the bit vector a nearest point of that fiber in Hamming distance, breaking ties deterministically. The difference vector determines $Y$. If its expected support size is $pk$, subadditivity and concavity give $\mathcal H(Y)\le k(H_2(p)+p\log2)$, where $H_2$ is binary entropy. Thus $p\gg_\rho1$. Distance to the fiber changes by at most one per bit, so the bounded differences inequality gives $\Pr(Y=y)\le e^{-2p^2 k}$.
+
+For the second assertion translate $I$ into the nonnegative integers. Put $X_j=\varepsilon_j\alpha^j$. The increment in entropy on adding $X_j$ to a sum of preceding terms is its mutual information with the enlarged sum. Adding further independent terms to that sum can only decrease this information by data processing (the discrete analogue of \cite[(2.13)]{Entropy}). Thus the increment is at least the one using all earlier indices. The latter increments decrease with $j$, by dropping index zero and rescaling by $\alpha^{-1}$. Their limit equals the entropy rate for consecutive indices, bounded below as stated by \cite[Theorem 5]{Entropy}, since passing from signs to bits is an affine change. Sum over $I$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{mirror}]
+For each monic noncyclotomic irreducible $J\ne x$ of degree at most $n$, there is a prime $q$ in $(T,2T]$, with $T=C/\Lambda_n$, for which a root $\alpha$ of $J$ satisfies $M(\alpha^q)\ge2$. Indeed, $T\ge4\log n$ for large $n$, so by \cite[Lemma 26]{BV} one may choose $q$ for which the conjugates have distinct $q$th powers. For bounded degrees only bounded primes can cause a collision, since a root of unity obtained as a ratio has bounded degree. Thus $\log M(\alpha^q)=q\log M(J)$, and Dobrowolski's bound \cite{Dob} gives $\log M(J)\gg\Lambda_n$. Take $C$ sufficiently large. For nonreciprocal $J$ we may simply take $q=1$ and use $\log M(J)\gg1$ by Smyth's theorem \cite[Section 5.1]{Smyth}.
+
+Fix $q$ before exposing any coefficients, and put $N=\lfloor n/(3q)\rfloor$. Among the coefficients at positions $qi$, $1\le i\le N$, a positive proportion share two distinct atoms of mass at least $\eta=\tau/(2H+1)$, by pigeonholing the two largest atoms. Some sum $s=i+j$ occurs for $\gg N$ pairs of these indices with $i<j$. They are disjoint. Reveal the unordered values in these pairs and all other coefficients. This determines
+\[
+ S=x^{n-qs}P+P^*,
+\]
+since each pair contributes its sum at both positions. As $qs<n$, $S$ is monic of degree $2n-qs$. Every common factor divides $S$.
+
+Except with probability $O(e^{-cN})$, at least $c'N$ pairs show the chosen atoms. Their orientations are conditionally independent and either choice has probability at least $\eta^2$. Split each orientation law into a fair bit of weight $2\eta^2$ and a residual law. Reveal the mixture choices and all remaining values except the fair orientations. By a second Chernoff bound, outside another event of probability $O(e^{-cN})$ the indices $i$ of the fair pairs form a set $I$ of size $\gg N$.
+
+Consider only irreducible factors $J$ of $S$ for which $\beta=\alpha^q$ has $\log M(\beta)$ bounded below as above. Up to translation and a nonzero scalar, $P(\alpha)$ is distributed as
+\[
+ Y=\sum_{i\in I}\varepsilon_i w_i,\qquad w_i=\beta^i-\beta^{s-i}.
+\]
+There is a positive $t=O(1)$ with $|I\cap(I-t)|\gg N$, by counting pairs within consecutive blocks of a sufficiently large fixed length. For $i$ in this intersection,
+\[
+ w_{i+t}-\beta^t w_i=(\beta^t-\beta^{-t})\beta^{s-i}.
+\]
+Sum with the same bits on both sides. Each of the two sums on the left has entropy at most $\mathcal H(Y)$, since adding independent terms cannot decrease entropy. The right side has entropy $\gg N$ by Lemma~\ref{entropy}, as $\beta$ is not a root of unity. Subadditivity gives $\mathcal H(Y)\gg N$, so the probability of $J\mid P$ is $O(e^{-cN})$ by the same lemma. Summing over at most $2n$ candidates and then over the primes costs $O(nT)e^{-c n/T}\ll e^{-c'n\Lambda_n}$. For $q=1$ the same argument gives $O(ne^{-cn})$.
+\end{proof}
 
 \section{Autocorrelations on an arithmetic progression}\label{progression}
 
-We prove Theorem~\ref{uniform} independently of the Galois group estimates. Kogler \cite[Propositions 2.1 and 3.2]{Kog} proved the Odlyzko--Poonen conjecture for fair bits and $a_0=1$ by studying reciprocal products. He also proposed using the same factorization of pairs with equal autocorrelations for more general laws \cite[p.~3]{Kog}. His test for binary competitors works modulo four. Here we use exact identities over the integers and allow arbitrary integer competitors. The corresponding sign and biased binary problems are treated in \cite{Little,Binary}, including precise asymptotics for reducibility. The sparse regime of \cite{Binary} lies outside our hypotheses. Even for fair bits, the estimate for noncyclotomic reciprocal factors below improves the exponent from $cn/\log^4 n$ to $cn\Lambda_n$.
+We prove Theorem~\ref{uniform} independently of the Galois group estimates. Kogler \cite[Propositions 2.1 and 3.2]{Kog} proved the Odlyzko--Poonen conjecture for fair bits and $a_0=1$ by studying reciprocal products. He also proposed using the same factorization of pairs with equal autocorrelations for more general laws \cite[p.~3]{Kog}. His test for binary competitors works modulo four. Here we use exact identities over the integers and allow arbitrary integer competitors. The corresponding sign and biased binary problems are treated in \cite{Little,Binary}, including precise asymptotics for reducibility. The sparse regime of \cite{Binary} lies outside our hypotheses. Even for fair bits, Proposition~\ref{mirror} on noncyclotomic reciprocal factors improves the exponent from $cn/\log^4 n$ to $cn\Lambda_n$.
 
 We follow the factor reversal and two-sided exposure arguments of these papers. With more than two symbols, equality of the autocorrelations need not force a competitor into the original alphabet. We use centered squared norms to show that almost all its coefficients belong to that alphabet, then test the exact integer identities against random lifts of a modular factorization.
 
@@ -554,7 +648,7 @@ Outside the event of Proposition~\ref{mirror}, if $P/\Phi$ has two or more irred
 
 \bibitem[Baz]{Bazin} P.-A. Bazin, \href{https://arxiv.org/abs/2402.06643v2}{Irreducibility of random polynomials of $\mathbb Z[X]$}, arXiv:2402.06643v2.
 
-\bibitem[BB]{Binary} L. Blanchi, \href{https://hexagonmath.org/2612.02896}{Irreducibility and autocorrelation of biased random binary polynomials}, Hexagon 2612.02896 (2026).
+\bibitem[BB]{Binary} L. Blanchi, \href{https://hexagonmath.org/2612.02896}{Factorization and autocorrelation of biased random binary polynomials}, Hexagon 2612.02896 (2026).
 
 \bibitem[BG]{Gal} L. Blanchi, \emph{Galois Groups of Random Polynomials and Their Simultaneous Perturbations}, preprint (2026).
 

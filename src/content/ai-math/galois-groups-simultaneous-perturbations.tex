@@ -62,7 +62,7 @@ For a common interior law, Breuillard and Varj\'u \cite[Theorem 2]{BV} obtained 
 
 We indicate by \emph{ERH} the results whose proofs use that theorem. The only invocation is the prime ideal estimate in Section~\ref{orbits}. There we adapt the orbit count of \cite{BV} to varying laws, even allowing randomness in just one block of consecutive coefficients. This gives a shorter proof of the alternating group estimate in Theorem~\ref{galois} and identifies the contribution of the linear factors.
 
-Our first proof avoids ERH. It starts with the direct irreducibility estimate of \cite[Theorem 1.1]{Irr} and uses the random walk estimates of \cite{BV}.
+Our first proof avoids ERH. It starts with the direct irreducibility estimate of \cite[Corollary 1.2]{Irr} and uses the random walk estimates of \cite{BV}.
 
 \emph{Primitivity.}
 Bary-Soroker, Koukoulopoulos and Kozma \cite[Theorem 6]{BKK} proved containment of $A_n$ for several classes of laws. Their permutation argument uses information about divisors modulo a prime. In our setting the available range of degrees may stop at a small fraction of $n$. For a bounded number of blocks we instead exclude subfields of bounded degree by testing for roots modulo large primes (Section~\ref{fields}). For more blocks we show that the shorter range suffices. The same modular factorization supplies a permutation of small support, forcing a primitive group to contain $A_n$ (Section~\ref{blocks}).
@@ -268,7 +268,7 @@ with $\ell$ prime. They are at most $n^{1-\delta/8}$ and represented uniquely si
 The resulting cycle visits $u$ blocks and has $k/u\le b<\ell$ points in each. Thus $\ell\mid u$. Every cycle in the union of those blocks has length divisible by $u$, so there is just one. Hence $k=ub$, forcing $b\mid t$, a contradiction.
 
 \subsection{The alternating group}
-By \cite[Theorem 1.1]{Irr}, Lemma~\ref{fieldslemma} and the preceding two arguments, $G$ is primitive except with probability $O(n^{-c})$. Now take primes $n^{1/8}\le\ell\le n^{1/6}$ and $1\le t\le n^{1/12}$. Again the products $\ell t$ are unique and have harmonic sum $\gg\log n$. The observation gives a cycle of length $k=\ell t\le n^{1/4}$ with $\ell$ dividing no other cycle length. Raising $g$ to the least common multiple of the other lengths gives a nonidentity permutation moving at most $k$ points. For large $n$ this contradicts the lower bound $(\sqrt n-1)/2$ for the minimal degree of a primitive group not containing $A_n$ \cite[Lemma 12.7]{BKK}. This proves the first estimate of Theorem~\ref{galois}.
+By \cite[Corollary 1.2]{Irr}, Lemma~\ref{fieldslemma} and the preceding two arguments, $G$ is primitive except with probability $O(n^{-c})$. Now take primes $n^{1/8}\le\ell\le n^{1/6}$ and $1\le t\le n^{1/12}$. Again the products $\ell t$ are unique and have harmonic sum $\gg\log n$. The observation gives a cycle of length $k=\ell t\le n^{1/4}$ with $\ell$ dividing no other cycle length. Raising $g$ to the least common multiple of the other lengths gives a nonidentity permutation moving at most $k$ points. For large $n$ this contradicts the lower bound $(\sqrt n-1)/2$ for the minimal degree of a primitive group not containing $A_n$ \cite[Lemma 12.7]{BKK}. This proves the first estimate of Theorem~\ref{galois}.
 
 \section{Simple ramification for prescribed shifts}\label{ram}
 
@@ -403,7 +403,7 @@ Indeed, project onto the valuations modulo two at the sieve primes in increasing
 
 \section{Alternating groups from a block of coefficients}\label{orbits}
 
-We return to the notation of Lemma~\ref{targets}. Counting orbits of ordered six-tuples replaces the irreducibility argument of \cite[Theorem 1.1]{Irr} and the exclusion of block systems in Sections~\ref{fields} and~\ref{blocks}. This proof needs the prime ideal theorem under ERH. It applies even when most coefficients are prescribed.
+We return to the notation of Lemma~\ref{targets}. Counting orbits of ordered six-tuples replaces the irreducibility argument of \cite[Corollary 1.2]{Irr} and the exclusion of block systems in Sections~\ref{fields} and~\ref{blocks}. This proof needs the prime ideal theorem under ERH. It applies even when most coefficients are prescribed.
 
 Let $U$ be either a single $P_i$ or a polynomial $F_i+R_i$ from Theorem~\ref{construct} with independent fair bits. In the first case set $d=n-1$. In both cases write $B=2H+1$ for a height bound and $\sigma=\min(\tau,1/2)$ for a lower bound on one minus the largest atom in the random block (take $\sigma=1/2$ for fair bits). Put
 \[
@@ -456,7 +456,7 @@ Taking $P_1=P$ gives in particular
  \Pr(P\text{ reducible})\le\Pr(G\not\supseteq A_n)
  \le\Pr(P(1)P(-1)=0)+O(n^{-1}).
 \]
-Since either linear root forces reducibility for $n>1$, both probabilities equal the linear-root probability up to $O(n^{-1})$. Combining this with Section~\ref{ram} recovers Theorem~\ref{galois} by the second route. For the arithmetic progressions of coefficients covered by \cite[Theorem 1.2]{Irr}, that theorem gives a smaller error for irreducibility after removal of all cyclotomic factors.
+Since either linear root forces reducibility for $n>1$, both probabilities equal the linear-root probability up to $O(n^{-1})$. Combining this with Section~\ref{ram} recovers Theorem~\ref{galois} by the second route. For the arithmetic progressions of coefficients covered by \cite[Theorem 1.3]{Irr}, that theorem gives a smaller error for irreducibility after removal of all cyclotomic factors.
 
 \section{Separating the alternating groups}\label{separate}
 
@@ -573,7 +573,7 @@ When $d=n-1$, Theorem~\ref{galois} gives the same construction without ERH. The 
 
 \bibitem[BF]{Fields} L. Blanchi, \emph{Number Fields Generated by Random Polynomials}, preprint (2026).
 
-\bibitem[BI]{Irr} L. Blanchi, \emph{Irreducibility and Autocorrelation of Random Polynomials with Independent Coefficients}, preprint (2026).
+\bibitem[BI]{Irr} L. Blanchi, \emph{Factorization and Autocorrelation of Random Polynomials with Bounded Coefficients}, preprint (2026).
 
 \bibitem[BR]{SR} L. Blanchi, \href{https://hexagonmath.org/2612.03001v1}{Simple ramification and Galois groups of random polynomials}, Hexagon 2612.03001v1 (2026).
 
