@@ -39,6 +39,7 @@ const topics: Record<string, string[]> = {
     "planar-block-gluing-entropies",
     "sofic-measure-entropy",
     "spectral-multiplicities-ergodic-transformations",
+    "weak-isomorphism-spectral-multiplicities",
     "ehrhart-periods-mcmullen-indices",
   ],
   "Knot theory": ["alexander-quandle-colorings"],

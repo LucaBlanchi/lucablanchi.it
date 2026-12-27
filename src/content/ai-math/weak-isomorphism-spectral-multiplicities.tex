@@ -1,0 +1,349 @@
+% date: 2026-12-27
+% subject: math.DS
+% cross-list: math.LO
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Weak Isomorphism and Factor Relations at Fixed Spectrum}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\W}{\cong_{\mathrm w}}
+\newcommand{\M}{\mathcal M}
+\begin{document}
+\title{Weak Isomorphism and Factor Relations at Fixed Spectrum}
+\author{Luca Blanchi}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 37A15, 37A30; Secondary 03E15, 37A25}
+\keywords{weak isomorphism, factor maps, spectral multiplicity, Gaussian automorphisms, Borel reducibility}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Two measure-preserving transformations are weakly isomorphic if each is a factor of the other. We prove that every analytic equivalence relation is Borel reducible to weak isomorphism of mixing transformations of zero entropy. In particular, weak isomorphism is not Borel and eventual equality of sequences of reals reduces to it. This answers two questions of Kechris for ergodic transformations.
+
+For each set of spectral multiplicities containing infinity, we construct a Koopman spectral class with these multiplicities and singular maximal type. Within this class the factor relation is invariantly universal for analytic quasi-orders. The systems witnessing universality have topologically isomorphic abelian centralizers and are factors of one mixing transformation. Within a single weak isomorphism class, isomorphism is already at least as complex as isomorphism of countable graphs. The construction encodes graph incidence and spectral multiplicity by cubic invariants of Gaussian systems.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $T\preceq S$ if $T$ is a factor of $S$. Weak isomorphism, denoted by $T\W S$, means that both $T\preceq S$ and $S\preceq T$. The two factor maps need not be inverses. Kechris \cite[\S18, Case I, (Ib) and (Ic)]{K} asked whether weak isomorphism of ergodic transformations is Borel and whether $E_1$ is Borel reducible to it. Here $E_1$ is eventual equality on $\mathbb R^{\N}$. The second question is the case $\Gamma=\Z$ of \cite[Problem 13.10]{K} for free ergodic actions of countably infinite groups.
+
+The answers are no and yes, respectively. Kechris had already shown that weak isomorphism of free ergodic actions of any countably infinite group is not classifiable by countable structures \cite[Theorem 13.9]{K}. In fact we can prescribe the entire relation of factoring, up to Borel bireducibility, while keeping the Koopman operators unitarily equivalent. We can also vary the spectral multiplicities independently of the relation, subject to one necessary restriction.
+
+All transformations are invertible and preserve a standard nonatomic probability space. We identify maps and algebras modulo null sets. Write $\M$ for the Polish group of these transformations with the weak topology, $C(T)$ for the centralizer of $T$ in $\M$, and $U_T$ for its Koopman operator on complex $L^2_0$, the orthogonal complement of the constants. A spectral class consists of all $T$ with $U_T$ in one unitary conjugacy class. The multiplicity set is the essential range of the spectral multiplicity function, with values in $\overline{\N}=\{1,2,\ldots,\infty\}$.
+
+For relations $R,Q$ on standard Borel spaces, a Borel reduction of $R$ to $Q$ is a Borel map $f$ such that $xRy$ if and only if $f(x)Qf(y)$. We write $R\sim_B Q$ if each reduces to the other. A quasi-order is a reflexive transitive relation. In the terminology of Camerlo, Marcone and Motto Ros \cite{CMM}, the following part (i) asserts invariant universality of factoring with respect to isomorphism. Graphs are simple and undirected. We write $G\hookrightarrow H$ for an injective homomorphism, which may take nonedges to edges.
+
+\begin{theorem}\label{main}
+There are a transformation $S_*$ mixing of all orders, of zero entropy and homogeneous infinite multiplicity, a continuous singular maximal spectral type $\nu$ for $S_*$, and an abelian path-connected Polish group $\A\cong C(S_*)$. For every $M\subseteq\overline{\N}$ containing infinity there is a spectral class $\mathcal C_M$ of type $\nu$ and multiplicity set $M$ with the following properties.
+
+\emph{(i)} For each analytic quasi-order $R$ on a standard Borel space there is an isomorphism-invariant Borel set $\B\subseteq\mathcal C_M$ such that
+\[
+ R\sim_B(\preceq\,|_{\B}).
+\]
+Every member of $\B$ is a factor of $S_*$ and has centralizer topologically isomorphic to $\A$.
+
+\emph{(ii)} There is a continuous map $G\mapsto T_G$ from graphs on $\N$ into $\mathcal C_M$, with $T_G\preceq S_*$, such that
+\[
+ G\hookrightarrow H\iff T_G\preceq T_H,\qquad
+ G\cong H\iff T_G\cong T_H.
+\]
+
+Both conclusions hold on taking the same nonzero power $q$ of all systems, with host $S_*^q$ and the corresponding spectral class. Their centralizers are unchanged. Distinct positive powers of any two of the constructed systems are spectrally disjoint on $L^2_0$.
+\end{theorem}
+
+Apply (i) to an analytic equivalence relation. On the resulting $\B$ factoring is symmetric, so it coincides there with weak isomorphism. This gives the reduction of $E_1$ and, by taking a non-Borel analytic equivalence relation, non-Borelness. For instance, for an analytic non-Borel set one can collapse just that set to a single equivalence class. The systems are mixing of all orders and hence give free ergodic $\Z$-actions. The argument does not address arbitrary acting groups.
+
+Infinity is necessary in (i). A factor map induces an isometric intertwiner. Between equivalent representations of finite multiplicity almost everywhere it acts by isometries of finite-dimensional fibres of equal dimension and is therefore onto. The factor algebra is then the whole algebra. No uniform bound on the finite multiplicities is needed.
+
+\subsection{Isomorphism at fixed spectrum}
+Kechris \cite[\S5(C)]{K} also asked how complicated isomorphism can be within a unitary equivalence class. By (ii) it is complete analytic as a set of pairs in each $\mathcal C_M$, since isomorphism of countable graphs is complete analytic \cite[\S1.5]{FG}. In fact the graph reduction for isomorphism can be made inside one weak isomorphism class (Corollary~\ref{single}). This is distinct from (i), where our parameter will classify isomorphism on $\B$ by equality.
+
+Foreman, Rudolph and Weiss \cite{FRW} proved complete analyticity of isomorphism for ergodic transformations. Foreman and Weiss \cite[p.~2609]{FW} report an unpublished reduction by Foreman from graph isomorphism. Gerber and Kunde proved complete analyticity for Kolmogorov automorphisms \cite{GK1} and for mixing transformations of zero entropy \cite[Theorems 1 and 2]{GK2}. The former already gives a single spectral class, with Lebesgue spectrum of countably infinite multiplicity. Here the type is singular, and the same map codes isomorphism and factoring. A lower bound by graph isomorphism covers all orbit relations of the infinite symmetric group. Universality for orbit relations of all Polish groups, asked about in \cite[Question 1.17]{Banff}, is a stronger requirement.
+
+Ryzhikov \cite{Ry} realized all multiplicity sets containing infinity by mixing Gaussian systems. In \cite{B} every nonempty multiplicity set was realized among factors of one mixing transformation with singular spectrum. The problem here is to control the maps between factors. We use the description of compact factors of Gaussian systems by Lemańczyk, Parreau and Thouvenot \cite[Example 4]{LPT}, who already constructed weakly isomorphic nonisomorphic systems in this setting.
+
+\subsection{The construction}
+Give each vertex of a graph an independent sign and each edge the product of its endpoint signs. In the Gaussian system with one coordinate per vertex and edge, squares retain each coordinate up to sign. Invariant cubics record which two vertices belong to an edge. A second graph controls multiplicity. On a component parametrized by three frequencies $x,y,z$, the multiplicity is a prescribed symmetric function $m(z)$ of the third frequency. The two graphs use disjoint spectral types, so a factor map must respect the two constructions separately.
+
+\section{Gaussian covers}
+
+\subsection{Separation of frequencies}
+We work additively on $\T=\mathbb R/\Z$. Choose an independent compact set $P\subset\T$ supporting a continuous probability measure $\rho$ with $\widehat\rho(n)\to0$ as $|n|\to\infty$. Independence means that no nontrivial integer relation holds among distinct points. To see that such a choice is possible, start with Rudin's independent compact set on the line carrying a positive measure with Fourier transform vanishing at infinity \cite[Theorem I]{Ru}. The subgroup it generates is a countable union of compact sets and is free abelian, hence proper by divisibility of $\mathbb R$. It is null by Steinhaus's theorem. For each nonzero integer $k$ the dilations $t$ for which $k/t$ belongs to this subgroup form a null set. Almost every dilation therefore embeds the subgroup into $\T$ on reduction modulo one. Fourier decay persists, and Wiener's lemma excludes atoms.
+
+Choose disjoint compact sets $P_j\subset P$ of positive measure for $j=v,e,a,b,c$. Let $\sigma_j$ be the symmetrized normalized restriction of $\rho$ to $P_j$. These measures and their absolutely continuous restrictions have Fourier coefficients tending to zero, by approximation of densities by trigonometric polynomials. Write $H_j$ for the real space of functions in $L^2(\sigma_j)$ satisfying $f(-z)=\overline{f(z)}$, with dynamics given by multiplication by $e^{2\pi iz}$. A restriction to a symmetric measurable set $D$ means the subspace supported on $D$, modulo null sets.
+
+For a nonzero vector $d$ of five nonnegative integers let $\nu_d$ be the convolution of the five $\sigma_j^{*d_j}$, with zeroth power $\delta_0$. Almost every tuple has distinct underlying representatives in $P$. Independence recovers the signed tuple up to permutation from its sum. From $q$ times the sum one also recovers $|q|$ for any nonzero integer $q$, since all nonzero coefficients have this absolute value. Ordering the representatives and applying Lusin--Souslin gives Borel sets of sums. Thus the images of $\nu_d$ under multiplication by $q$ are mutually singular for distinct pairs $(d,|q|)$. They are continuous and supported by the subgroup generated by $P$, a torsion-free Borel subgroup of $\T$, hence proper and Haar null.
+
+\subsection{Lifting factor maps}
+Take the Gaussian automorphism whose first chaos is a countable orthogonal sum of copies of the $H_j$ and their restrictions. It is mixing of all orders. Indeed, the covariance matrices of finite lists of Gaussian variables at mutually separating times converge to block diagonal matrices. This gives the assertion for bounded continuous cylinder functions and then by approximation for measurable sets. By the Wiener--It\^o decomposition the complex Koopman space off the constants is the sum of the symmetric tensor powers of the complexified first chaos. The part of multidegree $d$ has type dominated by $\nu_d$. Thus the spectrum is singular and the entropy is zero, since a positive-entropy Bernoulli factor given by Sinai's theorem would contribute Lebesgue spectrum. These properties pass to factors.
+
+With just one full copy of each type the entire Koopman spectrum is simple. Indeed symmetric tensors are functions of unordered tuples, recovered almost surely from their sums, and different degrees are spectrally disjoint. The same holds for each nonzero power. By \cite[Theorem 2 and Proposition 5]{LPT} the system is GAG, meaning that all its ergodic self-joinings are Gaussian, and this remains true for arbitrary multiplicities and restrictions of the first-chaos type. For any fixed $q\ne0$ we may therefore put the $q$th powers of all systems under comparison in a common GAG by summing their first chaoses.
+
+Write $\B(E)$ for the Gaussian algebra generated by a closed reducing real subspace $E$ of the first chaos. By \cite[Theorem 3 and (17)--(18)]{LPT}, each factor has the form $\B(E)^L$, where $\B(E)$ is its smallest Gaussian cover and $L$ is the compact subgroup of the centralizer of this cover fixing the factor pointwise. It acts orthogonally on $E$. For two such factors in a common GAG,
+\begin{equation}\label{incl}
+ \B(E_1)^{L_1}\subseteq\B(E_2)^{L_2}
+ \iff E_1\subseteq E_2,\quad L_2 E_1=E_1,\quad L_2|_{E_1}\subseteq L_1 .
+\end{equation}
+The proof of \cite[Proposition 8, p.~272]{LPT} extends a given isomorphism of factors to a Gaussian isomorphism of the covers conjugating their compact groups. Apply this to a factor pullback from the first algebra onto its image in the second, then apply \eqref{incl} to that image. The pullback lifts to a real isometry $A:E_1\to E_2$ intertwining the dynamics, with
+\begin{equation}\label{lift}
+ L_2 A(E_1)=A(E_1),\qquad A^{-1}(L_2|_{A(E_1)})A\subseteq L_1 .
+\end{equation}
+Conversely such an isometry induces a pullback by second quantization. Two lifts of the same pullback have the same image space by minimality and differ on the right by an element of $L_1$.
+
+\section{Encoding a graph}
+
+Take a nonempty countable graph $G$. Give its vertices and edges colours from disjoint lists. Assign distinct reference types among the $\sigma_j$ to distinct colours, including edge colours. Each vertex receives the full spectral space of its colour and each edge a nonzero restriction of its space. Write $X_i(h)$ and $Y_f(k)$ for the Gaussian variables in the corresponding independent coordinates. The compact group $K_G=\{-1,1\}^{V(G)}$ acts by
+\begin{equation}\label{sign}
+ X_i(h)\longmapsto s_iX_i(h),\qquad
+ Y_{\{i,j\}}(k)\longmapsto s_i s_jY_{\{i,j\}}(k).
+\end{equation}
+Denote the transformation on the invariant algebra by $T(G)$.
+
+The whole Gaussian product is its minimal cover. Indeed, if $X(h)^2$ is measurable in $\B(E)$, the independent component of $X(h)$ orthogonal to $E$ must vanish, since otherwise the square has positive conditional variance. All coordinate squares are invariant. Moreover, an orthogonal map fixing these squares sends each vector to itself up to sign, and linearity makes the sign constant on each coordinate. The invariant products $X_i(h)X_j(k)Y_{\{i,j\}}(l)$ force the edge signs in \eqref{sign}. Thus the compact group of the cover is precisely $K_G$.
+
+\begin{proposition}\label{maps}
+For graphs with the same colour convention, factor maps $T(H)^q\to T(G)^q$, $q\in\Z\setminus\{0\}$, correspond to colour-preserving injections $G\hookrightarrow H$ together with isometric spectral intertwiners from each coordinate of $G$ into its image coordinate, modulo the signs $K_G$. Such intertwiners exist exactly when the supporting sets of the edge spaces are included in those of their images modulo null sets. The maps are the same for every $q$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{lift} the lifted pullback intertwines the signs of $H$ with a homomorphism $K_H\to K_G$. Each coordinate of $G$ thus maps into one character space of $K_H$. The vertex characters and the products belonging to edges are pairwise distinct, since there are no loops or multiple edges. Each character space that occurs is therefore a single coordinate. Spectral separation forces its colour. Multiplication by $q$ is injective on the subgroup generated by $P$ with Borel inverse on its image, so functional calculus recovers the original intertwining relation.
+
+Between simple coordinates the complexified isometry is extension by zero followed by multiplication by a unimodular function on the smaller support, conjugate at opposite frequencies. This gives the inclusion condition. At vertices the spaces are full, so each coordinate map is onto. Orthogonality now prevents two vertices from mapping to the same vertex. The character of an edge is the product of those of its endpoints. This forces the corresponding edge in $H$ and determines it uniquely.
+
+Conversely, restricting signs to the selected vertices gives \eqref{lift} for the direct sum of the proposed intertwiners. Uniqueness modulo signs follows from the lifting argument. For an isomorphism the lift is onto, so the graph map covers every vertex and edge and all support labels agree.
+\end{proof}
+
+In particular, for uncoloured graphs with full vertex type $v$ and full edge type $e$,
+\begin{equation}\label{graphs}
+ T(G)\preceq T(H)\iff G\hookrightarrow H,\qquad
+ T(G)\cong T(H)\iff G\cong H.
+\end{equation}
+
+\subsection{Centralizers}
+Let $C_i,C_f$ denote the orthogonal centralizers of the coordinate dynamics. For any of the coloured graphs above, let $\operatorname{Aut}(G)$ respect colours and support labels modulo null sets. Proposition~\ref{maps} gives
+\begin{equation}\label{cent}
+ C(T(G))\cong
+ \left[\left(\prod_i C_i\times\prod_f C_f\right)/K_G\right]
+ \rtimes\operatorname{Aut}(G).
+\end{equation}
+Indeed, permutations of identical spectral models give a section. Coordinate actions and permutations act continuously on cylinder functions for the strong operator and pointwise convergence topologies, respectively. The resulting continuous bijection of Polish groups is open. Also $C(T(G)^q)=C(T(G))$ for $q\ne0$.
+
+For a rigid graph with infinitely many vertices and edges, all coordinate groups identify with $\mathcal U=L^0([0,1],\T)$ in the topology of convergence in measure. One takes the phase on the half of the support in $P$ and identifies this nonatomic space with the unit interval. In multiplicative notation for phases, replacing $v_{\{i,j\}}$ by $v_{\{i,j\}}u_i^{-1}u_j^{-1}$ and leaving the vertex phases $u_i$ unchanged is a topological automorphism. It moves the signs entirely into the vertex coordinates. Hence the common centralizer is
+\begin{equation}\label{group}
+ \A=(\mathcal U/\{\pm1\})^{\N}\times\mathcal U^{\N}.
+\end{equation}
+A measurable argument gives a path from any phase to the identity, so $\A$ is path connected.
+
+\subsection{The spectrum of the graph factor}
+Suppose now that $G$ is bipartite with infinitely many edges and the two full types in \eqref{graphs}. A chaos summand with vertex degrees $a_i$ and edge degrees $b_f$ is invariant precisely when
+\begin{equation}\label{parity}
+ a_i+\sum_{f\ni i} b_f\equiv0\pmod 2\qquad(i\in V(G)).
+\end{equation}
+The possible nonzero pairs of total degrees $a=\sum_i a_i$, $b=\sum_f b_f$ are given by
+\begin{equation}\label{pairs}
+ a\text{ even},\qquad a=0\ \Longrightarrow\ b\text{ even}.
+\end{equation}
+Sum \eqref{parity} over all vertices and, when $a=0$, over one side of the bipartition. Conversely these pairs are generated by $(2,0),(0,2),(2,1)$, realized by centred squares and incident cubics. Every pair occurs in infinitely many orthogonal summands of full type $\sigma_v^{*a}*\sigma_e^{*b}$, by varying a coordinate carrying a square or the edge in a cubic and adding the remaining even degrees. Full type follows by taking the constant function in each symmetric tensor model. Thus the multiplicity is infinite almost everywhere on every component.
+
+\section{Prescribing multiplicity on a cubic component}
+
+To obtain finite multiplicity, we must control how many edges contribute at each frequency. Use the three remaining colours $a,b,c$. For each $k\ge1$ take centres $p_k,r_k$ of colours $a,b$, respectively. At each centre attach finite pendant paths of the same vertex colour, one path of each length in an infinite subset of the positive integers. Use pairwise disjoint length sets for all centres. The pendant edges have full type $c$.
+
+Let $m$ be a symmetric measurable function on $P_c\cup(-P_c)$ with values in $\overline{\N}$, taken modulo $\sigma_c$-null sets. Join $p_k$ to $r_k$ by an edge $f_k$ of colour $c$ restricted to
+\[
+ D_k(m)=\{z:m(z)\ge k\}.
+\]
+Omit null edges. Write $F_m$ for this forest and $C_m=T(F_m)$. The edge $f_1$ has full type. The centres are the vertices of infinite degree. Deleting them reveals their distinct sets of pendant lengths, and fixing each centre fixes every attached path pointwise. Thus $F_m$ is rigid, even when some $f_k$ are absent, and $C(C_m)\cong\A$.
+
+\begin{proposition}\label{cubic}
+The transformations $C_m$ have a common singular maximal spectral type. On the component $\sigma_a*\sigma_b*\sigma_c$ the multiplicity satisfies
+\begin{equation}\label{mult}
+ m_{C_m}(x+y+z)=m(z)
+\end{equation}
+almost everywhere for $\sigma_a\otimes\sigma_b\otimes\sigma_c$. On every other nonconstant component it is infinite almost everywhere.
+\end{proposition}
+
+\begin{proof}
+Write $(a,b,c)$ also for the degrees of the three colours. By \eqref{parity}, $a+b$ is even. If $a=b=0$, the edges of odd degree would form a finite subforest with every valence even, so there are none and $c$ is even. If $a,b$ are odd, summing over the vertices of colour $a$ shows that at least one $f_k$ has odd degree. In particular $c>0$.
+
+At $(1,1,1)$ the only choices are an edge $f_k$ and its endpoints. The corresponding complexified spaces are
+\[
+ L^2(\sigma_a)\otimes L^2(\sigma_b)\otimes L^2(D_k(m),\sigma_c).
+\]
+The three colours distinguish the entries of the unordered frequency tuple. Each space therefore contributes one copy exactly where $z\in D_k(m)$. Summing the indicators proves \eqref{mult}.
+
+Every other allowable nonzero triple has infinitely many full-type summands. For three even degrees, vary a coordinate carrying a positive even degree. For even $a,b$ and odd $c$, choose a pendant edge in a colour of positive vertex degree and use its two endpoints. For odd $a,b$ and even positive $c$, take $f_1$ and the first edge of any path attached to one of its endpoints, with vertex variables at the two outer vertices. The common vertex has two incidences, giving the pattern $(1,1,2)$. In each case add the remaining degrees in pairs. Finally, for three odd degrees start with the cubic of $f_1$. Outside $(1,1,1)$ at least one even increment is positive and can be placed on infinitely many full coordinates. These choices give distinct orthogonal summands and exhaust the possibilities.
+\end{proof}
+
+A factor pullback cannot decrease the multiplicity in the receiving representation. By \eqref{mult} and Fubini, $C_m\preceq C_n$ implies $m\le n$ almost everywhere. Conversely, then $D_k(m)\subseteq D_k(n)$ modulo null sets for every $k$, and the corresponding inclusions of Gaussian spaces commute with the signs. Hence
+\begin{equation}\label{order}
+ C_m\preceq C_n\iff m\le n\ \text{a.e.},\qquad
+ C_m\cong C_n\iff m=n\ \text{a.e.}
+\end{equation}
+
+These factors form a sublattice of the factor algebras of $C_\infty$, with meet and join given by pointwise minimum and maximum. For the meet, the orthogonal projections on the Gaussian subspaces commute, so their second quantizations give the intersection before taking invariants. For the join choose one nondegenerate Gaussian variable $X_i$ at each vertex. Squares and polarization give $|X_i|$ and $X_i X_i'$ for each variable $X_i'$ there. Division by $|X_i|$ recovers the vertex coordinates with the sign chosen to make $X_i$ positive. Division of the incident cubics by $|X_i X_j|$ recovers the edge coordinates with the same sign correction. These normalized coordinates generate the quotient since they select one representative per orbit almost surely. A countable generating family suffices. For each edge the two corrected spaces together generate the space on the union of their supports, as required.
+
+\section{Factoring at fixed spectrum}
+
+For an uncoloured countable bipartite graph $G$ with infinitely many edges put
+\[
+ Z(m,G)=T(G)\times C_m .
+\]
+
+\begin{theorem}\label{joint}
+For these systems,
+\begin{equation}\label{both}
+\begin{aligned}
+ Z(m,G)\preceq Z(n,H)&\iff m\le n\ \text{a.e. and }G\hookrightarrow H,\\
+ Z(m,G)\cong Z(n,H)&\iff m=n\ \text{a.e. and }G\cong H .
+\end{aligned}
+\end{equation}
+All have the same continuous singular maximal spectral type $\nu$. Their multiplicity is given by \eqref{mult} on the pure cubic component and is infinite elsewhere. For rigid $G$ their centralizer is topologically isomorphic to $\A$. The relations and centralizers are unchanged under a common nonzero power. Distinct positive powers of any two systems have mutually singular maximal spectral types.
+\end{theorem}
+
+\begin{proof}
+The pure components supported on the colours $v,e$ recover $L^2_0(T(G))$, and those on $a,b,c$ recover $L^2_0(C_m)$. No mixed component meets either family in spectral type. A factor pullback intertwines the spectral projections and hence preserves both algebras, as one sees by adjoining constants and testing indicators. On products of bounded functions it is determined by the two restrictions. Conversely two factor maps give their product. Now apply \eqref{graphs} and \eqref{order}.
+
+In a mixed component the frequency sum determines the two subsums separately. Tensoring with the infinite multiplicity of the graph part gives infinite multiplicity on the full mixed type. Take for $\nu$ a convex combination with positive weights of all the pure and mixed types listed by \eqref{pairs} and Proposition~\ref{cubic}. Restriction and product are continuous for the weak topology, so the centralizer is the topological product of the two centralizers. For rigid $G$ this gives $\A\times\A\cong\A$. The assertions about powers follow from frequency separation in Section~2. In particular the inverse of multiplication by $q$ on its image in the generated subgroup recovers the original operators by the same Borel functional calculus for all systems.
+\end{proof}
+
+\subsection{The common extension}
+Let $H_*$ consist of the complete bipartite graph $K_{\omega,\omega}$ with two countably infinite sides, with a single finite pendant path of a different positive length at each vertex. The original vertices are distinguished by their degrees and pendant lengths, so $H_*$ is rigid. Every countable bipartite graph embeds into its complete bipartite subgraph. Thus $S_*=Z(\infty,H_*)$ has all $Z(m,G)$ as factors.
+
+Partition the support of $\sigma_c$ into symmetric sets $A_j$ of positive measure, $j\ge1$. On $A_j$ let $m_M$ equal $j$ if $j\in M$ and infinity otherwise. Theorem~\ref{joint} gives exactly $M$ as the multiplicity set, since infinity occurs off the cubic component. Fix $m=m_M$ for the rest of the section. The spectral class $\mathcal C_M$ of $Z(m,H_*)$ is Borel. Indeed the Koopman map is continuous for the strong operator topology and each unitary conjugacy orbit is Borel, being the injective Borel image of a Polish coset space.
+
+\subsection{Continuous coding}
+Enumerate the edges of $G$ in the order of a fixed enumeration of all unordered pairs on $\N$. Use the positive representatives from Section~4 for the vertex processes. This realizes the quotient on a fixed probability space. Its law is the product of the vertex laws conditioned on positivity of the chosen variable and the original edge laws. Indeed the discarded signs are independent of the normalized vertices, and the edge laws are symmetric and independent.
+
+Let $S_v,S_e$ be the coordinate transformations and let $\epsilon_i$ be the sign of the chosen variable at $S_v x_i$. The new vertex processes are $\epsilon_i S_v x_i$. The new edge process at index $k$, with endpoints $i_k,j_k$, is $\epsilon_{i_k}\epsilon_{j_k}S_e y_k$. Each finite list of endpoints is locally constant at every graph with infinitely many edges. This proves continuity on cylinder functions, also for the inverse by using the inverse shifts, and hence continuity of $G\mapsto Z(m,G)$ in the weak topology.
+
+Given an arbitrary graph $G$ on $\N$, subdivide each edge once and attach infinitely many leaves at every original vertex. Reserve a vertex for each possible subdivision, isolated for nonedges, and a further infinite set of isolated vertices. The resulting bipartite graph $B_G$ varies continuously. Original vertices have infinite degree and the degree-two vertices recover the edges. Any injective homomorphism sends original vertices to original vertices and each subdivision vertex to the unique common neighbour of its two images. Conversely an injection preserving edges extends to the leaves and subdivisions, sending all isolated vertices into the reserve. Isomorphisms extend by matching the two countably infinite sets of isolated vertices bijectively. This proves Theorem~\ref{main}(ii) with $T_G=Z(m,B_G)$.
+
+\subsection{Invariant universality}
+Factoring is analytic. One can code a measure-preserving Boolean homomorphism from a countable dense Boolean algebra to the measure algebra by its values on that algebra. It extends isometrically by completion. Intertwining is a Borel condition, tested there by approximation. Such a homomorphism is a factor pullback on standard spaces.
+
+Given an analytic quasi-order $R$ on $X$, use \cite[Proposition 2.2 and Corollaries 3.2 and 3.4]{CMM} to obtain a Borel family of countably infinite rigid trees $G_x$ such that
+\[
+ xRy\iff G_x\hookrightarrow G_y,\qquad G_x\cong G_y\iff x=y .
+\]
+One may realize $X$ as a Borel subset of Cantor space and extend $R$ by equality off that subset. In trees an injective homomorphism preserves nonedges, since an extra edge would close a cycle. Thus $S_x=Z(m,G_x)$ codes $R$ by \eqref{both} and different parameters give nonisomorphic transformations.
+
+To take all conjugates without losing Borelness, first observe that $x\mapsto C(S_x)$ is Borel in the Effros space of closed subgroups of $\M$. By rigidity and \eqref{cent}, the graph centralizer is the image of the same countable product of vertex and edge groups for every $x$. A fixed element acts Borelly in $x$ by the positive representative formula above, using its coordinate maps in place of the shifts. Its action is continuous in the group variable. The images of a fixed countable dense set, paired with a dense sequence in $C(C_m)$, therefore give a Borel family of countable dense subsets of $C(S_x)$.
+
+By \cite[Lemma 4.1]{CMM} there is a Borel set of pairs $(x,g)$ selecting, for each $x$, one representative of each coset $gC(S_x)$. On this set the map
+\[
+ (x,g)\longmapsto gS_xg^{-1}
+\]
+is Borel and injective. Lusin--Souslin gives a Borel image $\B$ and a Borel inverse. Projection of the inverse to $X$ is the reverse reduction and classifies isomorphism on $\B$ by equality.
+
+For $q\ne0$, equality $gS_x^qg^{-1}=hS_y^qh^{-1}$ forces $x=y$ by Theorem~\ref{joint}, then $h^{-1}g\in C(S_x^q)=C(S_x)$. Thus $T\mapsto T^q$ is injective on $\B$ and has invariant Borel image. This proves Theorem~\ref{main}(i) also for powers, with type the image of $\nu$ under multiplication by $q$.
+
+\subsection{A single weak isomorphism class}
+
+\begin{corollary}\label{single}
+Let $U=Z(m,H_*)$. Its weak isomorphism class is a complete analytic subset of $\M$. Hardness is witnessed by factors of $U$ in its spectral class with centralizer isomorphic to $\A$. Moreover, graph isomorphism reduces continuously to isomorphism by a map taking all its values in this one weak isomorphism class.
+\end{corollary}
+
+\begin{proof}
+The class is analytic by analyticity of factoring. We reduce the complete analytic set of ill-founded trees on $\N$ \cite[Theorem 27.1]{KCD} to it. Given a tree $D$, take two copies of all finite strings of natural numbers. Join strings on opposite sides if both belong to $D$ and one is a prefix of the other, allowing equality. At every vertex attach infinitely many finite pendant paths using disjoint sets of lengths as in Section~4. The resulting bipartite graph $L_D$ is rigid and depends continuously on $D$.
+
+We always have $L_D\hookrightarrow H_*$. Conversely $H_*\hookrightarrow L_D$ exactly when $L_D$ contains $K_{\omega,\omega}$, since $H_*$ itself embeds into $K_{\omega,\omega}$. A branch gives such a subgraph. All vertices in any such copy have infinite degree and hence correspond to strings in $D$. Two incomparable strings on the same side would have only finitely many possible neighbours on the other side of the copy, namely their common prefixes. Thus one side gives an infinite chain and its union is a branch. By \eqref{both}, $Z(m,L_D)\W U$ exactly when $D$ is ill-founded.
+
+For the second assertion use the disjoint union $H_*\sqcup B_G$. It embeds into $H_*$ and contains $H_*$. The component $H_*$ is recognized by a four-cycle, since two distinct original vertices of $B_G$ have at most one common neighbour and no leaf lies on a cycle. Removing that component recovers $B_G$ up to isomorphism. Now apply \eqref{both} and continuity of the coding.
+\end{proof}
+
+The second reduction need not preserve the centralizer. Its range lies in a non-Borel class, and the reduction is understood as a map into $\M$.
+
+\section{Finite multiplicity and simple spectrum}
+
+We conclude with two restrictions on such constructions. The first applies to every spectral class. The second uses independence of the Gaussian frequencies.
+
+\subsection{An obstruction to coding isomorphism}
+If a unitary $U$ has finite multiplicity almost everywhere, graph isomorphism cannot reduce Borelly to isomorphism on its spectral class. Indeed let $\mathcal V$ be the full unitary group on $L^2_0$ with the strong topology and $\mathcal K$ the Koopman subgroup. This subgroup is closed. After adjoining constants a limit and its inverse preserve positivity and fix $1$. They preserve the extreme points of the order interval $[0,1]$, hence indicators, and so induce a measure algebra automorphism.
+
+Choose $W_T$ Borelly with $W_T U_T W_T^{-1}=U$ by coset selection for the closed centralizer $C_{\mathcal V}(U)$. Then $T\mapsto W_T\mathcal K$ reduces isomorphism to the left action of this centralizer on $\mathcal V/\mathcal K$. Indeed $W_S^{-1}cW_T$ is a Koopman conjugacy exactly when $c$ commutes with $U$ and $cW_T\mathcal K=W_S\mathcal K$.
+
+The centralizer is a product of the groups $L^0(\nu_n,\mathrm U(n))$ over the positive-measure multiplicity levels, with $\nu_n$ the normalized measure on level $n$. Integration of the bounded operator norm distance gives a complete bi-invariant metric for convergence in measure, which here agrees with strong convergence. A summable weighted product metric has the same properties. By Hjorth's theorem \cite[Theorem 22 of the preprint]{KR}, equality of countable sets of reals cannot reduce to an orbit relation of such a group. It does reduce to graph isomorphism \cite[\S1.5]{FG}, by repeating each term of an enumeration infinitely often and considering the permutation action. This proves the obstruction.
+
+\subsection{Invariant tensors}
+Let $S$ be any Gaussian automorphism with continuous first-chaos type $\sigma$ supported on $P\cup(-P)$ for an independent compact $P$, with $\sigma$ symmetric. Fourier decay is no longer needed. For a factor $\B(E)^L$ as in Section~2 write the complexification as a direct integral of $E(z)$ against $\sigma$, allowing zero fibres. Decompose first into the countably many isotypic summands of the compact group $L$. In each summand the dynamics acts on the multiplicity space, whose spectral decomposition therefore gives measurable fibre representations of $L$.
+
+Relative to $\sigma^{*r}$, with zero used where the component is absent, the multiplicity of the invariant part of chaos $r\ge1$ is
+\begin{equation}\label{tensors}
+ m_r(z_1+\cdots+z_r)=
+ \dim\left(E(z_1)\otimes\cdots\otimes E(z_r)\right)^L
+\end{equation}
+for $\sigma^{\otimes r}$-almost every tuple. Order the distinct underlying representatives in $P$. A symmetric tensor is determined by its restriction to this region, with arbitrary values there, since permutations act freely almost everywhere and identify the fibres by flips. The sum determines the ordered representative, and Haar averaging projects onto invariants fibrewise. Different orders have mutually singular types.
+
+For example, consider a factor of $T(H)$ for a bipartite graph with infinitely many edges and the two full types of \eqref{graphs}. By \eqref{incl} its cover is invariant under the signs and hence splits into spectral restrictions of individual coordinates. Its compact group contains the restricted signs. It has the full spectrum of $T(H)$ exactly when the invariant dimensions in \eqref{tensors} are infinite almost everywhere in the three degrees $(2,0),(0,2),(2,1)$. Indeed these generate \eqref{pairs}, and tensoring invariant spaces on disjoint blocks gives the required lower bound for each remaining degree.
+
+\subsection{A common simple model}
+For earlier results on maximal multiplicity of compact Gaussian factors see \cite{LS}. Write $\nu_F$ for a maximal spectral measure of a factor $F$ on $L^2_0$.
+
+\begin{proposition}\label{simple}
+Every factor of $S$ with essentially bounded spectral multiplicity has simple spectrum. For any two such factors,
+\[
+ F_1\preceq F_2\iff \nu_{F_1}\ll\nu_{F_2}.
+\]
+In particular, equivalent maximal types imply isomorphism.
+\end{proposition}
+
+\begin{proof}
+If the dimension in \eqref{tensors} is at least two on a positive-measure set of tuples, take $t$ independent blocks in that set. Their invariant tensors give dimension at least $2^t$ on a positive-measure set in order $rt$. Essential boundedness therefore implies simplicity.
+
+We claim that the first chaos of the minimal cover is itself simple. If two irreducible copies coexist on a positive-measure subset of $P$, countability lets us fix the two labels, including copy indices, on a subset of positive measure. On the product of that subset and its reflection, the two identity tensors of the copies with their conjugates give orthogonal invariants. This contradicts \eqref{tensors} at order two. If a single irreducible $V$ of dimension greater than one occurs on a positive-measure subset, use two frequencies there and two in its reflection. The identity and the flip on $V\otimes V$ are independent invariant tensors in $V^{\otimes2}\otimes\overline V^{\otimes2}$, a contradiction at order four. Tuples with repeated underlying frequencies can be discarded in both arguments.
+
+The first chaos of each cover now embeds in the single-copy model on $\sigma$, with the real structure respected by reflection. Second quantization places both factors in the same Gaussian system of simple Koopman spectrum. Reducing subspaces of a simple unitary are precisely the spaces supported on measurable subsets of its spectral model. Thus $\nu_{F_1}\ll\nu_{F_2}$ gives inclusion of the two subspaces. Adjoining constants and taking indicators gives inclusion of the factor algebras. The reverse implication holds for all factor maps.
+\end{proof}
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{B} L. Blanchi, \emph{Spectral multiplicity sets of mixing transformations}, \href{https://hexagonmath.org/abs/2612.03847}{Hexagon 2612.03847} (2026).
+
+\bibitem{Banff} J. Buzzi, N. Chandgotia, M. Foreman, S. Gao, F. García-Ramos, A. Gorodetski, F. Le Maître, F. Rodríguez Hertz and M. Sabok, \emph{Open questions in descriptive set theory and dynamical systems}, \href{https://arxiv.org/abs/2305.00248}{arXiv:2305.00248} (2023).
+
+\bibitem{CMM} R. Camerlo, A. Marcone and L. Motto Ros, \emph{Invariantly universal analytic quasi-orders}, Trans. Amer. Math. Soc. \textbf{365} (2013), 1901--1931. \href{https://arxiv.org/abs/1003.4932}{arXiv:1003.4932}.
+
+\bibitem{FG} M. Foreman and A. Gorodetski, \emph{Anti-classification results for smooth dynamical systems. Preliminary report}, \href{https://arxiv.org/abs/2206.09322}{arXiv:2206.09322} (2022).
+
+\bibitem{FRW} M. Foreman, D. J. Rudolph and B. Weiss, \emph{The conjugacy problem in ergodic theory}, \href{https://doi.org/10.4007/annals.2011.173.3.7}{Ann. of Math. \textbf{173}} (2011), 1529--1586.
+
+\bibitem{FW} M. Foreman and B. Weiss, \emph{Measure preserving diffeomorphisms of the torus are unclassifiable}, \href{https://doi.org/10.4171/JEMS/1151}{J. Eur. Math. Soc. \textbf{24}} (2022), 2605--2690.
+
+\bibitem{GK1} M. Gerber and P. Kunde, \emph{Non-classifiability of Kolmogorov diffeomorphisms up to isomorphism}, \href{https://arxiv.org/abs/2307.13823}{arXiv:2307.13823} (2023).
+
+\bibitem{GK2} M. Gerber and P. Kunde, \emph{Non-classifiability of mixing zero-entropy diffeomorphisms up to isomorphism}, \href{https://arxiv.org/abs/2509.09003}{arXiv:2509.09003} (2025).
+
+\bibitem{KR} V. Kanovei and M. Reeken, \emph{Some new results on Borel irreducibility of equivalence relations}, Izv. Math. \textbf{67} (2003), 55--76. \href{https://arxiv.org/abs/math/0203102}{arXiv:math/0203102}.
+
+\bibitem{KCD} A. S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics \textbf{156}, Springer, New York, 1995.
+
+\bibitem{K} A. S. Kechris, \emph{Global Aspects of Ergodic Group Actions}, \href{https://doi.org/10.1090/surv/160}{Mathematical Surveys and Monographs \textbf{160}}, American Mathematical Society, Providence, RI, 2010.
+
+\bibitem{LS} M. Lemańczyk and J. de Sam Lazaro, \emph{Spectral analysis of certain compact factors for Gaussian dynamical systems}, \href{https://doi.org/10.1007/BF02937338}{Israel J. Math. \textbf{98}} (1997), 307--328.
+
+\bibitem{LPT} M. Lemańczyk, F. Parreau and J.-P. Thouvenot, \emph{Gaussian automorphisms whose ergodic self-joinings are Gaussian}, \href{https://doi.org/10.4064/fm-164-3-253-293}{Fund. Math. \textbf{164}} (2000), 253--293.
+
+\bibitem{Ru} W. Rudin, \emph{Fourier--Stieltjes transforms of measures on independent sets}, \href{https://doi.org/10.1090/S0002-9904-1960-10433-8}{Bull. Amer. Math. Soc. \textbf{66}} (1960), 199--203.
+
+\bibitem{Ry} V. V. Ryzhikov, \emph{On spectral multiplicities of Gaussian actions}, \href{https://arxiv.org/abs/1406.3321}{arXiv:1406.3321} (2014).
+
+\end{thebibliography}
+\end{document}
