@@ -8,7 +8,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Universal Groups and the Classification of Seminormed Group Homology}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Universal Groups, Simplicial Seminorms and Bounded Cohomology}}
 \setlength{\textwidth}{401pt}
 \setlength{\oddsidemargin}{(\paperwidth-\textwidth)/2-1in}
 \setlength{\evensidemargin}{\oddsidemargin}
@@ -26,20 +26,20 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \begin{document}
-\title[Universal groups and seminormed group homology]{Universal Groups and the Classification of Seminormed Group Homology}
+\title[Universal groups and simplicial seminorms]{Universal Groups, Simplicial Seminorms and Bounded Cohomology}
 \author{Luca Blanchi}
 \date{December 27, 2026}
 \subjclass[2020]{Primary 20J06, 20F05; Secondary 20F65, 55N10, 57R19}
 \keywords{Group homology, simplicial volume, bounded cohomology, finiteness properties, Higman embeddings}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We characterize the sequences of abelian groups that occur as the integral homology in positive degrees of a group of type $F_n$, for every finite $n\geq 2$. The first $n$ groups must be finitely generated and the sequence must admit a recursively enumerable presentation. These conditions suffice, removing the untangledness hypothesis in the realization theorems of Baumslag, Dyer and Miller and of Palmer and Wu.
+We classify the integral homology groups of finitely presented groups together with their real simplicial seminorms, simultaneously in all positive degrees. Besides finite generation in degrees one and two and vanishing of the seminorm in degree one, the only requirement is a common recursively enumerable presentation in which the seminorms are uniformly right-computable.
 
-For finitely presented groups we also prescribe the real simplicial seminorms in all degrees. The only additional conditions are vanishing in degree one and uniform right-computability in a common presentation. A single finitely presented group contains, as contractively complemented summands of its integral homology in each degree at least three, all enumerably presented abelian groups with uniformly right-computable seminorms. In every dimension at least four, the simplicial volumes of closed connected oriented manifolds with this fundamental group are precisely the nonnegative right-computable reals.
+For example, we construct a finitely presented group whose integral homology is $\mathbb Z^5$ in every degree at least three. In each dimension at least four, the simplicial volumes of closed connected oriented manifolds with this fundamental group are precisely the nonnegative right-computable reals.
 
-Our version of Higman's embedding theorem preserves stable commutator length on chains and the simplicial seminorm in degrees at least three. In degrees at least four, restriction in bounded cohomology admits an isometric linear section compatible with ordinary cohomology. We give an obstruction to such compatibility in degree three.
+For groups of type $F_n$, $2\le n<\infty$, we classify the underlying homology groups by removing the untangledness assumption of Baumslag, Dyer and Miller and of Palmer and Wu.
 
-Combining a two-generator embedding with the deflation theorem of Monod and Zhou, we prove that the real bounded cohomology of nonabelian free groups is non-Hausdorff in every degree at least three. In these degrees restriction in exact bounded cohomology to any hyperbolically embedded subgroup admits a bounded linear right inverse. This extends the non-Hausdorffness result to all acylindrically hyperbolic groups. For countable groups in either class, the zero-seminorm subspace has dimension equal to the cardinality of the continuum.
+A refinement of Higman's embedding theorem preserves stable commutator length and, in degrees at least three, the simplicial seminorm. In the same range we prove that the bounded cohomology of every acylindrically hyperbolic group, in particular every nonabelian free group, is non-Hausdorff. The proof combines a two-generator embedding with the deflation theorem of Monod and Zhou and a bounded linear section of restriction in exact bounded cohomology.
 \end{abstract}
 \maketitle
 \section{Introduction}
@@ -49,11 +49,11 @@ How much freedom is there in prescribing the homology of a finitely presented gr
 Write $H_i(G)=H_i(BG;\Z)$. A group has type $F_n$ if it admits a classifying space with finite $n$-skeleton. A presentation is \emph{enumerable} if its generators and relators can be listed by an algorithm. For a sequence of abelian groups we require a single enumeration, with degree labels. A recursively presented group may have countably many named generators. We use \emph{computable} for maps on these names or on words, without requiring a test for equality.
 
 \subsection{Which groups occur?}
-Baumslag, Dyer and Miller \cite{bdm1} gave necessary conditions for finite presentation and proved sufficiency when the abelian relators in each degree form a basis for the subgroup they generate. Such a presentation is called \emph{untangled}. An abstract choice of basis need not be effective. Miller \cite[\S8]{miller} describes the difficulty of controlling adjacent degrees. Palmer and Wu \cite{pwh} extended the sufficiency theorem with untangled presentations to type $F_n$.
+Baumslag, Dyer and Miller \cite{bdm1} gave necessary conditions for finite presentation and proved sufficiency when the abelian relators in each degree form a basis for the subgroup they generate. Such a presentation is called \emph{untangled}. An abstract choice of basis need not be effective. Miller \cite[after Theorem~8.7]{miller} asks whether the necessary conditions admit a converse. For example, any recursively presented abelian group can occur as $H_3$ of a finitely presented group with $H_1=H_2=0$ \cite[Corollary~3.3]{bridson}. This leaves the higher groups unspecified. Palmer and Wu \cite{pwh} extended the sufficiency theorem with untangled presentations to type $F_n$.
 
 \noindent\hypertarget{A}{}\textbf{Theorem A.} Let $2\le n<\infty$. A sequence $(A_i)_{i\ge1}$ of abelian groups is the integral homology in positive degrees of a group of type $F_n$ if and only if it admits an enumerable presentation and $A_1,\ldots,A_n$ are finitely generated.
 
-Suspension raises both the homological degree and the finiteness index by one. We start with Moore spaces in degrees at least two, where maps realizing arbitrary homomorphisms are available. After passage to groups, we gain one step of finiteness without shifting degrees by embedding a perfect group in a finitely generated group with the same homology. The rest of the argument follows Palmer and Wu. Section~\ref{integral} is independent of the seminorm constructions.
+For $n=2$ this gives the converse for finitely presented groups. We avoid having to find an effective basis of relators. Suspension raises both the homological degree and the finiteness index by one. We start with Moore spaces in degrees at least two, where maps realizing arbitrary homomorphisms are available. After passage to groups, we gain one step of finiteness without shifting degrees by embedding a perfect group in a finitely generated group with the same homology. The rest of the argument follows Palmer and Wu. Section~\ref{integral} is independent of the seminorm constructions.
 
 \subsection{How small can the cycles be?}
 Give an integral class the $\ell^1$-seminorm of its image in real homology. This is the infimum of the sums of absolute coefficients of real cycles representing that image. A seminorm on an abelian group is subadditive and satisfies $N(ma)=|m|N(a)$ for integers $m$. It descends modulo torsion, extends to the rationalization by division, then extends continuously on each finite-dimensional real span. A real number is \emph{right-computable} if it is the limit of a computable nonincreasing sequence of rational upper bounds. Uniformity for seminorms means that the algorithm takes a degree and a finite expression in named generators as input.
@@ -67,7 +67,7 @@ A finite $n$-skeleton gives finite generation through degree $n$. In the integra
 \end{proof}
 
 \subsection{Which classes survive an embedding?}
-Theorem B permits a different realizing group for every input. An embedding problem starts instead with a group and its multiplication. The construction of \cite{h1} preserves stable commutator length on homologically trivial real chains and realizes prescribed seminorms in second homology. In higher degrees one has to extend bounded cocycles across nonamenable surface groups.
+Theorem B permits a different realizing group for every input. An embedding problem starts instead with a group and its multiplication. Abstract universality alone gives no control over norms. There is even a finitely presented boundedly acyclic group containing every finitely presented group \cite[Corollary~5.2]{fflm}. The construction of \cite{h1} preserves stable commutator length on homologically trivial real chains and realizes prescribed seminorms in second homology. In higher degrees one has to extend bounded cocycles across nonamenable surface groups.
 
 \noindent\hypertarget{C}{}\textbf{Theorem C.} There is a finitely presented group $J$ into which every finitely generated recursively presented group $G$ embeds by a map $j$ preserving stable commutator length on $B_1^H(G)$. In each degree $d\ge3$, $j_*$ is injective on integral homology and isometric for the simplicial seminorm on real homology. In these degrees restriction in real bounded cohomology is a seminorm quotient. For $d\ge4$ it has an isometric linear section compatible with a section of ordinary restriction under comparison.
 
@@ -82,14 +82,20 @@ Here a seminorm quotient means that the seminorm downstairs is the infimum of th
 Thus compatibility with comparison cannot in general be required in degree three. The existence of a linear isometric section without this requirement remains a separate question.
 
 \subsection{One ambient group}
-Let $\mathcal R$ be the set of nonnegative right-computable reals. The spectrum problem for simplicial volume was studied by Heuer and L\"oh \cite{bdm16,trans} and, with the fundamental group fixed, by L\"oh \cite{loh}. The four-dimensional case is treated in \cite{h1}.
+Let $\mathcal R$ be the set of nonnegative right-computable reals. Heuer and L\"oh \cite{bdm16,trans} studied the spectrum of simplicial volume, and L\"oh \cite{loh} considered fixed fundamental groups. For each $d\ge4$, a linear group with a finite classifying space can have dense spectrum in dimension $d$ \cite[Theorem~1]{dense}. In dimension four a finitely presented group can realize all of $\mathcal R$ \cite[Theorem~D]{h1}. We realize all these spectra with one group.
 
-\noindent\hypertarget{E}{}\textbf{Theorem E.} The target in Theorem C can be chosen so that in each degree $d\ge3$ its integral homology contains every enumerably presented abelian group with uniformly right-computable seminorm as an isometric direct summand with contractive projection. For valid inputs the cycles for named generators can be computed from the programs and fixed data for the target. For every $d\ge4$ the same group $\Gamma$ satisfies
+\noindent\hypertarget{E}{}\textbf{Theorem E.} The target in Theorem C can be chosen so that in each degree $d\ge3$ its integral homology contains every enumerably presented abelian group with uniformly right-computable seminorm as an isometric direct summand with contractive projection. For valid inputs the cycles for named generators can be computed from the programs and fixed data for the target. For this group $\Gamma$ and every $d\ge4$,
 \[
  \{\|M\|: M\text{ closed, connected, oriented of dimension }d,\ \pi_1 M\cong\Gamma\}
  =\mathcal R .
 \]
 Smooth manifolds suffice.
+
+The universal summands force $H_d(\Gamma;\R)$ to be infinite-dimensional for $d\ge3$. L\"oh's gap question \cite[Question~1.2]{loh} concerns groups for which this space is finite-dimensional. For the spectrum alone, five generators of homology suffice.
+
+\noindent\textbf{Corollary E.} There is a finitely presented superperfect group $G$ with $H_d(G)\cong\Z^5$ for every $d\ge3$ such that, for every $d\ge4$, the simplicial volumes of closed connected oriented smooth $d$-manifolds with fundamental group $G$ form exactly $\mathcal R$.
+
+Here superperfect means that $H_1(G)=H_2(G)=0$. The group in Corollary E is obtained directly from Theorem B.
 
 \subsection{Which bounded classes have seminorm zero?}
 There is a different use for the two-generator step in Theorem C.
@@ -104,18 +110,24 @@ $n\ge3$ the kernel of the seminorm on $H_b^n(G;\R)$ has dimension
 at least $2^{\aleph_0}$, with equality for countable $G$.
 In particular, $H_b^n(G;\R)$ is non-Hausdorff.
 
-In degree three this is due to Franceschini, Frigerio, Pozzetti and
-Sisto \cite[Theorems 1 and 2]{ffps}, following Soma \cite{soma,soma98}.
-Monod and Zhou \cite[Theorems B and C]{mz} proved infinite
-dimensionality for nonabelian free groups in all degrees at least
-two and nonvanishing of cup powers. Neither conclusion by itself
-detects a nonzero class of seminorm zero. For the passage to
-acylindrically hyperbolic groups we prove that restriction in
-exact bounded cohomology to any hyperbolically embedded subgroup
-has a bounded linear right inverse in degrees at least three.
+For acylindrically hyperbolic groups the degree-three case is due to
+Franceschini, Frigerio, Pozzetti and Sisto \cite[Theorems~1 and~2]{ffps},
+following Soma \cite{soma,soma98}. Monod and Zhou
+\cite[Theorems~B and~C]{mz} proved infinite dimensionality for nonabelian
+free groups in all degrees at least two and nonvanishing of cup powers.
+Neither conclusion by itself detects a nonzero class of seminorm zero.
+
+To pass from free groups to acylindrically hyperbolic groups we need
+to lift classes of seminorm zero. Franceschini and coauthors
+\cite[discussion preceding Theorem~4]{ffps} point out the difficulty
+of controlling such lifts for the Gromov seminorm. We prove that for
+every hyperbolically embedded subgroup, restriction in exact bounded
+cohomology admits a linear right inverse bounded for this seminorm in
+every degree at least three (Proposition~\ref{zero:section}).
 
 \paragraph{Organization.}
-After Theorem A we prove two extension lemmas shared by Theorems B and C. For C we remove low-dimensional homology using hyperbolic three-manifolds, then pass to finite generation using two coprime periods. The obstruction in Theorem D uses filling costs in cyclic covers. For B we work in the opposite direction, starting with peripheral cycles of known relative cost. We impose the relations, remove their dependencies, and preserve the relative evaluations through a passage to finite presentation. Theorem E follows by taking a universal sum and applying surgery. Section~\ref{zero} proves Theorem F using only the tree extension in Section~\ref{treeSec} and the two-generator construction of Section~\ref{periods}.
+Section~\ref{integral} proves Theorem A independently. Sections~\ref{treeSec}--\ref{diagSec} develop the cochain extensions used in both B and C. Sections~\ref{proj}--\ref{obstruct} prove C and D by studying what survives an embedding. For B we start instead with tori of known filling cost in Sections~\ref{geom:pairing}--\ref{geom:longitude}, encode the relations and seminorms in Sections~\ref{dyn:encoding}--\ref{dyn:relative}, and pass to a finite presentation in Sections~\ref{ass:overgroups}--\ref{low}. Section~\ref{spectrum} deduces E and its corollary. Readers interested in F need only Section~\ref{treeSec} and the two-generator construction at the start of Section~\ref{periods} before turning to Section~\ref{zero}.
+
 \setcounter{tocdepth}{1}
 \tableofcontents
 \section{Integral realization}\label{integral}
@@ -1308,6 +1320,11 @@ reading the consecutive edges in vertex order. The lemma guarantees
 termination. The resulting fundamental groups $Q'_\nu$ have uniform
 word tests by the cubical argument in Section~\ref{geom:factor}.
 
+Index these groups by the stage and column at which the kernel rank
+increases. Smith reduction decides whether a given column contributes,
+so the convention of Section~\ref{geom:pairing} applies even if there
+are only finitely many dependencies.
+
 Set $W_0=*_\nu Q'_\nu$. The composite $p:W_0\to F$ induces an
 isomorphism on $H_3$ and is killed by the dynamical representation.
 Replace $F$ by
@@ -1413,8 +1430,10 @@ and hence on the real span of each finite partition.
 
 The original evaluation is $\ell_\eta(f)$. Indeed, expand the
 exterior class over atoms of a common clopen partition, sheets and
-positions. Mixed terms vanish by Section~\ref{geom:pairing}, using
-the product of copies of $P$ embedded as step functions. On each
+positions. Each triple consisting of an atom, a sheet and a position
+gives a copy of the acyclic group $P$ supported there. These copies
+form a direct product in $D$. Section~\ref{geom:pairing} applied to
+this product kills every exterior monomial using more than one triple. On each
 pure term the signs of the static translations have product one by
 Lemma~\ref{geom:static}.
 
@@ -1776,9 +1795,11 @@ The smaller group is generated by $U$ and the cap since
 $C_i\subset t^{-i}Ut^i$. By Mayer--Vietoris the first attachment
 preserves positive homology and the second cancels precisely the
 extra first homology. Successive normal forms give the claimed tests,
-including membership back in the original vertex. The common free
-factor, common leaf and common cap preserve marked vanishing by the
-relative version of Lemma~\ref{trees}. At the middle attachment the
+including membership back in the original vertex. Apply the relative version of Lemma~\ref{trees} at each step.
+The marked subgroup starts as $E$, becomes $E*\langle t\rangle$,
+then $(E*\langle t\rangle)*_K U$. At the last step this entire
+subgroup contains the common edge $\langle t\rangle$, so the extension
+over the cap has marked vanishing for $E'$. At the middle attachment the
 two-edge construction applies because $K$ is almost malnormal in $U$
 and marked vanishing for the smaller vertex implies vanishing for $K$.
 \end{proof}
@@ -1933,7 +1954,7 @@ We claim that
 \]
 A homogeneous quasimorphism of defect at most one on $U$ gives by evaluation on $g^f$ a shift-invariant additive functional on integer step functions. On a sign function its absolute value is at most one. Indeed map $P$ to the functions on each atom by the identity or factor interchange and apply $2\scl_P(g)=1$. Extending by linearity on each finite partition gives a functional of sup norm at most one by convexity. Compatibility follows by refinement. Its value on $f=\sum v_i f_i$ is thus bounded in absolute value by the sup norm of each time average of $f$. A subsequence of empirical measures at extremizing points converges to an invariant probability measure, so the bound is at most $\max_K|v\cdot y|=N(v)/2$.
 
-Conversely, integrate a homogeneous quasimorphism of defect at most one on $P$ with value approaching one on $g$ against a maximizing invariant probability measure, choosing the sign as necessary. This gives a shift-invariant homogeneous quasimorphism on $L$ of defect at most one. In the HNN description of $L\rtimes\Z$ the two edge evaluations cancel by invariance. In the final amalgamation every admissible adjustment along the cyclic edge has exponent sum zero, since the shift generates $H_1(L\rtimes\Z)$. It is therefore zero modulo the power relations. Applying the edge formula twice proves the lower bound.
+Conversely, integrate a homogeneous quasimorphism of defect at most one on $P$ with value approaching one on $g$ against a maximizing invariant probability measure, choosing the sign as necessary. This gives a shift-invariant homogeneous quasimorphism on $L$ of defect at most one. Apply the edge formula of Chen--Heuer \cite[Theorem~4.2]{h7} first to the HNN description of $L\rtimes\Z$. The two evaluations of each edge adjustment cancel by shift invariance, so the vertex evaluation on $y_v$ is bounded by $2\scl_{L\rtimes\Z}(y_v)$. Apply the formula again to the amalgam defining $U$. Since $y_v$ is null-homologous and the shift generates $H_1(L\rtimes\Z)\cong\Z$, every admissible adjustment on the cyclic edge has total exponent zero. It vanishes modulo the power relations. Hence $\scl_U(y_v)=\scl_{L\rtimes\Z}(y_v)$, giving the lower bound.
 
 Apply Lemma~\ref{diagonal} with $E=U$. For each leaf use Lemma~\ref{ass:malnormal}(2) on $U*U$, which is finitely generated and has decidable word problem. This places $U$ in a finitely presented acyclic group $B$ preserving all these values.
 
@@ -1966,6 +1987,9 @@ whether two primitive classes given by their coordinates have equal norm.
 \end{corollary}
 
 \begin{proof}
+Computability here means approximation to any prescribed precision.
+An algorithm returning the exact dyadic fraction would decide equality.
+
 We perturb the tangent lines to a parabola so that each comparison
 detects a single perturbation. Put $t_k=2^{-k}$ for $k\ge1$ and
 $S=\{0\}\cup\{\pm t_k:k\ge1\}$. In a fixed enumeration of Turing
@@ -1999,7 +2023,7 @@ inputs as bar cycles by fixing cycle representatives of the two basis
 elements and taking the indicated integral combinations.
 \end{proof}
 
-\section{Universal summands and simplicial volume}
+\section{Universal summands and simplicial volume}\label{spectrum}
 \begin{proof}[Proof of Theorem E]
 A universal sum cannot be formed by simply listing all valid programs. We first specify an output for every pair of programs. In each degree $d\ge3$ run all pairs enumerating generators and abelian relations on the one hand and proposing rational upper bounds on expressions on the other. Dovetail the bound calls on all expressions in declared names. Activate a name as soon as it has an individual finite nonnegative upper bound. Keep proposed relations and nonnegative bounds pending until all their names are active, ignoring malformed output. Label active names permanently by degree, program pair and original name. Reconsider pending data on each activation even if the submitting program has halted.
 
@@ -2014,9 +2038,21 @@ In each degree take the countable direct sum with the sum seminorm, and put zero
 
 Take $\Gamma=J*P$ with $J$ from Theorem C. Both factors are retracts. Inclusion therefore preserves homology seminorms and stable commutator length. Pullback by the retraction gives a contractive section in cohomology compatible with comparison. Composing with the sections for $J$ proves the assertion about embeddings. Compose the homology retraction onto $P$ with the coordinate projections to obtain the asserted projections. These need not come from retractions onto groups realizing the individual summands.
 
-Fix $d\ge4$. There is an integer $C_d>0$ independent of the connected CW complex $Y$ such that $C_dx$ is represented by a closed oriented smooth manifold over $Y$ for every $x\in H_d(Y;\Z)$. In the homological Atiyah--Hirzebruch spectral sequence for framed bordism, the term $(d,0)$ starts at $H_d(Y;\Z)$. No differential enters it. The outgoing targets are subquotients of $H_{d-j}(Y;\pi^S_{j-1})$ for $2\le j\le d$. Positive stable stems are finite, so the product of their exponents successively kills all obstructions. The edge homomorphism sends a framed manifold to its pushed-forward fundamental class. One can first restrict to a finite subcomplex carrying $x$.
+Fix $d\ge4$. There is an integer $C_d>0$ independent of the connected CW complex $Y$ such that $C_dx$ is represented by a closed oriented smooth manifold over $Y$ for every $x\in H_d(Y;\Z)$. In the homological Atiyah--Hirzebruch spectral sequence for framed bordism \cite{switzer}, the term $(d,0)$ starts at $H_d(Y;\Z)$. No differential enters it. The outgoing targets are subquotients of $H_{d-j}(Y;\pi^S_{j-1})$ for $2\le j\le d$. Positive stable stems are finite by Serre's theorem \cite{serre}, so the product of their exponents successively kills all obstructions. The edge homomorphism sends a framed manifold to its pushed-forward fundamental class. One can first restrict to a finite subcomplex carrying $x$.
 
 For $s\in\mathcal R$ use the cyclic summand with cost $s/C_d$ on its generator, taking $Y=B\Gamma$. Represent the multiple, use a constant sphere if the representative is empty, connect components by bordism over $Y$, and add $S^1\times S^{d-1}$ summands mapping through circles for missing generators. The resulting epimorphism has finitely normally generated kernel since both groups are finitely presented. Represent normal generators by disjoint embedded circles. Their oriented normal bundles are trivial, and their images contract in the target. Surgery extends the map over the traces. Codimension at least three and van Kampen show that precisely the prescribed normal closure is killed. Thus the resulting map induces a fundamental group isomorphism and preserves the pushed-forward class. The mapping theorem \cite{bdm9} gives simplicial volume $s$. Conversely any such manifold has a classifying map preserving its norm, and its image class has an integral bar representative. The necessity argument of Section~1 applies.
+\end{proof}
+
+\begin{proof}[Proof of Corollary E]
+By \cite[Lemma~10]{h1} there is a uniformly right-computable seminorm
+$N$ on $\R^5$ with $N(\Z^5)=\mathcal R$. Apply Theorem B with
+$A_1=A_2=0$ and $(A_d,N_d)=(\Z^5,N|_{\Z^5})$ for every $d\ge3$.
+This fixes $G$ before we choose the dimension. Given $d\ge4$ and
+$s\in\mathcal R$, choose $v\in H_d(G)$ with $N(v)=s/C_d$.
+The bordism and surgery argument above realizes $C_d v$ by a
+classifying map inducing an isomorphism on fundamental groups.
+The mapping theorem gives simplicial volume $C_d N(v)=s$.
+The reverse inclusion follows as in Theorem E.
 \end{proof}
 
 \section{Zero seminorm in bounded cohomology}\label{zero}
@@ -2115,8 +2151,11 @@ faces and isometries. Stokes gives $\delta B_r=C_r$. The function
 $C_r$ is bounded since $\omega_r$ is bounded and straight
 $n$-simplices have uniformly bounded volume \cite{Haag}.
 
-Replace $u_r$ by the integral from zero of $u_r'$ multiplied by a
-smooth cutoff taking values in $[0,1]$ equal to one below $R$ and zero above $R+1$.
+Choose a smooth cutoff $\chi_R$ with values in $[0,1]$, equal to one
+on $(-\infty,R]$ and zero on $[R+1,\infty)$. Replace $u_r$ by
+\[
+ u_{r,R}(t)=\int_0^t\chi_R(s)u_r'(s)\,ds .
+\]
 The resulting functions are bounded and their derivatives converge
 uniformly to $u_r'$ as $R\to\infty$. Consequently $C_r$ is a uniform
 limit of coboundaries of bounded functions on tuples. Here we use
@@ -2240,9 +2279,13 @@ For countable groups the cardinality bound again gives equality.
 
 \bibitem{bdm6} J. Belk and M. C. B. Zaremsky, Twisted Brin--Thompson groups, Geom. Topol. 26 (2022), 1189--1223.
 
+\bibitem{dense} L. Blanchi, \href{https://hexagonmath.org/abs/2612.03371}{Dense spectra of simplicial volume with fixed fundamental group}, Hexagon 2612.03371 (2026).
+
 \bibitem{h1} L. Blanchi, \emph{Universal groups for stable commutator length and simplicial volume}, \href{https://hexagonmath.org/abs/2612.07318}{Hexagon 2612.07318} (2026).
 
 \bibitem{borel} A. Borel and Harish-Chandra, \emph{Arithmetic subgroups of algebraic groups}, Ann. of Math. 75 (1962), 485--535.
+
+\bibitem{bridson} M. R. Bridson, \href{https://arxiv.org/abs/1907.08072}{The homology of groups, profinite completions, and echoes of Gilbert Baumslag}, arXiv:1907.08072.
 
 \bibitem{h3} K. S. Brown, \emph{Cohomology of Groups}, GTM 87, Springer, 1982.
 
@@ -2259,6 +2302,8 @@ For countable groups the cardinality bound again gives equality.
 \bibitem{h8} F. Dahmani, V. Guirardel and D. Osin, \emph{Hyperbolically embedded subgroups and rotating families in groups acting on hyperbolic spaces}, \href{https://arxiv.org/abs/1111.7048}{arXiv:1111.7048}.
 
 \bibitem{bdm13} D. B. A. Epstein and R. C. Penner, Euclidean decompositions of noncompact hyperbolic manifolds, J. Differential Geom. 27 (1988), 67--80.
+
+\bibitem{fflm} F. Fournier-Facio, C. L\"oh and M. Moraschini, \href{https://arxiv.org/abs/2106.13567}{Bounded cohomology of finitely presented groups: vanishing, non-vanishing, and computability}, arXiv:2106.13567.
 
 \bibitem{ffps} F. Franceschini, R. Frigerio, M. B. Pozzetti and A. Sisto, \href{https://doi.org/10.4171/CMH/456}{The zero norm subspace of bounded cohomology of acylindrically hyperbolic groups}, Comment. Math. Helv. 94 (2019), 89--139.
 
@@ -2304,9 +2349,13 @@ For countable groups the cardinality bound again gives equality.
 
 \bibitem{bdm4} O. Randal-Williams and N. Wahl, Homological stability for automorphism groups, Adv. Math. 318 (2017), 534--626, \href{https://arxiv.org/abs/1409.3541}{arXiv:1409.3541}.
 
+\bibitem{serre} J.-P. Serre, Groupes d'homotopie et classes de groupes ab\'eliens, Ann. of Math. 58 (1953), 258--294.
+
 \bibitem{soma} T. Soma, \href{https://doi.org/10.1007/S000140050035}{The zero-norm subspace of bounded cohomology}, Comment. Math. Helv. 72 (1997), 582--592.
 
 \bibitem{soma98} T. Soma, \href{https://doi.org/10.1016/S0040-9383(97)00002-5}{Existence of non-Banach bounded cohomology}, Topology 37 (1998), 179--193.
+
+\bibitem{switzer} R. M. Switzer, \href{https://doi.org/10.1007/978-3-642-61923-6}{Algebraic Topology---Homotopy and Homology}, Classics in Mathematics, Springer, 2002.
 
 \bibitem{bdm7} F. Wagner, \emph{Malnormal subgroups of finitely presented groups}, \href{https://arxiv.org/abs/2404.00841v2}{arXiv:2404.00841v2}.
 
