@@ -62,6 +62,7 @@ const topics: Record<string, string[]> = {
     "finite-homomorphism-tests-subgroup-profiles",
     "joint-word-distributions",
     "strong-siblings-finite-p-groups",
+    "universal-classification-complexity-in-profinite-and-homological-fibres",
   ],
   "Number theory and combinatorics": [
     "derived-sets-addition-chain-defects",
