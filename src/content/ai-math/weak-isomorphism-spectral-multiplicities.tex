@@ -33,9 +33,9 @@
 \keywords{weak isomorphism, factor maps, spectral multiplicity, Gaussian automorphisms, Borel reducibility}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Two measure-preserving transformations are weakly isomorphic if each is a factor of the other. We prove that every analytic equivalence relation is Borel reducible to weak isomorphism of mixing transformations of zero entropy. In particular, weak isomorphism is not Borel and eventual equality of sequences of reals reduces to it. This answers two questions of Kechris for ergodic transformations.
+We prove that every analytic quasi-order is Borel bireducible with the factor relation on an isomorphism-invariant Borel family of transformations mixing of all orders and of zero entropy. The transformations have unitarily equivalent Koopman operators off the constants, with singular spectral type and any prescribed multiplicity set containing infinity. They have topologically isomorphic abelian centralizers and are factors of a single mixing transformation.
 
-For every set of spectral multiplicities containing infinity, we construct a family of transformations on which the factor relation is invariantly universal for analytic quasi-orders. All transformations in the family have unitarily equivalent Koopman operators on the orthogonal complement of the constants, with singular maximal spectral type and the prescribed set of multiplicities. The systems witnessing universality have topologically isomorphic abelian centralizers and are factors of one mixing transformation. Within a single weak isomorphism class, isomorphism is already at least as complex as isomorphism of countable graphs. The construction encodes graph incidence and spectral multiplicity by cubic invariants of Gaussian systems.
+Two transformations are weakly isomorphic if each is a factor of the other. Every analytic equivalence relation therefore reduces Borelly to weak isomorphism. In particular this holds for eventual equality of sequences of reals, answering a question of Kechris for $\mathbb Z$-actions. We also construct a complete analytic weak isomorphism class within which graph isomorphism reduces continuously to isomorphism. The proof encodes graph incidence and spectral multiplicity by cubic invariants of Gaussian systems.
 \end{abstract}
 \maketitle
 
@@ -43,7 +43,9 @@ For every set of spectral multiplicities containing infinity, we construct a fam
 
 Write $T\preceq S$ if $T$ is a factor of $S$. Weak isomorphism, denoted by $T\W S$, means that both $T\preceq S$ and $S\preceq T$. The two factor maps need not be inverses. Kechris \cite[\S18, Case I, (Ib) and (Ic)]{K} asked whether weak isomorphism of ergodic transformations is Borel and whether $E_1$ is Borel reducible to it. Here $E_1$ is eventual equality on $\mathbb R^{\N}$. The second question is the case $\Gamma=\Z$ of \cite[Problem 13.10]{K} for free ergodic actions of countably infinite groups.
 
-The answers are no and yes, respectively. Kechris had already shown that weak isomorphism of free ergodic actions of any countably infinite group is not classifiable by countable structures \cite[Theorem 13.9]{K}. In fact we can prescribe the entire relation of factoring, up to Borel bireducibility, while keeping the Koopman operators unitarily equivalent. We can also vary the spectral multiplicities independently of the relation, subject to one necessary restriction.
+Kechris proved that weak isomorphism of free ergodic actions of any countably infinite group is not classifiable by countable structures \cite[Theorem 13.9]{K}. For $\Z$, a negative answer to (Ib) already follows from the joining analysis of Foreman, Rudolph and Weiss \cite[Theorem 7 and Proposition 37]{FRW}. Indeed, every measure-preserving endomorphism $p$ of a system in their tree reduction is invertible. Its graph is an ergodic self-joining. In the relatively independent case the graph operator $f\mapsto f\circ p$ factors through conditional expectation onto the common factor. Since the operator is isometric, that factor must be the full algebra, so the joining is the graph of an isomorphism. The other alternative gives an invertible graph map directly. A factor map from the system to its inverse squares to an endomorphism and is therefore invertible as well. Thus their reduction of ill-foundedness to isomorphism with the inverse also gives completeness of weak isomorphism as an analytic set of pairs.
+
+For (Ic) we need a single assignment of a transformation to each sequence that works for all pairs of sequences. We obtain such a reduction even among mixing transformations with unitarily equivalent Koopman operators. More generally, we can prescribe the factor relation up to Borel bireducibility and choose the spectral multiplicity set independently, subject to one necessary restriction.
 
 All transformations are invertible and preserve a standard nonatomic probability space. We identify maps and algebras modulo null sets. Write $\M$ for the Polish group of these transformations with the weak topology, $C(T)$ for the centralizer of $T$ in $\M$, and $U_T$ for its Koopman operator on complex $L^2_0$, the orthogonal complement of the constants. A spectral class consists of all $T$ with $U_T$ in one unitary conjugacy class. The multiplicity set is the essential range of the spectral multiplicity function, with values in $\overline{\N}=\{1,2,\ldots,\infty\}$.
 
@@ -238,7 +240,7 @@ Given an arbitrary graph $G$ on $\N$, subdivide each edge once and attach infini
 \subsection{Invariant universality}
 Factoring is analytic. One can code a measure-preserving Boolean homomorphism from a countable dense Boolean algebra to the measure algebra by its values on that algebra. It extends isometrically by completion. Intertwining is a Borel condition, tested there by approximation. Such a homomorphism is a factor pullback on standard spaces.
 
-Given an analytic quasi-order $R$ on $X$, use \cite[Proposition 2.2 and Corollaries 3.2 and 3.4]{CMM} to obtain a Borel family of countably infinite rigid trees $G_x$ such that
+We follow the proof of Camerlo, Marcone and Motto Ros \cite[Theorem 4.2]{CMM}, with conjugation in $\M$ as the group action. Given an analytic quasi-order $R$ on $X$, use \cite[Proposition 2.2 and Corollaries 3.2 and 3.4]{CMM} to obtain a Borel family of countably infinite rigid trees $G_x$ such that
 \[
  xRy\iff G_x\hookrightarrow G_y,\qquad G_x\cong G_y\iff x=y .
 \]
@@ -263,7 +265,7 @@ Let $U=Z(m,H_*)$. Its weak isomorphism class is a complete analytic subset of $\
 \begin{proof}
 The class is analytic by analyticity of factoring. We reduce the complete analytic set of ill-founded trees on $\N$ \cite[Theorem 27.1]{KCD} to it. Given a tree $D$, take two copies of all finite strings of natural numbers. Join strings on opposite sides if both belong to $D$ and one is a prefix of the other, allowing equality. At every vertex attach infinitely many finite pendant paths using disjoint sets of lengths as in Section~4. The resulting bipartite graph $L_D$ is rigid and depends continuously on $D$.
 
-We always have $L_D\hookrightarrow H_*$. Conversely $H_*\hookrightarrow L_D$ exactly when $L_D$ contains $K_{\omega,\omega}$, since $H_*$ itself embeds into $K_{\omega,\omega}$. A branch gives such a subgraph. All vertices in any such copy have infinite degree and hence correspond to strings in $D$. Two incomparable strings on the same side would have only finitely many possible neighbours on the other side of the copy, namely their common prefixes. Thus one side gives an infinite chain and its union is a branch. By \eqref{both}, $Z(m,L_D)\W U$ exactly when $D$ is ill-founded.
+We always have $L_D\hookrightarrow H_*$. Conversely $H_*\hookrightarrow L_D$ exactly when $L_D$ contains $K_{\omega,\omega}$, since $H_*$ itself embeds into $K_{\omega,\omega}$. A branch gives such a subgraph. Each vertex of the copy has infinite degree and is adjacent to another vertex of infinite degree. Only edges joining two strings in $D$ have this property at both endpoints. Two incomparable strings on the same side would have only finitely many possible neighbours on the other side of the copy, namely their common prefixes. Thus one side gives an infinite chain and its union is a branch. By \eqref{both}, $Z(m,L_D)\W U$ exactly when $D$ is ill-founded.
 
 For the second assertion use the disjoint union $H_*\sqcup B_G$. It embeds into $H_*$ and contains $H_*$. The component $H_*$ is recognized by a four-cycle, since two distinct original vertices of $B_G$ have at most one common neighbour and no leaf lies on a cycle. Removing that component recovers $B_G$ up to isomorphism. Now apply \eqref{both} and continuity of the coding.
 \end{proof}
@@ -282,7 +284,7 @@ Choose $W_T$ Borelly with $W_T U_T W_T^{-1}=U$ by coset selection for the closed
 The centralizer is a product of the groups $L^0(\nu_n,\mathrm U(n))$ over the positive-measure multiplicity levels, with $\nu_n$ the normalized measure on level $n$. Integration of the bounded operator norm distance gives a complete bi-invariant metric for convergence in measure, which here agrees with strong convergence. A summable weighted product metric has the same properties. By Hjorth's theorem \cite[Theorem 22 of the preprint]{KR}, equality of countable sets of reals cannot reduce to an orbit relation of such a group. It does reduce to graph isomorphism \cite[\S1.5]{FG}, by repeating each term of an enumeration infinitely often and considering the permutation action. This proves the obstruction.
 
 \subsection{Invariant tensors}
-Let $S$ be any Gaussian automorphism with continuous first-chaos type $\sigma$ supported on $P\cup(-P)$ for an independent compact $P$, with $\sigma$ symmetric. Fourier decay is no longer needed. For a factor $\B(E)^L$ as in Section~2 write the complexification as a direct integral of $E(z)$ against $\sigma$, allowing zero fibres. Decompose first into the countably many isotypic summands of the compact group $L$. In each summand the dynamics acts on the multiplicity space, whose spectral decomposition therefore gives measurable fibre representations of $L$.
+Let $S$ be any Gaussian automorphism with continuous first-chaos type $\sigma$ supported on $P\cup(-P)$ for an independent compact $P$, with $\sigma$ symmetric. Fourier decay is no longer needed. For a factor $\B(E)^L$ as in Section~2 write the complexification as a direct integral of $E(z)$ against $\sigma$, allowing zero fibres. Following \cite[Proposition 12]{LPT}, decompose first into the countably many isotypic summands of the compact group $L$. In each summand the dynamics acts on the multiplicity space, whose spectral decomposition therefore gives measurable fibre representations of $L$.
 
 Relative to $\sigma^{*r}$, with zero used where the component is absent, the multiplicity of the invariant part of chaos $r\ge1$ is
 \begin{equation}\label{tensors}
@@ -291,13 +293,19 @@ Relative to $\sigma^{*r}$, with zero used where the component is absent, the mul
 \end{equation}
 for $\sigma^{\otimes r}$-almost every tuple. Order the distinct underlying representatives in $P$. A symmetric tensor is determined by its restriction to this region, with arbitrary values there, since permutations act freely almost everywhere and identify the fibres by flips. The sum determines the ordered representative, and Haar averaging projects onto invariants fibrewise. Different orders have mutually singular types.
 
-For example, consider a factor of $T(H)$ for a bipartite graph with infinitely many edges and the two full types of \eqref{graphs}. By \eqref{incl} its cover is invariant under the signs and hence splits into spectral restrictions of individual coordinates. Its compact group contains the restricted signs. It has the full spectrum of $T(H)$ exactly when the invariant dimensions in \eqref{tensors} are infinite almost everywhere in the three degrees $(2,0),(0,2),(2,1)$. Indeed these generate \eqref{pairs}, and tensoring invariant spaces on disjoint blocks gives the required lower bound for each remaining degree.
+For example, consider a factor of $T(H)$ for a bipartite graph with infinitely many edges and the two full types of \eqref{graphs}. By \eqref{incl} its cover is invariant under the signs and hence splits into spectral restrictions of individual coordinates. Its compact group contains the restricted signs. Its Koopman operator on $L^2_0$ is unitarily equivalent to that of $T(H)$ exactly when the invariant dimensions in \eqref{tensors} are infinite almost everywhere in the three degrees $(2,0),(0,2),(2,1)$. Indeed these generate \eqref{pairs}, and tensoring invariant spaces on disjoint blocks gives the required lower bound for each remaining degree.
 
 \subsection{A common simple model}
-For earlier results on maximal multiplicity of compact Gaussian factors see \cite{LS}. Write $\nu_F$ for a maximal spectral measure of a factor $F$ on $L^2_0$.
+Lemańczyk and de Sam Lazaro \cite{LS} studied the dichotomy between simple spectrum and unbounded multiplicity for compact factors of Gaussian systems. Under the independence assumption above, the fourth chaos alone detects simplicity. Write $\nu_F$ for a maximal spectral measure of a factor $F$ on $L^2_0$.
 
 \begin{proposition}\label{simple}
-Every factor of $S$ with essentially bounded spectral multiplicity has simple spectrum. For any two such factors,
+For a nontrivial factor $F$ of $S$, the following are equivalent:
+\begin{enumerate}
+\item $F$ has essentially bounded spectral multiplicity.
+\item $F$ has simple spectrum.
+\item The invariant fourth chaos of its minimal Gaussian cover has multiplicity at most one almost everywhere.
+\end{enumerate}
+For any two factors satisfying these conditions,
 \[
  F_1\preceq F_2\iff \nu_{F_1}\ll\nu_{F_2}.
 \]
@@ -305,12 +313,19 @@ In particular, equivalent maximal types imply isomorphism.
 \end{proposition}
 
 \begin{proof}
-If the dimension in \eqref{tensors} is at least two on a positive-measure set of tuples, take $t$ independent blocks in that set. Their invariant tensors give dimension at least $2^t$ on a positive-measure set in order $rt$. Essential boundedness therefore implies simplicity.
+If the dimension in \eqref{tensors} is at least two on a positive-measure set of tuples, take $t$ independent blocks in that set. Their invariant tensors give dimension at least $2^t$ on a positive-measure set in order $rt$. This proves (1) implies (2), and (2) implies (3) by restriction.
 
-We claim that the first chaos of the minimal cover is itself simple. If two irreducible copies coexist on a positive-measure subset of $P$, countability lets us fix the two labels, including copy indices, on a subset of positive measure. On the product of that subset and its reflection, the two identity tensors of the copies with their conjugates give orthogonal invariants. This contradicts \eqref{tensors} at order two. If a single irreducible $V$ of dimension greater than one occurs on a positive-measure subset, use two frequencies there and two in its reflection. The identity and the flip on $V\otimes V$ are independent invariant tensors in $V^{\otimes2}\otimes\overline V^{\otimes2}$, a contradiction at order four. Tuples with repeated underlying frequencies can be discarded in both arguments.
+Assume (3). If $\dim E(z)\ge2$ on a positive-measure subset of $P$, there is a fixed finite-dimensional $L$-representation $V$ of dimension at least two contained in every fibre on some such subset $D$. Indeed, take one irreducible of dimension at least two or two one-dimensional summands, allowing repetitions. Only countably many choices occur in the isotypic decomposition, and their occurrence sets are measurable. By the real structure the fibres on $-D$ contain $\overline V$. On $D^2\times(-D)^2$ the invariant space in \eqref{tensors} thus contains
+\[
+ (V^{\otimes 2}\otimes\overline V^{\otimes 2})^L
+ \cong \operatorname{End}_L(V^{\otimes 2}).
+\]
+The identity and the flip are linearly independent there. Symmetrization does not identify them, since the four underlying frequencies are almost surely distinct. This contradicts (3), so the first chaos of the cover has simple spectrum.
 
-The first chaos of each cover now embeds in the single-copy model on $\sigma$, with the real structure respected by reflection. Second quantization places both factors in the same Gaussian system of simple Koopman spectrum. Reducing subspaces of a simple unitary are precisely the spaces supported on measurable subsets of its spectral model. Thus $\nu_{F_1}\ll\nu_{F_2}$ gives inclusion of the two subspaces. Adjoining constants and taking indicators gives inclusion of the factor algebras. The reverse implication holds for all factor maps.
+The first chaos of any such cover now embeds in the single-copy model on $\sigma$, with the real structure respected by reflection. By second quantization the factor embeds in a Gaussian system of simple spectrum, proving (2) and hence (1). For two such factors use the same single-copy system. Reducing subspaces of a simple unitary are precisely the spaces supported on measurable subsets of its spectral model. Thus $\nu_{F_1}\ll\nu_{F_2}$ gives inclusion of the two subspaces. Adjoining constants and taking indicators gives inclusion of the factor algebras. The reverse implication holds for all factor maps.
 \end{proof}
+
+The first three chaoses do not suffice. Take two copies of the simple Gaussian model and the compact factor of \cite[Example 3]{LPT} with $L=\mathrm U(2)$ acting by its standard representation on $P$ and the conjugate representation on $-P$. The scalar centre forces equal numbers of frequencies from the two halves, so odd orders vanish. At order two the mixed tensor has a one-dimensional invariant space by Schur's lemma. At order four two frequencies from each half give the identity and the flip as above.
 
 \newpage
 \begin{thebibliography}{99}
