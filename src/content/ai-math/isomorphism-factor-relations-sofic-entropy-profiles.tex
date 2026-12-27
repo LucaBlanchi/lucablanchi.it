@@ -1,0 +1,509 @@
+% date: 2026-12-28
+% subject: math.DS
+% cross-list: math.LO
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Isomorphism and Factor Relations at Fixed Sofic Entropy Profiles}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\title[Factor Relations at Fixed Sofic Entropy Profiles]{Isomorphism and Factor Relations at Fixed Sofic Entropy Profiles}
+\author{Luca Blanchi}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 37A35, 37A15; Secondary 03E15, 37A30}
+\keywords{sofic entropy, factor maps, weak isomorphism, coinduction, Gaussian actions, Borel reducibility}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $\Gamma$ be a countable sofic group with an infinite abelian subgroup. We prove that every analytic quasi-order is Borel reducible to the factor relation among extensions of any given probability-preserving action of $\Gamma$, with the sofic entropy unchanged for every sofic approximation. The extensions have unitarily equivalent Koopman representations and are factors of one extension with the same profile. For free ergodic actions we also preserve Rokhlin entropy and weak equivalence.
+
+For any countable group with an infinite abelian subgroup, every analytic equivalence relation reduces to weak isomorphism of free ergodic actions. This includes eventual equality of sequences of reals, as asked by Kechris. In the sofic case, at each realizable profile we also obtain a complete analytic weak isomorphism class within which isomorphism is at least as complex as isomorphism of countable graphs.
+
+We encode graphs by Gaussian actions of the abelian subgroup. Spectral localization lets us recover injective graph homomorphisms from factor maps after coinduction and product with the given action. When the subgroup is malnormal we obtain invariant universality of factoring over the base.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec1}
+
+For a probability-measure-preserving (p.m.p.) action $X$ of a countable sofic group $\Gamma$, call the function
+\[
+\mathcal H_X:\Sigma\longmapsto h_\Sigma(X)
+\]
+the sofic entropy profile of $X$. Equality of profiles requires equality on each sofic approximation. We use extended values in $\{-\infty\}\cup[0,\infty]$. For amenable groups this profile is constant by Kerr and Li \cite[Theorem 6.7]{KL}. At the other extreme, a single action can attain every value in this set \cite[Theorem 1]{B1}. How complicated can the relations of factoring and isomorphism be when we fix the whole profile?
+
+Write $X\preceq Y$ if there is a measure-preserving equivariant map from $Y$ to $X$, and $X\cong_w Y$ if both $X\preceq Y$ and $Y\preceq X$. This latter relation is weak isomorphism, not weak equivalence in the sense of weak containment of actions. Kechris \cite[Problem 13.10]{K} asked whether eventual equality of sequences of reals, denoted by $E_1$, reduces to weak isomorphism of free ergodic actions of a countably infinite group. Tucker-Drob \cite[Theorem 1.7]{TD} proved that weak isomorphism is not classifiable by countable structures even on the weak equivalence class of a free action. A stronger question is whether every analytic equivalence relation reduces to weak isomorphism, and whether such a reduction can be made while keeping additional invariants fixed.
+
+For graphs, $G\hookrightarrow H$ will mean an injective homomorphism: nonedges need not be preserved. Let $\mathcal G$ be the space of connected simple bipartite graphs on $\mathbb N$. All graphs in this space have infinitely many edges. It is a standard Borel subspace of the space of graphs.
+
+\begin{theorem}\label{th1}
+Suppose that $\Gamma$ is a countable sofic group containing an infinite abelian subgroup. For each p.m.p. action $X$ of $\Gamma$ there is a Borel family $(X_G)_{G\in\mathcal G}$ of extensions of $X$ such that
+\[
+h_\Sigma(X_G)=h_\Sigma(X)\qquad\text{for every sofic approximation }\Sigma,
+\]
+and
+\begin{equation}\label{eq1}
+G\hookrightarrow H\iff X_G\preceq X_H,\qquad
+G\cong H\iff X_G\cong X_H.
+\end{equation}
+
+All $X_G$ have unitarily equivalent Koopman representations and are factors of one extension $X_*$ of $X$ with profile $\mathcal H_X$. The maps from the common extension to the individual extensions can be taken over $X$. If $X$ is free and ergodic, the extensions are free and ergodic, have the same Rokhlin entropy as $X$, and are weakly equivalent to $X$. If $X$ has spectral gap and $\Gamma$ is nonamenable, the extensions have spectral gap. A generating partition of $X$ with $k$ atoms gives one of each extension with at most $2k$ atoms.
+\end{theorem}
+
+For an analytic quasi-order $R$ on a standard Borel space $W$, a Borel reduction to factoring is a Borel map $w\mapsto Z_w$ for which $wRw'$ if and only if $Z_w\preceq Z_{w'}$. Countable tree embeddability is complete for analytic quasi-orders \cite{LR,CMM}. Since a tree has no cycles, an injective homomorphism between trees is an induced embedding. Theorem~\ref{th1} therefore gives the following consequence.
+
+\begin{corollary}\label{th2}
+On each realizable entropy profile of $\Gamma$, the factor relation admits Borel reductions of every analytic quasi-order. In particular every analytic equivalence relation reduces to weak isomorphism on that profile. These reductions can be made among factors of one action with the same profile. For profiles realized by free ergodic actions the reductions take values among free ergodic actions, with constant Rokhlin entropy, weak equivalence class and Koopman representation.
+\end{corollary}
+
+The reduction itself requires no sofic approximation. We record this separately because Kechris's question concerns arbitrary countably infinite groups.
+
+\begin{corollary}\label{general}
+Let $\Gamma$ be a countable group containing an infinite abelian subgroup. Every analytic equivalence relation is Borel reducible to weak isomorphism of free ergodic p.m.p. actions of $\Gamma$. The actions in the reduction can be chosen in one weak equivalence class with unitarily equivalent Koopman representations.
+\end{corollary}
+
+Indeed, take a free Bernoulli shift as the base. Sections~\ref{sec3}--\ref{sec5} establish \eqref{eq1} without soficity. The arguments in Section~\ref{sec6} for Borelness, ergodicity and unitary equivalence also apply to arbitrary $\Gamma$ as above. Weak equivalence follows from the weak containment argument of Section~\ref{sec2}. Apply the tree reduction to the given equivalence relation. Since it is symmetric, factoring on the image coincides with weak isomorphism. Taking $E_1$ answers \cite[Problem 13.10]{K} for these groups.
+
+The main difficulty is to recover a graph from maps between the extensions. We use the Gaussian sign quotients of \cite{B2}, where the acting group is $\mathbb Z$ and the spectral multiplicity set is prescribed. Here we coinduce from an abelian subgroup and take a product with $X$. An isomorphism of two such products need not respect the projection onto $X$.
+
+Our choice of frequencies builds on Törnquist's use of independent sets in the dual of an abelian subgroup \cite[Definition 3.8 and Lemmas 3.9--3.11 in the preprint]{To}. He separates spectral measure classes under partial conjugations. Here the Koopman representations are equivalent. We need to read off the individual frequencies of a Gaussian tensor even after a shift by a base frequency. Independence modulo a countable subgroup makes this possible on the relevant spectral subspace. Quadratic invariants then identify coordinates and cubic invariants recover incidence, even on fibres where the maps need not be equivariant.
+
+Section~\ref{sec7} places a continuous reduction of graph isomorphism inside one weak isomorphism class. For a malnormal subgroup, Theorem~\ref{th10} gives invariant universality over the base and, under a spectral hypothesis, also for absolute factoring. In general Corollary~\ref{th2} only asserts reductions into a profile. It does not require the profile fibre to be Borel.
+
+\section{Products that preserve entropy}\label{sec2}
+
+All spaces and algebras are standard probability spaces and are identified modulo null sets. Weak containment of actions is denoted by $\prec_{\mathrm{wc}}$; we use $b_\Gamma$ for a Bernoulli shift with nonatomic base. For a subgroup $A\leq\Gamma$, coinduction of an $A$-action $Z$ is denoted by $\operatorname{CoInd}_A^\Gamma Z$. Its space is the independent product of copies of $Z$ indexed by $\Gamma/A$. With representatives $r_c$ of the cosets, the action is the permutation of the coordinates with the cocycle $r_{gc}^{-1}gr_c\in A$. We choose $r_A=e$.
+
+\begin{proposition}\label{th3}
+Let $A$ be an infinite amenable subgroup of a countable sofic group $\Gamma$. Let $Z$ be an ergodic $A$-action admitting finite generating partitions of arbitrarily small Shannon entropy. Put $Y=\operatorname{CoInd}_A^\Gamma Z$. Then $Y$ is strongly sofic for every sofic approximation and $h_\Sigma(Y)=0$. For every p.m.p. $\Gamma$-action $X$,
+\begin{equation}\label{eq2}
+h_\Sigma(X\times Y)=h_\Sigma(X).
+\end{equation}
+
+More generally, if $\mathcal F_1,\mathcal F_2\subseteq\mathcal X$ are invariant subalgebras of the base and $\mathcal Y$ denotes the algebra of $Y$, then, in the notation for relative entropy in the presence of the ambient action used in \cite{H},
+\begin{equation}\label{eq3}
+\begin{aligned}
+h_\Sigma(\mathcal F_1\mid\mathcal F_2:\mathcal X)
+&=h_\Sigma(\mathcal F_1\mid\mathcal F_2\vee\mathcal Y:\mathcal X\vee\mathcal Y)\\
+&=h_\Sigma(\mathcal F_1\vee\mathcal Y\mid\mathcal F_2\vee\mathcal Y:\mathcal X\vee\mathcal Y)\\
+&=h_\Sigma(\mathcal F_1\mid\mathcal F_2:\mathcal X\vee\mathcal Y).
+\end{aligned}
+\end{equation}
+
+For free ergodic $X$, provided $Y$ is weakly mixing, $h_{\mathrm{Rok}}(X\times Y)=h_{\mathrm{Rok}}(X)$ and $X\times Y$ is weakly equivalent to $X$.
+\end{proposition}
+
+\begin{proof}
+Every p.m.p. action of a countably infinite amenable group is weakly contained in its nonatomic Bernoulli shift. This follows from the weak equivalence of free amenable actions, applied if necessary to the product with a free Bernoulli shift. Coinduction preserves weak containment: a finite observable on the product can be approximated by a function of finitely many coordinates and finitely many base observables. Its finitely many translates require only a finite enlargement of this list and a finite collection of cocycle values. Approximating the joint law of the observables in the original action approximates the law on the product, since distinct coordinates have independent laws. The coinduction of $b_A$ is $b_\Gamma$. Thus $Y\prec_{\mathrm{wc}}b_\Gamma$.
+
+Bernoulli shifts are strongly sofic along every sofic approximation, by independent sampling of the base labels. By \cite[Corollary 3.8]{H}, strong soficity passes to weakly contained actions. This proves the first assertion about $Y$. A generating partition of $Z$ observed on the coordinate $A$ is a generating partition for $Y$: its $A$-translates generate that coordinate, and its $\Gamma$-translates generate the product. Hence the generating partitions of $Y$ can have arbitrarily small entropy. The generating-partition bound for sofic entropy gives $h_\Sigma(Y)\leq0$, and strong soficity gives the opposite inequality.
+
+The first two equalities in \eqref{eq3} are \cite[Proposition 3.9]{H}, with the strongly sofic action taken to be $Y$. For the last, entropy decreases on enlarging either the conditioning algebra or the ambient algebra. The last expression in \eqref{eq3} is therefore between the first and second. This proves \eqref{eq3}. Taking $\mathcal F_1=\mathcal X$ and $\mathcal F_2$ trivial gives the lower bound in \eqref{eq2}, and subadditivity for products gives the upper bound. These arguments apply also to $-\infty$ and $+\infty$; in particular a product model always projects to a model of $X$.
+
+If $X$ is free and ergodic and $Y$ weakly mixing, both $X$ and its product with $Y$ are ergodic. By Abért and Weiss \cite[Theorem 1]{AW}, $Y$ is weakly contained in every free action. Thus \cite[Theorem 1.2]{S2} gives
+\[
+h_{\mathrm{Rok}}(X\times Y\mid\mathcal Y)=h_{\mathrm{Rok}}(X).
+\]
+
+The left side is at most the absolute Rokhlin entropy of the product. The opposite bound follows by adjoining to a generating partition of $X$ one of the arbitrarily small generators of $Y$. Finally \cite[Theorem 1.5]{TD} gives $X\times b_\Gamma\sim_{\mathrm{wc}}X$, and
+\[
+X\prec_{\mathrm{wc}}X\times Y\prec_{\mathrm{wc}}X\times b_\Gamma.
+\]
+
+This proves the claim.
+\end{proof}
+
+For later use, write $\Pi_\Sigma(X\mid\mathcal F)$ for the relative outer Pinsker algebra; it is defined by nonpositive relative entropy in the presence of the ambient system, rather than entropy of the factor by itself. Proposition~\ref{th3} and \cite[Theorem 4.3]{H} give
+\begin{equation}\label{eq4}
+\Pi_\Sigma(X\times Y\mid\mathcal F\vee\mathcal Y)=\Pi_\Sigma(X\mid\mathcal F)\vee\mathcal Y.
+\end{equation}
+
+We can replace the conditioning algebra on the left by $\mathcal F$. Indeed, apply \eqref{eq3} with $\mathcal F_1=\Pi_\Sigma(X\mid\mathcal F)$ and $\mathcal F_2=\mathcal F$. The last term shows that the base Pinsker algebra has nonpositive entropy over $\mathcal F$ in the product. The same holds for $\mathcal Y$ since $h_\Sigma(Y)=0$. By subadditivity \cite[Proposition 2.10(i)]{H} their join lies in $\Pi_\Sigma(X\times Y\mid\mathcal F)$. The reverse inclusion follows from monotonicity in the conditioning algebra and \eqref{eq4}. In particular the absolute outer Pinsker algebra is $\Pi_\Sigma(X)\vee\mathcal Y$. These formulas include the convention of \cite{H} for approximations with no models. For free $X$, the relative outer Rokhlin Pinsker formula with conditioning on $\mathcal F\vee\mathcal Y$ is \cite[Theorem 1.9]{S2}.
+
+\section{Choosing the spectral supports}\label{sec3}
+
+Fix an infinite countable abelian subgroup $A$ of $\Gamma$. Write $K=\widehat A$ additively. It is a compact metrizable nondiscrete group. The notation $u^*$ for a homomorphism $u:B\to A$ means its dual $K\to\widehat B$. We need to control all finite orbits of the left action of $A$ on $\Gamma/A$.
+
+For each coset $c$ with finite orbit, let
+\[
+B_c=A\cap r_cAr_c^{-1},\qquad \alpha_c:B_c\to A,\quad \alpha_c(a)=r_c^{-1}ar_c.
+\]
+
+Let $\mathcal D$ be the countable family consisting of $A$ and finite intersections of these $B_c$. For $B\in\mathcal D$, let $\mathcal L_B$ be the group of homomorphisms from $B$ to $A$ generated by the inclusion and all restrictions $\alpha_c|_B$ with $B\subseteq B_c$. It is countable and compatible with restriction to smaller members of $\mathcal D$. In particular, $\mathcal L_B$ contains the negatives of its elements. Let $C\leq K$ be the subgroup generated by all extensions to $A$ of characters in $u^*(K)$ for finite-image $u\in\mathcal L_B$, and by $B^\perp$ for all $B\in\mathcal D$. Here extension of a character on a finite-index subgroup is possible, with only finitely many choices. Thus $C$ is countable.
+
+\begin{lemma}\label{th4}
+There is a compact Cantor set $P\subseteq K$ with the following property. For every $B\in\mathcal D$, distinct $p_1,\ldots,p_n\in P$, $u_j\in\mathcal L_B$ and $c\in C$,
+\begin{equation}\label{eq5}
+\sum_{j=1}^n u_j^*(p_j)=c|_B\quad\Longrightarrow\quad u_j(B)\text{ is finite for every }j.
+\end{equation}
+
+If $2A$ is finite we can choose $P\subseteq(2A)^\perp$; otherwise $P\cap(-P)=\varnothing$.
+\end{lemma}
+
+\begin{proof}
+Use the compact open subgroup $K_0=(2A)^\perp$ in the first case, and $K_0=K$ in the second. Both are infinite compact metrizable groups without isolated points. If $u_j(B)$ is infinite, the image of $u_j^*$ on $K_0$ is infinite, since $K_0$ has finite index in $K$. For fixed $B,u_1,\ldots,u_n,c$, with at least one infinite-image $u_j$, the equation in \eqref{eq5} defines a closed set with empty interior in $K_0^n$. Indeed a nonempty open fibre of a homomorphism of compact groups forces the image to be finite. There are countably many such equations. The Cantor-set form of Mycielski's theorem \cite{M} gives $P$ avoiding all of them on tuples of distinct points, including the one-variable conditions. If $2A$ is infinite, applying \eqref{eq5} to twice the inclusion excludes $p=-p$, and applying it to two distinct points with both maps the inclusion excludes $p=-q$.
+\end{proof}
+
+For $p\in P$, let $D_p$ be the subgroup generated by $C$ and the extensions of $u^*(p)$ for all $B,u$ above. For a nonempty compact $Q\subseteq P$, set $D(Q)=\langle D_p:p\in Q\rangle$. Each $D_p$ is countable. We claim that
+\begin{equation}\label{eq6}
+D(P)/C=\bigoplus_{p\in P}D_p/C.
+\end{equation}
+
+To see this, restrict a finite relation to a member of $\mathcal D$ contained in all the subgroups appearing in it, and combine terms involving the same $p$. Each combined term is the restriction of a character to which one of the maps in \eqref{eq5} applies. Thus each combined map has finite image. Each original combined character belongs to $C$, by the definition of $C$ and the inclusion of the relevant annihilator in $C$. This proves \eqref{eq6}.
+
+In particular every $z\in D(P)$ has a well-defined finite set $\operatorname{supp}_P(z)$ of indices at which its class modulo $C$ is nonzero. Its support is empty exactly on $C$. We will use the facts that $D(Q)$ is Borel and that its subsets specified by the number and location of the support indices are Borel. Here are details. Each finite expression in the generators, after restriction to one common $B$, is a sum of $u^*(p)$ with distinct $p$, followed by extension and addition of a fixed element of $C$. The extension relation is closed with compact fibres. There are countably many choices of the maps, subgroups and added element. For an expression with nonzero support we may discard the finite-image maps and keep only infinite-image maps; by \eqref{eq5} their contributions are nonzero modulo $C$ and no cancellation between distinct indices is possible. Distinct indices can be required to have mutual distance at least $1/j$ for some $j$. Requiring them to belong to designated compact subsets of $P$ therefore gives a countable union of compact images. In particular this proves the assertions for clopen subsets of $Q$, and for any finite partition of $Q$ into such sets. It also shows that $D(Q)$ is a countable union of compact sets of bounded support size.
+
+\begin{lemma}\label{th5}
+The group $D(Q)$ contains no infinite compact subgroup. For each infinite compact subgroup $L\leq K$ and each $z\in K$,
+\begin{equation}\label{eq7}
+m_L((D(Q)-z)\cap L)=0,
+\end{equation}
+where $m_L$ is normalized Haar measure on $L$.
+\end{lemma}
+
+\begin{proof}
+Suppose $L_0\leq D(Q)$ is compact. By Baire's theorem some compact piece of the preceding countable covering contains a relatively open subset of $L_0$. Taking differences, we find a neighbourhood of zero with bounded support size. Finitely many translates of this neighbourhood cover $L_0$, so $|\operatorname{supp}_P(z)|\leq N$ for all $z\in L_0$, for some $N$.
+
+If $r$ distinct indices occur among these supports, choose one element $z_i\in L_0$ with a nonzero component at each chosen index. In the sum $\sum_{i=1}^r\varepsilon_i z_i$, with independent fair bits $\varepsilon_i$, the component at the $i$th chosen index is nonzero with probability at least $1/2$ (condition on the other bits). The expected support size is at least $r/2$, so $r\leq2N$. Thus $L_0$ is contained in the sum of finitely many countable groups $D_p$ and $C$. A countable compact group is finite. For \eqref{eq7}, a positive-measure intersection with a coset of $L$ would imply, by the Steinhaus theorem on $L$, that $D(Q)\cap L$ contains a neighbourhood of zero. It would then contain an infinite compact open subgroup of $L$, a contradiction.
+\end{proof}
+
+Now fix a base action $X$, and let $\eta_X$ be a maximal spectral measure of $X|_A$ on the whole complex $L^2(X)$, including constants. Identify the Cantor set $P$ with $2^{\mathbb N}\times2^{\mathbb N}$ and let $P_s$ be the slice over $s\in2^{\mathbb N}$. By \eqref{eq6}, the sets $D(P_s)\setminus C$ are pairwise disjoint. Since $\eta_X$ is finite, at most countably many have positive measure. We choose a slice $Q=P_s$ for which
+\begin{equation}\label{eq8}
+\eta_X(D(Q)\setminus C)=0.
+\end{equation}
+
+The same choice works for any countable list of base actions, by taking a countable union of the excluded sets of parameters. In what follows write $D=D(Q)$, and partition $Q$ into two nonempty clopen Cantor sets $Q_v,Q_e$. Choose nonatomic probability measures of full support on them. Their symmetrizations in $K$ will be denoted $\sigma_v,\sigma_e$. If characters are self-inverse, symmetrization leaves them unchanged. In the other case $Q$ and $-Q$ are disjoint.
+
+For $j=v,e$, let $H_j$ be the real Hilbert space of functions in $L^2(\sigma_j)$ with $f(-p)=\overline{f(p)}$, with the orthogonal action by multiplication by the characters. Equivalently it is a direct integral over $Q_j$ of real spaces of dimension one in the self-inverse case and dimension two otherwise. The complexification has spectral multiplicity one.
+
+\section{The Gaussian graph factors}\label{sec4}
+
+For $G\in\mathcal G$ use one independent copy of the Gaussian space of $H_v$ per vertex and one of $H_e$ per edge. The dynamics is the Gaussian action of $A$ associated to the orthogonal direct sum. Denote the Gaussian variables by $X_i(h)$ and $Y_f(k)$. Let the compact group of signs $K_G=\{\pm1\}^{V(G)}$ act by
+\begin{equation}\label{eq9}
+X_i(h)\longmapsto s_iX_i(h),\qquad Y_{\{i,j\}}(k)\longmapsto s_is_jY_{\{i,j\}}(k).
+\end{equation}
+
+We denote the factor of invariant functions by $T_G$. The Gaussian first chaos is the direct sum of the coordinate spaces, and complex $L^2$ is the orthogonal sum of symmetric tensor powers (the Wiener--Itô decomposition). We use the bidegree $(a,b)$ to record the total vertex and edge degrees. The subspace of bidegree $(a,b)$ in the quotient consists of the invariant summands of that degree.
+
+For a multichaos with degrees $a_i$ on vertices and $b_f$ on edges, invariance is precisely the condition
+\begin{equation}\label{eq10}
+a_i+\sum_{f\ni i}b_f\equiv0\pmod2\qquad(i\in V(G)).
+\end{equation}
+
+Summing these congruences over all vertices and over one side of the bipartition shows that the nonzero bidegrees that can occur are
+\begin{equation}\label{eq11}
+a\text{ even},\qquad a=0\Longrightarrow b\text{ even}.
+\end{equation}
+
+Conversely these pairs are generated by $(2,0),(0,2),(2,1)$, realized by vertex squares, edge squares and incident cubics, respectively. Their positive multiples and sums are realized by placing the corresponding even increments on coordinates of the appropriate colour. Every nonzero bidegree has infinitely many distinct invariant multichaos summands of full type $\sigma_v^{*a}*\sigma_e^{*b}$: one may vary a coordinate with a positive even increment, or, for $(2,1)$, vary the edge. For the other bidegrees realized using an incident cubic, fix a cubic and vary a square increment if one is needed. The constant function on the frequency-tuple model gives full convolution type in each such summand.
+
+Almost every tuple in any of these convolutions has distinct representatives in $Q$. By \eqref{eq5} and \eqref{eq6}, its sum has exactly those representatives as its support modulo $C$. In particular the types of distinct bidegrees are disjoint, and the bidegree spaces are intrinsic spectral subspaces. The types are continuous, since a fixed finite support cannot be the support of a random tuple with nonatomic independent entries. Thus all $T_G$ are weakly mixing and have equivalent Koopman representations: on each nonconstant admissible bidegree the multiplicity is infinite, and the maximal type is the indicated convolution. They also have singular spectrum, supported on $D$.
+
+We record a useful description of the quotient algebra. The squares $X_i(h)^2$, $Y_f(k)^2$ and the cubics $X_i(h)X_j(h')Y_{\{i,j\}}(k)$ generate it. Indeed fix a nondegenerate Gaussian variable in each vertex coordinate. Squares and polarization determine each vertex process up to its sign, and the incident cubics determine all edge processes with the signs corrected by the signs of their endpoints. Division by the absolute values of the fixed vertex variables is legitimate almost surely. The corrected processes give a measurable choice of one representative per sign orbit, hence generate the invariant algebra. A countable dense set of vectors suffices.
+
+An injective graph homomorphism $G\hookrightarrow H$ induces a map $T_H\to T_G$ by projecting to the selected coordinates and passing to the sign quotient. It is equivariant. If the graph map is an isomorphism, this is a conjugacy.
+
+\begin{lemma}[recognition without equivariance]\label{th6}
+Consider the Gaussian graph factor $T_G$ and a product of countably many graph factors $T_{H_j}$ built using the same two coordinate spaces. Suppose a measure-preserving pullback from $T_G$ into this product maps each Gaussian bidegree into the corresponding bidegree, and also preserves the localization of the quadratic degrees $(2,0)$ and $(0,2)$ on every clopen subset of the respective $Q_v,Q_e$. More precisely, the centered square of a vector from one Gaussian coordinate with frequency support in $S\cup(-S)$ must map into the quadratic subspace formed using vectors supported on $S\cup(-S)$ in the target. Then the pullback determines an injective graph homomorphism from $G$ into a single graph $H_j$, and its image algebra lies in the corresponding copy of $T_{H_j}$. If it is an isomorphism onto a single graph factor and the inverse has the same properties, the graph map is an isomorphism.
+\end{lemma}
+
+\begin{proof}
+In either quadratic bidegree, the invariant part of the second chaos is the sum of the second chaoses of the individual coordinates. This follows because the characters of the product of sign groups on all vertex and edge coordinates are nontrivial and pairwise distinct. A real second-chaos variable has a representation $Q=\sum_n\lambda_n(Z_n^2-1)$ with independent standard Gaussians $Z_n$ and $\sum_n\lambda_n^2<\infty$. The expansion converges in $L^4$ as well, since the fourth moment of a finite tail is at most $60(\sum_{\mathrm{tail}}\lambda_n^2)^2$. Its cumulants of orders two, three and four are $2\sum\lambda_n^2$, $8\sum\lambda_n^3$ and $48\sum\lambda_n^4$, respectively. Consequently $Q$ has the law of $Z^2-1$ only if there is exactly one nonzero eigenvalue, equal to one. Indeed $\sum\lambda_n^2=\sum\lambda_n^4=1$ implies this uniqueness, and $\sum\lambda_n^3=1$ fixes the sign. Conversely every rank-one centered square of a unit vector has that law.
+
+For unit vectors $h,h'$ in one coordinate, the inner product of their centered squares is $2\langle h,h'\rangle^2$. The equivalence relation generated by nonzero inner product on rank-one squares therefore has classes precisely the individual coordinates. Within one coordinate orthogonal directions can be joined using their normalized sum. A pullback preserves laws and inner products, so it maps the entire family of rank-one squares of any given coordinate into a single target coordinate of the same colour.
+
+The resulting map of real projective Hilbert spaces preserves absolute inner products. It is induced by a real linear isometry $J$ between the coordinate spaces, unique up to sign. For completeness, choose an orthonormal basis $(e_i)$ of the source and unit representatives $(f_i)$ for the image rays. These are orthonormal, and Parseval's identity forces every image ray into their closed span. Choose signs of $f_i$ to make the images of $(e_1+e_i)/\sqrt2$ the rays of $(f_1+f_i)/\sqrt2$. Testing the rays of $(e_1+e_i+e_j)/\sqrt3$ then shows that the images of $(e_i+e_j)/\sqrt2$ are the rays of $(f_i+f_j)/\sqrt2$. For any vector, its absolute inner products with the basis and pair sums determine all pairwise products of its coordinates and hence its ray. This proves the assertion.
+
+If $h$ is supported over a clopen set $S$, the localization hypothesis implies that $Jh$ has the same support restriction. One can see this by projecting the rank-one tensor $Jh\otimes Jh$ onto the tensor square of the subspace supported on $S$: belonging to that tensor square forces $Jh$ itself to belong to the subspace. Applying this also to the complement, $J$ commutes with the projection onto each clopen set. These projections generate the algebra of scalar multiplication operators on the base of the direct integral. Thus $J$ is decomposable over $Q_v$ or $Q_e$; on almost every real fibre it is an isometry between spaces of the same finite dimension (one or two). It is surjective. No equivariance was used for this conclusion. Orthogonality of squares in different source coordinates now prevents two such coordinates from mapping into the same target coordinate.
+
+To recover incidence, take an edge $f=\{i,j\}$ of $G$ and unit Gaussian directions in its endpoints and its edge space. Let $F=X_i(h)X_j(h')Y_f(k)$ be the resulting cubic, and let $Q$ be one of the three corresponding centered squares. On bidegree $(2,1)$ the operator given by multiplying by $Q$ and projecting back has eigenvalues $2r$, where $r$ is the occupation number of that Gaussian direction. This follows from the Hermite identity
+\[
+H_2H_r=H_{r+2}+2rH_r+r(r-1)H_{r-2}.
+\]
+
+This compression is bounded on the fixed bidegree since $r\leq 3$. In the source the cubic is an eigenvector of eigenvalue two for each of the three operators. These equations survive the pullback: the products decompose into finitely many bidegrees, and each summand maps into its respective target bidegree. The three target directions are distinct, since the maps on vertex coordinates are injective. The common eigenspace with eigenvalue two in all three directions in total degree three is the line spanned by the product of those three variables, or is zero in the sign-invariant subspace. By \eqref{eq9}, it is nonzero exactly when the three target coordinates are an edge and its two endpoints in the same graph copy. The image of $F$ has norm one, so it is the target product up to sign. Hence the graph map preserves every edge, and connectedness of $G$ puts all its vertices and edges into a single target copy.
+
+Finally the generating squares and cubics described above all map into that copy, so the entire image algebra is contained in it. For a pullback onto a single graph factor with inverse of the same form, the two injective coordinate maps must be inverse, since rank-one squares distinguish the individual coordinates. This proves the last assertion.
+\end{proof}
+
+\section{Cancellation after coinduction}\label{sec5}
+
+Define
+\[
+Y_G=\operatorname{CoInd}_A^\Gamma T_G,\qquad X_G=X\times Y_G.
+\]
+
+We prove that the factor relation of these products is the graph relation, without requiring maps to preserve $X$. The key observation is that $Y_G$ has a Gaussian cover: coinduce the Gaussian action used in Section~\ref{sec4}, and take invariants under the independent sign groups, one per coset. The sign groups form a compact product normalized by the coinduced dynamics. Its invariant algebra is exactly the product of the original quotient algebras.
+
+\subsection{Spectral separation for the restricted coinduction}\label{sec5.1}
+
+Restrict the coinduced Gaussian cover to $A$. Its first chaos is the direct sum of the representations attached to the orbits of $A$ on $\Gamma/A$. The first chaos on an orbit with stabilizer $B=A\cap rAr^{-1}$ is the representation induced from $B$, whose action on the original coordinate is through conjugation by $r$. As in the Haar lift construction of \cite[\S3]{To}, the maximal spectral type of an induced representation of the abelian group $A$ can be taken invariant under $B^\perp$. Indeed a vector supported on a single coset has matrix coefficient zero off $B$. The associated spectral measure is $B^\perp$-invariant. The sum of spectral measures of a countable dense spanning family of single-coset vectors is a maximal type with this property.
+
+If the orbit is infinite, $B^\perp$ is an infinite compact subgroup. The resulting maximal type, and its convolution with any finite measure on $K$, assigns mass zero to $D$, by \eqref{eq7}. Thus all nonconstant Gaussian tensor components involving a variable from an infinite orbit remain spectrally outside $D$, even after tensoring with the Koopman representation of the base $X$. Passing to symmetric powers and to sign invariants does not change this conclusion.
+
+For finite orbits, take a tensor block and all its $A$-translates together. Choose $B\in\mathcal D$ fixing every coset in those orbits. On each coordinate $B$ acts through $\alpha_c$. In a block with cosets $c_1,\ldots,c_n$, the vector spectral measures for $B$ are absolutely continuous with respect to the image of the product frequency law under
+\begin{equation}\label{eq12}
+(p_1,\ldots,p_n)\longmapsto\sum_{i=1}^n\alpha_{c_i}^*(\varepsilon_i p_i).
+\end{equation}
+Here the $p_i$ are independent with the chosen laws on $Q_v$ or $Q_e$ according to colour, and the $\varepsilon_i$ are independent fair signs, immaterial in the self-inverse case. Sum these dominating measures over the translates. Restriction from $A$ to $B$ pushes spectral measures forward by the restriction of characters. Thus the $A$-frequencies lie almost surely among the extensions of these $B$-characters, all of which belong to $D$. Almost every tuple in \eqref{eq12} has distinct representatives in $Q$. Since every $\alpha_c|_B$ is injective with infinite image, \eqref{eq5} and \eqref{eq6} show that the support modulo $C$ is precisely $\{p_1,\ldots,p_n\}$. This holds for every extension in $K$. The argument applies to the whole finite-orbit portion, because it is exhausted by the invariant finite products of orbit spaces and finite Gaussian degrees.
+
+It follows that, inside the finite-orbit portion, the bidegree and the restrictions specifying that all support indices belong to any given clopen set are spectral conditions on the $A$-action. These conditions are unchanged on adding a frequency in $C$. Also all nonconstant types in that portion are continuous: a fixed frequency determines a finite set of representatives, which has zero probability for a tuple of nonatomic independent variables. For the infinite-orbit part continuity follows from invariance under the infinite group $B^\perp$. Thus $Y_G|_A$ is weakly mixing, as is $Y_G$ itself.
+
+Write $Y_G^{\mathrm{fin}}$ for the product of coset factors in the finite $A$-orbits, viewed as an $A$-action. Let $\mathcal R_A(X)$ be the algebra generated by all the eigenfunctions of $X|_A$ with frequencies in $C$. Its $L^2$ is precisely the spectral subspace on $C$: eigenfunctions may first be truncated in modulus to be bounded, and products and conjugates of bounded eigenfunctions have frequencies in $C$. By \eqref{eq8} and the subgroup property of $D$ we have the exact identification
+\begin{equation}\label{eq13}
+L^2(X_G)_D=L^2(\mathcal R_A(X))\otimes L^2(Y_G^{\mathrm{fin}}).
+\end{equation}
+
+Indeed, the finite-orbit portion has type on $D$ and the base contributes to $D$ only through its frequencies in $C$. If a frequency outside $D$ is added to one in $D$, it stays outside $D$. All terms involving an infinite orbit were already excluded, irrespective of the spectral measure of the base. This proves \eqref{eq13}.
+
+More precisely the spectral subspace in \eqref{eq13} with support of size $a+b$, containing $a$ points of $Q_v$ and $b$ points of $Q_e$, is $L^2(\mathcal R_A(X))$ tensored with bidegree $(a,b)$ of the finite-orbit product. The same holds for localization on clopen subsets of $Q_v,Q_e$. This refinement of \eqref{eq13} is essential for treating maps on individual fibres.
+
+\subsection{Factor maps}\label{sec5.2}
+
+Let $\pi:X_H\to X_G$ be a factor map. Restrict its pullback to the copy of $T_G$ at the coset $A$. This is an $A$-equivariant pullback whose source has spectrum on $D$. It commutes with the spectral projections of $A$, so \eqref{eq13} identifies it with a map from $\mathcal R_A(X)\times Y_H^{\mathrm{fin}}$ onto $T_G$. Here and below a subalgebra in a product is identified with a standard factor space representing it.
+
+The joint distribution of the base factor $\mathcal R_A(X)$ and the image point in $T_G$ is a joining of a pure point action and a weakly mixing action. Such a joining is the product joining: conditional expectation defines an intertwiner from the pure point representation into the weakly mixing one, which must send every nonconstant eigenfunction to zero after subtracting its mean. Thus the conditional map
+\[
+\pi_\omega:Y_H^{\mathrm{fin}}\to T_G
+\]
+preserves the measure for almost every $\omega$ in the base factor. These maps need not intertwine the $A$-actions individually. Nevertheless they satisfy the hypotheses of Lemma~\ref{th6}. To see this, apply the refined form of \eqref{eq13} to the pullback of a countable dense set in each bidegree and each localized quadratic subspace. Belonging to a tensor product $L^2(\mathcal R_A(X))\otimes W$ implies that almost every fibre belongs to the closed subspace $W$. Take the common conull set for the countable family of bidegrees, clopen sets and dense vectors, then extend by the $L^2$ isometries of the measure-preserving fibre maps. Products of Gaussian polynomials have the required finite moments, and their decompositions can be tested on this same conull set. Hence all the degree and localization conditions of the lemma hold.
+
+It follows that on almost every fibre there is an injective graph homomorphism from $G$ into one copy of $H$. In particular $G\hookrightarrow H$. Conversely, an injective homomorphism gives the equivariant coordinate projection of Section~\ref{sec4}, and coinducing it and taking the product with the identity of $X$ gives $X_H\to X_G$. This proves the first equivalence in \eqref{eq1}.
+
+\subsection{Isomorphisms}\label{sec5.3}
+
+Let $I$ be the set of cosets in finite $A$-orbits and let $\Omega$ represent $\mathcal R_A(X)$. The spectral subspaces on $C$ and $D$ are the $L^2$ spaces of the nested factors
+\[
+ \Omega \quad\text{and}\quad \Omega\times T_G^I
+\]
+of the restricted action. Indeed, \eqref{eq13} gives the second identification. For the first, any tensor involving a nonconstant part of $Y_G$ has continuous spectral type, even after convolution with a measure from $X$, and $C$ is countable.
+
+An isomorphism $X_H\to X_G$ identifies these factors in both directions. On the larger factor it has the form
+\[
+ (\omega,y)\longmapsto(\theta\omega,\varphi_\omega(y)),
+ \qquad y\in T_H^I,
+\]
+where $\theta$ is an automorphism of $\Omega$. If the inverse has fibre maps $\psi_\eta$, uniqueness of disintegration gives inverse measure-preserving maps $\varphi_\omega$ and $\psi_{\theta\omega}$ for almost every $\omega$. By the refinement of \eqref{eq13} and the countable tests in Section~\ref{sec5.2}, both pullbacks preserve bidegrees and quadratic localizations simultaneously on all coordinate algebras. Individual coordinates need not be $A$-invariant.
+
+Fix one such fibre and write $U$ for the pullback by $\varphi_\omega$. Denote the coordinate algebras by $\mathcal G_i$ and $\mathcal H_j$. Lemma~\ref{th6} gives $U(\mathcal G_A)\subseteq\mathcal H_j$ for some $j\in I$, where $A$ denotes the origin coset. Applying the lemma to $U^{-1}$ on that copy gives
+\[
+ \mathcal G_A\subseteq U^{-1}(\mathcal H_j)\subseteq\mathcal G_i
+\]
+for some $i\in I$. Distinct coordinates are independent and $\mathcal G_A$ is nontrivial, so $i=A$. Both inclusions are equalities. The last assertion of Lemma~\ref{th6} now gives $G\cong H$. Conversely, coinduce a graph isomorphism and take the product with the identity on $X$. This proves the second equivalence in \eqref{eq1}.
+
+\section{Entropy and parametrization}\label{sec6}
+
+The entropy of $T_G$ as an $A$-action is zero. To justify the generator statement even if the action is not faithful, let $N_G$ be its kernel. Since $A$ is abelian and the action ergodic, each element fixing a positive-measure set fixes almost every point. Thus the quotient action of $A/N_G$ is free. The quotient is infinite, because a nontrivial weakly mixing action has no nonzero finite-dimensional Koopman subrepresentations off the constants. Its dual is an infinite compact subgroup of $K$. By \eqref{eq7} the spectrum supported on $D$ is singular with respect to Haar measure on this subgroup. The amenable Sinai factor theorem \cite{OW} implies that the action has zero Kolmogorov--Sinai entropy: positive entropy would give a nontrivial Bernoulli factor, whose spectrum off the constants contains Haar type. By Seward's generator theorem for free ergodic amenable actions \cite[Corollary 1.3]{S1}, the quotient action admits binary generators with arbitrarily small positive Shannon entropy. They are also generators of the original $A$-action.
+
+Proposition~\ref{th3} now applies to $Y_G$. It gives all entropy equalities in Theorem~\ref{th1}, \eqref{eq3}, and \eqref{eq4}. The weak mixing of $Y_G$ ensures preservation of ergodicity of the base, and freeness passes to extensions of a free action. A binary generator of $T_G$ on the origin coordinate generates $Y_G$ under $\Gamma$; its join with any $k$-atom generator of $X$ gives at most $2k$ atoms.
+
+The $A$-actions $T_G$ have equivalent Koopman representations by Section~\ref{sec4}. Extend an intertwiner between their nonconstant spaces by the identity on the constants. Its infinite tensor product over the cosets, with the constants as reference vectors, intertwines both the cocycle operators and the permutations in the coinduced action. Taking the tensor product with the identity on $L^2(X)$ gives equivalence of all Koopman representations of the extensions.
+
+If $\Gamma$ is nonamenable, $Y_G\prec_{\mathrm{wc}}b_\Gamma$ implies that its Koopman representation off the constants is weakly contained in the regular representation, which has spectral gap. By Fell absorption the same is true of its tensor product with the nonconstant representation of $X$. The orthogonal decomposition of $L^2_0(X\times Y_G)$ into these two summands and $L^2_0(X)$ proves the claimed preservation of spectral gap.
+
+Every countable bipartite graph embeds into the complete bipartite graph $K_{\omega,\omega}$, by mapping each side injectively into the corresponding side. We take $X_*=X_{K_{\omega,\omega}}$. The factor maps constructed from graph embeddings fix the base pointwise, giving the common extension assertion.
+
+To verify Borelness, enumerate all possible edges on $\mathbb N$ once and enumerate the present edges in that order. On the space of graphs with infinitely many edges each finite initial list of present edges is locally constant. Realize the quotient by signs by choosing the fixed vertex Gaussian variable at each vertex to be positive, and correcting the edge signs as in Section~\ref{sec4}. Its probability measure is the product of the vertex Gaussian laws conditioned on positivity and the original edge laws. Indeed the discarded independent signs are independent of the normalized vertex processes, and the edge laws are symmetric. Under any $a\in A$ the normalized vertex process is obtained by applying the Gaussian operator and correcting its sign; on an edge the sign correction is the product of those of its two endpoints. The formulas on finite cylinder functions depend only on a finite list of endpoints. They prove continuity in the graph parameter in the weak topology on actions. Coinduction and product with a fixed base preserve this continuity on cylinder functions. In particular the family required in Theorem~\ref{th1} is Borel.
+
+The choice of the spectral slice can also be made uniformly in $X$. Fix the underlying standard nonatomic probability space for the space of actions of $\Gamma$. A maximal spectral measure $\eta_X$ of $X|_A$ can be chosen Borelly by a weighted sum of the spectral measures of a fixed dense sequence of vectors; their Fourier coefficients are Borel functions of $X$. The set of pairs $(s,z)$ with $z\in D(P_s)$ is Borel, by the countable compact-image description in Section~\ref{sec3} applied to the continuous parametrization of the slices. Thus
+\[
+\{(X,s):\eta_X(D(P_s)\setminus C)>0\}
+\]
+is Borel with countable sections. Lusin--Novikov uniformization enumerates each excluded section by countably many partial Borel functions. Fill undefined values by a fixed Cantor point and choose a new point by changing the $n$th bit of the $n$th enumerated point. This gives a Borel choice $s(X)$ satisfying \eqref{eq8}. Transport fixed nonatomic measures from the two fixed clopen parts of the second Cantor coordinate to every slice. On their fixed real $L^2$ models the multiplication operators defining the Gaussian actions are Borel in $s$ (indeed strongly continuous). The normalization and coinduction formulas above are also Borel in these operators. Hence the construction can be made by a single Borel map $(X,G)\mapsto X_G$, on fixed standard spaces, with all assertions understood for each fixed $X$. No classification of cross-base factor relations is asserted.
+
+This completes the proof of Theorem~\ref{th1}.
+
+\subsection{The cyclic case and mixing}\label{sec6.1}
+
+If $\Gamma$ contains an element of infinite order, one can use $A=\mathbb Z$ and obtain mixing of all orders for the auxiliary actions. Here is the alternative choice of spectral supports. Rudin \cite{R} constructed an independent compact subset $P_0$ of the real line carrying a continuous Rajchman measure. The subgroup $D_0=\langle P_0\rangle_{\mathbb Z}$ is Borel and null by Steinhaus, since it is free abelian and cannot be all of $\mathbb R$. Its rational span is also a Borel null subgroup. For almost every positive $r$, reduction modulo one on $r\operatorname{span}_{\mathbb Q}P_0$ is injective: the exceptional conditions $k/r\in\operatorname{span}_{\mathbb Q}P_0$, $k\in\mathbb Z\setminus\{0\}$, are null. Moreover, for each fixed nonrational frequency $z$ on the circle, membership in $r\operatorname{span}_{\mathbb Q}P_0+\mathbb Q$ modulo one is a null condition on $r$. Fubini permits us to choose the same $r$ so that the base spectral measure assigns zero mass to this rationally saturated group outside $\mathbb Q/\mathbb Z$. Take $C=\mathbb Q/\mathbb Z$ and $D_p=\mathbb Q p+C$ for each scaled real representative $p$, reducing modulo one. A rational combination with torsion image vanishes after clearing the torsion, so the support modulo $C$ is well defined. Every partial conjugation of finite-index subgroups of $\mathbb Z$ acts on frequencies, modulo torsion, by a nonzero rational multiplier. Hence \eqref{eq6}--\eqref{eq8}, and the support assertion for \eqref{eq12}, hold with these choices. Lemma~\ref{th5} applies verbatim.
+
+Split the scaled independent set into two disjoint compact sets of positive measure and symmetrize their normalized restrictions. They carry Rajchman measures: restriction to a measurable subset preserves the Rajchman property by approximation of densities by trigonometric polynomials, and dilation preserves decay on the real line. The proof of Lemma~\ref{th6} requires a countable family of projections generating the Borel sets, which may be taken from any countable algebra of measurable sets in this version (the support sets involved are Borel by uniqueness and Lusin--Souslin). The rest of the proof is unchanged. Gaussian actions with Rajchman first-chaos type are mixing of all orders, by convergence of the covariance matrices of finite Gaussian lists at mutually separating times to block diagonal matrices. This property passes to their factors. It passes also to coinduction: for any finite list of coordinate cylinders, observations in distinct cosets are independent; when two translates meet the same coset, their relative cocycle values diverge in $A$ if their relative translating elements diverge in $\Gamma$. Mixing of all orders of the base of the coinduction therefore gives the required product limit. Consequently if $X$ is mixing of all orders so is $X_G$ in this cyclic version. The existence of this Rajchman version is asserted for each fixed $X$; the Borel-uniform construction in Section~\ref{sec6} uses the Cantor sets of Lemma~\ref{th4} instead.
+
+\section{A single weak isomorphism class}\label{sec7}
+
+Theorem~\ref{th1} gives more than complete analytic complexity of the factor relation. One can impose mutual factoring on the entire range of the reduction for isomorphism.
+
+\begin{corollary}\label{th7}
+For each base $X$ in Theorem~\ref{th1}, there is an extension $U$ with profile $\mathcal H_X$ whose weak isomorphism class is a complete analytic subset of the space of actions of $\Gamma$. Hardness is witnessed by factors of $U$ with the same profile and equivalent Koopman representations. There is also a continuous reduction of countable graph isomorphism to isomorphism whose entire range lies in that one weak isomorphism class. If $X$ is free and ergodic, the other properties in Theorem~\ref{th1} hold throughout both reductions.
+\end{corollary}
+
+\begin{proof}
+Take $U=X_{K_{\omega,\omega}}$. For each connected bipartite graph $G$,
+\begin{equation}\label{eq15}
+X_G\cong_w U\iff K_{\omega,\omega}\hookrightarrow G.
+\end{equation}
+
+The weak isomorphism class of $U$ is analytic: a factor pullback can be coded by the images of a countable dense Boolean algebra in the separable measure algebra, imposing the Boolean, measure-preserving and equivariance conditions. These are Borel conditions, and such a pullback extends to the completed measure algebra.
+
+For hardness, let $D'$ be a tree of finite sequences of natural numbers. Make two copies of all possible finite sequences, and connect sequences on opposite sides if both belong to $D'$ and they are comparable under extension, allowing equality. Add one new vertex on the left, connect it to all the original right-side vertices, and connect it to each original left-side vertex by a separate path of length two. This yields a connected bipartite graph on a fixed countable vertex set, continuously in $D'$. The added intermediate vertices have degree two, and discarding the new vertex cannot destroy an infinite complete bipartite subgraph. Thus such a subgraph exists exactly when it exists in the original comparability graph. A branch of $D'$ provides one. Conversely, two incomparable sequences on the same side have only finitely many common neighbours, since all common neighbours must be common prefixes. An infinite complete bipartite subgraph therefore gives an infinite chain in $D'$, whose union is a branch. By \eqref{eq15} this reduces the complete analytic set of ill-founded trees to the weak isomorphism class of $U$.
+
+For the isomorphism assertion we describe a continuous connected coding of an arbitrary graph $G$ on $\mathbb N$. Replace each edge by a path of length two, reserving a vertex for each possible edge. When the edge is absent, use that vertex instead as a leaf at its lower-index endpoint. Attach infinitely many further leaves to each original vertex. Add a root $r$ and connect it to every original vertex by a separate path of length two. The resulting bipartite graph is connected, and has no four-cycle, since no two vertices of degree greater than two have more than one common neighbour. Its vertices of infinite degree are precisely the original vertices and $r$, and $r$ is the only one of them with no neighbour of degree one. Removing the root and reading the common neighbours of pairs of original vertices recovers $G$. An isomorphism of the original graphs extends to these augmented graphs: subdivision vertices and root paths are determined, and all leaf sets at original vertices are countably infinite. Finally connect $r$ by a single bridge to a copy of $K_{\omega,\omega}$. Denote the connected bipartite graph obtained by $L(G)$. The vertices of the complete bipartite part are exactly the vertices lying on four-cycles; that part and the attaching vertex on the other side are therefore intrinsic. We have
+\[
+L(G)\cong L(H)\iff G\cong H,
+\]
+and every $L(G)$ contains $K_{\omega,\omega}$ and embeds into it. By Theorem~\ref{th1}, $G\mapsto X_{L(G)}$ gives the required reduction and has range in the class of $U$. Continuity follows from the fixed-vertex construction and Section~\ref{sec6}.
+\end{proof}
+
+The complete analyticity in the isomorphism assertion is completeness as an analytic subset of the space of pairs: countable graph isomorphism is complete analytic in this sense. It is also universal for isomorphism of countable structures. Neither assertion means universality for all orbit equivalence relations of Polish group actions.
+
+The groups covered by Theorem~\ref{th1} include every infinite countable elementary amenable group. Indeed such a group either contains an element of infinite order or is locally finite, by the elementary amenable torsion theorem (see \cite{Ch}); every infinite locally finite group has an infinite abelian subgroup by the Hall--Kulatilaka--Kargapolov theorem \cite{HK}. In particular the result is not restricted to groups admitting a cyclic infinite subgroup. The remaining case of sofic groups with no infinite abelian subgroup is not addressed here.
+
+\section{Isomorphism over a fixed base}\label{sec8}
+
+For general $A$ the coordinate selected by a factor map in Section~\ref{sec5} may vary with the base parameter, and there may be several finite orbits of cosets. If $A$ is malnormal, only the origin coset has a finite orbit. This permits an explicit calculation of the centralizer over $X$ and a stronger descriptive conclusion.
+
+\subsection{Independent supports in the malnormal case}\label{sec8.1}
+
+Assume in this section that $A$ is infinite abelian and malnormal in $\Gamma$, allowing $A=\Gamma$. We use a slightly different choice in Section~\ref{sec3}, with $C=\{0\}$. If there is a positive integer $k$ with $kA$ finite, let $k$ be the smallest such integer and work in $K_0=(kA)^\perp$. Otherwise set $k=\infty$ and $K_0=K$. In the finite case $k\geq2$, and $nA$ is infinite for every integer $n$ not divisible by $k$, by the minimality of $k$ and Bezout's identity. Mycielski's theorem on $K_0$ gives a Cantor set $P$ such that a relation among distinct $p_j\in P$,
+\[
+\sum_j n_jp_j=0,
+\]
+requires each $n_j$ to be divisible by $k$ (or to be zero if $k=\infty$). The equations to be avoided have closed nowhere dense solution sets, as in Lemma~\ref{th4}, and the other equations hold identically on $K_0$. Thus $\langle P\rangle$ is the direct sum of cyclic groups of order $k$, interpreted as infinite cyclic when $k=\infty$. When $k=2$ the characters are self-inverse; otherwise $P\cap(-P)=\varnothing$. The proof of Lemma~\ref{th5} applies to this subgroup. Disjoint Cantor slices now have generated groups intersecting only in zero, so we can arrange
+\[
+\eta_X(\langle Q\rangle\setminus\{0\})=0.
+\]
+
+All the previous arguments apply using $D=\langle Q\rangle$ and $C=\{0\}$: in particular malnormality means the origin is the only finite orbit and its partial conjugation is the identity. More concretely, $Y_G|_A$ is the product of $T_G$ with a Bernoulli action of $A$, since the other coset orbits are free and the cocycle can be trivialized on each such orbit. Equation \eqref{eq13} takes the form
+\begin{equation}\label{eq16}
+L^2(X_G)_D=L^2(\mathcal I_A(X))\otimes L^2(T_G),
+\end{equation}
+where $\mathcal I_A(X)$ is the algebra of $A$-invariant sets of the base and $T_G$ denotes the origin coordinate.
+
+\subsection{Coordinate maps and centralizers}\label{sec8.2}
+
+Denote by $\operatorname{Fac}_A(T_H,T_G)$ the space of factor maps in the indicated direction, modulo equality almost everywhere. We equip it with the topology of convergence of pullbacks on a countable dense family of functions; equivalently, convergence in measure of maps into a fixed standard model. The same convention applies to factor maps of $\Gamma$-actions. Maps over $X$ fix the base projection.
+
+\begin{proposition}\label{th8}
+In the malnormal construction,
+\begin{equation}\label{eq17}
+\operatorname{Fac}_{\Gamma,X}(X_H,X_G)
+\simeq L^0(\mathcal I_A(X),\operatorname{Fac}_A(T_H,T_G)),
+\end{equation}
+as spaces of measurable families of maps. In particular the relative centralizer satisfies the topological group isomorphism
+\begin{equation}\label{eq18}
+C_\Gamma(X_G/X)\cong L^0(\mathcal I_A(X),C_A(T_G)).
+\end{equation}
+\end{proposition}
+
+If $X|_A$ is ergodic, the right side of \eqref{eq17} is simply the space of factor maps $T_H\to T_G$.
+
+\begin{proof}
+By \eqref{eq16}, a factor map over $X$ on the origin coordinate depends only on the source origin coordinate and an $A$-invariant base parameter $\omega$. The conditional maps preserve the measure by the argument of Section~\ref{sec5.2}. Since $A$ acts trivially on the parameter, equivariance of the original map implies equivariance of almost every conditional map; here countability of $A$ permits a common conull set. Conversely, a measurable family $f_\omega$ of such maps gives a map over $X$ on every coordinate: on coordinate $c=r_cA$ use the invariant parameter of $r_c^{-1}x$ and apply the corresponding map to the source point in coordinate $c$. The definition does not depend on the representative of the coset because the maps intertwine the $A$-action and the parameter is invariant. The cocycle formula verifies $\Gamma$-equivariance. Conditional on $x$, the output coordinates are independent with the required laws, so the resulting map preserves the product measure. This proves \eqref{eq17}.
+
+An invertible map over $X$ gives an invertible map on almost every origin fibre, by applying the same statement to its inverse, and conversely. This gives \eqref{eq18} algebraically. The topology of convergence in measure on families with values in the Polish centralizer is characterized by convergence of the pullbacks of a countable dense list of bounded functions, and of the inverse pullbacks, integrated over the parameter space. Convergence on the origin coordinate then gives convergence on every translated coordinate, and products of bounded cylinder functions are dense. Conversely these tests are among the tests for convergence on the product. This proves the topological assertion.
+\end{proof}
+
+\begin{proposition}\label{th9}
+Let $C_A(T_G)$ denote the centralizer of the Gaussian sign quotient of Section~\ref{sec8.1}. There is a topological group isomorphism
+\begin{equation}\label{eq19}
+C_A(T_G)\cong
+\left[\left(\prod_i C_v\times\prod_f C_e\right)/K_G\right]\rtimes\operatorname{Aut}(G),
+\end{equation}
+where $C_v,C_e$ are the orthogonal centralizers of the two first-chaos coordinate representations. Each is topologically isomorphic to $\mathcal U=L^0([0,1],\mathbb T)$ when $k\ne2$ and to $\mathcal U=L^0([0,1],\{\pm1\})$ when $k=2$, in the topology of convergence in measure. For rigid infinite graphs the group in \eqref{eq19} is independent of the graph and is isomorphic to
+\begin{equation}\label{eq20}
+\mathcal A=(\mathcal U/\{\pm1\})^{\mathbb N}\times\mathcal U^{\mathbb N}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+An automorphism preserves the spectral bidegrees and quadratic localizations, so Lemma~\ref{th6} yields a graph automorphism and a projective real isometry on each coordinate. After removing the graph permutation, lift the projective isometries to linear isometries $J_i,J_f$ as in Lemma~\ref{th6}. They are surjective and decomposable over $Q_v,Q_e$. The equivariance of the centered squares gives, on each coordinate separately,
+\[
+JU_a=\epsilon(a)U_aJ\qquad(a\in A),
+\]
+for a homomorphism $\epsilon:A\to\{\pm1\}$: two linear isometries inducing the same map of real rays differ by a constant sign. The sign cannot be nontrivial. In the one-dimensional real-fibre case the coordinate dynamics is multiplication by a sign and every decomposable isometry commutes with it. In the two-dimensional case $U_a$ acts on the fibre at $p$ as multiplication by the character $p(a)$, and $J_p$ is an orthogonal operator on a real plane. A rotation commutes with every $U_a$, while a reflection conjugates every $U_a$ to its inverse. A nontrivial $\epsilon$ would therefore require reflections almost everywhere and $2p$ to be the same order-two character almost everywhere (up to sign, which has no effect for an order-two character). But $p\mapsto2p$ is injective on $Q$ by independence and $k\ne2$, and the measure is nonatomic. This is impossible. Hence each $J$ is a genuine intertwiner and belongs to the orthogonal centralizer of its coordinate representation.
+
+By the cubic part of Lemma~\ref{th6}, each incident cubic is sent to the product of the three lifted directions up to sign. This sign is constant for a given edge, independent of the three nonzero directions. For example, with two directions fixed, both expressions depend linearly and injectively on the third direction; two such linear maps which agree up to sign on every vector differ by a constant sign. Apply this successively to the three directions. Absorb the resulting edge sign into its coordinate isometry. The action on the generating squares and cubics is then exactly the one induced by the coordinate maps. The kernel consists of signs on all coordinates with the sign on each edge equal to the product of its endpoint signs. Indeed the squares force each coordinate operator in the kernel to be a constant sign and the cubics impose this last condition. The kernel is precisely $K_G$. Conversely every such collection of orthogonal intertwiners and every graph automorphism induces an automorphism of the invariant algebra. This proves \eqref{eq19} algebraically.
+
+The orthogonal centralizer of a simple real spectral model consists of measurable phases on the paired frequencies, or measurable signs on self-inverse frequencies. The underlying measures on $Q_v,Q_e$ are nonatomic and hence isomorphic to Lebesgue measure on the interval. This gives the stated models and their topologies. Using pullbacks by inverses, the natural homomorphism in \eqref{eq19} is continuous on cylinder functions. Its source is Polish (the graph automorphism group has the pointwise convergence topology, and the sign group is compact), as is its target. The open mapping theorem for Polish groups makes the continuous bijection a homeomorphism.
+
+For a rigid graph, identify all coordinate centralizers with $\mathcal U$ by isomorphisms preserving the constant sign $-1$. In multiplicative notation replace each edge coordinate $v_{\{i,j\}}$ by $v_{\{i,j\}}u_i^{-1}u_j^{-1}$ and keep the vertex coordinates $u_i$. This is a topological group automorphism of the product that moves $K_G$ into the vertex coordinates alone. Taking the quotient gives \eqref{eq20}, since the graph has infinitely many vertices and edges.
+\end{proof}
+
+\subsection{Invariant universality}\label{sec8.3}
+
+Let the space of extensions of $X$ on a fixed product probability space be endowed with its standard Borel structure as a closed subspace of the space of actions (the projection to $X$ is required to be equivariant). The group of measure-preserving transformations of that product space fixing $\mathcal X$ pointwise is a closed Polish subgroup of its full automorphism group. It acts by conjugacy on the space of extensions. Isomorphism over $X$ is the orbit equivalence relation of this action.
+
+\begin{theorem}\label{th10}
+If the infinite abelian subgroup $A$ is malnormal, for every analytic quasi-order $R$ there is a Borel set of extensions of $X$, invariant under isomorphism over $X$, on which factoring over $X$ is Borel bireducible with $R$. Every member is a factor over $X$ of a common extension, preserves the entropy profile of $X$, and has relative centralizer topologically isomorphic to $L^0(\mathcal I_A(X),\mathcal A)$, with $\mathcal A$ given by \eqref{eq20}.
+
+If moreover $A$ is proper and $X|_A$ has singular maximal spectral type with respect to Haar measure on $\widehat A$, factoring is invariantly universal with respect to absolute isomorphism as well. The absolute centralizers of the witnessing actions are all topologically isomorphic to
+\begin{equation}\label{eq21}
+L^0(\mathcal I_A(X),\mathcal A)\rtimes C_\Gamma(X).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By the rigid-tree construction in \cite[Proposition 2.2 and Corollaries 3.2 and 3.4]{CMM}, for any analytic quasi-order $R$ on a standard Borel space $W$ there is a Borel family of countably infinite rigid trees $G_w$ with
+\[
+wRw'\iff G_w\hookrightarrow G_{w'},\qquad
+G_w\cong G_{w'}\iff w=w'.
+\]
+
+Here one may identify $W$ with a Borel subset of Cantor space and extend $R$ by equality on its complement. The graph and factor relations agree also for maps over $X$, since the maps obtained from graph embeddings fix the base. We follow the saturation argument of \cite[Theorem 4.2]{CMM}. By \eqref{eq18}--\eqref{eq20}, the relative centralizers of the actions $X_{G_w}$ have a Borel parametrization by the same Polish group of measurable coordinate phase families before passing to the sign quotient. In more detail, the product of all coordinate phase groups (indexed by the fixed vertex and edge enumerations) acts continuously for each $w$ and Borelly as a function of $w$, by the normalized-coordinate formula of Section~\ref{sec6}. A countable dense subset of this product has dense images in every graph centralizer, since the trees are rigid. Take a countable algebra of measurable sets generating $\mathcal I_A(X)$ modulo null sets. Simple functions on this algebra taking values in the fixed dense subset give a countable family whose images in \eqref{eq18} are dense. Their action is Borel in $w$, by the explicit formula in Proposition~\ref{th8}. Hence the stabilizer map into the Effros Borel space of closed subgroups of the group fixing $X$ is Borel.
+
+Apply the Borel coset selection lemma \cite[Lemma 4.1]{CMM} to these stabilizers. It gives a Borel set of pairs $(w,g)$, with exactly one representative for each left stabilizer coset $gC_\Gamma(X_{G_w}/X)$. The map
+\[
+(w,g)\longmapsto gX_{G_w}g^{-1}
+\]
+is Borel and injective on this set: distinct parameters give nonisomorphic actions, and for a fixed parameter equality of conjugates means equality of the corresponding cosets. Lusin--Souslin shows that its image is Borel, and the inverse followed by projection to $W$ provides the reverse Borel reduction to $R$. The image is by construction invariant under relative conjugacy. All members remain extensions of $X$ with the asserted properties.
+
+For the absolute assertion, let $c=A$ be the origin coset. In the restriction of $X_G$ to $A$, the singular spectral subspace contains $L^2(X)$, by the hypothesis on the base, and is contained in $L^2(X\times T_G^{(c)})$. The latter inclusion follows because every tensor involving the remaining Bernoulli coordinates has type absolutely continuous with respect to Haar measure. For $g\notin A$, apply the same description to the conjugate subgroup $gAg^{-1}$. Its singular spectral subspace contains $L^2(X)$ and is contained in $L^2(X\times T_G^{(gA)})$. The intersection of the two larger spaces is exactly $L^2(X)$, by independence of the coinduced coordinates. Thus the intersection of the two intrinsic singular subspaces is exactly $L^2(X)$. Every absolute conjugacy between our systems preserves the base algebra, possibly through an automorphism of the base action. In particular every absolute centralizer element preserves $\mathcal X$. Restriction to $X$ is a surjective homomorphism to $C_\Gamma(X)$, split by taking the product with the identity of $Y_G$; its kernel is \eqref{eq18}. This yields \eqref{eq21} as a topological isomorphism (both restriction and the section are continuous). The group action in \eqref{eq21} is the action of base automorphisms on the invariant parameter space.
+
+Let $d_n(w)$ be the relative stabilizer elements constructed above and let $b_m$ run over a countable dense subset of $C_\Gamma(X)$. By \eqref{eq21} the products $d_n(w)(b_m\times\mathrm{id})$, for all $n,m$, are dense in the absolute stabilizer. They depend Borelly on $w$, so the absolute stabilizer map is Effros Borel. Repeating the selection argument in the full group of measure-preserving automorphisms proves absolute invariant universality. The Borel saturated set is now regarded as a set of actions, not a set of extensions with a specified projection; each member admits the stated realization over $X$ after conjugacy.
+\end{proof}
+
+\section{Prescribed profiles and further questions}\label{sec9}
+
+Theorem~\ref{th1} applies to any profile of an action of a sofic group with an infinite abelian subgroup, without a model-existence assumption on any individual approximation. In particular, if a profile is nonconstant, its entire dependence on the approximation is unchanged. For example, the groups appearing in \cite{B1} have an infinite cyclic free factor. The constructions in that work give an action whose entropy ranges over $\{-\infty\}\cup[0,\infty]$ and finite-alphabet actions whose entropy ranges contain prescribed bounded intervals of nonnegative reals. Applying Theorem~\ref{th1} to those actions gives a family of graph-coded extensions in each such profile, with exactly the same entropy on each approximation, not merely the same collection of values. Any simultaneous prescribed values on relabelled approximations, or discontinuities with respect to changes in approximations, are likewise retained. Theorem~\ref{th1} is independent of those constructions; these examples are applications of their asserted entropy profiles. The binary generator bound also ensures that a finite-alphabet realization remains finite-alphabet after the extension.
+
+The hypothesis of an infinite abelian subgroup is used for both parts of the construction: to obtain zero-entropy actions weakly contained in Bernoulli shifts and to recover their graph factors using spectral localization. It would be interesting to know whether every infinite sofic group admits a family of auxiliary actions with these two properties. Another question is whether absolute invariant universality holds on each realizable profile without the additional hypothesis of Theorem~\ref{th10}. Our proof of \eqref{eq1} forces automorphisms to preserve $\mathcal R_A(X)$ and its translates, whose join may be strictly smaller than $\mathcal X$. Thus the relative stabilizer computation cannot by itself answer this last question.
+
+\begin{thebibliography}{99}
+
+\bibitem{AW} M. Abért and B. Weiss, Bernoulli actions are weakly contained in any free action, \emph{Ergodic Theory Dynam. Systems} \textbf{33} (2013), 323--333. \href{https://arxiv.org/abs/1103.1063}{arXiv:1103.1063}.
+
+\bibitem{B1} L. Blanchi, \emph{The range of sofic measure entropy}, \href{https://hexagonmath.org/abs/2612.03763}{Hexagon 2612.03763} (2026).
+
+\bibitem{B2} L. Blanchi, \emph{Weak isomorphism and factor relations with prescribed spectral multiplicities}, \href{https://hexagonmath.org/abs/2612.09690}{Hexagon 2612.09690} (2026).
+
+\bibitem{Ch} C. Chou, Elementary amenable groups, \emph{Illinois J. Math.} \textbf{24} (1980), 396--407.
+
+\bibitem{CMM} R. Camerlo, A. Marcone and L. Motto Ros, Invariantly universal analytic quasi-orders, \emph{Trans. Amer. Math. Soc.} \textbf{365} (2013), 1901--1931. \href{https://arxiv.org/abs/1003.4932}{arXiv:1003.4932}.
+
+\bibitem{H} B. Hayes, Relative entropy and the Pinsker product formula for sofic groups, \emph{Groups Geom. Dyn.} \textbf{15} (2021), 413--463. \href{https://doi.org/10.4171/GGD/602}{doi:10.4171/GGD/602}.
+
+\bibitem{HK} P. Hall and C. R. Kulatilaka, A property of locally finite groups, \emph{J. London Math. Soc.} \textbf{39} (1964), 235--239.
+
+\bibitem{K} A. S. Kechris, \emph{Global Aspects of Ergodic Group Actions}, Mathematical Surveys and Monographs 160, American Mathematical Society, 2010.
+
+\bibitem{KL} D. Kerr and H. Li, Soficity, amenability, and dynamical entropy, \emph{Amer. J. Math.} \textbf{135} (2013), 721--761. \href{https://arxiv.org/abs/1008.1429}{arXiv:1008.1429}.
+
+\bibitem{LR} A. Louveau and C. Rosendal, Complete analytic equivalence relations, \emph{Trans. Amer. Math. Soc.} \textbf{357} (2005), 4839--4866.
+
+\bibitem{M} J. Mycielski, Independent sets in topological algebras, \emph{Fund. Math.} \textbf{55} (1964), 139--147. \href{https://doi.org/10.4064/fm-55-2-139-147}{doi:10.4064/fm-55-2-139-147}.
+
+\bibitem{OW} D. S. Ornstein and B. Weiss, Entropy and isomorphism theorems for actions of amenable groups, \emph{J. Analyse Math.} \textbf{48} (1987), 1--141. \href{https://doi.org/10.1007/BF02790325}{doi:10.1007/BF02790325}.
+
+\bibitem{R} W. Rudin, Fourier--Stieltjes transforms of measures on independent sets, \emph{Bull. Amer. Math. Soc.} \textbf{66} (1960), 199--203.
+
+\bibitem{S1} B. Seward, Krieger's finite generator theorem for actions of countable groups I. \href{https://arxiv.org/abs/1405.3604}{arXiv:1405.3604}.
+
+\bibitem{S2} B. Seward, Weak containment and Rokhlin entropy. \href{https://arxiv.org/abs/1602.06680}{arXiv:1602.06680}.
+
+\bibitem{To} A. Törnquist, Conjugacy, orbit equivalence and classification of measure-preserving group actions, \href{https://doi.org/10.1017/S0143385708080528}{\emph{Ergodic Theory Dynam. Systems} \textbf{29}} (2009), 1033--1049. \href{https://arxiv.org/abs/math/0702854}{arXiv:math/0702854}.
+
+\bibitem{TD} R. D. Tucker-Drob, Weak equivalence and non-classifiability of measure preserving actions, \emph{Ergodic Theory Dynam. Systems} \textbf{35} (2015), 293--336. \href{https://arxiv.org/abs/1202.3101}{arXiv:1202.3101}.
+
+\end{thebibliography}
+\end{document}

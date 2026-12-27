@@ -38,6 +38,7 @@ const topics: Record<string, string[]> = {
     "cheeger-constants-random-walk-speeds",
     "planar-block-gluing-entropies",
     "sofic-measure-entropy",
+    "isomorphism-factor-relations-sofic-entropy-profiles",
     "spectral-multiplicities-ergodic-transformations",
     "weak-isomorphism-spectral-multiplicities",
     "ehrhart-periods-mcmullen-indices",
