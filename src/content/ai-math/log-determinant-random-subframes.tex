@@ -30,16 +30,18 @@
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
 Choose $k$ of $n$ unit vectors in dimension $m$ uniformly without replacement.
-How close can the mean log determinant of the smaller Gram matrix come
-to the upper bound from Cauchy--Binet and Jensen's inequality?
-We determine the minimum deficit up to an absolute additive constant,
-uniformly in all three dimensions. For $m/n$ bounded away from zero and one,
-it is $\beta^{-1}\log(n/(1+|k-m|))+O(1)$, with $\beta=1$ over the reals
-and $\beta=2$ over the complex numbers. Any frame optimal at $k=m$
-is within a constant of optimal for every sample size simultaneously.
+We determine, up to an absolute additive constant, the smallest possible
+gap between the mean log determinant of the smaller Gram matrix and
+the upper bound from Cauchy--Binet and Jensen's inequality.
+For $m/n$ bounded away from zero and one, the minimum is
+$\beta^{-1}\log(n/(1+|k-m|))+O(1)$, with $\beta=1$ over the reals
+and $\beta=2$ over the complex numbers. Every minimizer at $k=m$ is
+tight and comes within a constant of the minimum for all sample sizes
+simultaneously. The square case also determines the worst-case gap
+to the symmetric capacity bound over all exchangeable power distributions.
 The proof tracks a truncated fourth moment under successive random
-projections. We also obtain the sharp additive correction for the mean
-logarithm of a diagonal entry of the inverse Gram matrix near the square case.
+projections and yields a sharp correction for the expected logarithm of a diagonal
+entry of the inverse Gram matrix near square sampling.
 \end{abstract}
 \maketitle
 
@@ -96,9 +98,14 @@ order $n$ the theorem only bounds the optimal loss by a constant.
 For $k\ge m$, Jiang and Xu \cite[Theorem 1.1 and Sections 2--3]{JX}
 determined the optimal limiting log determinant per dimension in the
 fixed-size problem of Haikin, Gavish, Mixon and Zamir \cite[Section 11]{H}.
-They used the bound $b_k$ and normalized Haar columns. The logarithmic
-loss disappears upon division by $m$. To detect it we start from their
-projected Welch bound for inverse Grams. It gives convexity of $D_k$
+Their Haar comparison already gives an $O(\log n)$ error for the
+expected log determinant of the Gram matrix of a Haar block before
+column normalization. Division
+by $m$ removes errors of this order. We show that a logarithmic loss
+near $k=m$ is unavoidable for every frame and determine its leading
+coefficient on both sides of $m$.
+
+We start from their projected Welch bound for inverse Grams. It gives convexity of $D_k$
 up to $m$. We estimate how much curvature must accumulate as the
 residual dimension decreases. Even if one projection leaves nearly equal
 pairwise angles, subsequent projections force a fourth-moment contribution.
@@ -238,8 +245,11 @@ costs at most its square in the cubic trace,
  (1/r-1/N-2\|A\|/B^2)_+^3-M_4/N,\qquad
  \frac{\tr T^3}{N^3}\ge-M_4/N .
 \]
-Summing $Q$ over retained triples gives $4\tr Z^3+2\tr T^3$,
-which reduces to $6\tr Z^3$ over $\R$. As $r/N\le B^{-100}$,
+Summing $Q$ over retained triples gives $4\tr Z^3+2\tr T^3$.
+In the real case $T=Z$, so all six copies of $\tr Z^3$ contribute.
+In the complex case the phases in $T$ may cancel. We retain the four
+copies from $Z$ and bound only the negative contribution from $T$.
+As $r/N\le B^{-100}$,
 $M_4\le B/r^2$ and $\|A\|\le(1+\sqrt B)/r$, the sum divided by $N^3$
 is at least $(c-C/B)/r^3$.
 
@@ -382,7 +392,31 @@ Adding twice these negative parts to the two net increases gives
 \]
 as $E_n=A\ge0$.
 
-\section{Two consequences}
+\section{Consequences}
+
+\subsection{Approximation by projection determinantal processes}
+Let $U$ be uniform on the $m$-subsets of $\{1,\ldots,n\}$. A rank-$m$
+orthogonal projection $P$ defines the probability law
+$\pi_P(J)=\det P_J$, where $P_J$ is the principal submatrix on $J$.
+In the real case minimizing the Kullback--Leibler divergence below
+is the likelihood problem on the squared Grassmannian with each
+subset observed once \cite[Section 4]{DFRS}. See also \cite{Fr}.
+Over either field,
+\[
+ \min_P D_{\mathrm{KL}}(U\Vert\pi_P)=R(m,n)
+ =\frac1\beta\log\left(1+\frac{m(n-m)}{n+1}\right)+O(1).
+\]
+Indeed, write $P=V^*V$ with $VV^*=I_m$. If the divergence is finite,
+all maximal minors are nonzero. Normalize the columns of $V$ to form $F$.
+Since each index occurs with probability $m/n$,
+\[
+ D_{\mathrm{KL}}(U\Vert\pi_P)
+ =D_m(F)-\frac mn\sum_{i=1}^n\log\frac{nP_{ii}}m
+ \ge D_m(F)
+\]
+by concavity of the logarithm. Conversely, for a minimizer $F$ at $m$,
+tightness gives $V=\sqrt{m/n}\,F$ with orthonormal rows and equality
+in the display.
 
 \subsection{Exchangeable powers}
 Let $X=(X_1,\ldots,X_n)$ be nonnegative and exchangeable with
@@ -455,8 +489,15 @@ has a constant or divergent subsequence.
 \end{proof}
 
 \begin{thebibliography}{9}
+\bibitem{DFRS} K. Devriendt, H. Friedman, B. Reinke and B. Sturmfels,
+\href{https://arxiv.org/abs/2401.03684}{The two lives of the Grassmannian}, arXiv:2401.03684.
+
+\bibitem{Fr} H. Friedman,
+\href{https://arxiv.org/abs/2409.03730}{Likelihood geometry of the squared Grassmannian}, arXiv:2409.03730.
+
 \bibitem{H} M. Haikin, M. Gavish, D. G. Mixon and R. Zamir,
 \href{https://arxiv.org/abs/2108.12618}{Asymptotic frame theory for analog coding}, arXiv:2108.12618.
+
 \bibitem{JX} K. Jiang and C. Xu, \href{https://github.com/LabmemJiang/sampled-frame-edges/blob/f3f64cd78e1f41d63525010066ccd766641910ac/main.tex}{Spectral edges of sampled projections and optimal frame performance}, preprint, 2026.
 
 \bibitem{W} L. R. Welch, Lower bounds on the maximum cross correlation of signals,

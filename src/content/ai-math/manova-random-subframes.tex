@@ -30,7 +30,21 @@
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 
 \begin{abstract}
-For a frame sampled by independent erasures, the MANOVA law bounds the mean square error from below and the Shannon transform from above. At any positive signal-to-noise ratio each gap is comparable to the squared distance from tightness plus a defect of the row projection. Near equality at one sampling density therefore forces the MANOVA law at every density, even for frames of unbounded operator norm. We prove this by varying the density in the resolvent. For unit norm tight frames we obtain a linear bound in the mean row sum of fourth powers of inner products for every fixed moment, answering a question of Shmalo. The smallest gaps have order $1/n$ in proportional dimensions. We compute the leading correction for equiangular tight frames and give complex examples attaining either MANOVA mean separately at fixed sample size. For independent identically distributed powers the capacity bound and rigidity extend beyond erasures, whereas the error bound can fail without tightness.
+Suppose that each column of a frame is retained independently with probability $p$.
+Under a total energy constraint, the MANOVA law gives a lower bound for
+the mean square error and an upper bound for the Shannon transform
+in every dimension. We show that either gap at a single positive
+signal-to-noise ratio measures both the departure from tightness and
+the concentration of the entries of the row projection. Near equality
+at one density forces convergence to the MANOVA law at every density.
+We follow the resolvent as $p$ varies. For unit norm tight frames this gives
+a sharp linear bound on moment errors in terms of the average fourth coherence,
+answering a question of Shmalo. In proportional dimensions the smallest
+gaps under independent sampling have order $1/n$. For equiangular tight
+frames we compute the leading corrections under both independent and
+fixed-size sampling. The capacity bound and rigidity extend to independent
+identically distributed powers with a finite logarithmic moment, provided
+the power distribution is nonconstant.
 \end{abstract}
 \maketitle
 
@@ -75,8 +89,9 @@ For full row rank and either $\Delta=M_\rho-M_*$ or $\Delta=C_*-C_\rho$,
  cD(F)\le\Delta\le C D(F).
 \end{equation}
 The constants are uniform on compact subsets of
-$0<p,\gamma<1$, $0<\rho<\infty$. The infimum of either gap among
-unit column frames is of order $1/n$, even over $\R$.
+$0<p,\gamma<1$, $0<\rho<\infty$. In these ranges, under independent
+sampling, the infimum of either gap among unit column frames is of order
+$1/n$, even over $\R$.
 For uniform sampling of $k$ columns and full row rank,
 \[
  cD(F)-C'/n\le\Delta\le C D(F)+C'/n .
@@ -232,7 +247,10 @@ Now $a/c=\rho/\gamma$, proving the lemma.
 
 \section{Resolvents of sampled projections}\label{transport}
 
-We now keep the singular values fixed. For an orthogonal projection $P$
+We now keep the singular values fixed. As in the analysis of spectral
+edges in \cite[Section 2]{Edges}, we vary the spectral parameter to cancel
+the leading drift of the resolvent. Here we vary the Bernoulli density
+and track two sums of entrywise errors in both directions. For an orthogonal projection $P$
 of rank $m$ let $D$ be the diagonal mask of independent bits and put
 \[
  Y=P(I+uPDP)^{-1}P,\qquad L=\frac1{np}\E\tr(I+uP_S)^{-1}.
@@ -285,6 +303,7 @@ $\E V\gtrsim n E(P)$ as well.
 \end{lemma}
 
 \begin{proof}
+At density zero only $Y,e,U,V$ are needed.
 Vary the density along a curve ending at the prescribed $(p,u)$.
 Use $p$ also for the running density, with a prime denoting differentiation
 along the curve. Set $\beta=u/(1+ue)$ and solve backwards
@@ -292,6 +311,13 @@ along the curve. Set $\beta=u/(1+ue)$ and solve backwards
  q u'=\beta(1+u),\qquad q e'=-\beta e(1-e).
 \end{equation}
 The second equation follows by differentiating $H(e)=\gamma$.
+In fact $a=(1+u)e/(1+ue)$ is constant along the curve by \eqref{path}.
+Since $\gamma=(1-p)e+pa$, the values at density $0\le s\le p$ are
+\begin{equation}\label{explicitpath}
+ e_s=\frac{\gamma-sa}{1-s},\qquad
+ u_s=\frac{a-\gamma}{(1-a)(\gamma-sa)} .
+\end{equation}
+For real $u\ge0$, $a<1$ and $\gamma-pa=qe>0$.
 In the complex disk the map $x\mapsto\gamma-pux(1-x)/(1+ux)$
 is a contraction of $|x|\le2$ into itself, with derivative of modulus
 less than $1/4$. Thus $e$ is analytic there and
@@ -618,11 +644,12 @@ is uniformly bounded there by $\|W\|\le1$ and $|\tr W^j|\le1$ for $j\ge2$.
 
 For independent sampling the upper estimate of Lemma~\ref{flow}
 extends to a sufficiently thin complex neighborhood of the real
-$u$-segment $[0,R/\min\gamma]$. Indeed $H'(e)\ge q$ there on the real
-axis. The implicit function theorem and continuous dependence in
-\eqref{path} keep every backward trajectory close to a real one,
-uniformly by compactness and $q$ bounded below. The inverses and scalar
-denominators remain uniformly controlled since $0\le PDP\le I$.
+$u$-segment $[0,R/\min\gamma]$. On this segment $H'(e)\ge q$, so $e$ and
+$a$ extend analytically. Both $1-a$ and $\gamma-sa\ge qe$ are
+bounded away from zero there, uniformly for $0\le s\le p$.
+By \eqref{explicitpath} the complex trajectories thus stay uniformly
+close to the real ones. The inverses and scalar denominators remain
+bounded away from singularity since $0\le PDP\le I$.
 The estimates of absolute values in \eqref{drift} and the two remainder
 bounds then apply unchanged. As $nE(P)=O(1)$, \eqref{identity} gives
 $n|M_\rho-M_*|=O(|\rho|^2)$. Integration gives a uniform bound for
@@ -920,8 +947,8 @@ copies preserve the strict inequality.
 \end{proof}
 
 \subsection{Noise amplification}
-Suppose the columns are unit vectors, $k/n\to p_0<\gamma_0$ with
-$p_0>0$, and $S$ is uniform of size $k$. Put
+Suppose $F$ has full row rank and unit columns, $m/n\to\gamma_0$ and
+$k/n\to p_0$ with $0<p_0<\gamma_0<1$. Let $S$ be uniform of size $k$. Put
 \[
  d=\E\log(\tr G_S^{-1}/k)-b_{k-1},\qquad
  b_j=\log\frac{m(n-j)}{n(m-j)} .
@@ -1014,7 +1041,14 @@ lines gives the result for general $\phi$.
 \end{proof}
 
 \subsection{A consequence for statistical restricted isometry}
-Suppose $0<p_0<\gamma_0<1$ and the columns are unit vectors.
+Jiang \cite{JR} determined the threshold for unit norm tight frames
+and extended the obstruction below it to frames with trace norm defect
+$o(n)$. Some nontight frames can beat this threshold \cite{JN}.
+Here we recover the same threshold under a condition on the row space
+alone, allowing arbitrary singular values consistent with unit columns.
+
+Suppose $F$ has full row rank and unit columns, $m/n\to\gamma_0$ and
+$k/n\to p_0$ with $0<p_0<\gamma_0<1$.
 At the limiting ratios put $l=b_-/\gamma_0$ and $h=b_+/\gamma_0$,
 replacing $h$ by $1/\gamma_0$ if $p_0+\gamma_0>1$.
 Within the class $E(P)\to0$ the optimal distortion threshold for
@@ -1056,7 +1090,7 @@ by summing squares first, and the original margins suffice.
 
 Haikin et al.\ \cite[Section 11.2, question 19]{H} ask how closely
 binary frames can approximate ETF performance. For both regularized
-criteria one can attain the optimum at all proportional dimensions.
+criteria one can attain the asymptotic optimum at all interior limiting ratios.
 Use the largest prime $N\le n$, so $n-N=O(n^{0.525})$ by \cite{BHP}.
 Let $a$ be the Legendre symbol modulo $N$ with $a(0)=1$. Take
 \[
@@ -1098,6 +1132,9 @@ $\eta$ in exact arithmetic. The support is assumed known.
 \href{https://doi.org/10.1112/plms/83.3.532}{The difference between consecutive primes, II},
 Proc. London Math. Soc. \textbf{83} (2001), 532--562.
 
+\bibitem{Edges} L. Blanchi,
+\href{https://hexagonmath.org/2612.06537}{Logarithmic incoherence bounds for MANOVA edges and random paving}, Hexagon 2612.06537 (2026).
+
 \bibitem{CHD} R. Couillet, J. Hoydis and M. Debbah,
 \href{https://arxiv.org/abs/1011.3717}{Random beamforming over quasi-static and fading channels: A deterministic equivalent approach}, arXiv:1011.3717.
 
@@ -1123,6 +1160,12 @@ Proc. London Math. Soc. \textbf{83} (2001), 532--562.
 
 \bibitem{Hoe} W. Hoeffding, Probability inequalities for sums of bounded random variables,
 J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem{JR} K. Jiang,
+\href{https://github.com/LabmemJiang/statistical-rip/blob/895849e7438d9be33fd1605c24ebf8d0beb907f0/main.tex}{The statistical restricted isometry threshold for unit norm tight frames}, preprint, 2026.
+
+\bibitem{JN} K. Jiang,
+\href{https://github.com/LabmemJiang/nontight-statistical-rip/blob/2d022da4732cae3c72febec3e6c02ac5c762611d/main.tex}{Nontight frames can outperform all tight frames for statistical restricted isometry}, preprint, 2026.
 
 \bibitem{JX} K. Jiang and C. Xu, \href{https://github.com/LabmemJiang/sampled-frame-edges/blob/f3f64cd78e1f41d63525010066ccd766641910ac/main.tex}{Spectral edges of sampled projections and optimal frame performance}, preprint, 2026.
 
