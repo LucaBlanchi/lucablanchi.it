@@ -76,6 +76,8 @@ const topics: Record<string, string[]> = {
   "Numerical analysis": [
     "optimal-gaussian-kernel-quadrature",
     "kronecker-spectral-edges",
+    "manova-random-subframes",
+    "log-determinant-random-subframes",
   ],
   "Complex analysis": ["uniformization-theorem"],
   "Differential geometry": ["nash-isometric-embedding-theorem"],

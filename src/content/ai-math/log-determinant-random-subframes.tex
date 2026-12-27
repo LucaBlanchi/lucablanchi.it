@@ -1,0 +1,465 @@
+% date: 2026-12-27
+% subject: math.FA
+% cross-list: math.PR cs.IT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={The Log-Determinant Deficit of Random Subframes}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{400pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\title[Log-determinants of random subframes]{The Log-Determinant Deficit of Random Subframes}
+\author{Luca Blanchi}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 42C15; Secondary 60B20, 94A15}
+\keywords{Random subframes, Gram determinants, Welch bound, erasures, tight frames}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Choose $k$ of $n$ unit vectors in dimension $m$ uniformly without replacement.
+How close can the mean log determinant of the smaller Gram matrix come
+to the upper bound from Cauchy--Binet and Jensen's inequality?
+We determine the minimum deficit up to an absolute additive constant,
+uniformly in all three dimensions. For $m/n$ bounded away from zero and one,
+it is $\beta^{-1}\log(n/(1+|k-m|))+O(1)$, with $\beta=1$ over the reals
+and $\beta=2$ over the complex numbers. Any frame optimal at $k=m$
+is within a constant of optimal for every sample size simultaneously.
+The proof tracks a truncated fourth moment under successive random
+projections. We also obtain the sharp additive correction for the mean
+logarithm of a diagonal entry of the inverse Gram matrix near the square case.
+\end{abstract}
+\maketitle
+
+\section{The cost of sampling a basis}
+
+Let $F$ have $n$ unit columns in $\mathbb K^m$, where $1\le m<n$ and
+$\mathbb K=\R$ or $\mathbb C$. Write $F_J$ for the columns indexed by $J$. At sample size $m$ the squared volumes
+$|\det F_J|^2$ sum to $\det FF^*\le(n/m)^m$.
+A tight frame attains this bound. To maximize the geometric mean one
+must also make the volumes as nearly equal as possible. We measure the
+loss on a logarithmic scale and ask how it changes as the sample size
+passes through $m$.
+
+For a uniform $k$-subset $J$ of $\{1,\ldots,n\}$ put
+\[
+ G_J=\begin{cases}
+ F_J^*F_J,& k\le m,\\
+ F_JF_J^*,& k>m.
+ \end{cases}
+\]
+Write $L=\min(k,m)$, $M=\max(k,m)$ and set
+\[
+ b_k=(n/m)^L\binom ML\bigg/\binom nL,\qquad
+ D_k(F)=\log b_k-\E\log\det G_J .
+\]
+Logarithms are natural, $D_0=0$, and any singular Gram matrix gives infinite
+deficit. For $k\le m$ the sum of the determinants is the $k$th elementary
+symmetric function of the eigenvalues of $FF^*$. For $k\ge m$ each
+squared maximal minor occurs $\binom{n-m}{k-m}$ times in the sum.
+Thus $\E\det G_J\le b_k$ by Maclaurin's inequality, and $D_k\ge0$.
+
+Let $\beta=\dim_{\R}\mathbb K$ and define
+\[
+ T_k=\frac1\beta\log\left(1+
+ \frac{L(n-M)}{(n+1)(M-L+1)}\right),\qquad R(m,n)=\min_F D_m(F).
+\]
+The minimum is taken over unit column matrices. It exists by compactness and lower semicontinuity. A Vandermonde
+matrix with distinct real nodes and normalized columns has finite deficit.
+
+\begin{theorem}\label{profile}
+There is an absolute constant $C$ such that for every $F$ and $0\le k\le n$,
+\[
+ T_k-C\le D_k(F)\le T_k+C+D_m(F)-R(m,n).
+\]
+In particular $\min_F D_k(F)=T_k+O(1)$ uniformly, and a single minimizer
+at $m$ attains this estimate for all $k$.
+\end{theorem}
+
+For example, if $m/n\to\gamma\in(0,1)$ and $|k-m|$ is of order $n^\alpha$
+with $0\le\alpha<1$, the loss is at least
+$(1-\alpha)\log n/\beta-O(1)$ and this is sharp. When $|k-m|$ is of
+order $n$ the theorem only bounds the optimal loss by a constant.
+
+For $k\ge m$, Jiang and Xu \cite[Theorem 1.1 and Sections 2--3]{JX}
+determined the optimal limiting log determinant per dimension in the
+fixed-size problem of Haikin, Gavish, Mixon and Zamir \cite[Section 11]{H}.
+They used the bound $b_k$ and normalized Haar columns. The logarithmic
+loss disappears upon division by $m$. To detect it we start from their
+projected Welch bound for inverse Grams. It gives convexity of $D_k$
+up to $m$. We estimate how much curvature must accumulate as the
+residual dimension decreases. Even if one projection leaves nearly equal
+pairwise angles, subsequent projections force a fourth-moment contribution.
+
+\section{Successive projections}
+
+Suppose first that every $m$ columns are independent and put $q=n-m$.
+Delete columns one at a time, each chosen uniformly among those remaining.
+At each step project the survivors onto the orthogonal complement of
+the deleted direction and normalize them. At dimension $r$ the $N=q+r$
+remaining directions $v_i$ are the normalized projections off the span of
+the first $m-r$ deleted columns. Use brackets for the average over distinct
+ordered indices at the current stage and $\E$ for the average over its history.
+
+Put $p_{ij}=v_i^*v_j$, $z_{ij}=|p_{ij}|^2$, and write
+\[
+ A=N^{-1}\sum_i v_i v_i^*,\quad \Delta=A-I/r,\quad
+ w=\frac{N-r}{r(N-1)},\quad e=\langle z_{ij}\rangle-w,\quad
+ M_4=\langle z_{ij}^2\rangle .
+\]
+Expanding $\tr A^2$ gives the Welch bound \cite{W} in the form
+$\tr\Delta^2=(1-1/N)e$. In particular $e\ge0$ and
+$\|A\|\le1/r+\sqrt e$ in operator norm.
+
+For $f(x)=-\log(1-x)$ and $2\le r\le m$ set
+\begin{equation}\label{curv}
+\begin{aligned}
+ d_r&=D_{m-r+2}-2D_{m-r+1}+D_{m-r}\\
+    &=\E\langle f(z_{ij})\rangle-f(w)
+      \ge \E(e+M_4/2)-w^2/2 .
+\end{aligned}
+\end{equation}
+Indeed, by Gram--Schmidt each log determinant increment is a mean log
+squared distance. Projecting off $v_j$ multiplies the squared distance for
+$i$ by $1-z_{ij}$, and the corresponding ratio of successive $b$-ratios
+is $1-w$. Each power in the series for $f$ contributes a nonnegative
+difference by Jensen. In particular $d_r\ge0$. Since $D_0=D_1=0$,
+\begin{equation}\label{inc}
+ I_h:=D_{m-h+1}-D_{m-h}=\sum_{r=h+1}^m d_r,\qquad 1\le h\le m .
+\end{equation}
+
+\subsection{Growth of the fourth moment}
+
+Large inner products make a direct expansion after projection unreliable.
+We extend the fourth power by its tangent beyond a cutoff. For each rank let
+\[
+ u_r=\min(r,N/r),\quad \delta=1/100,\quad B=u_r^\delta,\quad
+ \tau=B^3/\sqrt r,\qquad K=1+r^2(e+M_4).
+\]
+Define
+\[
+ \phi_\tau(x)=\begin{cases}x^4,&0\le x\le\tau,\\
+ 4\tau^3x-3\tau^4,&x>\tau,\end{cases}
+ \qquad V_r=\E\langle\phi_\tau(|p_{ij}|)\rangle .
+\]
+Thus $0\le V_r\le\E M_4$. Throughout, $C$ denotes an absolute constant
+which may change from line to line.
+
+\begin{lemma}\label{drift}
+For $3\le r\le m$,
+\[
+ V_{r-1}-V_r\ge\frac{c-Cu_r^{-\delta}\E K}{r^3},
+ \qquad c=\begin{cases}6,&\mathbb K=\R,\\4,&\mathbb K=\mathbb C.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Condition on the current directions. The cutoff increases as $r$ decreases,
+since $\tau^2=\min(r^{6\delta-1},(1+q/r)^{6\delta}/r)$.
+As $\phi_\tau$ increases with $\tau$, it suffices to keep the current
+function $\phi=\phi_\tau$ after deleting a uniform index $k$.
+
+\smallskip\noindent\emph{Expansion.}
+For distinct $i,j,k$ put $p=p_{ij}$, $d=p_{ik}p_{kj}$,
+$b=z_{ik}$, $b'=z_{jk}$ and $D=\sqrt{(1-b)(1-b')}$.
+The new inner product is $(p-d)/D$. Convexity, $1-D\ge(b+b')/2$
+and the $16\tau^3$ Lipschitz bound for $x\phi'(x)$ give
+\[
+ \phi(|p-d|/D)-\phi(|p-d|)
+ \ge\tfrac12(b+b')\big[|p|\phi'(|p|)-16\tau^3|d|\big].
+\]
+For $\phi(|p-d|)-\phi(|p|)$ use the tangent plane at $p$.
+On triples with all three moduli at most $\tau/2$, called small triples,
+$|p-d|\le\tau$ since $\tau\le1$. On these triples the quartic expansion
+also gives the nonnegative quadratic term
+\[
+ Q=2|p|^2|d|^2+4(\Re(\bar p d))^2
+   =4z_{ij}bb'+2\Re(\bar p^2d^2)
+\]
+with a loss of at most $4|p||d|^3\le4\tau^7$. The total increase is at least
+\begin{equation}\label{expand}
+ \phi'(|p|)\Re\left[\frac{\bar p}{|p|}
+       \left(\frac{b+b'}2p-d\right)\right]
+ +\mathbf{1}_{\mathrm{small}}Q-8\tau^3(b+b')|d|-4\tau^7 ,
+\end{equation}
+where the first term vanishes at $p=0$.
+
+\smallskip\noindent\emph{Cancellation.}
+Write $\Delta_{ij}=v_i^*\Delta v_j$. Summing first over $k\ne i,j$,
+the average of $(b+b')p/2-d$ is
+\[
+ \frac N{N-2}\left(\frac{\Delta_{ii}+\Delta_{jj}}2p-\Delta_{ij}\right)
+ +\frac{1-z_{ij}}{N-2}p .
+\]
+The last summand makes a nonnegative contribution. The mean of
+$|\Delta_{ij}|^2$ over all pairs including repetitions is
+$\tr(A\Delta A\Delta)\le\|A\|^2e$. The mean of $|\Delta_{ii}|^2$
+is at most $\tr(A\Delta^2)\le\|A\|e$, and
+$\langle z_{ij}\rangle\le\|A\|$. Cauchy--Schwarz therefore bounds
+the first term of \eqref{expand} in mean from below by
+$-C\tau^3\|A\|\sqrt e$.
+For fixed $k$ the mean of $bb'$ is at most $C\|A\|^2$ by the row sum
+bound $\sum_i z_{ik}\le N\|A\|$. Thus
+$\langle(b+b')|d|\rangle\le C\sqrt{M_4}\|A\|$.
+The total error is bounded by
+\[
+ C\big[\tau^3\|A\|(\sqrt e+\sqrt{M_4})+\tau^7\big]
+ \le C\frac{B^9 K+B^{21}}{r^{7/2}}\le C\frac{K}{Br^3},
+\]
+using $\|A\|\le(1+\sqrt K)/r$ and $B\le r^{1/100}$.
+
+\smallskip\noindent\emph{The quadratic term.}
+If $K>B$, nonnegativity of $Q$ suffices after increasing $C$.
+Otherwise retain vertices $i$ with
+$N^{-1}\sum_{j\ne i}z_{ij}^2\le B^3/r^2$. At most $N/B^2$ are lost.
+Let $Z,T$ have off-diagonal entries $z_{ij},p_{ij}^2$ respectively
+on retained pairs and zero elsewhere, including the diagonal.
+Adding the identity on the retained indices gives Gram matrices of
+$v_i\otimes\bar v_i$ and $v_i\otimes v_i$. Thus both spectra lie in
+$[-1,\infty)$ and both sums of squared eigenvalues are at most $N^2 M_4$.
+
+The Rayleigh quotient of $Z/N$ at the constant vector is at least
+$\tr A^2-1/N-2\|A\|/B^2$ by the row sum bound. Since a negative eigenvalue
+costs at most its square in the cubic trace,
+\[
+ \frac{\tr Z^3}{N^3}\ge
+ (1/r-1/N-2\|A\|/B^2)_+^3-M_4/N,\qquad
+ \frac{\tr T^3}{N^3}\ge-M_4/N .
+\]
+Summing $Q$ over retained triples gives $4\tr Z^3+2\tr T^3$,
+which reduces to $6\tr Z^3$ over $\R$. As $r/N\le B^{-100}$,
+$M_4\le B/r^2$ and $\|A\|\le(1+\sqrt B)/r$, the sum divided by $N^3$
+is at least $(c-C/B)/r^3$.
+
+Finally $Q\le6z_{ij}bb'$. On a retained pair the mean of $bb'$ over
+$k\ne i,j$ is at most $CB^3/r^2$ by Cauchy--Schwarz on the two rows.
+The mean of $z_{ij}$ restricted to $z_{ij}>\tau^2/4$, counting other
+entries as zero, is at most $4M_4/\tau^2$. Removing triples with any
+of the three edges too large therefore costs at most $CB^{-2}/r^3$.
+Dividing the remaining sum by the number of distinct ordered triples
+instead of $N^3$ can only increase it. Averaging over the history proves
+the lemma.
+\end{proof}
+
+\section{A uniform bound for all sample sizes}
+
+\subsection{Summing the increments}
+Let $s=\min(m,q)$ and $t_h=T_{m-h+1}-T_{m-h}$.
+The useful estimate is one-sided. The sum of the shortfalls of $I_h$
+below $t_h$ is bounded even when $T_m$ diverges.
+
+\begin{lemma}\label{short}
+With the notation of \eqref{inc},
+$\sum_{h=1}^m(t_h-I_h)_+\le C$.
+\end{lemma}
+\begin{proof}
+Fix a sufficiently large absolute $A_0$, then an integer
+$R_0>(2A_0)^{1/\delta}$. Put $R=\min(m,\lfloor q/R_0\rfloor)$.
+For $R_0\le h<R$ take
+\[
+ a_j=1-A_0u_j^{-\delta},\qquad W_r=\sum_{j=h+1}^{r-1}a_j,
+ \qquad h<j,r\le R .
+\]
+Here $a_j\ge1/2$ and $0\le W_r\le r$. With all sums over $h<r\le R$,
+\[
+ \sum a_r V_r=\sum W_r(V_{r-1}-V_r)+(W_R+a_R)V_R .
+\]
+Use \eqref{curv} in \eqref{inc}, discarding ranks above $R$. Allocate
+$a_r/2$ of the coefficient of $\E M_4$ to this identity, using
+$V_r\le\E M_4$. By Lemma~\ref{drift} the error involving $e,M_4$
+at each rank is at most
+$C u_r^{-\delta}\E(e+M_4)$ since $W_r\le r$.
+This is absorbed by $\E e+(1-a_r)\E M_4/2$ by our choices of constants.
+As $w\le1/r$, this gives
+\[
+ I_h\ge\frac c2\sum\frac{W_r}{r^3}
+       -\frac12\sum\frac1{r^2}-C\sum\frac{u_r^{-\delta}}{r^2}.
+\]
+Replacing $W_r$ by $r-h-1$ costs at most a constant times the last
+sum, by reversing summation and using $\sum_{r>j}r^{-3}\le j^{-2}$.
+Integral comparison gives
+$\sum(r-h-1)/r^3=1/(2h)+O(h^{-2}+1/R)$.
+Since $u_r^{-\delta}\le r^{-\delta}+(r/q)^\delta$ and
+$c/4-1/2=1/\beta$, we obtain
+\begin{equation}\label{summed}
+ I_h\ge\frac1{\beta h}
+ -C\left(h^{-1-\delta}+q^{-\delta}h^{\delta-1}+1/s\right).
+\end{equation}
+The errors sum to $O(1)$ as $R\le s$. Now
+\[
+ T_{m-h+1}=\frac1\beta\log\frac{(m+1)(q+h)}{(n+1)h},
+ \qquad 0\le t_h\le\frac1{\beta h}.
+\]
+For $h<R_0$ use $I_h\ge0$. For $h\ge\max(1,R)$ the sum of $t_h$
+telescopes to a bounded quantity since $s/\max(1,R)\le2R_0$.
+\end{proof}
+
+\subsection{A comparison frame}
+Let $U$ be the first $m$ rows of a Haar orthogonal or unitary matrix
+of order $n$, and normalize its columns to obtain $F$. Put $a=\beta/2$,
+$g(j)=\log(aj)-\psi(aj)$ and $H(j)=\sum_{i=1}^j g(i)$, where $\psi$
+is the logarithmic derivative of the gamma function. Then for $k\le m$,
+\begin{equation}\label{haar}
+ \E_F D_k=H(m)-H(m-k)-H(n)+H(n-k)+k[g(n)-g(m)] .
+\end{equation}
+Indeed, for fixed $J$ orthonormalize $k$ independent standard Gaussian
+columns of length $n$ and keep the first $m$ rows. The Gram determinant
+of $U_J$ is distributed as the ratio of the Gaussian Gram determinants
+in dimensions $m$ and $n$. In dimension $d$ the successive squared
+distances have gamma laws of shapes $a(d-i+1)$, $1\le i\le k$, with a
+common scale. Taking log expectations gives
+$\sum_{i=1}^k[\psi(a(m-i+1))-\psi(a(n-i+1))]$ for the log ratio.
+Column normalization subtracts $k[\psi(am)-\psi(an)]$.
+This proves \eqref{haar}. The digamma expansion gives
+$g(j)=1/(\beta j)+O(j^{-2})$, so $\E_F D_m=T_m+O(1)$.
+
+\subsection{Complementary samples}
+\begin{proof}[Proof of Theorem~\ref{profile}]
+First assume $D_m<\infty$. Summing Lemma~\ref{short} over either
+part of the interval cut at $k\le m$ gives
+\[
+ D_k\ge T_k-C,\qquad D_m-D_k\ge T_m-T_k-C.
+\]
+Together with \eqref{haar} this proves the theorem up to $m$ and
+$R(m,n)=T_m+O(1)$.
+
+For $k\ge m$ let $V$ have orthonormal rows spanning the orthogonal
+complement of the row space of $F$. Write $s_i=\|V_i\|^2$ for the
+squared column norms and normalize the columns to obtain $H$.
+For $\ell=n-k$, Sylvester's determinant identity gives
+\[
+ \frac{\det(F_JF_J^*)}{\det(FF^*)}
+ =\det(I-F_{J^c}^*(FF^*)^{-1}F_{J^c})
+ =\det(V_{J^c}^*V_{J^c}).
+\]
+In particular $s_i>0$ since every $q$ columns of $V$ are independent.
+As $\binom km/\binom nm=\binom q\ell/\binom n\ell$,
+\[
+ D_k(F)=D_\ell(H)+A+\ell B,
+\]
+where
+\[
+ A=m\log(n/m)-\log\det FF^*,\quad
+ B=\log(q/n)-n^{-1}\sum_i\log s_i .
+\]
+Both penalties are nonnegative by the arithmetic-geometric mean
+inequality. The reference $T_\ell$ in dimension $q$ equals $T_k$
+in dimension $m$. Applying the preceding bounds to $H$ now gives the
+lower bound and, by subtraction at $m$,
+\[
+ D_m(F)-D_k(F)=D_q(H)-D_\ell(H)+(q-\ell)B\ge T_m-T_k-C.
+\]
+Finally frames with all maximal minors nonzero are dense among unit
+column matrices, by perturbation and normalization. At each finite
+$D_k$ this functional is continuous, so the lower bound extends to all
+frames. The upper bound is vacuous if $D_m$ is infinite.
+\end{proof}
+
+In fact every minimizer at $m$ is tight. The identity at $k=m$ gives
+$R(m,n)\ge R(q,n)$, hence equality by symmetry. Thus $A=0$ at a
+minimizer, forcing $FF^*=(n/m)I$.
+
+The proof also controls the variation of the error. For finite $D_m$
+write $E_k=D_k-T_k$. Lemma~\ref{short} bounds the sum of the negative
+parts of the increments from $0$ to $m$. The same holds from $n$ down
+to $m$, since in this direction the complementary increments gain $B\ge0$.
+Adding twice these negative parts to the two net increases gives
+\[
+ \sum_{k=1}^n|E_k-E_{k-1}|
+ \le 2E_m-E_n+C\le 2(D_m-R(m,n))+C',
+\]
+as $E_n=A\ge0$.
+
+\section{Two consequences}
+
+\subsection{Exchangeable powers}
+Let $X=(X_1,\ldots,X_n)$ be nonnegative and exchangeable with
+$\E\log(1+X_1)<\infty$. Write $e_j$ for the elementary symmetric
+polynomials, $e_0=1$, and put
+\[
+ B_X=\E\log\sum_{j=0}^m b_j e_j(X),\qquad
+ C_X(F)=\E\log\det(I+F\operatorname{diag}(X)F^*).
+\]
+The following identity concerns the gap to the symmetric upper bound
+$B_X$. It does not require the entries of $X$ to be independent.
+
+\begin{proposition}
+For every $F$, $C_X(F)\le B_X$ and $\sup_X(B_X-C_X(F))=D_m(F)$.
+Hence the minimum worst-case gap is $T_m+O(1)$.
+\end{proposition}
+\begin{proof}
+Fix the powers and permute them uniformly. The determinant expands
+as a sum of square-free monomials with coefficients $\det G_J$ for
+$|J|\le m$. Jensen's inequality and $\E_J\det G_J\le b_j$ give the
+upper bound after averaging. If $D_m$ is finite, convexity of the
+logarithm of a sum of exponentials in the log coefficients gives
+\[
+ C_X(F)\ge\E\log\sum_{j=0}^m b_j e^{-D_j}e_j(X)\ge B_X-D_m
+\]
+by \eqref{inc}. Zero monomials may be omitted. For the reverse inequality
+choose exactly $m$ coordinates uniformly and give them a common power
+$t$, setting the rest to zero. As $t\to\infty$ the leading coefficients
+give $D_m$, with infinite gap in the limit if any sample has rank below $m$.
+\end{proof}
+
+\subsection{Diagonal entries of the inverse}
+For $1\le k\le m$ choose $i$ uniformly in $J$ and put
+$L_k(F)=\E\log (G_J^{-1})_{ii}$, with infinite cost for a singular sample.
+Here the logarithm is taken before averaging over the diagonal.
+In particular it bounds $\E\log(\tr G_J^{-1}/k)$ from below.
+
+\begin{proposition}
+Let $1\le k\le m$, $h=m-k+1$ and $s=\min(m,n-m)$. As $s\to\infty$, uniformly in $k\le m$,
+\[
+ \inf_F L_k(F)-\log\frac{m(q+h)}{nh}=g(h)+o(1).
+\]
+If $h\to\infty$ and $h=o(s)$, the left side is asymptotic to $1/(\beta h)$.
+\end{proposition}
+\begin{proof}
+By the cofactor formula the difference before taking the infimum
+equals $I_h$ whenever $D_k$ is finite. We may again work with all
+maximal minors nonzero by density. The Haar average in \eqref{haar}
+gives $\E_F I_h=g(h)-g(q+h)+g(n)-g(m)$.
+For $h\to\infty$ use positivity for the additive estimate and
+\eqref{summed} for the equivalent when $h=o(s)$.
+
+Fix $h$ and $r>h$. For each positive integer $j$ the mean of $z_{il}^j$
+over all pairs with replacement equals the squared Frobenius norm of
+$N^{-1}\sum_i(v_iv_i^*)^{\otimes j}$. Averaging this tensor over
+rotations or unitaries can only decrease that norm. The resulting squared
+norm is the $j$th moment of the squared inner product of independent
+uniform directions, a beta variable with parameters $a,a(r-1)$ by
+Gaussian normalization. Excluding equal indices costs at most $1/(N-1)$
+in each moment. Truncate the series in \eqref{curv} at fixed order,
+using nonnegativity term by term. Let $s\to\infty$ and then let the
+order tend to infinity. Since $w\to1/r$, the beta integral yields
+\[
+ \liminf d_r\ge\psi(ar)-\psi(a(r-1))-\log(r/(r-1))
+ =g(r-1)-g(r).
+\]
+Sum over $h<r\le R$ and then let $R\to\infty$ in \eqref{inc}.
+This gives $g(h)$ and proves uniformity since every sequence of $h$
+has a constant or divergent subsequence.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{H} M. Haikin, M. Gavish, D. G. Mixon and R. Zamir,
+\href{https://arxiv.org/abs/2108.12618}{Asymptotic frame theory for analog coding}, arXiv:2108.12618.
+\bibitem{JX} K. Jiang and C. Xu, \href{https://github.com/LabmemJiang/sampled-frame-edges/blob/f3f64cd78e1f41d63525010066ccd766641910ac/main.tex}{Spectral edges of sampled projections and optimal frame performance}, preprint, 2026.
+
+\bibitem{W} L. R. Welch, Lower bounds on the maximum cross correlation of signals,
+IEEE Trans. Inform. Theory \textbf{20} (1974), 397--399.
+\end{thebibliography}
+\end{document}
