@@ -191,7 +191,7 @@ In a Bass--Serre tree mark vertices of type $U$, where $U$ is one vertex group o
 
 We need a variant for a star with centre $U$. Suppose two distinct incident edges at a leaf have amenable common stabilizer. Choose means on the first edge coset invariant under this stabilizer, now indexed equivariantly by the first \emph{two} edges. Call a degree $d$ cochain on $U$ peripheral-vanishing if it vanishes when $d$ of its $d+1$ entries belong to one incident edge coset.
 
-\begin{lemma}\label{trees} Over amenable edges the first construction extends bounded alternating cochains contractively in degrees at least two. For $d\ge3$ the two-edge sum extends any peripheral-vanishing bounded alternating $d$-cocycle contractively. If the stabilizers are finite one can use finite measures. A primitive of degree $d-1$ vanishing on tuples entirely in one edge coset extends by the same sum with at most $d$ nonzero terms, provided the integrations exist.
+\begin{lemma}\label{trees} Over amenable edges the first construction extends bounded alternating cochains contractively in degrees at least two. For $d\ge3$ the two-edge sum extends any peripheral-vanishing bounded alternating $d$-cocycle contractively. If the stabilizers are finite one can use finite measures. An alternating primitive of degree $d-1$ vanishing on tuples entirely in one edge coset extends by the same sum with at most $d$ nonzero terms, provided the integrations exist.
 
 \end{lemma}\begin{proof} At distance at least four the two forward regions specified by the first two edges towards each other cover the marked vertices. Repeated measures exclude two contributions. At distance two, all but at most one argument from a nonzero term project at the opposite vertex into one edge coset. This excludes the second term for the cocycle. For the primitive, several contributing vertices must share a common leaf. Each needs an argument in its own component after removing the leaf. This gives the stated bound. Apply the differential termwise on the finite union of contributing sets for the faces. On the central group all projections at other vertices coincide. \end{proof}
 \paragraph{Relative versions.}
@@ -462,9 +462,10 @@ $v$, and the change in $a^*b$ differs from $Ku$ by a coboundary.
 If $a_*z=\partial A$ at chain level, then $L_b(a,z)=u(A)-v(z)$.
 For a compact oriented aspherical manifold with aspherical amenable
 boundary components this formula sums over the boundary to the
-relative pairing on the fundamental class. The isometric relative
-isomorphism \cite[Theorem~2]{bdm10} therefore bounds its absolute
-value by the relative simplicial volume times the bounded class norm.
+relative pairing on the fundamental class. By the isometric
+isomorphism \cite[Theorem~2]{bdm10}, the relative bounded class
+has the same seminorm as $[u]$. Thus the absolute pairing is at most
+$\|[u]\|_\infty$ times the relative simplicial volume.
 
 \subsection{Mixed terms}
 Suppose a product of tori maps factorwise into a product of acyclic
@@ -1467,9 +1468,14 @@ changes of variable. This gives an invariant cocycle of norm at most
 one, which extends across $L$ by Lemma~\ref{trees}.
 On the core map for $\epsilon$ the pullback is the convex combination
 of the two marked pullbacks with weights $\mu(\epsilon=1)$ and
-$\mu(\epsilon=-1)$. Their relative evaluations are opposite and
-extremal, so by linearity of the relative pairing
-$\ell_\eta(\epsilon)=c\int\epsilon\,d\mu$, up to a common orientation.
+$\mu(\epsilon=-1)$. Choose the orientation for which the first relative pairing is
+$c\sum_i m_i^{-1}$. The second is its negative. Summing over the
+boundary components gives
+\[
+ \ell_\eta(\epsilon)\sum_i m_i^{-1}
+ = c\left(\int\epsilon\,d\mu\right)\sum_i m_i^{-1}.
+\]
+Cancelling the common factor gives $\ell_\eta(\epsilon)=c\int\epsilon\,d\mu$.
 Signs span each partition space, proving the reverse bound.
 \end{proof}
 \section{Acyclic overgroups with controlled intersections}\label{ass:overgroups}
@@ -2061,6 +2067,9 @@ Write $N^n(G)$ for the kernel of the seminorm on unreduced bounded
 cohomology with trivial real coefficients. A bounded cocycle represents
 a class in $N^n(G)$ if it is a uniform limit of bounded coboundaries.
 The issue is whether it has a bounded primitive itself.
+Every class of seminorm zero pairs trivially with every finite cycle,
+so its ordinary comparison class vanishes by the universal coefficient
+theorem. Thus $N^n(G)\subseteq EH_b^n(G)$.
 
 \subsection{Reduction to two generators}
 
