@@ -1957,6 +1957,48 @@ For the converse, cut a representing surface transverse to the middle of the edg
 The cyclic models of Section~\ref{integral} realize $A_1$ and the torsion subgroup of $A_2$ separately, using one suspension for the latter. Take their free product with $G_2$ when $r>0$ and with the higher-degree group of Proposition~\ref{ass:tail}. Homology splits and at most one factor contributes nonzero seminorm in any given degree. Retraction onto that factor and the triangle inequality give equality. The choice of invariant factors in low degrees is existential.
 \end{proof}
 
+\begin{corollary}[Undecidable equality of norms]
+There is a finitely presented perfect group $G$ with
+$H_d(G;\Z)\cong\Z^2$ for every $d\ge2$. In suitable bases the simplicial
+seminorms are all the same computable norm, with dyadic rational values
+on integral classes. Yet in each fixed degree $d\ge2$ it is undecidable
+whether two primitive classes given by their coordinates have equal norm.
+\end{corollary}
+
+\begin{proof}
+We perturb the tangent lines to a parabola so that each comparison
+detects a single perturbation. Put $t_k=2^{-k}$ for $k\ge1$ and
+$S=\{0\}\cup\{\pm t_k:k\ge1\}$. In a fixed enumeration of Turing
+machines, set $b(t_k)=t_k^2 2^{-T}/8$ if machine $k$ first halts
+on empty input at step $T$, and set $b=0$ everywhere else. Define
+\[
+ N(x,y)=\max_{t\in S}\bigl|(2-t^2+b(t))x+2ty\bigr|.
+\]
+The forms span the dual plane and depend continuously on $t$.
+Thus $N$ is a norm and the maximum is attained, giving dyadic values
+on $\Z^2$. Simulating each machine for $m$ steps determines its
+perturbation to within $2^{-m}$. For $k>m$ the forms at $\pm t_k$
+differ from the form at zero by at most $2^{-m}(|x|+2|y|)$.
+These bounds give uniform computable approximations.
+
+Fix $a=2^k$ and $s=\pm1$. All forms are positive at $(a,s)$, where
+their values are
+\[
+ 2a+1/a-a(t-s/a)^2+a b(t).
+\]
+For $t\ne s/a$ we have $|t-s/a|\ge |t|/2$ by dyadic spacing, so
+$b(t)<(t-s/a)^2$. Hence the unique maximum occurs at $s/a$, and
+\[
+ N(a,1)-N(a,-1)=a b(t_k).
+\]
+Both vectors are primitive. Their norms agree exactly when machine $k$ never halts.
+Apply Theorem B with trivial first homology and $(\Z^2,N)$ in every
+higher degree, using the computable approximations to obtain decreasing
+rational upper bounds. In each fixed degree one may also give the
+inputs as bar cycles by fixing cycle representatives of the two basis
+elements and taking the indicated integral combinations.
+\end{proof}
+
 \section{Universal summands and simplicial volume}
 \begin{proof}[Proof of Theorem E]
 A universal sum cannot be formed by simply listing all valid programs. We first specify an output for every pair of programs. In each degree $d\ge3$ run all pairs enumerating generators and abelian relations on the one hand and proposing rational upper bounds on expressions on the other. Dovetail the bound calls on all expressions in declared names. Activate a name as soon as it has an individual finite nonnegative upper bound. Keep proposed relations and nonnegative bounds pending until all their names are active, ignoring malformed output. Label active names permanently by degree, program pair and original name. Reconsider pending data on each activation even if the submitting program has halted.
