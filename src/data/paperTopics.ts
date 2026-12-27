@@ -1,8 +1,8 @@
 import { papers } from "./papers";
 
-// List each topic in reading order, starting with the introductory paper.
+// List subgroups in display order and papers in reading order within each list.
 // The index displays it bottom-up so revisions never move an article.
-const topics: Record<string, string[]> = {
+const topics: Record<string, string[] | Record<string, string[]>> = {
   "Random polynomials and Galois theory": [
     "irreducibility-random-littlewood-polynomials",
     "biased-random-binary-polynomials",
@@ -26,23 +26,34 @@ const topics: Record<string, string[]> = {
     "amortized-quantum-query-complexity",
     "quantum-direct-product-xor-exponents",
   ],
-  "Realization of Mathematical Invariants": [
-    "mnev-universal-partition-theorem",
-    "lamplighter-kernel-dimensions",
-    "p-adic-betti-numbers",
-    "non-normal-towers-p-adic-approximation",
-    "l2-torsion-polytopes",
-    "simplicial-volume-fixed-fundamental-group",
-    "stable-commutator-length-simplicial-volume",
-    "integral-homology-simplicial-seminorms",
-    "cheeger-constants-random-walk-speeds",
-    "planar-block-gluing-entropies",
-    "sofic-measure-entropy",
-    "isomorphism-factor-relations-sofic-entropy-profiles",
-    "spectral-multiplicities-ergodic-transformations",
-    "weak-isomorphism-spectral-multiplicities",
-    "ehrhart-periods-mcmullen-indices",
-  ],
+  "Realization and Classification of Invariants": {
+    "Sofic entropy": [
+      "sofic-measure-entropy",
+      "isomorphism-factor-relations-sofic-entropy-profiles",
+    ],
+    "Spectral multiplicities": [
+      "spectral-multiplicities-ergodic-transformations",
+      "weak-isomorphism-spectral-multiplicities",
+    ],
+    "Group homology and simplicial volume": [
+      "simplicial-volume-fixed-fundamental-group",
+      "stable-commutator-length-simplicial-volume",
+      "integral-homology-simplicial-seminorms",
+      "universal-classification-complexity-in-profinite-and-homological-fibres",
+    ],
+    "Betti numbers and torsion": [
+      "lamplighter-kernel-dimensions",
+      "p-adic-betti-numbers",
+      "non-normal-towers-p-adic-approximation",
+      "l2-torsion-polytopes",
+    ],
+    "Other realization problems": [
+      "mnev-universal-partition-theorem",
+      "ehrhart-periods-mcmullen-indices",
+      "planar-block-gluing-entropies",
+      "cheeger-constants-random-walk-speeds",
+    ],
+  },
   "Knot theory": ["alexander-quandle-colorings"],
   "Simplicial volume": [
     "simplicial-volumes-projective-lens-spaces",
@@ -64,7 +75,6 @@ const topics: Record<string, string[]> = {
     "finite-homomorphism-tests-subgroup-profiles",
     "joint-word-distributions",
     "strong-siblings-finite-p-groups",
-    "universal-classification-complexity-in-profinite-and-homological-fibres",
   ],
   "Number theory and combinatorics": [
     "derived-sets-addition-chain-defects",
@@ -95,16 +105,22 @@ const topics: Record<string, string[]> = {
 
 const remaining = new Map(papers.map(paper => [paper.slug, paper]));
 
-export const paperTopics = Object.entries(topics).map(([title, slugs]) => {
-  const articles: typeof papers = [];
-  for (const slug of slugs) {
-    const paper = remaining.get(slug);
-    if (!paper) throw new Error("Unknown or duplicate paper in " + title + ": " + slug);
-    articles.push(paper);
-    remaining.delete(slug);
-  }
-  return { title, articles: articles.reverse() };
+export const paperTopics = Object.entries(topics).map(([title, lists]) => {
+  const groups = Object.entries(Array.isArray(lists) ? { "": lists } : lists)
+    .map(([heading, slugs]) => {
+      const articles = slugs.map(slug => {
+        const paper = remaining.get(slug);
+        if (!paper) throw new Error("Unknown or duplicate paper in " + title + ": " + slug);
+        remaining.delete(slug);
+        return paper;
+      });
+      return { heading, articles: articles.reverse() };
+    });
+  return { title, groups };
 });
 
 // Keep new papers visible before they are assigned a topic.
-if (remaining.size) paperTopics.push({ title: "Other topics", articles: [...remaining.values()] });
+if (remaining.size) paperTopics.push({
+  title: "Other topics",
+  groups: [{ heading: "", articles: [...remaining.values()] }],
+});

@@ -19,23 +19,29 @@ import { formatDraftDate } from "../data/drafts";
           <span>{papers.length} articles across {paperTopics.length} topics</span>
           <button type="button" hidden>Expand all</button>
         </div>
-        {paperTopics.map(({ title, articles }) => (
+        {paperTopics.map(({ title, groups }) => (
           <details class="paper-topic">
             <summary>
-              <h2>{title} <span>{articles.length}</span></h2>
+              <h2>{title} <span>{groups.reduce((sum, group) => sum + group.articles.length, 0)}</span></h2>
             </summary>
-            <div class="paper-list">
-              {articles.map((paper) => (
-                <a class="paper-list-item" href={paper.href} id={paper.slug}>
-                  <div class="paper-list-meta">
-                    <time datetime={paper.date}>{formatDraftDate(paper.date)}</time>
-                    {paper.leanHref && <LeanBadge formalization={paper.formalization} scope={paper.leanScope} />}
-                  </div>
-                  <h3>{paper.title}</h3>
-                  <div set:html={paper.abstractHtml} />
-                </a>
-              ))}
-            </div>
+            {groups.map(({ heading, articles }) => {
+              const PaperTitle = heading ? "h4" : "h3";
+              return (
+                <div class="paper-list">
+                  {heading && <h3 class="paper-subtopic" id={heading.toLowerCase().replaceAll(" ", "-")}>{heading}</h3>}
+                  {articles.map((paper) => (
+                    <a class="paper-list-item" href={paper.href} id={paper.slug}>
+                      <div class="paper-list-meta">
+                        <time datetime={paper.date}>{formatDraftDate(paper.date)}</time>
+                        {paper.leanHref && <LeanBadge formalization={paper.formalization} scope={paper.leanScope} />}
+                      </div>
+                      <PaperTitle>{paper.title}</PaperTitle>
+                      <div class="paper-preview" set:html={paper.abstractHtml} />
+                    </a>
+                  ))}
+                </div>
+              );
+            })}
           </details>
         ))}
       </section>
