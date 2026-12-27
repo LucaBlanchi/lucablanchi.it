@@ -33,13 +33,13 @@
 \keywords{Group homology, simplicial volume, bounded cohomology, finiteness properties, Higman embeddings}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We characterize the sequences of abelian groups that occur as the integral homology of a group of type $F_n$, for every finite $n\geq 2$. The necessary and sufficient conditions are that the first $n$ groups be finitely generated and that the sequence admit a recursively enumerable presentation. This removes the untangledness hypothesis from the realization theorems of Baumslag, Dyer and Miller and of Palmer and Wu.
+We characterize the sequences of abelian groups that occur as the integral homology in positive degrees of a group of type $F_n$, for every finite $n\geq 2$. The first $n$ groups must be finitely generated and the sequence must admit a recursively enumerable presentation. These conditions suffice, removing the untangledness hypothesis in the realization theorems of Baumslag, Dyer and Miller and of Palmer and Wu.
 
-For finitely presented groups we obtain a simultaneous classification of integral homology and its real simplicial seminorms in all positive degrees. The only additional conditions are that the seminorm vanish in degree one and that the seminorms be uniformly right-computable in a common presentation.
+For finitely presented groups we also prescribe the real simplicial seminorms in all degrees. The only additional conditions are vanishing in degree one and uniform right-computability in a common presentation. A single finitely presented group contains, as contractively complemented summands of its integral homology in each degree at least three, all enumerably presented abelian groups with uniformly right-computable seminorms. In every dimension at least four, the simplicial volumes of closed connected oriented manifolds with this fundamental group are precisely the nonnegative right-computable reals.
 
-We also prove a version of Higman's embedding theorem preserving stable commutator length on chains and the simplicial seminorm in every degree at least three. In degrees at least four, restriction in bounded cohomology admits an isometric linear section compatible with ordinary cohomology. We give an obstruction to such compatibility in degree three.
+Our version of Higman's embedding theorem preserves stable commutator length on chains and the simplicial seminorm in degrees at least three. In degrees at least four, restriction in bounded cohomology admits an isometric linear section compatible with ordinary cohomology. We give an obstruction to such compatibility in degree three.
 
-Finally, we construct a single finitely presented group whose integral homology in each degree at least three contains every admissible seminormed abelian group as an isometric direct summand with contractive projection. In every dimension at least four, the simplicial volumes of closed connected oriented manifolds with this fundamental group are precisely the nonnegative right-computable real numbers.
+Combining a two-generator embedding with the deflation theorem of Monod and Zhou, we prove that the real bounded cohomology of nonabelian free groups is non-Hausdorff in every degree at least three. In these degrees restriction in exact bounded cohomology to any hyperbolically embedded subgroup admits a bounded linear right inverse. This extends the non-Hausdorffness result to all acylindrically hyperbolic groups. For countable groups in either class, the zero-seminorm subspace has dimension equal to the cardinality of the continuum.
 \end{abstract}
 \maketitle
 \section{Introduction}
@@ -91,8 +91,31 @@ Let $\mathcal R$ be the set of nonnegative right-computable reals. The spectrum 
 \]
 Smooth manifolds suffice.
 
+\subsection{Which bounded classes have seminorm zero?}
+There is a different use for the two-generator step in Theorem C.
+It puts the bounded cohomology of any countable group inside that
+of a free group, once we apply the splitting theorem of Monod and
+Zhou \cite[Theorem 3.1]{mz}. This allows us to detect a failure of
+closed range on a suitable infinite cyclic cover.
+
+\noindent\hypertarget{F}{}\textbf{Theorem F.} Let $G$ be acylindrically
+hyperbolic or admit an epimorphism onto $F_2$. In every degree
+$n\ge3$ the kernel of the seminorm on $H_b^n(G;\R)$ has dimension
+at least $2^{\aleph_0}$, with equality for countable $G$.
+In particular, $H_b^n(G;\R)$ is non-Hausdorff.
+
+In degree three this is due to Franceschini, Frigerio, Pozzetti and
+Sisto \cite[Theorems 1 and 2]{ffps}, following Soma \cite{soma,soma98}.
+Monod and Zhou \cite[Theorems B and C]{mz} proved infinite
+dimensionality for nonabelian free groups in all degrees at least
+two and nonvanishing of cup powers. Neither conclusion by itself
+detects a nonzero class of seminorm zero. For the passage to
+acylindrically hyperbolic groups we prove that restriction in
+exact bounded cohomology to any hyperbolically embedded subgroup
+has a bounded linear right inverse in degrees at least three.
+
 \paragraph{Organization.}
-After Theorem A we prove two extension lemmas shared by Theorems B and C. For C we remove low-dimensional homology using hyperbolic three-manifolds, then pass to finite generation using two coprime periods. The obstruction in Theorem D uses filling costs in cyclic covers. For B we work in the opposite direction, starting with peripheral cycles of known relative cost. We impose the relations, remove their dependencies, and preserve the relative evaluations through a passage to finite presentation. Theorem E follows by taking a universal sum and applying surgery.
+After Theorem A we prove two extension lemmas shared by Theorems B and C. For C we remove low-dimensional homology using hyperbolic three-manifolds, then pass to finite generation using two coprime periods. The obstruction in Theorem D uses filling costs in cyclic covers. For B we work in the opposite direction, starting with peripheral cycles of known relative cost. We impose the relations, remove their dependencies, and preserve the relative evaluations through a passage to finite presentation. Theorem E follows by taking a universal sum and applying surgery. Section~\ref{zero} proves Theorem F using only the tree extension in Section~\ref{treeSec} and the two-generator construction of Section~\ref{periods}.
 \setcounter{tocdepth}{1}
 \tableofcontents
 \section{Integral realization}\label{integral}
@@ -311,7 +334,7 @@ Take the free product over all finite alphabets, relator programs and positive e
 
 The union $E$ is recursively presented by stage identifications and superperfect, meaning $H_1=H_2=0$. Integral injection in higher degrees survives by finiteness of bounding witnesses. The same holds for rational scl by the surface definition and then for real scl by continuity. Successive cochain extensions agree on overlaps and have a common bound. Ordinary exactness in degrees at least four follows by evaluation on finite cycles.
 
-\section{Periodic approximations and finite presentation}
+\section{Periodic approximations and finite presentation}\label{periods}
 
 \subsection{Finite generation}
 
@@ -1953,6 +1976,220 @@ Fix $d\ge4$. There is an integer $C_d>0$ independent of the connected CW complex
 
 For $s\in\mathcal R$ use the cyclic summand with cost $s/C_d$ on its generator, taking $Y=B\Gamma$. Represent the multiple, use a constant sphere if the representative is empty, connect components by bordism over $Y$, and add $S^1\times S^{d-1}$ summands mapping through circles for missing generators. The resulting epimorphism has finitely normally generated kernel since both groups are finitely presented. Represent normal generators by disjoint embedded circles. Their oriented normal bundles are trivial, and their images contract in the target. Surgery extends the map over the traces. Codimension at least three and van Kampen show that precisely the prescribed normal closure is killed. Thus the resulting map induces a fundamental group isomorphism and preserves the pushed-forward class. The mapping theorem \cite{bdm9} gives simplicial volume $s$. Conversely any such manifold has a classifying map preserving its norm, and its image class has an integral bar representative. The necessity argument of Section~1 applies.
 \end{proof}
+
+\section{Zero seminorm in bounded cohomology}\label{zero}
+
+Write $N^n(G)$ for the kernel of the seminorm on unreduced bounded
+cohomology with trivial real coefficients. A bounded cocycle represents
+a class in $N^n(G)$ if it is a uniform limit of bounded coboundaries.
+The issue is whether it has a bounded primitive itself.
+
+\subsection{Reduction to two generators}
+
+\begin{lemma}\label{zero:split}
+For every countable group $P$ and $n\ge3$, the space $H_b^n(P)$
+is a linear retract of $H_b^n(F_2)$ by contractions in both directions.
+\end{lemma}
+\begin{proof}
+Use the first part of Section~\ref{periods} with $E=P$ and $b=5$.
+No enumeration of relations is needed. List generators $h_i$ of $P$
+and adjoin $z_i,t_i$ with $[t_i,z_i]=h_i$. Call the resulting group
+$L$. Pull back along the retraction $P*F(z_i)\to P$ and extend across
+the cyclic HNN edges by Lemma~\ref{trees}. This extends invariant
+alternating bounded cochains from $P$ to $L$ contractively in degrees
+at least two, commuting with the differential.
+
+The two-generator subgroup $K_5$ of $L^{\Z}\rtimes\Z$ contains the
+constant copy of $P$ by the commutator calculation in
+Section~\ref{periods}. In place of the finite models take a fixed
+translation-invariant mean $m$ on $\Z$. Extend an invariant alternating
+bounded cochain $c$ of $L$ by
+\[
+ ((v_0,k_0),\ldots,(v_d,k_d))\longmapsto
+ m_j\,c(v_0(j),\ldots,v_d(j)).
+\]
+Left translation shifts the index and multiplies all entries at
+each index by the same element. This contractive extension commutes
+with omissions. Restrict to $K_5$. The composite restricts to the
+original cochain on $P$. Since $n-1\ge2$, bounded coboundaries
+are preserved.
+
+Finally inflate along $F_2\twoheadrightarrow K_5$. By Monod and
+Zhou \cite[Theorem 3.1]{mz}, deflation is a contractive left
+inverse on bounded cohomology. Follow it by restriction to $P$.
+\end{proof}
+
+Surjectivity of restriction alone would not ensure that zero-seminorm
+classes have zero-seminorm lifts.
+
+In fact, for $n\ge5$ the free group case now follows from degree
+three \cite[Theorem 2]{ffps}. Take a closed oriented hyperbolic
+$(n-3)$-manifold with group $D$, a fundamental bar cycle $z$ and a
+bounded volume cocycle $\eta$ normalized by $\eta(z)=1$.
+In the unalternated bar complex, external product with $\eta$ embeds $N^3(F_2)$ into
+$N^n(F_2\times D)$. Indeed the bounded cochain map
+$b\mapsto(c\mapsto b(c\times z))$ is a left inverse, with norm
+bounded in each degree by the shuffle count times $\|z\|_1$.
+Only the shuffle with the $D$-steps last contributes to the
+composite, since $\eta$ vanishes on degeneracies. Apply
+Lemma~\ref{zero:split} to the product. This argument stops at
+degree four because bounded real cohomology in degree one vanishes.
+The following construction works in all degrees $n\ge3$.
+
+\subsection{Classes from an infinite cyclic cover}
+
+We adapt Soma's construction for surface groups
+\cite[pp.~588--591]{soma}. The cover need not come from a fibration.
+We can therefore use it without knowing whether its fundamental
+group is finitely generated.
+
+\begin{proposition}\label{zero:cover}
+Let $X$ be the infinite cyclic cover of a closed connected oriented
+hyperbolic $n$-manifold $Y$ associated to a primitive integral
+one-class, where $n\ge3$. Then $N^n(\pi_1 X)$ has dimension
+$2^{\aleph_0}$.
+\end{proposition}
+\begin{proof}
+Represent the class by a smooth map $Y\to\R/\Z$ with $0$ a
+regular value. Its lift $h:X\to\R$ is proper and satisfies
+$h(Tx)=h(x)+1$ for a generator $T$ of the deck group. Indeed $X$
+is the pullback of $\R\to\R/\Z$, connected by primitivity.
+Orient the entire level $S=h^{-1}(0)$ by increasing height.
+Its projection represents the Poincaré dual of the given class.
+Choose a smooth closed $(n-1)$-form on $Y$ whose pullback $\eta$
+integrates to one over $S$. Both $\eta$ and $dh$ are bounded.
+
+For $0<r<1$ choose a smooth function $u_r$ zero on $(-\infty,0]$
+and equal to $t^r$ for $t\ge1$. Put
+\[
+ \beta_r=u_r(h)\eta,\qquad
+ \omega_r=d\beta_r=u_r'(h)\,dh\wedge\eta.
+\]
+Integrate the lifts of these forms on straight simplices in
+$\mathbb H^n$ to obtain invariant alternating functions $B_r,C_r$
+on tuples of points. Straightening uses the Lorentz normalization
+of the barycentric combination of the vertices, so it commutes with
+faces and isometries. Stokes gives $\delta B_r=C_r$. The function
+$C_r$ is bounded since $\omega_r$ is bounded and straight
+$n$-simplices have uniformly bounded volume \cite{Haag}.
+
+Replace $u_r$ by the integral from zero of $u_r'$ multiplied by a
+smooth cutoff taking values in $[0,1]$ equal to one below $R$ and zero above $R+1$.
+The resulting functions are bounded and their derivatives converge
+uniformly to $u_r'$ as $R\to\infty$. Consequently $C_r$ is a uniform
+limit of coboundaries of bounded functions on tuples. Here we use
+the volume bound also in dimension $n-1\ge2$. Restriction to one
+orbit gives classes in $N^n(P)$ for $P=\pi_1 X$.
+
+Suppose a finite linear combination $C=\sum_r a_r C_r$ has a
+bounded invariant primitive on that orbit. It then has one on all
+tuples. Indeed choose a $P$-equivariant retraction $p$ onto the
+orbit, possible since the action is free. Pull back the primitive
+and use the prism between $p$ and the identity. The difference
+$C-p^*C$ is the coboundary of a cochain of norm at most
+$n\|C\|_\infty$, by inserting the change from $p$ to the identity
+in each of the $n$ positions with alternating signs.
+
+Evaluate functions on tuples on singular simplices by taking
+the vertices of a single lift of each simplex. This commutes with the differential.
+Fix a smooth fundamental cycle $z$ of $S$. For every positive integer
+$j$, $T^jz-z$ bounds, by the compact region $0\le h\le j$.
+Hence $\sum_r a_r B_r$ has uniformly bounded evaluations on
+$T^jz-z$, since it differs from the bounded primitive by a cocycle
+and $\|T^jz-z\|_1\le 2\|z\|_1$.
+On the other hand, writing $\operatorname{str}z$ for the straightened
+cycle, we have
+\[
+ B_r(T^j z)=\int_{\operatorname{str}z} u_r(j+h)\eta
+          = j^r+O_r(j^{r-1}).
+\]
+Indeed $h$ is bounded on this fixed finite chain and the integral
+of $\eta$ is one by straight-line homotopy. The largest exponent
+with nonzero coefficient gives a contradiction. This proves linear
+independence. Countability bounds the cardinality of the cochain
+space by the continuum.
+\end{proof}
+
+\subsection{Restriction in exact bounded cohomology}
+
+Franceschini, Frigerio, Pozzetti and Sisto
+\cite[Theorem 4]{ffps} obtain an undistorted surjection for a finer
+seminorm under a finiteness hypothesis on ordinary cohomology.
+For the Gromov seminorm we can remove the ambiguity in extending
+a primitive by a finite-dimensional projection.
+
+\begin{proposition}\label{zero:section}
+Let $H$ be hyperbolically embedded in $G$ and let $n\ge3$.
+Restriction $EH_b^n(G)\to EH_b^n(H)$ has a linear right inverse
+bounded for the Gromov seminorm.
+\end{proposition}
+\begin{proof}
+Put $m=n-1$. On invariant alternating cochains use the linear
+extensions $\Theta_j$ of Frigerio, Pozzetti and Sisto
+\cite[Lemma 3.8 and Theorem 4.1]{fps}, for $j\ge1$.
+Restriction of $\Theta_j f$ differs from $f$ by a bounded cochain,
+and
+\[
+ \|\delta\Theta_j f-\Theta_{j+1}\delta f\|_\infty
+ \le 2(j+1)(j+2)K_j(f),
+\]
+where $K_j$ is the maximum absolute value on finitely many
+representatives of small simplices. For $j\ge2$ the operator on
+bounded cochains has norm at most $j(j+1)$.
+
+For an alternating $m$-cochain $f$ with bounded coboundary put
+$A(f)=[\delta\Theta_m f]$. The estimates give a well-defined
+element of $EH_b^n(G)$ restricting to $[\delta f]$. Since $m\ge2$,
+$A$ vanishes on bounded cochains. Its image $W$ on ordinary
+$m$-cocycles lies in the kernel of restriction and is finite
+dimensional. Indeed for a cocycle $c$ with $K_m(c)=0$ the displayed
+estimate gives $\delta\Theta_m c=0$. Thus $A$ on cocycles factors
+through their values on the finite list of small simplices.
+
+Choose a bounded linear projection $Q$ of $EH_b^n(G)$ onto $W$.
+To see that this is possible even for a seminorm, first project
+onto the image of $W$ modulo the zero-seminorm subspace by
+Hahn--Banach. Lift the image to a complement of $W\cap N^n(G)$
+in $W$. The resulting map $Q_1$ fixes this complement and vanishes
+on $N^n(G)$. Add to $Q_1$ any algebraic projection of $\ker Q_1$
+onto $W\cap N^n(G)$ applied to $1-Q_1$. This adds zero seminorm.
+
+Now $[\delta f]\mapsto(1-Q)A(f)$ is a linear section. Indeed two
+choices of $f$ differ by a bounded cochain and an ordinary cocycle.
+To bound the section let $V$ be the span of the small $m$-simplices
+in the alternating real bar chains modulo $H$, and let $B$ be the
+space of ordinary $m$-boundaries. Choose a projection
+$p:V\to V\cap B$ and a linear filling $L$ on $V\cap B$, so that
+$\partial Lw=w$. The functional
+\[
+ v\longmapsto f(v)-(\delta f)(Lpv)
+\]
+vanishes on $V\cap B$. It therefore extends to a functional on all
+$m$-chains vanishing on $B$, that is, an ordinary cocycle $c$.
+On the finite list of small simplices $v$ we have
+$|(f-c)(v)|\le \|\delta f\|_\infty\|Lpv\|_1$.
+Using $f-c$ in the displayed extension estimate bounds the seminorm
+of the section by a fixed multiple of $\|\delta f\|_\infty$.
+Taking the infimum over representatives proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem F]
+For each $n\ge3$ choose a closed connected oriented hyperbolic
+$n$-manifold with positive first Betti number by Millson
+\cite{millson}. Proposition~\ref{zero:cover} and
+Lemma~\ref{zero:split} give the lower bound for $F_2$. Any group
+mapping onto $F_2$ contains it as a retract by freeness.
+
+An acylindrically hyperbolic group contains a hyperbolically
+embedded $H\cong F_2\times K$ with $K$ finite by
+\cite[Theorem 1.2]{osin} and \cite[Theorem 2.24(c)]{h8}.
+The ordinary real cohomology of $H$ vanishes above degree one by
+finite index transfer, and $F_2$ is a retract of $H$.
+Proposition~\ref{zero:section} therefore lifts the zero-seminorm
+subspace of $H$ injectively into that of the ambient group.
+For countable groups the cardinality bound again gives equality.
+\end{proof}
+
 \begin{thebibliography}{99}
 
 \bibitem{bm} L. Bartholdi and R. Mikhailov, \href{https://arxiv.org/abs/2609.37562}{Every countable group embeds in a group of type $\mathrm{FP}_n$}, arXiv:2609.37562.
@@ -1981,9 +2218,13 @@ For $s\in\mathcal R$ use the cyclic summand with cost $s/C_d$ on its generator, 
 
 \bibitem{bdm13} D. B. A. Epstein and R. C. Penner, Euclidean decompositions of noncompact hyperbolic manifolds, J. Differential Geom. 27 (1988), 67--80.
 
+\bibitem{ffps} F. Franceschini, R. Frigerio, M. B. Pozzetti and A. Sisto, \href{https://doi.org/10.4171/CMH/456}{The zero norm subspace of bounded cohomology of acylindrically hyperbolic groups}, Comment. Math. Helv. 94 (2019), 89--139.
+
 \bibitem{h11} R. Frigerio, B. Martelli and C. Petronio, \emph{Complexity and Heegaard genus of an infinite class of compact $3$-manifolds}, \href{https://arxiv.org/abs/math/0206156}{arXiv:math/0206156}.
 
 \bibitem{bdm12} R. Frigerio and C. Pagliantini, The simplicial volume of hyperbolic manifolds with geodesic boundary, Algebr. Geom. Topol. 10 (2010), 979--1001, \href{https://arxiv.org/abs/0910.5814}{arXiv:0910.5814}.
+
+\bibitem{fps} R. Frigerio, M. B. Pozzetti and A. Sisto, \href{https://doi.org/10.1112/jtopol/jtv017}{Extending higher-dimensional quasi-cocycles}, J. Topol. 8 (2015), 1123--1155.
 
 \bibitem{bdm9} M. Gromov, \emph{Volume and bounded cohomology}, Publ. Math. IHES 56 (1982), 5--99.
 
@@ -2007,13 +2248,23 @@ For $s\in\mathcal R$ use the cyclic summand with cost $s/C_d$ on its generator, 
 
 \bibitem{miller} C. F. Miller III, Decision problems for groups---survey and reflections, in \emph{Algorithms and Classification in Combinatorial Group Theory}, MSRI Publ. 23, Springer, 1992, 1--59.
 
+\bibitem{millson} J. J. Millson, \href{https://www.math.umd.edu/~millson/papers/bettinumber.pdf}{On the first Betti number of a constant negatively curved manifold}, Ann. of Math. 104 (1976), 235--247.
+
+\bibitem{mz} N. Monod and Z. Zhou, \href{https://arxiv.org/abs/2612.34396}{Johnson's dimension problem, bounded cohomology of free groups, and a convex splitting}, arXiv:2612.34396 (2026).
+
 \bibitem{bdm8} OpenAI, \emph{Simple $F_\infty$ overgroups of groups with decidable word problem}, \href{https://github.com/openai/math/blob/main/preprints/Simple-F-infinity-overgroups-of-groups-with-decidable-word-problem-September-23-2026/paper.pdf}{revised preprint, 23 September 2026}, Theorem 4.1.
+
+\bibitem{osin} D. Osin, \href{https://arxiv.org/abs/1304.1246}{Acylindrically hyperbolic groups}, Trans. Amer. Math. Soc. 368 (2016), 851--888.
 
 \bibitem{bdm3} M. Palmer and X. Wu, \href{https://arxiv.org/abs/2510.16879}{Embedding groups into acyclic groups}, arXiv:2510.16879 (2025).
 
 \bibitem{pwh} M. Palmer and X. Wu, \href{https://arxiv.org/abs/2612.35001}{On the homology of groups of type $F_n$}, arXiv:2612.35001.
 
 \bibitem{bdm4} O. Randal-Williams and N. Wahl, Homological stability for automorphism groups, Adv. Math. 318 (2017), 534--626, \href{https://arxiv.org/abs/1409.3541}{arXiv:1409.3541}.
+
+\bibitem{soma} T. Soma, \href{https://doi.org/10.1007/S000140050035}{The zero-norm subspace of bounded cohomology}, Comment. Math. Helv. 72 (1997), 582--592.
+
+\bibitem{soma98} T. Soma, \href{https://doi.org/10.1016/S0040-9383(97)00002-5}{Existence of non-Banach bounded cohomology}, Topology 37 (1998), 179--193.
 
 \bibitem{bdm7} F. Wagner, \emph{Malnormal subgroups of finitely presented groups}, \href{https://arxiv.org/abs/2404.00841v2}{arXiv:2404.00841v2}.
 
