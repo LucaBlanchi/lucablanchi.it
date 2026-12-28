@@ -83,11 +83,13 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
     "joint-word-distributions",
     "strong-siblings-finite-p-groups",
   ],
-  "Number theory and combinatorics": [
+  "Addition chains and arithmetic complexity": [
     "derived-sets-addition-chain-defects",
     "unbounded-stabilization-gains",
     "squaring-and-subtraction",
     "comparing-polynomial-values",
+  ],
+  "Number theory and combinatorics": [
     "largest-classes-tropical-matrix-identities",
     "mahler-measures-monomial-specialization",
     "ordered-factorizations",
