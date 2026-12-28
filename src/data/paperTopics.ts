@@ -51,6 +51,7 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
       "ehrhart-periods-mcmullen-indices",
       "planar-block-gluing-entropies",
       "cheeger-constants-random-walk-speeds",
+      "spectral-radii-cayley-graphs-fixed-degree",
     ],
   },
   "Knot theory": ["alexander-quandle-colorings"],
