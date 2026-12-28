@@ -34,6 +34,10 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
       "spectral-multiplicities-ergodic-transformations",
       "weak-isomorphism-spectral-multiplicities",
     ],
+    "Spectral radii of Cayley graphs": [
+      "spectral-radii-cayley-graphs-fixed-degree",
+      "finite-residual-spectral-fibres-cayley-graphs",
+    ],
     "Group homology and simplicial volume": [
       "simplicial-volume-fixed-fundamental-group",
       "stable-commutator-length-simplicial-volume",
@@ -51,8 +55,6 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
       "ehrhart-periods-mcmullen-indices",
       "planar-block-gluing-entropies",
       "cheeger-constants-random-walk-speeds",
-      "spectral-radii-cayley-graphs-fixed-degree",
-      "finite-residual-spectral-fibres-cayley-graphs",
     ],
   },
   "Knot theory": ["alexander-quandle-colorings"],
