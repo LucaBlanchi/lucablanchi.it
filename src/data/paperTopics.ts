@@ -38,6 +38,10 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
       "spectral-radii-cayley-graphs-fixed-degree",
       "finite-residual-spectral-fibres-cayley-graphs",
     ],
+    "Percolation on Cayley graphs": [
+      "percolation-phase-diagrams-cayley-graphs",
+      "cayley-graphs-identical-percolation-statistics",
+    ],
     "Group homology and simplicial volume": [
       "simplicial-volume-fixed-fundamental-group",
       "stable-commutator-length-simplicial-volume",

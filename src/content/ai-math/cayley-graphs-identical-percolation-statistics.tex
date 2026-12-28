@@ -1,0 +1,842 @@
+% date: 2026-12-28
+% subject: math.PR
+% cross-list: math.GR math.CO math.LO
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Percolation Statistics and Regular Actions on Cayley Graphs}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Percolation and regular actions]{Percolation Statistics and Regular Actions on Cayley Graphs}
+\author{Luca Blanchi}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 60K35; Secondary 20F65, 05C25, 03E15}
+\keywords{Site--bond percolation, Cayley graphs, cluster distributions, regular actions, commensurability}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+
+\begin{abstract}
+For every sufficiently large $d$ we construct exponentially many pairwise nonisomorphic Cayley graphs of degree $d$ with identical percolation statistics. For all site and bond probabilities, the size of the root cluster and its numbers of induced and open edges have the same joint distribution on these graphs. Varying the gluing along four vertices also preserves sphere sizes and counts of closed and self-avoiding walks.
+
+The graphs admit the same two families of regular group actions. In one family the groups are residually finite and have isomorphic profinite completions. In the other, isomorphism and commensurability are universal countable Borel equivalence relations.
+
+For each sufficiently small $t>0$ we obtain such collections in continuum many quasi-isometry classes with bond threshold $t$ and degree $\lceil 1/t\rceil+2$. The additive constant is optimal uniformly in $t$. The same holds for site thresholds. We also construct a family in which the full mixed critical curve determines the quasi-isometry class, but no finite sample does.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Suppose we know the distribution of the size of the cluster at the identity for every choice of site and bond probabilities. How much of the Cayley graph can we recover?
+
+Even if the group is given, there can be exponentially many possible graphs as a function of the degree. Conversely, specifying the graph itself can leave a universal classification problem for the groups acting regularly on it. Theorem A gives both conclusions for the same collection of graphs.
+
+All graphs in such a collection are quasi-isometric. To vary the large-scale geometry we ask instead what can be recovered from critical probabilities. Theorem B treats one prescribed threshold. Theorem C gives a family in which every finite sample of the critical curve leaves continuum many quasi-isometry classes possible, whereas the full curve determines the class. The distinction comes from the shortest relations detected by analytic continuation of the critical equation.
+
+Graphs are simple and undirected. A marking consists of distinct nonidentity generators, inverses included. We forget the edge labels when comparing graphs. A regular action is a free transitive action on the vertices by graph automorphisms. Identifying a vertex with the identity then exhibits the graph as a Cayley graph.
+
+Retain sites with probability $s$ and bonds with probability $p$, independently. Write $C_{o}$ for the open cluster of the identity, empty if the identity is absent. We compare graphs using the following joint data.
+
+\begin{enumerate}
+
+\item The joint law of the size of $C_{o}$, the number of edges induced by its vertices and the number of open edges among these, for every $(s,p)\in [0,1]^{2}$, also when the root is forced present.
+
+\item For each $n$, the size of the sphere of radius $n$ and the counts of return walks and self-avoiding walks of length $n$ from the root.
+
+\end{enumerate}
+
+These determine the spectral measure at the root and the whole critical curve. They also determine counts of finite connected subgraphs with prescribed volume, induced edges, chosen edges and external vertex boundary, as shown in Section 2.
+
+\subsection{Groups acting on all the graphs}
+
+Two groups are commensurable, written $\sim _{c}$, if they have isomorphic finite-index subgroups. We also consider virtual isomorphism, allowing a quotient by a finite normal subgroup on each side after passage to finite index. A profinite genus here means a class of groups with isomorphic profinite completions.
+
+Put $\Lambda=\mathrm{GL}_4(\mathbb{Z})/\{\pm I\}$ and let $K$ be its closure in $\mathrm{PGL}_4(\mathbb{Z}_5)$. Write $F_2$ for the free group of rank two. The actions on $K$ and $2^{F_{2}}$ are left translation and the shift, respectively. We use marked groups with their usual topology given by truth of word equalities. A reduction is a Borel map preserving and reflecting equivalence. A countable Borel equivalence relation is universal if every countable Borel equivalence relation reduces to it. Here countability refers to the classes. The isomorphism and commensurability relations on finitely generated marked groups are countable Borel relations. One can test word substitutions for inverse isomorphisms and enumerate finite-index subgroups by transitive actions on finite sets and Schreier generators. A finitely generated group has only countably many finite extensions up to isomorphism, as one sees by first passing to a normal finite-index subgroup and specifying the conjugations and a finite table of coset products.
+
+\textbf{Theorem A.} There is an absolute $\alpha >0$ such that for every sufficiently large $d$ there are at least $2^{\alpha d}$ pairwise nonisomorphic degree-$d$ Cayley graphs with identical joint data. Every group in each of the following two continuously parametrized families admits every one of these graphs as a Cayley graph.
+
+\begin{enumerate}
+
+\item Residually finite groups $G_{z}$, $z\in K$, in one profinite genus, with
+
+\[
+G_{z}\cong G_{w}\iff G_{z}\sim _{c}G_{w}\iff w\in \Lambda z.
+\]
+
+\item Groups $G_{z,X}$, $(z,X)\in K\times 2^{F_{2}}$, in one profinite genus, with
+
+\[
+G_{z,X}\cong G_{w,Y}\iff G_{z,X}\sim _{c}G_{w,Y}\iff w\in \Lambda z\quad\text{and}\quad Y\in F_{2}X.
+\]
+
+\end{enumerate}
+
+The same tests hold for virtual isomorphism.
+
+The first relation is non-treeable, meaning that no Borel graph with tree components generates it. The second is universal among countable Borel equivalence relations, already with $z$ fixed. The same reduction works for all three group relations. The second family has infinite finite residual, the intersection of its finite-index subgroups. The two profinite genera are specified separately. All graphs in Theorem A are quasi-isometric, since they are Cayley graphs of one finitely generated group.
+
+\subsection{Prescribing the percolation parameters}
+
+Let $f(s)$ be the infimum of bond probabilities at which an infinite open cluster exists with positive probability, at site probability $s$. Write $p_{b}=f(1)$ and let $p_{s}$ denote the site threshold at $p=1$.
+
+\textbf{Theorem B.} For every sufficiently small $t>0$, there are continuum many distinct quasi-isometry classes in each of which all the conclusions of Theorem A hold with $d=\lceil 1/t\rceil+2$ and $p_{b}=t$. The same holds, in a separate construction, with $p_{s}=t$.
+
+The additive constant two is optimal uniformly in $t$. Indeed, take $t=1/m$. In degree $d\le m+1$ the tree bound gives $p_b,p_s\ge 1/(d-1)\ge t$. If there is a cycle of length $g$, every nonempty self-avoiding walk has at most $(d-1)^g-1$ self-avoiding extensions by $g$ steps. One can follow a translate of the cycle from its endpoint, choosing the orientation to avoid immediate reversal. Thus the connective constant $\mu$ is strictly less than $d-1$. Counting open self-avoiding paths gives $p_b,p_s\ge1/\mu$, leaving only the regular tree at equality.
+
+For several simultaneous prescriptions we work on $I=[1/2,1]$ with curves below one. For a finite set $S\subset I$ containing 1, write
+
+\[
+V_{S}=(\omega ,\rho ,\mu ,p_{s},(f(s))_{s\in S}),
+\]
+
+where $\omega$ is the exponential growth rate of word balls, $\rho$ the spectral radius of simple random walk and $\mu$ the connective constant. We give $C(I)$ the uniform norm.
+
+\textbf{Theorem C.} For each sufficiently large $d$ there is a reference degree-$d$ Cayley graph $G_{\ast }$ independent of $S$. For every such $S$, an open box about $V_{S}(G_{\ast })$ has the following property at each of its points $v$.
+
+\begin{enumerate}
+
+\item There are pairwise disjoint compact Cantor sets $\mathcal{C}_{\eta }\subset C(I)$ indexed by $\eta \in 2^{\mathbb{N}}$. Every nonempty relatively open subset of each $\mathcal{C}_{\eta }$ has infinite Hausdorff dimension.
+
+\item For every $f\in \mathcal{C}_{\eta }$ there is a collection as in Theorem A with $V_{S}=v$ and full critical curve $f$.
+
+\item Graphs constructed for different $\eta$ are never quasi-isometric.
+
+\item Write $N_\varepsilon$ for the covering number in the uniform metric. For each $v$ as above one can select a compact set of curves $\mathcal K$ with $V_S=v$, one curve per selected index $\eta$, such that
+\[
+ \log N_\varepsilon(\mathcal K)\asymp_d (\log(1/\varepsilon))^2
+ \qquad(\varepsilon\downarrow0).
+\]
+\end{enumerate}
+
+In particular the curves in this set can be realized on pairwise non-quasi-isometric graphs. The estimate follows from a reconstruction bound in Section 6. If two choices of defining relations first differ at length $n$, their curves differ by at least $c_d e^{-C_dn}$ in the uniform norm and agree at most $C_dn$ times, counting multiplicity.
+
+In Theorems B and C the joint data and profinite completions are fixed within each collection and may vary between collections. The constant $\alpha$ may be taken common to the three theorems. Whether a single full curve can occur in continuum many quasi-isometry classes remains open here.
+
+\subsection{Precedents and method}
+
+Tutte's rotors \cite{r17} preserve the dichromatic polynomial under changes of attachment. Markström and Wierman \cite{rotors} used reflected rotors to construct nonisomorphic plane lattices with equivalent large-scale percolation and random-cluster behaviour. Here we need equality of the finite cluster laws as well as a regular group action. Our interface has four vertices. Its even permutations extend to local symmetries, and each state used to count clusters has an odd stabilizer. This applies also to the states for paths and for distances. At the same time the graph detects the parity of the attachment. For comparison, Ishikawa, Nakano and Sadahiro \cite{r10} construct pairs of nonisomorphic Cayley graphs with matching random walk distributions under step-dependent correspondences.
+
+Cornulier \cite{r6} observed that finite extensions with the same quotient and kernel size can give a common Cayley graph by lifting whole generating fibres. Genevois \cite{lamps} used commutators of lamps taking values in a central group of order two to obtain a common Cayley graph. Section 3 uses a related central extension for the shift action and a different pairing for the residually finite family. Thomas \cite[Theorem 5.1]{r16} obtained uncountably many pairwise non-virtually-isomorphic groups on one Cayley graph. Nikolov and Segal \cite{r13} constructed uncountably many residually finite groups with the same profinite completion, including solvable examples. Theorem A specifies the equivalence relations on the parameter spaces while fixing both the graph and the completion within each family. Universality here concerns reductions between equivalence relations. It does not concern containing copies of all finitely generated groups as in \cite[Conjecture 1.11]{r16}.
+
+The shift parameter in the second family comes from the order-two extension in \cite[Theorem A]{r4}. Lifting both inverse pairs of the standard marking of the free metabelian group of rank two through this double cover as in \cite{r6} already gives a common graph of degree eight. Proposition 3.2 gives a graph of degree four on which the split extension also acts regularly.
+
+The first family uses the projective frame of \cite[Theorem C]{r4} with a different commutator pairing that keeps the unlabelled graph fixed. The negative part of \cite[Theorem A]{r4} rules out even weak universality of isomorphism in the residually finite class. Here a weak reduction is a countable-to-one Borel map that preserves equivalence. Sections 2 and 3 prove Theorem A independently of the percolation estimates in \cite{r5}.
+
+For Theorems B and C we use the degree allocation and interpolation methods of \cite{r5}. The free product threshold formula for bonds is due to Kozáková \cite{r12}. For self-avoiding walks see Gilch and Müller \cite{r9}. In the simultaneous problem, keeping linearly many graph substitutions requires a sharper walk estimate. A parity restriction on the lamp configurations supplies the improvement. Another parity restriction lets us detect the geometric parameter by continuing the common critical equation and counting its first new cycles. We prove Theorem C first and treat the pure thresholds separately in Section 7.
+
+In the appendix we allow uniform limits of curves. This lets us keep the underlying group fixed while varying its marking, even with a prescribed one-ended free factor.
+
+\section{Four-terminal substitutions}
+
+A choice between two ways of attaching a graph along four vertices will give one binary parameter. We first show how to read this parameter from the unlabelled graph. We then show why the cluster, path and walk counts cannot detect it.
+
+For a finite set of vertices $A$, let $E(A)$ be its induced edge set and $\partial _{V}A$ its external vertex boundary. Write $C$ for the vertex set of the open cluster of the root $o$ and $F_{C}$ for its open bonds with both endpoints in $C$. A closed root gives the empty cluster.
+
+\begin{proposition} For every $m\ge 5$ there is an infinite virtually free group $D_{m}$ with two degree-40 Cayley graphs $D^{0}_{m},D^{1}_{m}$. For $M\ge 1$ take the free product of $D_{5},\ldots ,D_{4+M}$ and any fixed finite list of other marked groups, each of degree below 40 or marked by a complete graph of degree above 40. Varying the $M$ choices gives $2^{M}$ pairwise nonisomorphic unlabelled Cayley graphs of this group. The following data agree on all of them.
+
+\begin{enumerate}
+
+\item For every $(s,p)\in [0,1]^{2}$, the joint law of $(|C|,|E(C)|,|F_{C}|)$, including infinite size, also with the root forced open.
+
+\item The sphere sizes and the numbers of closed walks and self-avoiding walks from $o$ at each length.
+
+\item The numbers of pairs $(A,F)$ with $o\in A$, $A$ finite, $F\subseteq E(A)$ and $(A,F)$ connected, at each value of $(|A|,|E(A)|,|F|,|\partial _{V}A|)$.
+
+\end{enumerate}
+
+\end{proposition}
+
+\subsection{The finite graph and the parity test}
+
+Use bitwise addition on $V=\mathbb{F}^{6}_{2}$, represented by the integers from 0 to 63. In each of three base-four digits let $r$ fix 0 and cycle $1,2,3$ in this order. Take the Cayley graph $B$ of $V$ with generators
+
+\[
+S_{0}=\{4,8,12,6,11,13,18,35,49,24,44,52,27,45,54,30,39,57\}.
+\]
+
+Use the two ordered planes $U=(0,1,2,3)$ and $W=(0,5,10,15)$. Call a translate of either a port. The order up to even permutation is independent of the translating element, since the four translations of a plane are even. The set $S_{0}$ is a union of $r$-orbits. Translations within a plane and $r$ generate $A_{4}$ on it. Conjugating by translations gives the same action on any port, preserving both families of ports.
+
+Write $N(x)=x+S_{0}$. Each port is independent. For $P=(0,a,b,c)$ equal to $U$ or $W$, put $I=N(0)\cap N(a)$. Here is a direct check that an automorphism carrying one port to another preserves its type and its order up to even permutation. In the table $h_{x}=|N(x)\cap N(a)|$ is listed in the order of $I$, $x_{\ast }$ is the unique entry with $h_{x}=2$, and $j_{y}=|N(x_{\ast })\cap N(0)\cap N(y)|$.
+
+\[
+\begin{array}{c|c|c|c|c}P&I&(h_x)_{x\in I}&x_\ast&(j_b,j_c)\\ \hline U&(12,13,44,45)&(4,4,2,4)&44&(1,2)\\ W&(8,13,27,30,49,52)&(4,4,6,2,4,4)&30&(5,1)\end{array}
+\]
+
+All entries follow by adding the displayed generators. Double transitivity gives four or six common neighbours for every pair of distinct port points according to its type, hence distance two. Translate the two ports back to their common plane. If an odd permutation were possible, composition with an even one would give the transposition of $b,c$ fixing $0,a$. This would fix $x_{\ast }$ and contradict $j_{b}\ne j_{c}$.
+
+Now put $V_m=V\times\mathbb{Z}/m\mathbb{Z}$, $B_m=B\mathbin{\square} C_m$, where $C_{m}$ is the cycle. Use the planes at height zero and their translates. Each horizontal edge is in a triangle since $s+rs=r^{2}s$ for $s\in S_{0}$. No vertical edge is in a triangle. The horizontal layers are therefore intrinsic, and the same parity test applies in $B_{m}$. Port distances stay equal to two. The six independent generators $4,8,6,11,18,35$ give a spanning cube in each layer. A cube of dimension $n$ stays connected after fewer than $n$ vertex deletions, by induction on its two matched halves (if all $n-1$ deletions are in one half, use the intact half). Thus deleting at most four vertices leaves every layer connected and edges between consecutive layers.
+
+\subsection{Recognizing the gluing}
+
+Amalgamate two copies of $V_{m}$ by identifying $W$ in the first with $U$ in the second, either in the given orders or with the last two points exchanged. Both identifications are linear, and a linear change on the second $V$, extended by the identity on the cyclic coordinate, identifies the abstract groups. Write $D_{m}$ for this group, marked in each case by the union of the two generating sets. The amalgam is infinite by normal forms. Map both factors isomorphically to $V_{m}$ compatibly on the amalgamated subgroup. The kernel acts freely on the Bass--Serre tree and is free of finite index.
+
+The factor cosets form copies of $B_{m}$ indexed by the vertices of this tree. Two adjacent copies intersect in exactly the port indexed by their common tree edge. Each graph vertex belongs to exactly two copies, corresponding to the endpoints of one tree edge. The ports in a given copy used for gluing are disjoint and partition its vertices. Each edge belongs to one copy since ports are independent. In particular the copies are induced, and the graph is 40-regular.
+
+Two vertices lie in a common copy precisely when deleting any four or fewer other vertices cannot separate them. Indeed, for disjoint supporting tree edges an intervening tree edge gives a separating port. Pairwise incident edges of a tree have a common endpoint, so the maximal sets with this inseparability property recover the copies. Their size recovers $m$, and the port test recovers the parity at each intersection. The graph has no cut vertex, as deletion of one vertex leaves the copies connected with nonempty overlaps. In a free product graph all factor cosets meet according to a tree of pieces joined at single vertices, by normal forms. A 2-connected subgraph cannot cross such a separating vertex. Hence the maximal 2-connected subgraphs of internal degree 40 are exactly the cosets of our $D_{m}$ factors, under the degree assumptions of the proposition. This recovers each bit separately.
+
+\subsection{The boundary calculation}
+
+First work on one $D_{m}$. Root its tree at a copy containing $o$ on the first side and truncate at finite tree distance. At a nonroot copy the four vertices of its parent port are its only interface to the outside. Every other port of the gluing type has a child unless we are at the last level.
+
+If a function of boundary states is invariant under $A_{4}$ and each state is fixed by some odd permutation, it is invariant under $S_{4}$. Indeed any odd translate of a state is also an even translate. In each calculation below the state for a branch is obtained by combining its top copy with the states for its children. At depth zero the symmetries preserving the parent port induce $A_{4}$. If the child functions are fully symmetric and independent of the twists, the child identifications can be arbitrary. The same automorphisms of the top copy permute its child ports, giving $A_{4}$-invariance at the next depth. The odd stabilizer test then completes the induction. At the root there is no need to move $o$ since all child functions already ignore the gluing maps.
+
+\emph{Cluster law.} Add a single ghost vertex. Independently mark vertices, edges, and open edges with three separate families of Bernoulli marks, of respective probabilities $1-u,1-v,1-w$, where $0<u,v,w<1$. Join a marked open vertex to the ghost. For the second family join each open endpoint of a marked edge to the ghost regardless of the bond state or the other site. For the third family do this only on open bonds with both sites open. Conditional on the original percolation, absence of a connection from $o$ to the ghost has probability
+
+\[
+u^{|C|}v^{i(C)}w^{|F_C|},\qquad i(C)=\#\{\text{edges incident to at least one vertex of }C\}.
+\]
+
+Indeed a first hit of the ghost must come from the original cluster. The expression is zero for an infinite cluster.
+
+On a branch force the four site states on the parent port. Omit vertex marks there, retaining all trials on edges of the branch. Record the closed points, the open points connected to the ghost, and the partition of the remaining points by connectivity. These are two distinguished sets and an unordered partition of their complement. A transposition within either set or a partition block fixes the state whenever that part has size at least two. Otherwise there are at least two interchangeable singleton blocks. At a join condition on the sites of the top copy. Child interiors and edge trials are independent under this conditioning. Draw the new bonds and marks, assigning vertex trials only where a vertex is first introduced. Take the transitive closure of all connections including those to the common ghost, and restrict to the new interface and ghost. This gives exactly the branch probabilities required by the induction, even when site states have been forced at a parameter of probability zero.
+
+Increasing the truncation exhausts the graph. The three counts increase to their full values, so the resulting generating functions agree also in the limit. They determine every finite mass and the remaining mass at infinity. For a finite cluster in a $d$-regular graph, $i(C)=d|C|-|E(C)|$. This proves the joint assertion.
+
+\emph{Returns.} Use the matrix of generating series of positive-length walks between ordered port points with no intermediate visit to the port. An ordered pair leaves at least two points unused. In the top copy such a walk is a sequence of individual copy edges and child excursions, split at each return from a child to its port. This decomposition is unique and allows consecutive excursions. Forbid intermediate visits to the parent port. No such visit can be hidden in a child excursion. The same concatenation at the root counts all closed walks.
+
+\emph{Spheres.} A detour leaving a copy and coming back has both endpoints on the same port. It cannot shorten distances since distinct port points have distance two and no edge between them. Thus for given distances $d_{i}$ at the four entrance points $p_{i}$, the distance to $x$ in the copy is $\min_i(d_i+\operatorname{dist}_{B_m}(p_i,x))$. Use all nonnegative integer input vectors of range at most two, and count vertices where first introduced, omitting the entrance points. Restriction of the resulting distances to a child port again has range at most two. Two of the four entries must coincide, giving an odd stabilizer. The induction applies to the sphere counts as functions of the input vector.
+
+\emph{Self-avoiding walks.} A nonempty simple path with endpoint $o$ has a unique orientation starting at $o$. Its edges in a branch form a linear forest, with isolated vertices omitted. Every component has an endpoint on the port and at most one endpoint in the whole forest is off the port, since $o$ cannot be interior to a branch away from its entrance. Record the four degrees $0,1,2$, pair the port endpoints of each path joining two of them, and flag the possible remaining endpoint leading to the interior. Count by total edge number. Swapping the ends of a pair fixes the state. If there are no pairs, at least three points have degrees zero or two, giving a repetition.
+
+Choose a subset of the top copy edges and one forest record per child. Sum degrees at shared sites and reject any excess over two. A site saturated by a child cannot take another edge. Suppress the interiors of the child paths, replacing each pair by an edge and each flag by an edge to a fresh vertex. In this multigraph reject cycles, including parallel pairs, and read off components and endpoints. Suppressed saturated sites retain their degrees but cannot serve as joins, so their assignment to individual paths is irrelevant. At a nonroot step enforce the two endpoint conditions above. At the root require a single path with endpoint $o$, adding the empty walk separately. Each edge set is counted once since the copies have disjoint edges. All three length counts stabilize coefficientwise on the exhaustion.
+
+\subsection{Free products and connected subgraphs}
+
+In a free product, expose clusters in the root pieces with the root open. At each newly reached vertex expose the outgoing pieces with their entrance forced open, excluding the incoming piece. These trials are independent conditional on the exposed pieces. In each outgoing piece the three contributions are its cluster size less one, the number of induced edges and the number of open cluster edges. They add since a piece can only be entered through its attachment and edges belong to unique pieces. Induction on the number of generations and exhaustion give the joint law.
+
+Distances and simple paths concatenate by nonempty segments with successive factor types distinct, by the cut vertices and free product normal form. For returns let $R_{i}(t)$ be the return series of a factor including the empty walk and $P_{i}(t)=1-1/R_{i}(t)$ its first-return series. If $Q_{i}$ counts first returns in the product starting in type $i$, then
+
+\[
+A_i=(1-\sum_{j\ne i}Q_j)^{-1},\qquad Q_i=\sum_{\ell\ge1}([t^\ell]P_i(t))t^\ell A_i^{\ell-1}.
+\]
+
+Indeed other excursions may be inserted at the $\ell -1$ intermediate visits of the projected first return. These equations determine all coefficients recursively, and the full series is $(1-\sum _{i}Q_{i})^{-1}$.
+
+Finally fix positive volume $a$, induced edge count $e$ and open edge count $f$. Sum over the finitely many rooted connected pairs $(A,F)$ of those sizes. With an unforced root and $0<s,p<1$,
+
+\[
+\frac{\Pr\{(|C|,|E(C)|,|F_C|)=(a,e,f)\}}{s^a p^f(1-p)^{e-f}}=\sum_{(A,F)}\prod_{x\in\partial_V A}(1-s+s(1-p)^{|N(x)\cap A|}).
+\]
+
+Here $N(x)$ is the neighbour set in the full graph. The product enforces the absence of an open connection to each external vertex. Taking $p\uparrow 1$ after division recovers the polynomial in $1-s$ counting pairs by external boundary size. This also works for $f<e$. It completes the proof of Proposition 2.1.
+
+\section{Regular actions on the same graphs}
+
+We construct two factors which may be varied independently. The first hides a change of commutator pairing in the choice between two neighbours at every lamp. The second uses the central double covers of \cite{r4}. In both cases we compare the unlabelled graphs with their roots.
+
+\subsection{A residually finite factor of degree twelve}
+
+Put $L=\mathbb{Z}^4$, $\Lambda=\mathrm{GL}_4(\mathbb{Z})/\{\pm I\}$ and $K=\overline{\Lambda}\le\mathrm{PGL}_4(\mathbb{Z}_5)$. Use left translations for the action on $K$.
+
+\begin{proposition} There is a continuous injection $z\mapsto H_{z}$ of $K$ into marked residually finite solvable groups. Their degree-twelve Cayley graphs are identical and their profinite completions are isomorphic. Moreover
+
+\[
+H_{z}\cong H_{w}\iff H_{z}\sim _{c}H_{w}\iff w\in \Lambda z.
+\]
+
+\end{proposition}
+
+\begin{proof} For a function $a:L\to \mathbb{F}_{2}$ with $a(-i)=a(i)$ and $a(0)=0$, use the two direct sums $M=\mathbb{Z}^{(L)}$, $C=\mathbb{F}^{(L)}_{2}$, with bases $e_{i},c_{i}$. Define $N=M\times C$ by
+
+\[
+(u,r)(v,s)=(u+v,r+s+B_a(u,v)),\qquad B_a(u,v)_i=v_i\sum_j a(j-i)u_j\pmod{2}.
+\]
+
+Bilinearity gives associativity. Take the semidirect product by $L$ acting by simultaneous translations $T_{t}$. The lamps $x_{i}=(e_{i},0)$ satisfy
+
+\[
+[x_{i},x_{j}]=a(j-i)(c_{i}+c_{j}).
+\]
+
+Together with centrality of $C$ in $N$ and the orders of the $c_{i}$, these relations present $N$. Indeed one can collect in any fixed order on a finite support, and the horizontal coordinates followed by the bits detect the resulting normal form.
+
+Mark by the eight coordinate moves and $x^{\pm 1}_{0},(x_{0}c_{0})^{\pm 1}$. These generate since their differences give $c_{0}$. At position $i$, either sign of the horizontal increment allows either change of bit at $i$, with no other bit changed. Thus the graph on $M\times C\times L$ is independent of $a$. In particular the zero function gives the same graph with a metabelian acting group.
+
+\emph{The colouring.} Let $p_{1},\ldots ,p_{5}$ be the four coordinate lines and the line of their sum. Assign the integers $n\ge 10$ cyclically to six types, a plain type and five types labelled by these lines. Put $m_{n}=(n!)^{n}$. In $\widehat L$ take the layer
+
+\[
+d=m_n v,\qquad v\in\widehat L,\quad v\text{ unimodular modulo }n!.
+\]
+
+Here the coordinates of a unimodular column generate the unit ideal. For type $j$ impose also $[v]=zp_{j}\bmod 5^{n}$, with lines taken up to multiplication by a unit. Let $a_{z}$ be the indicator of the union, and use its restriction to $L$ to define $H_{z}$. The layers are clopen and disjoint, since the minimum 2-adic valuation of the coordinates is exactly $\nu _{2}(m_{n})$. Their only possible accumulation outside the union is zero, because $m_{n}$ eventually contains every fixed divisor. Thus $a_{z}$ is locally constant off zero. Each integral argument tests at most one layer, so word tests vary continuously in $z$. The commutators recover $a_{z}$, and integral representatives of each prescribed line with the required unimodularity exist by the Chinese remainder theorem. The five lines determine $z$, since a matrix fixing the axes is diagonal and fixing the last line makes it scalar. This gives injectivity.
+
+\emph{Finite images.} Given $q\ge 1$, outside $q\widehat L$ the colour factors through reduction modulo some multiple $r$ of $q$, by compactness. Use lamp indices modulo $rL$, bit indices modulo $qL$ and lamp order an even integer $\ell$. Prescribe
+
+\[
+[x_i,x_j]=a_z(j-i)(c_{\bar i}+c_{\bar j})\qquad(\bar i\ne\bar j\pmod{qL})
+\]
+
+and trivial brackets otherwise. This presentation with central bits in the lamp group keeps them independent. Indeed on the finite horizontal module of exponent $\ell$ take the bilinear cocycle given by these brackets on one strict triangle of an ordering and zero elsewhere. This realizes the collected normal forms. Translation by $L/rL$ acts by permuting the generators, giving a finite semidirect quotient of $H_{z}$. The map is on generators, so there is no need to descend the original cocycle itself. Taking $q,r,\ell$ sufficiently divisible detects a nonzero translation, a nonzero horizontal vector or a nonzero pure bit vector, in that order.
+
+The quotients are cofinal. Given a finite image take $q$ killing $qL$ in the translation group of the image, $r$ as above and $\ell$ divisible by two and the order of the lamp image. The presentation then maps to that image, including the trivial brackets when bit indices coincide. For $z,w\in K$, take a matrix over $\widehat{\mathbb{Z}}$ with 5-adic component representing $wz^{-1}$ and identity at the other primes. It carries the layers for $z$ to those for $w$. Use common choices of $q,r,\ell$ for both colourings. On the finite presentations this matrix identifies the translations, lamps and bits by their respective indices, preserving the brackets. These maps commute with the projections given by divisibility of the parameters, which proves the completion assertion.
+
+\emph{Recovering the colouring near zero.} For a finite-index subgroup $U\le H_{z}$ its torsion elements are $U\cap C$, since $H_{z}/C$ is torsion-free. In $U/(U\cap C)$ the image $M_{U}$ of $U\cap N$ is the largest abelian normal subgroup. A lift of a nonzero translation $t$ in such a subgroup would give $(T_{t}-1)^{2}m=0$ for every $m\in M_{U}$ by taking two successive commutators, impossible for a nonzero finitely supported $m$. Both $M_{U}\le M$ and the translation image $B\le L$ have finite index.
+
+An isomorphism to a finite-index subgroup for $w$ therefore induces a rational matrix $A$ carrying $B$ to the corresponding lattice and an additive bijection on the horizontal subgroups. Its rational extension $\Psi$ to $\mathbb{Q}^{(L)}$ intertwines $T_{t}$ and $T_{At}$ for $t\in B$. Let $B_{0}\le B$ be the finite-index kernel of the action on $M/M_{U}$. For $0\ne h\in B_{0}$ we have $e_{i}-e_{i+h}\in M_{U}$, so $(1-T_{Ah})\Psi (e_{i})$ is integral. Reducing coefficients modulo $\mathbb{Z}$ gives a finitely supported vector invariant under a nonzero shift, hence zero. Applying the same argument to the inverse proves that $\Psi$ is an integral bijection. Thus $P=\Psi (e_{0})$ mod 2 has nonempty finite support $S$.
+
+We claim that on a finite-index sublattice of $B$,
+
+\[
+a_z(t)=a_w(At). \tag{1}
+\]
+
+Choose $h\in B_{0}$, $k=2h$ so that $h,k,k-h$ are nonzero of colour zero for $z$ and the sets $S,S+Ah,S+Ak$ are disjoint. Indeed, take $h=2^{b}u$ for fixed nonzero $u\in B_{0}$ and arbitrarily large $b$ avoiding the layer valuations for $h,2h$. The gaps in $\nu _{2}(m_{n})$ tend to infinity.
+
+For $0\ne t\in B$ sufficiently close to zero profinitely the bracket of lifts in $U\cap N$ of $e_{0}-e_{h},e_{t}-e_{t+k}$ equals $a_{z}(t)(c_{0}+c_{t})$, by local constancy at the other three offsets. The two target vectors modulo two are $P+T_{Ah}P$ and $T_{At}P+T_{At+Ak}P$. They have disjoint supports after excluding finitely many nonzero $t$ by shrinking the neighbourhood. Fix $s\in S$. In the target bracket the coefficient at $c_{s}$ is $a_{w}(At)+D$ for a constant $D\in \mathbb{F}_{2}$. Indeed only the copy of $s$ in $S+At$ gives a zero limiting offset. The calculation takes place in the ambient target and requires no knowledge of the isomorphism on individual bits.
+
+In any sufficiently small finite-index lattice take nonzero $u$ there and $t=2^{b}u$, avoiding the layer valuations for both $t$ and $At$. Such $b$ exist since two translates of the valuation sequence have zero density. The source bracket vanishes and $a_{w}(At)=0$, giving $D=0$. Thus $a_{z}(t)=0$ implies $a_{w}(At)=0$ throughout a neighbourhood of zero in $B$. Applying this implication to the inverse and intersecting the two sublattices proves (1).
+
+\emph{Recovering the frame.} For any fixed coordinate vector $v$ and sufficiently late plain layers, $m_{n}v$ belongs to the test lattice in (1). Its image has colour one, with minimum valuation $\nu _{2}(m_{n})+\nu _{2}(Av)$. Since successive gaps tend to infinity, it must belong to layer $n$. Thus $Av$ is integral, because $m_{n}Av\in m_{n}\widehat L\cap L=m_{n}L$. Using the inverse gives $A\in \operatorname{GL} _{4}(\mathbb{Z})$. Now $m_{n}L$ lies in the test lattice for all sufficiently large $n$. Taking integral lifts on each labelled layer and using preservation of unimodularity gives $Azp_{j}=wp_{j}$ over $\mathbb{Z}_{5}$ for all five lines. Therefore $w=[A]z$. Conversely such a matrix permutes indices in the cocycle and gives an isomorphism of groups.
+\end{proof}
+
+The action of $\Lambda$ on $K$ is free and preserves Haar probability. It is ergodic by density and continuity of translations on $L^{2}$. The group is infinite with property (T) \cite{r3}, so the orbit relation is not treeable by Adams--Spatzier \cite{r1}. In particular no Borel graph with tree components generates this relation. There are continuum many orbits since $K$ is an infinite compact metrizable group and the orbits are countable.
+
+\subsection{A common degree-four graph for the full shift}
+
+\begin{proposition} There is a continuous injection $X\mapsto R_{X}$ from $2^{F_{2}}$ to marked groups with a common degree-four Cayley graph. Each $R_X$ has finite residual of order two, and the quotients by these residuals have the same marking. The graph also admits a residually finite group $R_{\mathrm{sp}}$ acting regularly. We have
+
+\[
+R_{X}\cong R_{Y}\iff R_{X}\sim _{c}R_{Y}\iff Y=gX\quad\text{for some }g\in F_{2}.
+\]
+
+\end{proposition}
+
+\begin{proof} Use the order-two case of \cite[Theorem A and Sections 3--5]{r4}. We recall the features needed to extend the action. With $P$ free on $x,y$, the marked double cover $J_{X}$ of $P/P''$ has central finite residual $\langle b\rangle$ of order two. The map $X\mapsto J_{X}$ is continuous and injective, and commensurability recovers the shift orbit. In the construction $P'/P''$ has the square basis indexed by $\mathbb{Z}^{2}$ in the lattice cover of the rose. The defining quotient of $P''/[P',[P',P']]$ is given by the bracket of two square classes, an even bit function of their difference. Thus $\iota:x\mapsto x^{-1},y\mapsto y^{-1}$ descends to $J_{X}$, since it negates square indices up to a common translation and fixes the bracket.
+
+Set $R_{X}=J_{X}\rtimes \langle t\rangle$ with $t^{2}=1$ acting by $\iota$. Its residual is $\langle b\rangle$, since the quotient is virtually the residually finite group $P/P''$. Mark it by the four involutions
+
+\[
+xt,yt,t,bt.
+\]
+
+They recover $x,y,b$, and $b$ is a fixed word in $x,y$ by the content-one marker in \cite{r4}. This gives the asserted continuity and injectivity. In the common quotient $\overline{R}=R_{X}/\langle b\rangle$ the last two labels coincide, so we use the marking $xt,yt,t$. The first two generators span disjoint lines in the Cayley graph, since their product $xy^{-1}$ has infinite order already in the abelianization of $P$. The preimage of each such line under these same two labels is two disjoint copies of the line. The last two labels give the complete bipartite graph between each pair of double fibres joined by a $t$-edge downstairs. Arbitrarily identifying the two lifts along each line now gives the same rooted unlabelled graph as for $R_{\mathrm{sp}}=\overline{R}\times C_{2}$ with $b$ the independent involution and the analogous marking.
+
+For $Y=gX$, the isomorphisms in \cite{r4} are induced by lifts $\phi$ of products of two lattice transvections. Use the lifts fixing $x$ and sending $y$ to $x^{3}y$, or fixing $y$ and sending $x$ to $y^{3}x$. Each satisfies $\phi \iota \phi ^{-1}=\operatorname{Inn}(u)\iota$ in $P$, with $u=x^{3}$ or $y^{3}$ respectively, by evaluation on the generators. This property persists under products and inverses. Squaring gives $u\iota (u)=1$ since $P$ has trivial centre. Thus $\phi$ extends to the semidirect products by $t\mapsto ut$. Conversely a commensurability restricts, by intersecting the domain and range with the index-two subgroups, to a commensurability of $J_{X},J_{Y}$.
+\end{proof}
+
+\subsection{Simultaneous recognition}
+
+\begin{proposition} Let $Q$ be a finite free product of finitely generated virtually free groups and one-ended residually finite groups containing nonabelian free subgroups. The empty product is allowed. Put
+
+\[
+G_z=Q\ast H_z\ast R_{\mathrm{sp}},\qquad G_{z,X}=Q\ast H_z\ast R_X.
+\]
+
+Within each family all profinite completions are isomorphic. For any fixed free product marking built from a marking of $Q$ and the displayed markings, all groups in both families have the same unlabelled Cayley graph. On the first family isomorphism and commensurability both give the orbit relation of $\Lambda$ on $K$. On the second they both give
+
+\[
+(z,X)\sim (w,Y)\iff w\in \Lambda z\quad\text{and}\quad Y\in F_{2}X.
+\]
+
+\end{proposition}
+
+\begin{proof} The rooted graph of a free product is determined by the rooted factor graphs by the reduced word description. Continuity and injectivity of the parameter maps also follow from normal forms. The completion assertion follows from the universal property of the profinite free product. The first family is residually finite by the free product theorem. In the second the residual is the normal closure of $b$, since every finite image kills it and the resulting quotient is residually finite. This normal closure is infinite by conjugation by powers of a translation in $H_{z}$.
+
+The factors $H_{z},R_{X},R_{\mathrm{sp}}$ are virtually solvable and not virtually cyclic, since each has a finite-index subgroup mapping onto a free abelian group of rank at least two. They are one-ended by the ends theorem, since a finitely generated group with infinitely many ends contains a nonabelian free subgroup. In a finite-index subgroup the Kurosh decomposition gives conjugates of finite-index subgroups of the factors and a free part. The one-ended factors are intrinsic up to conjugacy and permutation by Grushko's theorem, as virtually free groups split into freely indecomposable factors with no one-ended factor. Indeed every finitely generated subgroup of a virtually free group is virtually free. The other one-ended factors from $Q$ still contain nonabelian free groups at finite index.
+
+Every finite-index subgroup of $R_{X}$ has $b$ in its finite residual, since finite index is transitive. Thus it is distinguished among the one-ended factors. In the split case $R_{\mathrm{sp}}$ is virtually torsion-free, since $P/P''$ is an extension of a free abelian group by a free abelian group. Every finite-index subgroup of $H_{z}$ contains an infinite elementary abelian subgroup from $C$. Consequently a commensurability recovers the $H_{z}$ parameter up to its orbit in both families, and the $R_{X}$ parameter up to shift whenever present. The converse follows by extending the isomorphisms of the factors. By universality of the full two-shift relation \cite{r8,r11}, already the slice with $z$ fixed in the second family gives a simultaneous reduction of every countable Borel equivalence relation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A] Take $M=\lfloor (d-16)/40\rfloor$ of the factors in Proposition 2.1, with distinct consecutive indices starting at five. For $Q$ take their free product with $d-16-40M$ separate factors of order two. Apply Proposition 3.3. The linear maps removing the twists allow us to pull every marking back to each fixed abstract group. This proves the claimed simultaneous realization, for instance with $\alpha =1/80$ before imposing further prescriptions.
+
+In this and all subsequent realizations there is a free splitting with two infinite factors, by grouping all factors except $H_{z}$ together. No finite-index subgroup has a nontrivial finite normal subgroup. Indeed the Bass--Serre tree is minimal also for the finite-index subgroup, since each edge lies on the axis of a translation and a positive power of that translation remains in the subgroup. A finite normal subgroup has a nonempty invariant fixed subtree and hence fixes an edge, whose stabilizer is trivial. Thus virtual isomorphism here coincides with commensurability.
+\end{proof}
+
+\section{Two geometric parameters}
+
+Theorem A gives many graphs, but they are all quasi-isometric. To prove Theorems B and C we add two free factors. In $A_E$ we vary the relations at every sufficiently large length to adjust the critical parameters. In $T_D$ we impose relations at widely separated lengths to distinguish quasi-isometry classes. Section 6 explains why these two choices can be recovered from a single critical curve in Theorem C.
+
+We use the graph products in \cite[Section 3]{r5}, with two modifications to their sets of defining words.
+
+Let $P$ be the free product of eight groups of order two, with the involutions as generators. For a set $E$ of nonempty reduced words in $P$, using one representative per inverse pair, put
+
+\[
+A_E=\langle u_x\ (x\in P)\mid u_x^2=1,\ [u_x,u_{xw}]=1\ (x\in P,w\in E)\rangle\rtimes P.
+\]
+
+The action is by left translation. Add $u_{1}$ to the marking of $P$. A step either moves in the tree of $P$ or toggles the lamp at the current position. All variable words of length $n$ will have the form
+
+\[
+w=(ab)^{h_n}v(ce)^{h_n},\quad h_n=\max\{H_j:H_j\le\sqrt n\},\quad H_j=\sum_{i=1}^j i!, \tag{2}
+\]
+
+where $a,b,c,e$ are four different generators and $v$ uses the remaining four. Start at a sufficiently large $n_{0}$. We also allow a fixed finite set of shorter differences.
+
+These groups are residually finite and depend continuously on the choices. Indeed a bounded word uses finitely many lamp positions and the graph product on those positions is a retract of the lamp group. To preserve this induced graph in a finite base quotient, separate each required nonedge difference from all defining differences and their inverses. Killing all letters except $a,b$ and taking finite dihedral quotients separates any fixed word from the tail in (2). The residues of $h_{n}$ modulo $(j+1)!$ eventually equal $1!+\cdots +j!$, whose distances from both ends of the residue interval tend to infinity with $j$. Handle the finitely many remaining words and distinctness of positions by residual finiteness of $P$. The resulting graph product on a finite quotient of $P$ is residually finite, as is its extension by the finite base quotient \cite[Section 3]{r5}.
+
+\begin{lemma} Suppose new variable differences are imposed, the shortest of length $n$, with $b_{n}$ new differences of that length. The shortest newly trivial word has length $L=4n+4$. In the quotient there are exactly $(n+1)b_{n}$ unoriented simple cycles of length $L$ through the identity that do not lift closed. Both assertions also hold on taking the Cartesian product with the line.
+
+\end{lemma}
+
+\begin{proof} Reduction of a trivial lamp word pairs equal lamps so that crossing pairs commute at distinct positions. If all crossings were allowed before imposing the new relations, cancelling innermost pairs would give the identity there too. Thus there are toggles alternately at $x,xw,x,xw$ in cyclic order for some new difference $w$. The four intervening traversals in the base tree cost at least $4|w|$. Equality at $L$ forces the four geodesics with no additional steps. After cyclic rotation the word is $(u_1wu_1w^{-1})^2$. It is newly trivial by retraction onto the two lamps. A repeated vertex other than the closing one would split the walk into shorter loops, both lifting closed. Thus the cycle is simple. The least period is $2(n+1)$ since the toggle spacing is $n+1$ and $w\ne w^{-1}$. The reversed reading is a rotation. Distinct inverse pairs give disjoint sets of readings. Each unoriented cycle through the identity has exactly two rooted readings, giving the count. In the product the projected lamp word must still be newly trivial, so equality leaves no vertical steps.
+\end{proof}
+
+\subsection{The factor controlling the critical curve}
+
+Fix a cyclically reduced word $u$ of length five. Include in $E$, up to inversion, $s,su,u^{-1}s,u^{-1}su$ for each base generator $s$. These words avoid $u^{\pm 1}$ by parity or order. The pair at $i,iu$ generates an infinite dihedral group $L_{i}$ by retraction, and $L_{i},L_{is}$ generate their direct product. Any action without inversions on a tree with finite edge stabilizers fixes a vertex on restriction to this product. Indeed its finite-index $\mathbb{Z}^{2}$ cannot contain a hyperbolic element, since the translation action on its axis would have infinite kernel. Commuting elliptic generators have a common fixed point, and the finite extension has a bounded orbit. Each $L_{i}$ fixes a unique vertex by infinitude. These vertices agree by connectivity, and $P$ permutes the $L_{i}$. Hence $A_{E}$ is one-ended by Stallings' theorem \cite{r15}.
+
+At each $n\ge n_{0}$ order the set $\mathcal{U}_{n}$ of typical words from \cite[(7)]{r5}, of size at least $\exp (0.9n)$. Impose the commutations indexed by an initial segment of this list of even cardinality between one quarter and three quarters of its size. We call such an initial segment an even prefix. Its parity will separate the two geometric parameters in Section 6. In particular $A_E$ has new relations at every length $4n+4$ for $n\ge n_{0}$.
+
+\subsection{Distinguishing quasi-isometry classes}
+
+For the other factor take $T_{D}=A_{D}\times \mathbb{Z}$ with the union marking and no fixed differences. Choose one potential word of the form (2) at each of a sequence $n_{j}\ge n_{0}$ with $n_{j+1}/n_{j}\to \infty$. Partition the indices into countably many infinite sets. On the first always include the word, and on each remaining set repeat one bit of an arbitrary binary sequence. Call this sequence the tag. The factor $T_{D}$ is one-ended since it is a direct product of two infinite finitely generated groups.
+
+The relation range records the lengths at which the normal closure of the relations of at most that length strictly increases. Outside a bounded interval it is precisely the set of selected $4n_{j}+4$ for $T_{D}$. Indeed the presentation on the marking needs only the involution and direct product relations and the commutators displayed in Lemma 4.1. Keeping just the commutators up to a given length already gives all relations up to that length by the lemma. Deleting a selected difference detects its length by the same argument. In contrast, the relation range of $A_E$ contains every sufficiently large multiple of four. By \cite[Corollary 3.4]{r7} the range up to bounded multiplicative changes is a quasi-isometry invariant. Hence different tags give different quasi-isometry types, none that of $A_E$.
+
+\section{Prescribing finitely many values of the critical curve}
+
+Fix a sufficiently small absolute $r_{0}>0$. Let $k$ be nearest even to $(1-r_{0})d$, and put $r=(d-k)/d$, $c=1-r$. Form the free product of the following marked groups, using the union of their markings.
+
+\begin{itemize}
+
+\item The cyclic group marked by all its $k$ nonidentity elements.
+
+\item The groups $A_E,T_D$ of degrees 9 and 11.
+
+\item The factors of degrees 12 and 4 from Section 3.
+
+\item $M=\lfloor r_0d/100\rfloor$ of the degree-40 factors from Section 2, starting with $D_5$ and continuing in order.
+
+\end{itemize}
+
+Fill the remaining degree by separate involutions. At least $rd/2$ such involutions remain for large $d$. For now use the residually finite realization. Different tags force different quasi-isometry types of the entire free products. Indeed in a terminal splitting the virtually free factors contribute only finite vertex groups, and the one-ended virtually solvable factors are amenable. Both $T_D$ and $A_E$ contain nonabelian free groups. Thus the quasi-isometry type of the free product determines that of $T_D$ by the relation range argument and \cite[Theorem 0.4]{r14}.
+
+We explain why $r_{0}$ can be held fixed in this construction. In \cite[Sections 4--5]{r5} the fraction $r$ tends to zero to separate the mixed and self-avoiding walk estimates. We sharpen the latter by using parity at individual lamp positions.
+
+\begin{lemma} Add one difference $w$ of length $n$ to $A_E$, writing $X,Y$ for the old and new marked groups. Let $C_{X}(t),C_{Y}(t)$ be their self-avoiding walk series including the empty walk. For $L=4n+4$ and all sufficiently small $t>0$,
+
+\[
+t^L\le C_X(t)-C_Y(t)\le C(n+1)t^L\exp(C(n+1)t^2)
+\]
+
+with an absolute constant $C$.
+
+\end{lemma}
+
+\begin{proof} A lost simple word contains a newly trivial consecutive subword. Conversely the commutator in Lemma 4.1 is a simple path in $X$ lost in $Y$. It suffices to bound the series for newly trivial words, since arbitrary prefixes and suffixes cost at most $(1-9t)^{-2}$.
+
+Rotate to start at a marked toggle with the next marked position at displacement $w$. On each of the four traversals take the last forward crossing of every geodesic edge. They occur in order, leaving $n+1$ gaps of zero base displacement. A gap of length one can only be a toggle. Each vertex of the common geodesic has at most four such slots. Fix all gaps of length at least two and their words, of total length $h$. At most $h$ geodesic positions are touched by their toggles. At each untouched position the number of singleton toggles is even, since each lamp has even parity and the marked endpoints each have two marked toggles. At touched positions allow arbitrary singletons. A coefficientwise upper bound before rotation back is therefore
+
+\[
+P_n(t)=t^L(1+6t^2+t^4)^{n+1}\left(1+\sum_{\ell\ge2}[9t(1+t)^4]^\ell\right)^{4(n+1)}.
+\]
+
+Here $(1+t)^{4h}$ pays for all touched positions. Rotations cost at most $tP'_{n}(t)$. Logarithmic differentiation gives the assertion.
+\end{proof}
+
+\subsection{Separation of the rates}
+
+We adapt the interpolation estimates of \cite{r5} with this degree allocation. For a graph $G$ above set
+
+\[
+x(s)=dsf_G(s),\quad\lambda=d\rho,\quad rcx_\ast^2+rx_\ast=1\ (x_\ast>0),\quad x_\lambda=c^{-1}(1+\sqrt{c/r}).
+\]
+
+Write $z=sp$ for mixed percolation. The quantity $Q_{E}(v;s,z)$ is the probability in $A_{E}$ of connection to the pure translation $v$, conditional on the identity being open. For $s\in [1/2,1]$ and $1/(2d)\le z\le 2/d$, use
+
+\[
+a(E,s,z)=\lim_{n\to\infty}\frac{-4}{n}\log Q_E(w_n;s,z),\quad w_n\in\mathcal{U}_n,\quad a_G(s)=a(E,s,x(s)/d).
+\]
+
+The limit is uniform and continuous by \cite[(4)--(7)]{r5}. Indeed the typical middle words there are chosen by frequencies of finite blocks independently of $E$. The estimates for concatenation and derivatives of $Q_{E}$ hold for arbitrary commutations.
+
+\begin{lemma} All coordinates below are continuous and strictly increase under an addition of one typical difference of length $n$ to $E$. Intermediate odd prefixes are allowed. For the increment $\delta$ of each coordinate the table gives $-n^{-1} \log \delta$ up to an additional uniform $o_{n}(1)$ for fixed $d$.
+
+\[
+\begin{array}{cl}\text{coordinate}&\text{rate}\\-\omega&2\log(d/x_\ast)+O_{r_0}(d^{-1/2})\\\lambda&4\log(d/x_\lambda)+O_{r_0}(d^{-1/2})\\p_s&4\log(d/x_\ast)+O_{r_0}(d^{-1/2})\\f_G(s)&a_G(s)\\-\mu&4\log\mu+O(d^{-2})\end{array}
+\]
+
+The centres increase in the indicated order, taking the mixed ordinates in increasing order of $s$. For an absolute $\eta >0$,
+
+\[
+a_G(s')-a_G(s)\ge\eta\frac{s'-s}{dr^2}\quad(s'>s),\qquad 4\log\mu-a_G(1)\ge\frac{\eta}{dr^2}.
+\]
+
+\end{lemma}
+
+\begin{proof} For mixed percolation the critical equation is $\sum _{i}F_{i}=1$ with $F_{i}=1-1/H_{i}$, where $H_{i}$ denotes conditional susceptibility in factor $i$. Use the same equation for the site threshold and for the reciprocals of growth and connective constant, taking respectively site susceptibility, the sphere series and the walk series \cite[(1)]{r5}. In all these equations the factors other than the clique contribute in total
+
+\[
+rx+O(rx^{2}/d)
+\]
+
+at argument $x/d$ (the argument is $z$ in the mixed case), with the corresponding differentiated estimate. Indeed each linear coefficient equals the factor degree and the quadratic remainders are uniformly bounded by the degree bound 40 and convergent local series. We use $x=O(r^{-1/2})$ with $d$ sufficiently large depending on $r_{0}$.
+
+\emph{The two nearby roots.} Uniformly on $[1/2,1]$ we have
+
+\[
+x(s)-1\asymp(dr^2)^{-1},\quad -x'(s)\gg(dr^2)^{-1},\quad d/\mu=1+O((dr)^{-1}). \tag{3}
+\]
+
+We check the uniformity in small fixed $r_{0}$ in \cite[Lemma 5]{r5}. For bond susceptibility $\chi$ on a clique of degree $b$ with parameter $t$, put $u=1-bt$. The estimate $u^{-1}-\chi \asymp t/u^{4}$ in \cite[(8)--(9)]{r5} needs only $0<u\le u_{0}$ and $t/u^{4}$ sufficiently small. In fact the binomial branching total progeny $Z$ dominating the cluster size $B$ has $\mathbb{E} Z^{2}\asymp u^{-3}$ and $\mathbb{E} Z^{4}=O(u^{-7})$ by the branching recursion. The chance of a success in a padded trial is at most $t\mathbb{E} B^{2}$. Thus
+
+\[
+\mathbb{E} (Z^2-B^2)\le(\mathbb{E} Z^4\cdot t\mathbb{E} B^2)^{1/2}\ll u^{-3}\sqrt{t/u^4}.
+\]
+
+This gives $\mathbb{E} [B(B-1)]\asymp u^{-3}$. The expected number of padded successes is $1-u\chi$, between $t\mathbb{E} [B(B-1)]/2$ and $t\mathbb{E} B^{2}$ by breadth-first exploration. Likewise the clique walk series $C_{b}=\sum ^{b}_{j=0}(b)_{j}t^{j}$ with falling factorials satisfies $bt/(1+t)-1+1/C_{b}\asymp t/u$ by \cite[(10)]{r5}, since $(b)_{j}/b^{j}$ is bounded below for $j\le 2/u$ once $bu^{2}$ is large.
+
+Test $z=x/d$ for $|x-1|\le C/(dr^{2})$ with $C$ fixed. The number of other open clique vertices is binomial with parameters $k,s$. Within $\sqrt d \log d$ of its mean the corresponding $u$ at $t=z/s$ is asymptotic to $r$. The conditional loss in susceptibility is of order $1/(dr^{4})$. Taylor expansion of $u^{-1}$ on that event gives a mean differing from $(1-kz)^{-1}$ by $O(1/(dr^{3}))$ by the variance bound. The complementary tail contributes negligibly using the bound $d+1$ on cluster size. Choosing $r_{0}$ small first, the loss dominates this error. Reciprocation gives a deficit from $kz$ of order $1/(dr^{2})$, dominating the small-factor remainder. This brackets the first root in (3) by taking $C$ large. The walk estimate similarly brackets the last root.
+
+For the derivative at fixed $z$ use the pivotal configurations in \cite[Lemma 5]{r5}. A stem, two internally disjoint branches with common endpoints and a tail have four lengths in $[1/r,2/r]$. For total length $l$ their open occurrence contributes, up to an absolute factor, $(k)_{l-1}s^{l-1}p^{l}\gg 1/d$ per length tuple, since $(1-r)^{O(1/r)}$ is bounded below. Conditional on the paths being open, additional external connections between their vertices have probability $O(l^{2}p/(1-kz))=O(1/(dr^{3}))$. Excluding these makes the union of simple paths to the destination unique and leaves a pivotal branch exit without a pivotal incoming bond. Summing over the $\asymp r^{-4}$ tuples and dividing by squared susceptibility gives a derivative of the clique contribution with respect to $\log s$ at least of order $1/(dr^{2})$. The other derivatives at fixed $z$ are nonnegative by the same pivotal comparison. The derivative of the sum in $x$ is $O(1)$ by the simple path bound $O(r^{-2})$ on the clique susceptibility derivative before division by squared susceptibility. This proves (3) with absolute comparison constants.
+
+\emph{Single changes.} For a new word $w$, let $Y$ denote the quotient of $A_E$ after the change. The mixed susceptibility loss lies between $c_{d}Q_{Y}(w;s,z)^{4}$ and $C_{d}n^{2}Q_{Y}(w;s,z)^{4}$. We specify why \cite[Lemma 4]{r5} still applies. Its lifted exploration, lower bound and cutting at singly crossed edges use only the crossing property of Lemma 4.1 and the degree bound. In the upper bound, a toggle paired outside one traversal must commute with a marked lamp. For variable differences the proof bounds the distance of its position from the geodesic below by $g(j)= \min (j,n-j,2h_{n})$, where $j$ is its projection index. A fixed difference of length at most $R$ projects within $R$ of an endpoint. Thus the same proof works with $(g-R)_{+}$, still 1-Lipschitz. In particular the sum of the relative costs of exceptional pieces remains bounded, since $\sum_{j=0}^n\exp(-c_0(g(j)-R)_+)=O_R(1)$ for fixed $c_{0}>0$, using $h_{n}/ \log n\to \infty$. This accounts for all extra commutations.
+
+For site and growth the clique has $H=1+kt$. Their roots in $x=dt$ are therefore $x_{\ast }+O_{r_{0}}(1/d)$. The single-change bounds in \cite[(12)--(13)]{r5} depend only on the crossing argument and the four geodesic traversals, with no restriction on old commutations. They give the first and third rows of the table. For walks Lemma 5.1 at $t=1/\mu$ gives the last row. All these root comparisons follow by evaluating both sums at the old root and using the mean value theorem. The derivatives there and between the roots are bounded above and away from zero for fixed $d$ by the finite clique, uniformly convergent small-factor series and remaining free involutions. The same comparison gives the mixed row by uniform continuity of the rate when changing a single late word.
+
+For adjacency, write $t_{i}(w)$ for the local inverse of $t\mapsto tG_{i}(t)$ where $G_{i}$ counts returns. In the free product formula of \cite[Section 4]{r5} minimize $1/t_{K}(w)+\sum _{i\ne K}(1/t_{i}(w)-1/w)$ with $K$ the clique. The sum is $rdw+O(rdw^{2})$ near zero by the uniform degree bound. Set $1/t_K=k+u$, so $w=(k+1)^{-1}(u^{-1}+k/(k+1+u))$. Testing $u_{0}=\sqrt{r/c}$ gives $k+O(\sqrt r)$. By monotonicity of the summands and the free involutions this forces $w=O(1/(d\sqrt r))$ at a minimum, hence $u\asymp \sqrt r$. On this compact window the objective is $k+u+(r/c)(1+1/u)+O_{r_{0}}(1/d)$. Since $u+u^{2}_{0}/u-2u_{0}=(u-u_{0})^{2}/u$, every minimizing $u$ differs from $u_{0}$ by $O_{r_{0}}(d^{-1/2})$. Thus $dt_{A_{E}}(w)=x_{\lambda }+O_{r_{0}}(d^{-1/2})$. At fixed $w$ the increase of the objective is comparable to the return-series increase at the old inverse argument divided by $w$, by implicit inversion. The latter series gains the commutator and is bounded above in difference by $tP'_{n}(t)$ from Lemma 5.1. Comparison at both minimizers proves the adjacency row. The compact window and uniform convergence also give continuity, as do the root equations for the other rows.
+
+Finally $x_{\ast }=r^{-1/2}-1/2+O(\sqrt r)$ and $x_{\lambda }=r^{-1/2}+1+O(\sqrt r)$. The adjacency and site centres differ by order $\sqrt r$. By \cite[(5),(7)]{r5} the mixed centre is $4\log (d/x(s))+O(d^{-2})$. Along the curve, the logarithmic $z$ derivative of $\log Q_{E}(w;s,z)$ is at least $n(1-O(z^{2}))$ and the fixed-$z$ logarithmic $s$ derivative is $O(nz^{2})$. Integrating before passage to the limit gives the first gap inequality from (3). The second follows from
+
+\[
+4\log\mu-4\log(d/x(1))=4\log(x(1)/(d/\mu))
+\]
+
+by (3), taking $r_{0}$ sufficiently small.
+\end{proof}
+
+\subsection{Correction with even prefixes}
+
+Fix one reference tag and use at every length the even prefix nearest half the list, breaking ties downwards. This specifies the reference graph in Theorem C, with any one choice of twists. We first prove the assertion about the open box. We will need some freedom in the initial choices when we estimate covering numbers. The argument applies at any starting point at which the prefix fractions tend to $1/2$.
+
+Order the $q$ coordinates as in Lemma 5.2, with indices $0\le j<q$ and centres $a_{j}$ at the starting point. Changing signs and replacing $\rho$ by $\lambda$ preserve boxes. In a sufficiently small product cylinder, at all sufficiently late lengths $n$, each increase by two in the prefix length increases coordinate $j$ by an amount between $e^{-U_{j}n}$ and $e^{-L_{j}n}$. The factor two is absorbed by slightly widening the rate intervals. As in \cite[(15)]{r5}, choose $1\le \theta _{j}\le 2$, $0<h_{j}<0.3$ and intervals such that
+
+\[
+\max\{-L_j\theta_j,\max_{i\ne j}(h_i-L_j\theta_i)\}<B_j:=h_j-U_j\theta_j<0. \tag{4}
+\]
+
+Indeed start at $\theta _{q-1}=1$, use decreasing $\theta _{j}$ with each gap $\epsilon / \log d$ except that the gaps internal to the mixed list share a total of $\epsilon / \log d$ if present. Set $h_{q-1}=0.1$ and
+
+\[
+h_{j}-h_{j+1}=(\theta _{j}-\theta _{j+1})(a_{j}+a_{j+1})/2.
+\]
+
+A small absolute $\epsilon$ suffices for the stated bounds on $h_{j}$. At $L_{j}=U_{j}=a_{j}$ the margin over each neighbour is half the product of the corresponding gaps. More distant competitors have larger deficits by telescoping. For the first three rows the smallest such margin is at least a constant depending on $r_{0}$ times $1/ \log d$. For walks it is at least a constant times $1/(dr^{2} \log d)$, which dominates $O(d^{-2})$. The mixed bands can be made arbitrarily narrow for the chosen finite list. Thus the lower bound on $d$ is independent of the list.
+
+At step $N$ allocate to coordinate $j$ the length
+
+\[
+n_{j,N}=q\lfloor \theta _{j}N\rfloor +j.
+\]
+
+These lengths are distinct across all coordinates and steps. At a sufficiently late step, if the initial fraction at length $n_{j,N}$ lies in $[3/8,5/8]$, we can add or remove up to $\lfloor \exp (h_{j}qN)\rfloor$ pairs at the prefix boundary. Indeed at length $n=n_{j,N}\ge qN$ the prefix size changes by at most $2e^{0.3n}$, whereas $|\mathcal{U}_{n}|\ge e^{0.9n}$. Thus the fraction stays in $[1/4,3/4]$. The total available correction in coordinate $j$ is at least $c_{j}e^{B_{j}qN}$ for a fixed $c_{j}>0$, allowing for rounding. A single pair change at its own length and all the changes at the other lengths together affect this coordinate by $o(e^{B_{j}q(N+1)})$ by (4).
+
+If the absolute residuals are below $c_{j}e^{B_{j}qN}/2$, compute separately from the same configuration how many pair changes first reach or pass each target. Perform all these changes. The preceding estimate bounds the overshoot and all interference by less than the next residual tolerance. Starting at a sufficiently large $N_{0}$ keeps the construction in the prescribed cylinder, with prefix fractions tending to $1/2$. Continuity gives the desired values in the limit.
+
+For the common box, start with the reference prefixes. Fix a cutoff beyond which their fractions lie in $[3/8,5/8]$. For all starting sequences in the product cylinder whose fractions satisfy this bound beyond the cutoff and tend to $1/2$, we can now fix a common $N_0$ and common initial tolerances. By continuity we can then shrink the cylinder so that the initial variation in each coordinate is less than half its tolerance. The remaining half gives a common open box for continuum many tags.
+
+Finally fix one such tag and any vector in the box. Take the closure in the compact prefix space of the solutions whose prefix fractions tend to $1/2$. In any cylinder meeting this closure, choose one of those original solutions. Adjoin any finite number of further distinct mixed ordinates and repeat the construction inside that cylinder. Here we may choose a new cutoff and $N_0$ for the chosen solution, since its prefix fractions tend to $1/2$. Slicing the resulting open box at the prescribed old coordinates leaves an open box in the new ones, still realized by solutions with prefix fractions tending to $1/2$.
+
+Assume for the moment that the full curve determines both the tag and the prefixes, as we prove in Section 6. It is continuous by the root comparison and compactness of the site interval, hence a homeomorphism onto its image. Thus the above closures give disjoint compact totally disconnected curve sets for different tags. Every nonempty relatively open subset of each has images containing boxes of arbitrarily high dimension under finite evaluations, which are Lipschitz for the uniform norm. This proves infinite Hausdorff dimension there and excludes isolated points, so each set is a Cantor set.
+
+\section{What the full curve detects}
+
+The equations for two graphs with the same critical curve agree on a real arc. Continuing that arc to a branch at infinity singles out the first length at which their defining relations differ. We first identify the coefficient that detects this length, then estimate how small its effect can be on the real interval.
+
+\subsection{The first coefficient}
+
+A marked quotient is an epimorphism carrying one marking bijectively to the other with the same inverse pattern. It induces a regular covering of Cayley graphs.
+
+\begin{proposition} Consider two free products of degree $d$ with the same clique of sufficiently large degree $k$ and paired remaining factors of degrees at most 40. Suppose each pair has a common marked cover. For each side count the words of length $L$ on the individual small factors which are trivial in the factor and nontrivial in its cover. Take $L$ minimal over both sides with nonzero total. If the mixed critical curves on $I$ agree, the two totals at $L$ agree.
+
+\end{proposition}
+
+\begin{proof} Put $z=sp$, $N=k(k-1)/2$ and $a=k+1$. We recall precisely the continuation from \cite[Section 2]{r5} used here. If $H$ is susceptibility conditional on the root being open, write $F=1-1/H$. The critical equation is
+
+\[
+H_{\mathrm{clique}}(z,p)\sum_{\mathrm{small}}F(z,p)=1.
+\]
+
+The physical root has $0<z<100/k$ with $z(s)$ strictly decreasing. On $0<|z|<101/k$ the roots in $|p|<P|z|^{-4/k}$ for a sufficiently large absolute $P$ form the zero set of a monic polynomial in $p$ with holomorphic coefficients. Its discriminant has discrete zeros. Near zero the $N$ branches have the form
+
+\[
+z=t^{N},p=-y(t)t^{-a},y(0)\ne 0
+\]
+
+with $y$ analytic. These statements apply since the degree bound is fixed as $k$ tends to infinity.
+
+Equal curves give the same physical germ over an interior value of $z$ off both discriminants. Continue along one path avoiding both discrete sets to a small positive $z$ and then towards zero. Uniqueness of continuation gives the same $y$ for both equations. Hence the sums of the small $F$ 's agree on this branch.
+
+For a quotient $X\to Y$, compare the two series for $H$ in \cite[(2)]{r5}. Each connected edge set joining the root to a specified different terminal, with $m+1$ vertices and $m+\ell$ edges, contributes a constant times $z^{m}(-p)^{\ell }$. The constant depends only on the edge set as a graph with terminals, by inclusion-exclusion for connection. Its order after substitution is at least $Nm-a\ell$. The series converges normally for small $t$, since $\ell \le 40m$, coefficients summed in absolute value at each $m$ grow at most exponentially, and $N>40a$.
+
+Downstairs a support lifts injectively from the chosen root exactly when every closed path in it lifts closed. These terms cancel against the upstairs supports with vertex-injective projection. If a downstairs term remains, the graph induced on its vertices contains a shortest cycle lifting nonclosed. Its length $l$ is at least $L$ and it is chordless, since a chord splits the loop into two shorter loops. With $r$ vertices off the cycle the number of edges is at most $l+40r$. The order is therefore at least
+
+\[
+N(l-1)-a+(N-39a)r.
+\]
+
+For an unmatched upstairs term choose a shortest path in the induced graph between distinct vertices projecting to the same point. It is induced and has length $l\ge L$. With $r$ further vertices the order is at least $Nl+(N-39a)r$.
+
+Thus only the full downstairs $L$-cycles lifting nonclosed can contribute at order $N(L-1)-a$. For each of the $L-1$ possible second terminals the two arcs give coefficient $-1$ on the full edge monomial, hence the term $z^{L-1}(-p)$. Each newly trivial word of minimal length traces a simple cycle, by splitting at a repeated vertex. Each cycle through the root has two readings. If $b_{L}$ is the number of such words for this quotient, we obtain
+
+\[
+[t^{N(L-1)-a}](F_Y-F_X)=\tfrac12(L-1)b_L y(0),
+\]
+
+since $F_{Y}-F_{X}=(H_{Y}-H_{X})/(H_{X}H_{Y})$ and both denominators have constant term one. There are no earlier terms. Subtract the same sum for the covers on both sides and use $y(0)\ne 0$.
+\end{proof}
+
+\subsection{Recovering the defining relations}
+
+Keep the factors of Section 5 fixed except for the sets $E,D$. We may fix the twists and regular actions throughout, since these do not affect the curves. The tag is written into the choices of $D$ at a sparse sequence of lengths. At each length $E$ is determined by the size of its even prefix.
+
+\begin{proposition}\label{recovery}
+Let $n$ be the first length at which either set differs between two configurations. Their critical curves $f_1,f_2$ satisfy
+\[
+ c_d e^{-C_d n}\le \|f_1-f_2\|_\infty\le C_d e^{-c_d n}.
+\]
+The number of zeros of $f_1-f_2$ on $I$, counted with multiplicity, is at most $C_d n$.
+\end{proposition}
+
+\begin{proof}
+Use the intersections of the respective sets of differences to form the two common covers. By Lemma 4.1 the first new length is $L=4n+4$. Divide the signed difference of the word counts in Proposition 6.1 by $2(n+1)$. The contribution from $A_E$ is the difference of the two even prefix sizes, and the contribution from $T_D$ is $0$ or $\pm1$. Their sum cannot vanish.
+
+Write $\Delta(z,p)$ for the first sum of the small-factor contributions $F$ minus the second. Continue only the first physical branch, as in Proposition 6.1. On the final chart put
+\[
+ h(t)=\Delta(t^N,-y(t)t^{-a}).
+\]
+The coefficient computation in that proposition precedes any cancellation between the two sides. It shows that $h$ has order $N(L-1)-a$ and leading coefficient of modulus at least $|y(0)|/2$. This lower bound is uniform since the equation for $y(0)$ depends only on the degrees and the clique. On a sufficiently small fixed circle of radius $\rho<1$, Cauchy's estimate therefore gives
+\[
+ \max_{|t|=\rho}|h(t)|\ge \tfrac12 |y(0)|\rho^{N(L-1)-a}.
+ \tag{5}
+\]
+
+We give the uniformity argument for transferring (5) back to the real interval. Start with
+\[
+ g(s)=\Delta(sf_1(s),f_1(s)).
+\]
+The two critical equations have the same clique term. Thus $g$ is, up to sign, the difference of the second critical equation evaluated at $f_1$ and $f_2$. The derivative of the second equation in the bond variable at a physical root is positive by the clique contribution. Consequently $g$ and $f_1-f_2$ have the same real zeros with the same orders, and $\|g\|_I\le C_d\|f_1-f_2\|_I$.
+
+The functions $g$ are holomorphic and uniformly bounded in a common complex neighbourhood of $I$, by compactness and the implicit function theorem. For each first configuration choose the path of \cite[Section 2]{r5} starting where $s\mapsto sf_1(s)$ has nonzero derivative and the polynomial in $p$ has simple roots. A finite chain of overlapping coordinate discs continues $g$ along this path to a disc about $t=0$. The last change of variable is made away from zero. The same discs, slightly shrunk, work on a neighbourhood of the first configuration by simplicity along the path and the implicit equation for $y$ at zero. For both configurations the small-factor series converge normally along the path by the bound on $|p|\le P|z|^{-4/k}$ in \cite[Section 2]{r5}, and on the final chart by the majorant in Proposition 6.1. We need no continuation of the second physical root. A finite subcover gives uniform bounds, finitely many chains and a common positive $\rho$ in (5).
+
+On any fixed small disc in the starting neighbourhood a bound $\delta$ for $g$ gives
+\[
+ \max_{|t|=\rho}|h(t)|\le C_d\delta^{\theta_d},\qquad \theta_d>0.
+\]
+Choose a closed subdisc in each overlap. Hadamard's three-circles theorem, with the uniform bound on the outer circle, propagates a positive power of the bound to the next smaller disc. Subdividing the path if necessary gives the assertion after finitely many steps. To start from $\delta=\|g\|_I$, slit a starting disc along a closed subinterval of $I$ in its interior. On a closed disc off the slit, the harmonic measure of the slit is bounded below by a positive constant. Applying the maximum principle to $\log |g|$ gives the same estimate with a possibly smaller exponent. Together with (5) this proves the lower bound.
+
+For the zero count cover $I$ by finitely many discs whose concentric quadruples lie in the starting neighbourhood. If one contains $m$ zeros, divide out their Blaschke factors for the quadruple disc. The quotient retains the uniform boundary bound. Each factor has modulus at most $8/15$ on the small disc, since both normalized arguments have modulus at most $1/4$. Thus we can start with $\delta=C_d(8/15)^m$. Equation (5) gives $m=O_d(n)$ on each disc.
+
+Finally the small factors agree on balls of radius $\lfloor L/3\rfloor$, since a discrepancy would give a shorter new relation. Truncating their susceptibilities there costs at most the tail of $\sum_j(40z)^j$ by counting simple paths. Here $z\le100/k$ and $k$ is sufficiently large. The uniform lower bound for the derivative of the critical equation on the physical window gives the upper estimate.
+\end{proof}
+
+\subsection{Proof of Theorem C}
+
+Proposition \ref{recovery} gives the injectivity used in Section 5. The tag distinguishes the quasi-isometry classes by Section 4. For each realization apply Propositions 2.1 and 3.3 and the finite-normal-subgroup argument in the proof of Theorem A. Since $M=\lfloor r_0d/100\rfloor$, one may take $\alpha=r_0/200$ here.
+
+It remains to estimate covering numbers. We prove the upper bound for the entire family before fixing any data. At length $n$ there are at most exponentially many possible prefix sizes and at most two choices in $D$. Thus there are $\exp(O(n^2))$ choices through length $n$. Each determines the curve to within $C_de^{-c_dn}$ by Proposition \ref{recovery}.
+
+For the lower bound, fix $v$ in a slightly smaller open box from Section 5. We will vary the initial prefixes enough to distinguish many curves while leaving room for the corrections that enforce $V_S=v$. At each sufficiently large $n$ take $\lfloor e^{0.1n}\rfloor$ even prefix sizes within $e^{0.6n}$ of half the list, with spacing at least $e^{0.4n}$. This is possible since the list has at least $e^{0.9n}$ entries. Encode the sequence of choices continuously and injectively in the free bits of the tag, using successive binary blocks of predetermined lengths. Keep the cutoff and $N_0$ of Section 5 fixed. By starting the encoding sufficiently late, all modified fractions lie in $[3/8,5/8]$ and tend to $1/2$. We can also keep the code inside the smaller product cylinder, so all initial errors are strictly within the fixed tolerances.
+
+Run the correction procedure of Section 5. Each length $n=q\lfloor\theta_j N\rfloor+j$ is used at most once, and its prefix size changes by at most $2e^{0.3n}$ since $n\ge qN$. Thus distinct initial choices at length $n$ remain distinct. The corrections can be made continuous in the code. At each step the finite choices satisfying the strict next tolerances give an open cover of the compact code space. Refine it by a finite clopen partition and use one valid choice on each part. Later changes occur at lengths tending uniformly to infinity, giving continuity in the limit.
+
+The image $\mathcal K$ is compact and distinct codes have distinct tags. The $\exp(\Omega(n^2))$ possible codes through length $n$ give curves separated by at least $c_de^{-C_dn}$, again by Proposition \ref{recovery}. Taking $n$ proportional to $\log(1/\varepsilon)$ with a sufficiently small constant proves the lower bound. The same construction works for every $v$ in the smaller box, which we take as the box in Theorem C.
+
+\section{Prescribing a pure threshold}
+
+We prove Theorem B. Fix either the bond or the site problem, put $Y=1/t$ and take $d=\lceil Y\rceil+2$. For a factor $B$ of degree $b$ with conditional susceptibility $\chi _{B}$ at $t$, write
+
+\[
+\delta(B)=\frac{bt}{1+t}-\left(1-\frac1{\chi_B}\right).
+\]
+
+This defect is nonnegative by comparison with the regular tree and is zero for a free involution or a free line. By the free product equation \cite[(1), (16)]{r5}, the required total defect is $T=t(d-1-Y)/(1+t)$, where $1\le d-1-Y<2$. We work with factors subcritical on a neighbourhood of $t$. All infinite factors used separately have degree $o(Y)$ or bounded degree. Unused degree is filled by separate free involutions.
+
+Fix $0<c\le \min (r_{0},1/20)$ and reserve $M=\lfloor cY/100\rfloor$ of the degree-forty factors $D_{m}$, together with $H_{z}$, either $R_{\mathrm{sp}}$ or $R_{X}$, and the degree-eleven factor $T_{D}$ of Section 4 with an arbitrary tag. These have total degree $40M+27$. For a fixed tag the contribution is independent of the twists and algebraic parameters. In a simple graph of degree $b\le 40$, the root and its immediate neighbours give $\chi _{B}\ge 1+bt$, so
+
+\[
+0\le\delta(B)\le\frac{b(b-1)t^2}{(1+t)(1+bt)}.
+\]
+
+Thus the reserved defect is at most $1560Mt^2+O(t^2)\le 0.78t+O(t^2)$ for large $Y$ uniformly in the tag and the indices.
+
+\emph{A one-ended factor for the smallest corrections.} We modify the interpolation in \cite[Section 6]{r5} so that the tag can still be recovered. Use $A_{E}$ over the free product of $m_{0}=\lfloor Y^{0.92}\rfloor$ involutions. Include the fixed differences $s,su,u^{-1}s,u^{-1}su$ of Section 4 for a cyclically reduced word $u$ of length five and each generator $s$, omitting repetitions up to inversion. At each length $n\ge 5$ take all words
+
+\[
+(ab)^{h_n}v,\qquad h_n=\max(\{0\}\cup\{H_j:H_j\le n/200\}),\quad |v|=n-2h_n,
+\]
+
+where $H_{j}=\sum ^{j}_{i=1}i!$ and $v$ is reduced and avoids $a,b$. Keep one word per inverse pair and discard $u$, the fixed differences and their inverses. Permanently include one remaining word per length. Use the others as independent choices. There are at least
+
+\[
+\tfrac12(m_0-3)^{0.99n}-O(m_0)-1\ge Y^{0.90n}
+\]
+
+such choices uniformly in $n\ge 5$ for large $Y$. This also covers $h_{n}=0$, when an inverse can belong to the same list and a word can equal its inverse. The residual finiteness argument still applies since $h_{n}$ tends to infinity through factorial partial sums. The argument with dihedral subgroups shows one-endedness, and the permanent words give relations at all lengths $4n+4$ for $n\ge 5$. Here we use only the shortest-length part of Lemma 4.1, whose crossing argument works also for self-inverse differences.
+
+For a single addition of length $n\ge 1$ put $L=4n+4$ and $b=m_{0}+1$. The increase in defect satisfies
+
+\[
+c_1(1-t)^{bL}t^L\le\Delta\delta\le C(n+1)^2\exp(Cbt(n+1))t^{L-1}
+\]
+
+by \cite[(12)--(13)]{r5}, since $bt=o(1)$. These common bounds for sites and bonds require no restriction on the other differences. In particular for self-inverse differences the commutator still traces a simple chordless cycle in the quotient, since any splitting into shorter loops would lift closed. Neither bound uses the count of distinct rotations. Starting from the free product of involutions, the baseline defect from the fixed and permanent differences is therefore
+
+\[
+O(m_0t^7)+O\left(\sum_{n\ge5}(n+1)^2 e^{Cbt(n+1)}t^{4n+3}\right)=O(m_0t^7+t^{23})=o(t).
+\]
+
+Since $T\ge t/(1+t)$, subtracting both this baseline and the reserved defect leaves $T'\in (0,2t)$.
+
+Order the independent choices by length. The lower bound summed over level $n+1$ exceeds the upper bound for a single change at level $n$, since their ratio is at least
+
+\[
+c_2(n+1)^{-2}Y^{0.90(n+1)-5}\exp(-C'bt(n+1)).
+\]
+
+The excess exponent is positive already at $n=5$ and grows linearly. Thus after any initial decisions the two intervals between the extreme remaining defects for the next binary choice overlap. Their diameters tend uniformly to zero by the summable upper bounds for fixed large $Y$ (at most $m^{n}_{0}$ words have length $n$), or by continuity on the compact space of choices. Nested subdivision fills the whole interval above baseline up to the maximum. Level five alone gives width at least a constant times $Y^{-19.5}$.
+
+\emph{Intermediate corrections.} Use also the finite list of intermediate factors from \cite[Section 6, (17)--(18)]{r5}. These are free groups generated by edge differences in free groups, with the alternative of free fillers. At total degree cost $O(Y^{0.958})$, including the preceding lamp factor and the free factors used to fill the degree, the available increments over baseline contain
+
+\[
+[0,C_0Y^{1.399}t^{j_0}],\qquad j_0=3\ \text{for bonds},\quad j_0=2\ \text{for sites}.
+\]
+
+For the intermediate factors of exponent $j=j_{0},\ldots ,20$, put $\ell =j$ for bonds and $\ell =j+1$ for sites. By \cite[(17)]{r5} the steps at degree scale $B$ have order $B^{1+\gamma }t^{j}$, $\gamma =0.95/(\ell -1)$. Geometric scales up to $Y^{0.93}$ with sufficiently many copies at each smaller scale cover successive steps. Repeating the top scale up to total degree of order $Y^{0.958}$ gives width at least a constant times $Y^{0.958+0.93\gamma }t^{j}$. The exponent exceeds one even at $\ell =21$ and exceeds 1.399 at $\ell =3$. This bridges the successive exponents down to the small-factor interval.
+
+We may now choose the indices $m$ of the reserved factors before matching $T'$. For fixed $Y$, avoid every index for which one of the two graphs of $D_{m}$ occurs as a maximal 2-connected subgraph of an intermediate factor. There are finitely many types to avoid. In a locally finite vertex-transitive graph each such type occurs through the root and distinct blocks there use disjoint incident edges. The variable lamp graph is bipartite, by sending every generator to the nonzero element of $\mathbb{Z}/2$, whereas each graph of $D_{m}$ contains triangles. Cliques are finite, and $T_D$ and the algebraic factors have degree below forty. Thus the recognition argument in Section 2 applies to these indices as well. The reserved defect bound was uniform in this choice.
+
+\emph{Crossing the target.} Use one further clique of even degree $b$, starting at zero. For sites its defect is $b(b-1)t^2/((1+t)(1+bt))$. At $b=4\sqrt Y+O(1)$ it exceeds $3t$, and each step is $O(\sqrt Yt^{2})$, inside the interpolation interval.
+
+For bonds stop at the largest even $b\le (1-c)Y$. Write $u=1-bt$ and let $S_{v}$ be the size of the root cluster on the clique of order $v=b+1$, with mean $\chi _{v}$. By \cite[(8)]{r5}, uniformly here $\chi _{v}=u^{-1}+O_{c}(t)$ and $\mathbb{E} S^{2}_{v}=O_{c}(1)$. Just before processing the $i$th vertex in the exploration, at least $i$ vertices are discovered. Using this in the same exploration identity gives
+
+\[
+1-u\chi_v\ge\tfrac t2\mathbb{E} [S_v(S_v-1)],\quad \delta(K_v)=\chi_v^{-1}-u-\frac{bt^2}{1+t}\ge\tfrac t2(\chi_v-1)-t.
+\]
+
+At the last degree $u=c+O(t)$ and this exceeds $3t$. Here is a direct check of the step bound for fixed $c$. Write $q_{j}=1-(1-t)^{j}$. Conditional on the old root component the remaining percolated clique is independent. Adding one vertex gives
+
+\[
+\chi_{v+1}-\chi_v=\mathbb{E} [q_{S_v}(1+(v-S_v)\mathbb{E} q_{S_{v-S_v}})],
+\]
+
+where the inner expectation is over the remaining clique and the product is zero when it is empty. Since $0\le jt-q_{j}\le j^{2}t^{2}/2$, the inner parenthesis for $S_{v}=j$ is $1+vt/u+O_{c}((j+1)t)$, using $\chi _{v-j}=u^{-1}+O_{c}((j+1)t)$ for $j<v$. The same error covers $j=v$. Thus the increment is $t/u^{2}+O_{c}(t^{2})$. Dividing by $\chi _{v}\chi _{v+1}$ gives a change $O_{c}(t^{2})$ in defect. This bound also holds for even steps and lies inside the bond interpolation interval.
+
+Take the degree just before the first crossing of $T'$ and fill the remaining defect from the interval. This needs only an upper bound on upward steps. The total degree fits, since
+
+\[
+(1-c)Y+40M+27+O(Y^{0.958})<d
+\]
+
+for large $Y$. In particular $M$ is bounded below by an absolute positive multiple of $d$.
+
+For each tag fix one such realization of the target defect. The geometric distinction in Section 5 applies unchanged. Indeed the only nonamenable one-ended factors in the terminal splitting are $T_D$ and the densely related lamp factor. Thus different tags yield continuum many quasi-isometry types. For each of them Proposition 3.3 applies, and the $M$ independent twists preserve all the claimed data, including the prescribed threshold.
+
+\subsection{Two questions}
+
+Can continuum many pairwise non-quasi-isometric Cayley graphs have exactly the same mixed critical curve on $I$? Can commensurability be universal among countable Borel equivalence relations on a family of residually finite groups acting regularly on one graph with a common profinite completion? In the latter question isomorphism would necessarily be a different relation by \cite[Theorem A]{r4}.
+
+\appendix
+
+\section{Common limits for fixed groups}
+
+A different order of quantifiers is possible if we allow uniform limits of curves. A single finitely generated group has only countably many finite markings. Its closure of curves can nevertheless contain the same uncountable set as that of many other groups. We use marked limits in the sense of Bartholdi and Erschler \cite{r2}.
+
+Write $\mathcal{P}_{d}(G)$ for the set of mixed critical curves in $C(I)$ below one arising from degree-$d$ markings of $G$. Let $\mathcal{D}_{d}$ be the set of critical curves of the graphs in \cite[Sections 3--5]{r5}, with clique degree $k$ nearest even to $d(1-(\log d)^{-4})$, one degree-nine lamp factor with an arbitrary subset of the typical differences, and $d-k-9$ free involutions.
+
+\textbf{Theorem A.1.} Fix $r\ge 1$. For every sufficiently large $d$ there is a fixed finitely generated residually finite group $B_{d}$ such that, for all infinite one-ended groups $J$ with an $r$-tuple of nonidentity generators,
+
+\[
+\mathcal{D}_d\subseteq\bigcap_J\overline{\mathcal{P}_d(B_d\ast J)}.
+\]
+
+The map $J\mapsto B_{d}\ast J$ preserves and reflects both isomorphism and quasi-isometry, and preserves residual finiteness. For each target graph and each $R$ one may choose markings by the same words for all $J$ so that rooted unlabelled balls of radius $R$ agree with the target and the uniform curve error is at most $C_{d}e^{-c_{d}R}$.
+
+\begin{proof} Write $P_{0}$ for the free product of eight groups of order two of Section 4. Enlarge it to $P=P_{0}\ast \langle p,q|p^{2}=q^{2}=1\rangle$ and put $\beta =pq$. Enumerate finite subsets $E_{j}$ of the typical words in $P_{0}$, repeating each infinitely often. Set
+
+\[
+M_j=\sum_{i=1}^{j+3}i!,\qquad E_\ast=E_{\mathrm{fix}}\cup\bigcup_{j\ge1}\beta^{M_j}E_j\beta^{-M_j}.
+\]
+
+Here $E_{\mathrm{fix}}$ consists of the fixed differences in Section 4 for all ten generators, using a cyclically reduced word of length five in $P_{0}$. Use the enlarged base to form $A_{E_{\ast }}(P)$. The dihedral subgroup argument still gives one end since no conjugated difference equals the chosen length-five word or its inverse.
+
+To check residual finiteness, separate a given nonedge difference $g$ from the displayed union and its inverses. The dihedral quotients retaining only the first two marker letters of (2) kill $\beta$ and exclude all but finitely many possible middle group elements $w\in P_{0}$ in $\beta ^{M_{j}}w\beta ^{-M_{j}}$, by the factorial residue argument. For the remaining nonidentity $w$ use a quotient $P_{0}\ast D_{2m}$ with $\beta$ of order $m$. Choose $m$ sufficiently divisible to retain each nontrivial dihedral syllable in the normal form of $g$ and so that the eventual residue $M_{j}\bmod m$ is nonzero and differs from the rotation exponent of the initial syllable if it is a rotation. This is possible by taking large factorials, since the partial sums stay farther and farther from both ends of the residue interval. For late $j$ the images of all remaining conjugates thus belong to a finite set missing the image of $g$, by the first syllable. The free product $P_{0}\ast D_{2m}$ is residually finite. Handle early indices and $E_{\mathrm{fix}}$ separately and take a product of the finite quotients. The induced finite lamp graphs now give residual finiteness as in Section 4.
+
+Mark this fixed factor by the ten base moves and $u_{\beta ^{M_{j}}}$. Reindexing positions by $x\mapsto x\beta ^{M_{j}}$ gives effective differences $\beta ^{-M_{j}}E_{\ast }\beta ^{M_{j}}$. All lists except $E_{j}$ escape every fixed ball as $j$ grows, since the minimum gap to the other exponents tends to infinity. The fixed differences escape too, by free product normal form, including the two reflections in the dihedral factor. A bounded word tests only the induced graph on the positions visited. Hence every desired pattern can be matched on any prescribed ball. When all the effective differences lie in $P_{0}$ the presentation is just $A_{E}(P_{0})\ast C_{2}\ast C_{2}$, by writing the lamp relations on the single toggle and the base generators.
+
+The second varying marking is in $\langle t\rangle \ast J$, with $\langle t\rangle$ infinite cyclic. Given generators $g_1,\ldots,g_r$ of $J$, take $t$ and $y_i=t^{(2i-1)L}g_i t^{-2iL}$ for $1\le i\le r$ and their inverses. These generate, and every nonempty freely reduced word of length less than $L$ is nontrivial. Consecutive $J$ syllables are separated by a difference of two of the displayed exponents plus an intervening power of $t$ of magnitude less than $L$. Cancellation of that power would require consecutive inverse $y$ letters with no intervening power. Words in $t$ alone are immediate. The limiting tree is the unlabelled graph of $2(r+1)$ free involutions.
+
+Finally take
+
+\[
+B_d=C_{k+1}\ast A_{E_\ast}(P)\ast\mathbb{Z}\ast C_2^{\ast m},\qquad m=d-k-11-2(r+1).
+\]
+
+Use the complete marking on the first factor and group $\mathbb{Z}$ with $J$. Taking $L>2R+2$ and matching sufficiently many lamp differences gives the asserted ball agreement by free product normal form. For $0\le z=sp\le 100/k$ the small factors, grouped as above also in the limit, have degrees at most $D= \max (11,2r+2)$. The error from computing conditional susceptibility in a ball of radius $R$ is bounded by $\sum _{\ell \ge R}(Dz)^{\ell }$ by counting simple paths leaving the ball. We have $100D/k<1$ for large $d$. The grouped limiting contributions $1-1/H$ add under free product by summing the alternating exploration series. The derivative in $z$ of the clique contribution at fixed $s$ is bounded below by a positive constant depending on $d$ throughout this window, by requiring all other bonds closed in a single pivotal edge test. The uniform root window of \cite[Section 2]{r5} and the mean value theorem give the stated error.
+
+The only one-ended types in a terminal splitting are that of the fixed lamp factor and that of $J$. Equality of two sets $\{a,x\}=\{a,y\}$ implies $x=y$ even if one equals $a$. Apply \cite[Theorem 0.4]{r14} for quasi-isometry, and Grushko uniqueness with multiplicities for isomorphism. The free product theorem gives the last residual finiteness assertion.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{r1}
+S. Adams and R. J. Spatzier, Kazhdan groups, cocycles and trees, \emph{Amer. J. Math.} \textbf{112} (1990), 271--287.
+
+\bibitem{r2}
+L. Bartholdi and A. Erschler, Ordering the space of finitely generated groups, \emph{Ann. Inst. Fourier} \textbf{65} (2015), doi:10.5802/aif.2984.
+
+\bibitem{r3}
+B. Bekka, P. de la Harpe and A. Valette, Kazhdan's Property (T), Cambridge University Press, 2008.
+
+\bibitem{r4}
+L. Blanchi, The finite residual and the Borel complexity of group classification, \href{https://hexagonmath.org/2612.10331}{Hexagon 2612.10331} (2026).
+
+\bibitem{r5}
+L. Blanchi, Percolation thresholds and phase diagrams of Cayley graphs, companion manuscript (2026).
+
+\bibitem{r6}
+Y. Cornulier, Answer to \href{https://mathoverflow.net/questions/160161}{Infinitely many finitely generated groups having the same Cayley graph}, MathOverflow, question 160161, 12 March 2014.
+
+\bibitem{r7}
+Y. Cornulier and A. Le Boudec, Densely related groups, \href{https://doi.org/10.5802/afst.1611}{\emph{Ann. Fac. Sci. Toulouse Math.} (6) \textbf{28} (2019), 619--653}. We use the numbering of \href{https://arxiv.org/abs/1610.09469}{arXiv:1610.09469}.
+
+\bibitem{r8}
+R. Dougherty, S. Jackson and A. S. Kechris, The structure of hyperfinite Borel equivalence relations, \emph{Trans. Amer. Math. Soc.} \textbf{341} (1994), 193--225.
+
+\bibitem{r9}
+L. A. Gilch and S. Müller, Counting self-avoiding walks on free products of graphs, \emph{Discrete Math.} \textbf{340} (2017), 325--332.
+
+\bibitem{r10}
+M. Ishikawa, F. Nakano and T. Sadahiro, Non-isomorphic Cayley graphs with identical random walk distribution, \href{https://doi.org/10.37236/14208}{\emph{Electron. J. Combin.} \textbf{33} (2026), no. 3, P3.6}.
+
+\bibitem{r11}
+S. Jackson, A. S. Kechris and A. Louveau, Countable Borel equivalence relations, \emph{J. Math. Log.} \textbf{2} (2002), 1--80.
+
+\bibitem{r12}
+I. Kozáková, Critical percolation of free product of groups, \emph{Internat. J. Algebra Comput.} \textbf{18} (2008), 683--704.
+
+\bibitem{r13}
+N. Nikolov and D. Segal, Constructing uncountably many groups with the same profinite completion, \href{https://doi.org/10.53733/89}{\emph{New Zealand J. Math.} \textbf{52} (2021), 765--771}.
+
+\bibitem{r14}
+P. Papasoglu and K. Whyte, Quasi-isometries between groups with infinitely many ends, \href{https://doi.org/10.1007/S00014-002-8334-2}{\emph{Comment. Math. Helv.} \textbf{77} (2002), 133--144}. We use the numbering of \href{https://arxiv.org/abs/math/0405274}{arXiv:math/0405274}.
+
+\bibitem{r15}
+J. R. Stallings, Group Theory and Three-Dimensional Manifolds, Yale University Press, 1971.
+
+\bibitem{r16}
+S. Thomas, \href{https://sites.math.rutgers.edu/~sthomas/More-Cayley.pdf}{On groups with isomorphic Cayley graphs}, manuscript.
+
+\bibitem{r17}
+W. T. Tutte, Codichromatic graphs, \emph{J. Combin. Theory Ser. B} \textbf{16} (1974), 168--174.
+
+\bibitem{rotors}
+K. Markström and J. C. Wierman, Aperiodic non-isomorphic lattices with equivalent percolation and random-cluster models, \href{https://doi.org/10.37236/320}{\emph{Electron. J. Combin.} \textbf{17} (2010), R48}.
+
+\bibitem{lamps}
+A. Genevois, Answer to \href{https://mathoverflow.net/questions/160161}{Infinitely many finitely generated groups having the same Cayley graph}, MathOverflow, question 160161, 8 June 2021, with clarification in the comments.
+
+\end{thebibliography}
+\end{document}

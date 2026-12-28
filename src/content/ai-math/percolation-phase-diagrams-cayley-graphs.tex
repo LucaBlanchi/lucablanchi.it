@@ -1,0 +1,614 @@
+% date: 2026-12-28
+% subject: math.PR
+% cross-list: math.GR math.CO
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Percolation Thresholds and Phase Diagrams of Cayley Graphs}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Percolation thresholds and phase diagrams]{Percolation Thresholds and Phase Diagrams of Cayley Graphs}
+\author{Luca Blanchi}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 60K35; Secondary 20F65, 05C25, 05C80}
+\keywords{Site--bond percolation, Cayley graphs, critical probabilities, free products, connective constant}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+
+\begin{abstract}
+Every sufficiently small positive real number is the bond percolation threshold of a Cayley graph of a residually finite group. This answers Question 7.4 of Kassabov and Pak. The same holds for site percolation. At each sufficiently large degree, the ranges of both thresholds, the growth rate and the connective constant contain intervals reaching their respective values on the regular tree.
+
+For mixed site--bond percolation, we construct at each such degree a Cantor set of analytic critical curves on $[1/2,1]$. Evaluation at any finite list of distinct site probabilities has image with nonempty interior. Even after fixing suitable values of both pure thresholds, the growth rate, the spectral radius and the connective constant, the remaining curves have infinite Hausdorff dimension in the uniform metric. The construction uses commutator relations whose effects decay at different exponential rates along the curve.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Keep each vertex with probability $s$ and each edge with probability $p$, independently. A path is open if all its vertices and edges are retained. For a graph $G$ put
+\[
+ f_G(s)=\inf\{p:\Pr(\text{there is an infinite open cluster})>0\}.
+\]
+The two pure thresholds are the bond threshold $p_b=f_G(1)$ and the site threshold $p_s$ obtained by setting $p=1$. Mixed percolation relates these two numbers on a given graph \cite{r4}. We ask how the curve itself varies among Cayley graphs of the same degree.
+
+We work on $I=[1/2,1]$, with graphs for which $f_G<1$ throughout $I$. We construct a totally disconnected family in which the values at any finite number of distinct points vary independently over intervals.
+
+All Cayley graphs here are simple and undirected. Their markings consist of $d$ distinct nonidentity generators, inverses included. We write $\omega$ for the exponential growth rate of word balls, $\mu$ for the connective constant, and $\rho$ for the spectral radius of simple random walk. Thus $\omega = \lim |B(n)|^{1/n}$ and $\mu = \lim c^{1/n}_{n}$, where $c_{n}$ counts self-avoiding walks of length $n$ from the identity.
+
+\begin{theorem} For every sufficiently large $d$ there is a compact family $\mathcal{G}$ of marked infinite residually finite quotients of a single finitely presented virtually free group, all of degree $d$, with the following properties.
+
+\begin{enumerate}
+
+\item The set $\mathcal{D}=\{f_G:G\in\mathcal{G}\}\subset C(I)$ is homeomorphic to Cantor space. Its elements are real analytic. Every nonempty relatively open subset of $\mathcal{D}$ has infinite Hausdorff dimension in the uniform metric.
+
+\item There is a common $G_0\in\mathcal{G}$ such that for every finite list of distinct $s_1,\ldots,s_q\in I$ the vector
+
+\[
+(\omega,\rho,\mu,p_s,f_G(s_1),\ldots,f_G(s_q))
+\]
+
+at $G_0$ is an interior point of its range on $\mathcal{G}$.
+
+\end{enumerate}
+
+\end{theorem}
+
+In particular one can fix the five numbers $\omega ,\rho ,\mu ,p_{s},p_{b}$ at their values on $G_{0}$ and still obtain a family of curves of infinite Hausdorff dimension. Indeed, evaluation at $q$ additional points is Lipschitz and its image contains a box in $\mathbb{R}^{q}$. On the other hand, even an arc of curves is excluded by a property of the ambient free products.
+
+\begin{theorem} There is an absolute $c>0$ with the following property. Let $k$ be sufficiently large and $d>k$. Take all free products of degree $d$, with the union of the factor markings, in which one factor has Cayley graph $K_{k+1}$ and every other factor has degree at most $c \log k$. Their critical curves on $I$ form a compact zero-dimensional space.
+
+\end{theorem}
+
+Kassabov and Pak \cite[Theorem 1.1]{r8} obtained continuum many critical probabilities already in degree four. They asked whether the bond thresholds of Cayley graphs of finite degree are dense in some interval $(0,\alpha)$, and whether they contain some $(0,\beta)$ \cite[Question 7.4]{r8}. For exponential growth and the connective constant the continuum results are due to Erschler \cite{r5} and Martineau \cite{r10}, respectively. The next theorem gives intervals reaching the tree values. We make no claim of optimality for the exponents.
+
+\begin{theorem} For every sufficiently large $d$ the following intervals occur separately on Cayley graphs of degree $d$ of infinite residually finite groups, with $C$ absolute:
+
+\[
+\begin{aligned}1/p_b&:\ [d-1-d^{2/25},d-1],&\mu&:\ [d-1-d^{1/25},d-1],\\1/p_s&:\ [d^{25/26},d-1],&\omega&:\ [C,d-1].\end{aligned}
+\]
+
+\end{theorem}
+
+For both reciprocal thresholds the intervals for consecutive degrees overlap once $d$ is large. Their union therefore contains a half-line. Taking reciprocals gives an interval $(0,\beta)$ of bond thresholds, answering both parts of Question 7.4, and likewise for sites.
+
+\subsection{Plan of the proof}
+
+The three theorems use the same critical equation for a free product. In Section 2 we prove Theorem 2 by continuing this equation in the complex bond variable. A large complete graph gives a branch near infinity whose Taylor coefficients take only finitely many values at each order. Locally these coefficients determine the physical curve.
+
+For Theorem 1 we vary a second factor by imposing commutations between conjugates of an involution, as in \cite{r2,r3}. Strict monotonicity under coverings is studied in \cite{r11}. Here the size of the change matters. A commutation at distance $n$ closes a walk with four long crossings. Lemma 4 bounds the change in susceptibility, up to polynomial factors, by the fourth power of a two-point function. The clique makes the exponential rate vary strictly along the curve (Section 4). We can therefore use relations of different lengths to adjust the values at any finite list of points, however close together (Section 5).
+
+For Theorem 3 one can pass directly from the free product equation to Section 6 after reading the counting estimate (3), the clique estimates (8)--(10) and the elementary comparisons (12)--(13). It does not require the fourth-power estimate or analytic continuation.
+
+\section{Free products and critical curves}
+
+For a factor let $H(z,p)$ be the expected size of the cluster of the identity conditional on the identity being open, with $z=sp$. Put $F=1-1/H$. The critical equation for a free product is
+
+\[
+\sum_i F_i=1. \tag{1}
+\]
+
+We use it only where the individual susceptibilities are finite in a neighbourhood of the root. For bonds see Kozáková \cite[Corollary 3]{r9}. Indeed, copies of the factors meet at cut vertices. Given that the entrance vertex is open, each unexplored copy has the original conditional law. The mean offspring matrix for successive explorations is $(1_{i\ne j}(H_{j}-1))_{ij}$. Its Perron root equals one precisely at (1), as follows by solving for a positive eigenvector. The subcritical and supercritical criteria for finite-type branching processes give the assertion.
+
+We also use (1) for the generating functions $H(t)=\sum c_{n}t^{n}$ of self-avoiding walks and $H(t)=\sum |\partial B(n)|t^{n}$ of spheres, including the constant one. Decomposition into alternating nonempty factor segments gives the same matrix, with convergence below Perron root one and divergence above. Thus $t=1/\mu$ and $t=1/\omega$, respectively, in our range $t<1$. See Gilch and Müller \cite[Theorem 3.3]{r6} for walks. For pure bond or site percolation $t$ denotes the retention probability. In all four cases the contribution $F$ of a tree of degree $b$ is $bt/(1+t)$, with $t=z$ in the mixed case.
+
+\subsection{The susceptibility expansion}
+
+We prove Theorem 2. Compactness of the space of markings will give compactness of the set of curves. Zero-dimensionality requires more, since it can be lost under continuous maps. We will therefore recover the critical curve locally from discrete data. The first step is to expand each susceptibility in powers of $z=sp$ with coefficients polynomial in $p$. In a finite graph, for a connected edge set $A$ joining the root $o$ to $y\ne o$, put $m=|V(A)|-1$ and $l=|A|-m$. The coefficient of the full monomial in the multilinear bond connection polynomial on $A$ is
+
+\[
+\sum_{B\subseteq A}(-1)^{|A|-|B|}1_{\{o\leftrightarrow y\text{ in }B\}}=(-1)^l\beta_A,\qquad \beta_A\ge0.
+\]
+
+Indeed, for a nonbridge the coefficient is that for contraction minus that for deletion, with the indicated signs. A bridge separating the terminals gives just contraction. An irrelevant edge or a loop gives zero. Coincident terminals give zero unless there are no edges, in which case the coefficient is one. This proves the sign by induction, allowing parallel edges. A Hamilton path between the terminals has $\beta _{A}=1$ and adding edges on the same vertex set cannot decrease $\beta _{A}$.
+
+A monomial survives the site test precisely when its incident vertices are open. Disconnected supports cancel. Thus
+
+\[
+H(z,p)=1+\sum_{y,A}\beta_A z^m(-p)^l. \tag{2}
+\]
+
+For degree $b$ the absolute sum at $m$ is at most
+
+\[
+m[b^2 4^b|z|\max(1,|p|)^b]^m.
+\]
+
+There are at most $b^{2m}$ vertex sets by traversing a spanning tree, at most $bm$ available edges, and $\beta _{A}\le 2^{bm}$. Finite exhaustion proves (2) also on infinite graphs in the region of normal convergence. Each fixed order in $z$ is determined by a finite ball. The linear term is $bz$.
+
+Write $K=K_{k+1}$, $T=\sum_{i\ne K} F_i$, and
+
+\[
+D(z,p)=H_K(z,p)T(z,p)-1.
+\]
+
+For $s\in I$ the physical root lies in $0<z<100/k$. Indeed at $z=100/k$ the number $m$ of open vertices of the clique is at least $k/4$ with probability tending uniformly to one. Given $m$ and the root open, $mp\ge 25$ on this event. The probability of a cut with both sides of size at least $m/4$ and no open edge across it is at most $2^{m} \exp (-3pm^{2}/16)$. In the absence of such a cut there is a component of size at least $m/2$, by grouping components. Exchangeability gives $H_{K}>k/20$ for large $k$, and $T\ge z/(1+z)$. The other factors are subcritical throughout the window.
+
+The physical curve is analytic there, since at fixed $s$ the derivative with respect to $z$ is positive at the root, already by a single-edge event in the clique. Also $z(s)=sf_{G}(s)$ is strictly decreasing. At fixed $z$ the derivative of a connection probability with respect to $\log s$ is the expectation, on connection, of the number of open pivotal sites other than the root minus the number of open pivotal bonds, by differentiation of the product measure. Each pivotal bond on a simple open path can be assigned to its pivotal arrival vertex. A triangle containing both terminals with its edges open and exterior bonds closed gives strict inequality in the clique. Finite exhaustion gives weak monotonicity on the remaining factors. Analyticity and continuity in the factor markings follow from (2) and the implicit function theorem. Here and below the topology on markings is agreement on finite labelled balls. For fixed degree and inverse pattern it is compact, by coding normal subgroups of a free product of cyclic groups and imposing the marking conditions at radius one. There are finitely many degree partitions and inverse patterns.
+
+\subsection{The complex zero set}
+
+We enclose the physical branch in a finite collection of roots in $p$ over the punctured disk $0<|z|<101/k$. Fix a sufficiently large absolute $P$ and take
+
+\[
+|p|\le P|z|^{-4/k}.
+\]
+
+For each other factor of degree $b\le \Delta =c \log k$ the tail after the linear term in (2) is $O([\Delta ^{2}(4P)^{\Delta }|z|^{1-4\Delta /k}]^{2})=o(|z|)$ uniformly for sufficiently small $c$. Hence $T=(d-k)z(1+o(1))$ is analytic and nonzero throughout this disk in $p$. We will count the zeros of $D$ inside the disk. For this it suffices to show that on its boundary the contribution to $H_{K}$ from retaining every site of the clique dominates all the others.
+
+To estimate the clique polynomial on the boundary put $q=1-p$ and let $\chi _{m}(p)$ denote bond susceptibility on $K_m$. Set
+
+\[
+L(X)=\sum_{j\ge0}q^{-\binom j2}X^j/j!.
+\]
+
+For $|q|$ large this is entire. The sum of graph weights $(p/q)^{|E|}$ on $j$ labelled vertices is $q^{-\binom j2}$, so connected graphs have exponential generating function $\log L$. Marking the root and a vertex of its component, possibly the root itself, gives
+
+\[
+\chi_m(p)q^{-\binom m2}=(m-1)![X^{m-1}]L(X)(XL'(X)/L(X))'.
+\]
+
+Uniformly on $|X|\le 4$, $L\to 1+X$ with derivatives as $|q|\to \infty$. Its unique zero there is simple, say $\alpha$ near $-1$. The expression after the coefficient sign has a simple pole of residue $-\alpha L'(\alpha )$. Subtract the pole and use Cauchy's bound on $|X|=3$. The coefficient is $L'(\alpha )\alpha ^{1-m}+O(3^{1-m})$ uniformly.
+
+On $|p|=P|z|^{-4/k}$ use the identity
+
+\[
+H_K=\sum_{b=0}^k\binom{k}{b}(z/p)^b(1-z/p)^{k-b}\chi_{b+1}(p).
+\]
+
+The term $b=k-h$ divided by the last term has modulus at most
+
+\[
+\frac{C}{h!}\left(\frac{2|\alpha||p|}{|z|}|q|^{-(k+1)/2}\right)^h
+\]
+
+by factorial cancellation and $\binom{k+1}{2}-\binom{k-h+1}{2}\ge h(k+1)/2$. The parenthesis is $o(1)$ uniformly, since $|q|\ge |p|/2$. The last term has modulus at least $c_{1}k!(|z|/(2|p|))^{k}(|p|/2)^{k(k+1)/2}$. Its product with $|T|$ tends uniformly to infinity, since the remaining power of $|z|$ is $3-k$ and $P$ is large. Thus $D$ has no boundary zero.
+
+Put $N=k(k-1)/2$. The number of roots inside is constant on the punctured disk. For fixed $k,d$ as $z\to 0$ the full clique term $Bz^{k}(-p)^{N}$, $B>0$, dominates $H_{K}$ on the boundary. Indeed $l\le m(m-1)/2$ in (2), and $m-4l/k$ has its unique minimum at the full clique for $k>3$. Positivity follows by adding edges to a Hamilton path. The winding number of $D$ is therefore $N$. The monic polynomial $W(z,p)$ formed from the $N$ roots has holomorphic coefficients in $z$ continuous in the factor data. This follows by integrating $p^{j}D_{p}/D$ on locally fixed contours and applying Newton's identities.
+
+\subsection{Recovering the branch}
+
+Substitute $z=t^N$, $p=-yt^{-k-1}$. In $t^NH_K$ the exponent $N(m+1)-(k+1)l$ is positive except at the full clique, where it vanishes. In $t^{-N}T$ the contributions beyond the linear terms have positive order by $l\le \Delta m$ and $N>2\Delta (k+1)$. The same majorant gives normal convergence for bounded $y$ and small $t$. The equation at $t=0$ is $B(d-k)y^N=1$. Its $N$ roots are simple. They give all the branches near zero since $4N/k>k+1$. For a fixed initial root, every Taylor coefficient of $y(t)$ has finite range and is locally constant in the factor data, by implicit recursion and (2).
+
+Fix one configuration of factors. The discriminant of $W$ has isolated zeros since the roots are simple near zero. Choose $z_{0}$ in the interior of $z(I)$ off these zeros and a path in the punctured disk avoiding them from $z_{0}$ to a sufficiently small positive $z_{1}$. Continue the physical root along this path. At $z_1$ take $t=z_1^{1/N}>0$ and label the continued branch by its initial value $y(0)$. On a compact neighbourhood of the configuration the path and this label can be kept fixed. Indeed the simple roots vary continuously on a finite chain of overlapping disks along the path, the implicit branches near zero exist uniformly by the majorant, and $z_{0}$ stays interior to $z(I)$.
+
+The higher coefficients may vary with the factors. Two curves in this neighbourhood agree if and only if all Taylor coefficients of the labelled branches agree. Equality on the physical interval gives equality of the germs at $z_{0}$ by strict monotonicity. Conversely continue back along the same path and use analyticity on $I$. The map from the compact neighbourhood to its curves is a quotient map. Thus the coefficient sequence embeds this set of curves continuously in a product of finite discrete sets.
+
+Finitely many such compact neighbourhoods suffice. A finite union of compact zero-dimensional metric spaces is zero-dimensional. Indeed a nontrivial compact connected subset would meet one piece in a set with nonempty relative interior in the subset. A sufficiently small relatively clopen neighbourhood in that intersection, contained in the interior, would disconnect the subset. Compact totally disconnected metric spaces are zero-dimensional. This proves Theorem 2.
+
+\section{Adding a commutation}
+
+Let $P$ be the free product of $m$ groups of order two, marked by their involutions. For a set $E$ of nonempty reduced words, with at most one representative from each inverse pair, form the group
+
+\[
+A_E=\langle u_x\ (x\in P)\mid u_x^2=1,\ [u_x,u_{xw}]=1\ (x\in P,w\in E)\rangle\rtimes P.
+\]
+
+The action is by left translation. Mark $A_{E}$ by the generators of $P$ and $u_{1}$. Thus a walk moves in the tree of $P$ and can toggle the lamp at its current position. With $E$ empty these are $m+1$ free involutions. We recall two features of this construction from \cite[Section 2.1]{r3}.
+
+First, the marking depends continuously on $E$ in the product topology on subsets. Subgroups on any subset of lamp indices are the corresponding graph products by retraction. A word of bounded length tests only commutations on a finite set of indices. In particular different choices give distinct marked kernels. For residual finiteness we give the special case of the graph wreath product criterion of Needham \cite{r12} that we need. We use words beginning with $(ab)^{h_{n}}$, $a,b$ two of the generators, followed only by other letters. Here $n$ is the length and $h_{n}$ is a partial sum of factorials tending to infinity. These sums converge profinitely to a noninteger, since the eventual residue modulo $(j+1)!$ is $\sum ^{j}_{i=1}i!$ and its distances from both ends of the residue interval tend to infinity. Killing the other letters and taking finite dihedral quotients separates each fixed element from all sufficiently late words and their inverses. Residual finiteness of $P$ deals with the finitely many remaining words. Thus finite quotients of $P$ preserve any prescribed finite induced lamp graph when one uses the images of $E$ as differences. Retraction and residual finiteness of graph products \cite[Chapter 5]{r7} now give residual finiteness of $A_{E}$, by passing to the semidirect product with the finite base quotient.
+
+Second, suppose $w$ of length $n$ is added, and put $X=A_{E}$, $Y=A_{E\cup \{w\}}$, $L=4n+4$. A word newly equal to one has four lamp visits alternating between $x$ and $xw$ in cyclic order. Indeed graph product reduction \cite[Chapter 3]{r7} pairs equal lamps by cancellation across commuting distinct letters. Crossing pairs have adjacent indices in the lamp graph. If all crossings were allowed in $X$, deleting innermost pairs would give the identity there too. Between the four marked visits each projected path contains a prescribed geodesic as a subsequence. In particular the shortest new relation has length $L$, attained by $[u_{1},wu_{1}w^{-1}]$. If $a_{j}$ counts newly trivial words of length $j$, then, coefficientwise,
+
+\[
+\sum_j a_j x^j\le x\frac{d}{dx}\left(\frac{x}{1-(m+1)x}\right)^L. \tag{3}
+\]
+
+Rotate to a marked toggle from which the next marked position is reached by $w$ (translating the walk to the identity), insert arbitrary letters after each prescribed letter, and pay for rotations by the derivative.
+
+\subsection{Connections along the base tree}
+
+For now take $m=8$, $s\in I$, $1/(2d)\le z\le 2/d$. In any of these groups let $Q(v)$ be the conditional probability of connection to the pure translation $v\in P$, with the origin open. All estimates are uniform in the commutations. For reduced concatenations,
+
+\[
+Q(u)Q(v)\le Q(uv)\le (1+Cz^2)Q(u)Q(v). \tag{4}
+\]
+
+The first inequality follows by conditioning the intermediate site open and using positive association. The first conditional probability then gains the factor $1/s$ that pays for this site.
+
+Project a simple connecting path to the tree. Each geodesic edge crossed just once is crossed with trivial lamp state. Indeed the lamps before and after the crossing belong to disjoint half trees, and the two subgroups have trivial intersection by retraction. Call the remaining geodesic edges bad. For a run of $b$ consecutive bad edges bordered by single crossings or endpoints, the intervening segment between pure vertices has length at least $3b$. Its contribution is bounded by $\sum _{l\ge 3b}(9z)^{l}$ times the two outer pure connection probabilities. Here and below we use the van den Berg--Kesten inequality \cite{r1} for disjoint occurrence on the independent site and bond coordinates. Orient the pieces and omit the starting site of each from its event. The variables used by the pieces of a simple path are then disjoint.
+
+A path through the pure vertex at the prescribed split contributes at most the product in (4). A path missing it has a bad run spanning the split, with at most $b+1$ placements. The product at the split dominates the outer probabilities times $z^{b}$ by the lower bound. Summation gives (4).
+
+For $n=|v|>0$ we also have
+
+\[
+\partial_{\log z}\log Q(v)\ge n(1-Cz^2),\qquad 0\le \left.\partial_{\log s}\right|_z\log Q(v)\le Cnz^2. \tag{5}
+\]
+
+The first derivative holds at fixed $s$. If on connection a specified pure geodesic edge is not open pivotal, a path avoids it and that edge is bad on this path. The run estimate divided by $Q(v)$ bounds the conditional probability by $O(z^{2})$. In particular $Q$ of a single letter is $z+O(z^{3})$. For the other derivative all pivotal sites belong to a shortest open path. Outside bad runs it consists of pure edges, since a nonempty detour between successive single crossings at the same pure vertex would repeat that vertex. The same applies at the ends. The conditional mean total length in bad runs is at most
+
+\[
+n\sum_{b\ge1}z^{-b}\sum_{l\ge3b}l(9z)^l=O(nz^2).
+\]
+
+Subtract the pivotal bond count as in Section 2. One may first differentiate in finite balls, using unrestricted outer probabilities in the upper bounds, and then use the normally convergent expansion (2) for a single destination.
+
+\subsection{The cost of a new relation}
+
+Use four letters $a,b,c,e$ for the ends of words and the other four for the middle. At length $n$ take
+
+\[
+w=(ab)^{h_n}v(ce)^{h_n}, \tag{6}
+\]
+
+where $h_{n}$ is the largest factorial partial sum at most $\sqrt n$. We use only sufficiently large $n$ and allow any subset of these words as commutations. Both end lengths tend to infinity and are $o(n)$.
+
+\begin{lemma} Let $X=A_E$ and $Y=A_{E\cup\{w\}}$, where $w$ is a word of length $n$ as in (6) absent from $E$. Uniformly for $s\in I$ and $1/(2d)\le z\le 2/d$, with $d$ sufficiently large and $Q=Q_Y$,
+
+\[
+c_{d}Q(w)^{4}\le H_{X}-H_{Y}\le C_{d}n^{2}Q(w)^{4}.
+\]
+
+\end{lemma}
+
+\begin{proof}
+\emph{The coupling.} Condition both origins to be open. Explore the root cluster in $Y$ in a fixed order, keeping one lift in $X$ of every vertex whose site has been tested. From a discovered open vertex consider each neighbour not yet recorded. Test the bond from the chosen lift first. If it is closed, leave the neighbour unrecorded. Otherwise test the site at the other end and record its lift, even if the site is closed. Each test uses a fresh variable in $X$, since its projection has not been tested. The exploration thus has the law of the usual exploration in $Y$. The cluster is finite almost surely by degree-nine branching domination.
+
+The recorded open lifts form a tree with the discovery edges. Complete the unused variables independently in the two graphs. Then $H_X-H_Y$ is the expected number of vertices of the root cluster in $X$ outside the tree. We estimate this number by finding where a path can leave the chosen lifts.
+
+\emph{Lower bound.} Require the four canonical toggles of the commutator to be open with their ends open, and the four intervening pairs of vertices to be connected by open paths of length at most $2n$. Each connection given its start has probability at least
+
+\[
+Q(w)-(9z)^{2n}/(1-9z)\ge Q(w)(1-O((81z)^{n})),
+\]
+
+since $Q(w)=Q(w^{-1})\ge z^{n}$. Positive association gives probability at least $c_{d}Q(w)^{4}$. Each replacement path followed by the reverse geodesic has length at most $3n<L$. It therefore lifts closed. The resulting open walk still has a nonclosed lift. Some edge of this walk must join vertices whose chosen lifts are inconsistent with that edge. Choose the first such edge using only the exploration and the completion in $Y$. It was never tested, since a successful test between open vertices would have fixed consistent lifts. Starting from the chosen lift of its initial vertex, both the lifted bond and the new lift of its destination are untested in $X$. With conditional probability $z$ this gives an extra vertex.
+
+\emph{Upper bound.} Reach an extra vertex by a simple path and consider its last exit from the tree. The first step must point to a different lift of a recorded site, possibly a closed leaf. Otherwise either the bond or the site failed a test. Given the exploration, each such oriented exit contributes at most $(1-9z)^{-1}$ in expectation by summing simple continuations. Outside the tree the only tested sites are closed, and every exposed successful bond has an endpoint on the tree.
+
+Fix a projected oriented edge. If it gives such an exit, forcing its bond and destination site open makes a simple cycle in the root cluster of $Y$ with nonclosed lift. Indeed, take the unique path in the recorded tree between the two recorded vertices and add the edge. A backtrack would lift closed. The cycle event after forcing depends only on the other variables. Write $E_e$ for the exit event and $C_e$ for the event that the oriented edge $e$ lies on such an open cycle in the root cluster. Restoring the two variables gives $\Pr(E_e)\le z^{-1}\Pr(C_e)$, also when the destination is the root, whose site is already open. We sum this inequality over $e$ before truncating the cluster size.
+
+Let $B$ be the root cluster in $Y$ and let $M(x)$ be the event that $x$ starts a marked toggle on such an open cycle, as in the crossing argument for (3). On $|B|\le An$ at most $9An$ oriented edges are in the cluster. If any of the cycles occurs, some $x\in B$ satisfies $M(x)$. In the unconditioned measure, translation by $x^{-1}$ and summation give
+\[
+ \sum_x\Pr(x\in B,\ |B|\le An,\ M(x))
+ =\mathbb E[|B|\,1_{\{|B|\le An\}}1_{M(1)}]
+ \le An\Pr(M(1)).
+\]
+Conditioning on the open root costs at most two. The remaining contribution is bounded by a constant depending on $d$ times $\mathbb E[|B|1_{\{|B|>An\}}]$. By the uniform exponential tail we can choose $A=A_d$ to make this contribution at most $z^{4n}\le Q(w)^4$.
+
+\emph{The four traversals.} It remains to show $\Pr(M(1))\le C_d Q(w)^4$. Choose crossing pairs as in (3). Any toggle in one of the four arcs paired outside that arc must commute with at least one of the marked lamps, since the arcs have different positions relative to the two crossing chords. Its base point is therefore a neighbour in the lamp graph of one of the two ends of the geodesic.
+
+Put $g(i)= \min (i,n-i,2h_{n})$. A point in either of these two neighbour sets projecting to position $j$ on the geodesic has distance at least $g(j)$ from it. From the first end an inverse word diverges immediately. With a different initial exponent $h'$ the common length is $2\min (h',h_{n})$ and the remainder contains the terminal marker of length $2h'$. For equal exponents, distinct words diverge in the middle or at its boundary with the terminal marker. The identical word projects to the endpoint. The argument from the other end reverses the alphabets.
+
+Cut each traversal at edges crossed once. Between cuts, including the end pieces, an interval spanning $b$ bad edges has length $l\ge 3b$. Allow $b=0$. Call the interval exceptional if it contains a toggle paired outside the traversal. Otherwise all toggles pair internally, since a pair cannot straddle a single crossing. Such a piece is a pure translation relative to its starting point. Combine successive ordinary pieces and single edges into pure translations.
+
+For an exceptional interval starting at position $i$, the projection $j$ of the offending point lies between $i$ and $i+b$ in traversal order. Hence $l\ge b+2g(j)\ge 2g(i)-b$, so $l\ge g(i)$ and $l-b\ge 2l/3$. Once the exceptional words and their positions are specified, all remaining segments have prescribed endpoints. Indeed their relative displacements are the pure translations along the intervening geodesic segments. The four marked toggles are fixed.
+
+ Use the van den Berg--Kesten inequality on the disjoint pieces of the simple cycle. As for (4), omit the initial site of each piece. If the root has already been conditioned open, omitting the final site as well costs at most $1/s$. A prescribed exceptional word of length $l$ costs $z^l$ before this last adjustment. By the lower bound in (4) the pure probabilities in one traversal have product at most $Q(w)$ times $z^{-b}$ for each omitted span. Thus at each possible start the total relative cost is at most
+
+\[
+\sum_{l\ge\max(1,g(i))}(l+1)(9z^{2/3})^l\le Ce^{-c_0 g(i)}.
+\]
+
+The factor $l+1$ allows the choice of span. Starts are distinct within one traversal. These bounds sum to $O(1)$ over $i$, since $h_{n}/ \log n\to \infty$ by comparison to the next factorial sum. Multiplying one plus these bounds over the possible starts costs a bounded factor on each traversal. The four remaining factors $Q(w)$ give the required estimate.
+
+\end{proof}
+
+\subsection{A common exponential rate}
+
+We may choose sets $U_{n}$ of at least $e^{0.9n}$ words in (6) such that
+
+\[
+-4n^{-1}\log Q(w)\longrightarrow a(E,s,z)=4\log(1/z)+O(z^2) \tag{7}
+\]
+
+uniformly in $w\in U_{n}$, $E\subseteq \bigcup U_{n}$ and the indicated parameters. Here $Q$ is computed in $A_{E}$. Indeed choose middle words typical for the stationary chain on four letters that chooses uniformly among the three different next letters. For every fixed $J$ the frequencies of disjoint consecutive $J$-blocks converge to their stationary values by ergodicity of the $J$th power of the shift. By increasing the number of tests and decreasing the tolerances sufficiently slowly one retains at least half the words. By (4), replacing the logarithm by the sum of block logarithms costs $O(z^{2}/J)$ per letter, apart from negligible ends. The block averages thus give a uniform limit, continuous by (2). The single-letter estimate gives the displayed error.
+
+\section{Separating the critical parameters}
+
+We now construct the family in Theorem 1. Let $k$ be the nearest even integer to $d(1-(\log d)^{-4})$, and put $r=(d-k)/d$, $c=k/d$. Take the free product of $K_{k+1}$, realized by a cyclic group, one $A_{E}$ from (7), and $d-k-9$ separate involutions. The empty choice of relations gives the required virtually free source. All the products are residually finite. Theorem 2 applies, and Lemma 4 shows that the image has no isolated points, since changing an arbitrarily late relation changes the bond threshold strictly. It is therefore homeomorphic to Cantor space.
+
+\subsection{The clique near its critical point}
+
+We record an estimate also needed for the separate ranges. For bond probability $t$ in a clique on $b+1$ vertices let $S$ be the size of the root cluster, $\chi =\mathbb{E} S$ and $u=1-bt>0$. Just before processing vertex $i$ in breadth-first order let $D_{i}$ be the number already discovered. Counting the expected new discoveries gives
+
+\[
+1-u\chi=t\mathbb{E} \sum_{i=1}^{S}(D_i-1)\le t\mathbb{E} S^2=O(t/u^3). \tag{8}
+\]
+
+The last bound follows by padding the trials at each vertex to $b$ to obtain binomial branching. If $u=o(1)$ and $t=o(u^4)$ then
+
+\[
+u^{-1}-\chi\asymp t/u^4. \tag{9}
+\]
+
+Indeed total progeny $Z$ in the branching process satisfies $\mathbb{E} Z^{2}\asymp u^{-3}$, $\mathbb{E} Z^{4}=O(u^{-7})$, by expanding $Z=1+\sum ^{X}_{j=1}Z_{j}$ for $X\sim \operatorname{Bin} (b,t)$ and moving the highest moment to the left with coefficient $u$. The probability of any extra success during exploration is at most $t\mathbb{E} S^{2}$. Thus $\mathbb{E} (Z^2-S^2)=O(u^{-7/2}\sqrt{t/u^3})=o(u^{-3})$. Use $D_i\ge i$ in (8).
+
+For walks let $S_{b}=\sum ^{b}_{j=0}(b)_{j}t^{j}$ with falling factorials. Direct summation gives
+
+\[
+\frac{bt}{1+t}-1+\frac1{S_b}=\frac{t}{1+t}\frac{\sum_{j\ge2}(j-1)(b)_jt^j}{S_b}. \tag{10}
+\]
+
+For $u=o(1)$ and $t=o(u^{2})$ this is comparable to $t/u$. Compare to geometric sums from above and use $1/u\le j\le 2/u$ from below, where $(b)_{j}/b^{j}$ tends uniformly to one.
+
+\begin{lemma} With $x(s)=dsf_G(s)$, uniformly on $I$,
+
+\[
+x(s)-1\asymp 1/(dr^{2}),-x'(s)\gg 1/(dr^{2}).
+\]
+
+Also $d/\mu =1+O(1/(dr))$.
+
+\end{lemma}
+
+\begin{proof} Test $z=x/d$ with $|x-1|\le C/(dr^2)$ for any fixed $C$. Condition on the number $B\sim \operatorname{Bin} (k,s)$ of other open clique vertices. On $|B-ks|\le \sqrt d \log d$ we have $1-Bp\sim r$ and (9) applies at $p=z/s$. Taylor expansion of $(1-Bp)^{-1}$ on this event gives truncated expectation $(1-kz)^{-1}+O(1/(dr^{3}))$ by the variance and the binomial tail. On the complement bound the actual susceptibility by $d+1$. Thus $kz-F_{K}\asymp 1/(dr^{2})$. The other factors contribute $rx+O(1/d)$, so comparison in (1) proves the first assertion. The constants in the comparison can be taken independent of fixed $C$ for $d$ sufficiently large. Equation (10) gives the walk estimate in the same way.
+
+For the derivative at fixed $z$ count configurations in the clique consisting of a stem from the root, two internally disjoint branches with common endpoints, and a tail from the branch exit to a destination, otherwise disjoint. Each length is between $1/r$ and $2/r$. For total length $L$ there are $(k)_{L-1}$ assignments for each ordered length tuple, with at most a factor two for exchange. Require the paths open and exclude any further open path joining distinct vertices of the configuration with interior and edges outside it. Given the open paths, the probability of such an additional path is at most $O(L^2)p\sum_{j\ge0}(kz)^j=o(1)$. The union of simple paths to this destination is now uniquely specified. The branch exit is pivotal without a pivotal incoming bond. By the pivotal comparison of Section 2 each tuple contributes at least a constant times $(k)_{L-1}s^{L-1}p^{L}\gg 1/d$ to the derivative of $H_{K}$ with respect to $\log s$. Thus the derivative of $F_{K}$ is $\gg 1/(dr^{2})$ after division by $H^{2}_{K}$. The other derivatives are nonnegative. At fixed $s$ the derivative of the sum in (1) with respect to $x$ is $O(1)$, by the simple path bound $\sum j(kz)^{j}/x=O(r^{-2})$ for the clique susceptibility derivative and the analogous estimates in the other factors. Implicit differentiation proves the claim.
+
+\end{proof}
+
+Consequently $a_{G}(s)=a(E,s,sf_{G}(s))$ is strictly increasing with
+
+\[
+a_G(s')-a_G(s)\gg (s'-s)/(dr^2)\qquad(s'>s). \tag{11}
+\]
+
+Indeed apply (5) along the critical curve before taking the uniform limit. The error $O(d^{-2})$ in the derivative per letter is smaller than the contribution from $x'(s)$.
+
+\subsection{The other rates}
+
+We give details of the comparison under coverings, since the same estimates will be used at varying degree. Suppose $X\to Y$ is a marked quotient of degree $b$ preserving local degrees, and $a_{l}$ counts words of length $l$ trivial only in $Y$. For $bt\le 1/2$ the losses in the four series satisfy
+
+\[
+0\le H_X-H_Y\le C\sum_{l\ge1}(l+1)a_l\begin{cases}t^l&\text{walks and bonds},\\t^{l-1}&\text{sites},\\t^{l/2}&\text{growth}.\end{cases} \tag{12}
+\]
+
+For walks take the first repeated projected vertex and sum over arbitrary prefixes and suffixes.
+
+For bonds and sites use the lifted exploration of Lemma 4. The two discovery paths to the source and recorded destination of an exit share a stem of length $j$. Their branches and the extra step give one of the words counted by $a_{l}$, with at most $l$ choices of cut. The required open variables in the lifted graph cost $t^{j+l}$ for bonds and at most $t^{j+l-1}$ for sites, since a recorded closed leaf may be omitted. Ignore failed tests and sum over stems and simple continuations, whose required variables are disjoint from the open tree. The cost is at most $(1-bt)^{-2}$.
+
+For growth use the series of ball sizes multiplied by $1-t$. Each lost element is accounted for by a pair of colliding chosen geodesics of lengths $i,j$, contributing $t^{\max(i,j)}$ after summing over radii. Concatenate one with the reverse of the other and retain the cut.
+
+For one commutation at length $n$, put $b=m+1$ and let $v=t$ for the first three series and $v=\sqrt t$ for growth. When $bv\le 1/4$, (3) and one more differentiation bound the loss in $F$ by
+
+\[
+C(n+1)^2\exp(Cbv(n+1))t^\nu,\qquad \nu=L,L-1,L/2 \tag{13}
+\]
+
+in the three lines of (12). Lower bounds are $c_{1}(1-t)^{bL}t^{L}$ in the first two lines and $c_{1}t^{L/2}$ in the last. Indeed the commutator traces a chordless cycle in $Y$ lifting to a simple path in $X$. The four traversals have distinct endpoint lamp parities and the only toggles between them occur at the ends. For bonds fix the exploration order, require all $L-1$ discovery edges of the cycle to be open and all boundary edges closed. The remaining cycle edge is untested and gives an extra lift with probability $t$. For sites require all $L-1$ nonroot cycle vertices open and the boundary closed. One endpoint of the omitted edge has a second, untested lift, again open with probability $t$. For walks the lifted commutator itself is lost. For growth the two half words $u_{1}wu_{1}w^{-1}$ and $wu_{1}w^{-1}u_{1}$ are distinct before the change and equal after it. Both are geodesic by the two lamp parities and the required return in the base tree. This loss persists in all larger balls. The conversion from $H$ to $F$ costs bounded factors since $H\le 2$ here.
+
+For pure site and growth the clique has $H=1+kt$. With $x=dt$ the critical equation becomes $cx/(1+cx)+rx+O(x^2/d)=1$. Thus both $x$'s are within $O(1/(dr^{2}))$ of the positive root $x_{\ast }$ of $rcx^{2}+rx=1$, where $x_{\ast }=r^{-1/2}-1/2+O(\sqrt r)$.
+
+For the adjacency norm $\lambda =d\rho$ use the free product formula \cite[Lemma 2]{r3}. If $G_{i}(t)$ counts return words and $t_{i}(w)$ inverts $tG_{i}(t)$ on the positive convergence interval, put $R_{i}(w)=1/t_{i}(w)-1/w$. These functions are nonnegative and nondecreasing. The norm is the infimum of $1/w+\sum R_{i}(w)$ on the common domain. In bounded degree $R_{i}(w)= \deg (i)w+O(w^{2})$ as $w\to 0$. For the clique write $1/t_{K}(w)=k+u$. Its two eigenvalues give
+
+\[
+w=\frac1{k+1}\left(\frac1u+\frac{k}{k+1+u}\right).
+\]
+
+Testing at $u_{0}=\sqrt{r/c}$ gives an upper bound $k+O(\sqrt r)$. Since $1/t_{K}\ge k$, the separate involutions force $w=O(1/(d\sqrt r))$ at a minimum, by monotonicity and comparison at a large constant times this bound. Hence $u\gg \sqrt r$, while $u=O(\sqrt r)$ from the test value. These comparisons confine the infimum to a compact interval inside the domain. There the objective is $k+u+(r/c)(1+1/u)+O(1/(dr))$. Since $u+u^{2}_{0}/u-2u_{0}=(u-u_{0})^{2}/u$, every minimizer satisfies $|u-u_{0}|=O(d^{-1/2}r^{-1/4})$. In particular
+
+\[
+dt_{A_E}(w)=x_\lambda+O(d^{-1/2}r^{-C}),\qquad x_\lambda=c^{-1}(1+1/u_0)=r^{-1/2}+1+O(\sqrt r)
+\]
+
+for an absolute $C$, using $t_{A_{E}}(w)=w+O(w^{3})$. Compare the two objectives at their respective minimizers. At fixed $w$, with $t=t_{X}(w)$, the change in $R$ is comparable to $(G_{Y}(t)-G_{X}(t))/w$ by the mean value theorem for $tG_{Y}(t)$. Use (3) from above and the new commutator from below.
+
+In summary, write the responses in the order
+
+\[
+-\omega ,\lambda ,p_{s},f_{G}(s),-\mu .
+\]
+
+All increase on adding relations. The negative logarithms of their single changes divided by $n$ lie, up to uniform $o_{n}(1)$, within the following errors of the indicated rates:
+
+\[
+\begin{array}{cll}&\text{rate}&\text{error}\\-\omega&2\log(d/x_\ast)&O(d^{-1/2}r^{-C})\\\lambda&4\log(d/x_\lambda)&O(d^{-1/2}r^{-C})\\p_s&4\log(d/x_\ast)&O(d^{-1/2}r^{-C})\\f_G(s)&a_G(s)&0\\-\mu&4\log d&O(1/(dr))\end{array} \tag{14}
+\]
+
+For the critical equations evaluate both sums at the old root and apply the mean value theorem. The derivatives are bounded above and away from zero for fixed $d$ in the windows used, by the finite clique, subcritical series and free involutions. In the mixed row use Lemma 4 and (7). The old and new rates differ by $o_{n}(1)$ by uniform continuity.
+
+\section{Simultaneous prescription}
+
+The following elementary observation lets us use the different rates in (14). We state it for arbitrary continuous functions on a product of two-point spaces.
+
+\begin{lemma} Suppose at length $n$ there are at least $e^{\kappa n}$ binary choices for all large $n$. On a cylinder assume that switching a zero to one increases function $j$, $1\le j\le q$, by an amount between $e^{-U_{j}n}$ and $e^{-L_{j}n}$, with $0<L_{j}<U_{j}$. Suppose there are $1\le \theta _{j}\le 2$ and $0<h_{j}<\kappa$ such that
+
+\[
+\max\{-L_j\theta_j,\max_{i\ne j}(h_i-L_j\theta_i)\}<B_j:=h_j-U_j\theta_j<0. \tag{15}
+\]
+
+Then any point of that cylinder with half the choices of each sufficiently large length present, up to rounding, maps to an interior point of the joint range. Every continuous map from Cantor space into a sufficiently small box about this value lifts to a continuous injection into the cylinder.
+
+\end{lemma}
+
+\begin{proof} At step $N$ allocate to $j$ disjoint lists of $\lfloor e^{h_j N}\rfloor$ zeros and as many ones of length $\lfloor\theta_j N\rfloor$. For each $j$ the lengths increase strictly, so there is enough room. Start at a sufficiently large $N_{0}$. Either sign of change of size at least $e^{B_{j}N}/2$ is available in function $j$. A single step in its own list and all the changes in other lists together cost $o(e^{B_{j}(N+1)})$ in that function.
+
+If the residuals are less than $e^{B_{j}N}/4$ in modulus, choose separately from the same configuration an initial segment of the appropriate list to cross each target. Doing this simultaneously leaves residuals less than $e^{B_{j}(N+1)}/4$. Continuity gives the assertion in the limit. To distinguish inputs reserve one unused choice of length $N^{2}$ at each step and set it to the corresponding input digit. Its effect is absorbed in the same bound. The strict residual tests give an open cover by valid choices at each step. A finite clopen refinement gives continuous decisions on Cantor space.
+
+\end{proof}
+
+\subsection{Proof of Theorem 1}
+
+For increasing rates $a_j$ take decreasing $\theta_j$ and set
+
+\[
+h_{j}-h_{j+1}=(\theta _{j}-\theta _{j+1})(a_{j}+a_{j+1})/2.
+\]
+
+Then among the numbers $h_{i}-a_{j}\theta _{i}$ the largest occurs strictly at $i=j$, by subtracting adjacent terms. The margin against a neighbour is half the product of the two corresponding gaps. For (14), take each gap outside the mixed list to be $\epsilon / \log d$ in $\theta$, sharing another $\epsilon / \log d$ within the mixed list. Start with $\theta _{q}=1$ and $h_{q}=0.1$. A small absolute $\epsilon$ keeps all $h_{j}<0.3$. The adjacency and site rates differ by order $\sqrt r$. The mixed rates are below the walk rate by at least a constant times $1/(dr^{2})$ by Lemma 5 and (7). The errors for the nonmixed rows are smaller than the corresponding margins since $r \log d\to 0$. For any finite list of distinct mixed ordinates, (11) gives strictly positive gaps. Their rate bands can be made arbitrarily narrow by restricting to a cylinder about the same half-filled configuration and taking sufficiently late lengths. Thus (15) holds with $d$ independent of the list.
+
+In using Lemma 6 here the responses are continuous. For the four series this follows by uniform truncation in the small factors and strict monotonicity in the argument. For the norm it follows from uniform truncation on the common compact minimization interval above.
+
+This proves the interior assertion of Theorem 1. Each nonempty relatively open subset of $\mathcal{D}$ has preimage containing a cylinder, in which the same argument applies about a point with half-filled tail. Evaluations are Lipschitz for the uniform metric. Since their images contain boxes of arbitrarily high dimension, this completes the proof.
+
+\subsection{Countably many ordinates}
+
+Analyticity precludes prescribing independent real intervals on a sequence accumulating inside $I$. Indeed two curves agreeing at all but one of the points would coincide. A simultaneous prescription is possible if we retain the fractional parts at suitable scales.
+
+\begin{proposition} Fix $s_0=1/2<s_1<\cdots$ with $s_j\uparrow 3/4$. There are periods $P_j>0$ tending to zero such that
+
+\[
+(\omega,\rho,\mu,p_s,p_b,f_G(s_0),(f_G(s_j)\bmod P_j)_{j\ge1})
+\]
+
+has range containing an open box in the first six coordinates times the entire product of circles. Continuous maps from Cantor space into this product lift to continuous injections into the marked family.
+
+\end{proposition}
+
+\begin{proof} We detail how to keep the earlier margins when adding new ordinates. Write $a(s)=a_{G}(s)$ and let $K>0$ be a uniform lower bound for the difference quotients in (11). Begin with the six ordinary rows. Choose the crossover $(h_{0}-h_{b})/(\theta _{0}-\theta _{b})$ between $s_{0}$ and the bond row at the midpoint of $a(3/4)$ and $a(1)$ at the initial configuration. Work in a cylinder on which both distances stay above $K/16$. Use the previous choices for the remaining gaps.
+
+Starting at the $s_{0}$ line insert successive lines with decreases $\Delta _{j}>0$ in $\theta$ summing to less than a quarter of $\theta _{0}-\theta _{b}$. At activation freeze the new intercept by taking the crossover with its predecessor to be the midpoint of their current rates. Take the total decrease sufficiently small that at the bond and walk rates the new lines preserve at least half the original margins against the $s_{0}$ line. This is possible since all rates are bounded for fixed $d$. At every mixed rate up to $a(3/4)$ the $s_{0}$ line already dominates the bond line by a fixed positive margin.
+
+For row $j\ge 1$ choose the width of its rate band in advance smaller than one hundredth of
+
+\[
+\min\{0.01,\Delta_j K(s_j-s_{j-1}),\Delta_{j+1}K(s_{j+1}-s_j)\}
+\]
+
+and of the fixed margin against the bond line. For $s_{0}$ replace the left product by its initial left margin. Centre each band at the rate on activation, separately for each configuration then reached. By uniform continuity we can activate the row so late that every subsequent change stays in its band. Each adjacent crossover then stays at distance at least one third of the original gap from both rates. Telescoping adjacent differences gives a positive margin in (15) against every future line for each fixed row, bounded below independently of the choices made. The rows to the left of $s_{0}$ only gain in comparisons with the insertions.
+
+Here are the uniform choices needed to run the induction. Write $\eta_j>0$ for a lower bound on both gaps in (15) for row $j$, including its gap over every later row. Such bounds depend on the prescribed spacings and $d$ alone. The rates and the slopes are uniformly bounded. Thus rounding lengths costs a common factor $C_d$, and we may choose $M_d$ with $-M_d<B_j<0$ for every row and branch.
+
+Choose strictly increasing activation steps $N_j\ge j$ in advance. At step $N$ there are at most $N+6$ active rows. Dividing the overshoot and all interference in row $j$ by its next tolerance $e^{B_j(N+1)}/4$ gives at most
+\[
+ C_d e^{M_d}(N+6)e^{-\eta_j N}.
+\]
+Indeed each competing list contributes at most $C_d e^{(B_j-\eta_j)N}$ by (15), as does a single change in the row itself. Enlarge $N_j$ so that the displayed bound is below $1/2$ thereafter, the rate errors in (7) are within the chosen bands, and the changes at lengths at least $N_j$ cannot move the centre outside its band. This last choice uses uniform continuity on the compact parameter space. The same choices apply to the initial six rows by starting sufficiently late. The reserved digits of Lemma 6 cost $O(e^{-c_d N^2})$. At length $n$ even $O(n^2)$ lists of size at most $e^{0.3(n+1)}$ leave enough unused choices of each kind among the half-filled choices.
+
+Take $0<P_j<e^{-(M_d+1)N_j}/100$. At activation the nearest representative of the target residue class is within $P_j/2$ of the current value, strictly inside the initial tolerance. Keep that real target at every subsequent step. Locally one can choose a continuous representative satisfying the strict inequality, even at a tie. A finite clopen refinement at each stage now gives the lift as in Lemma 6.
+
+\end{proof}
+
+\section{Intervals at a prescribed degree}
+
+We prove Theorem 3. Write $Y$ for the desired value of $1/p_{b},\mu ,1/p_{s}$ or $\omega$, respectively, and $t=1/Y$. Use the corresponding series of Section 2. A factor of degree $b$ contributes a defect
+
+\[
+D_b=\frac{bt}{1+t}-F(t)
+\]
+
+relative to the tree. We need defects summing to
+
+\[
+\frac{t}{1+t}(d-1-Y). \tag{16}
+\]
+
+Unused degree can be supplied by lines and free involutions. We choose the factors in order of increasing effect on the defect. Long commutators fill a short interval. Finite lists of factors extend this interval until it covers the cost of increasing a clique by two vertices. We can then stop at the first clique size that crosses the target.
+
+\subsection{The smallest changes}
+
+Use $A_{E}$ with $m=\lfloor Y^{.92}\rfloor$ for bonds, walks and sites, and $m=\lfloor Y^{.45}\rfloor$ for growth. Start at $n=5$ and take words $(ab)^{h_{n}}v$ with $h_{n}$ the largest factorial partial sum at most $n/200$, allowing zero. The remaining letters form an arbitrary reduced word of the required length in the other $m-2$ generators. Where the prefix is empty keep one representative per inverse pair. For large $Y$ the number of choices is at least $Y^{.90n}$ in the first three cases and $Y^{.42n}$ for growth, uniformly in $n$.
+
+Order the choices by length. After any initial segment the possible extreme defects are obtained by omitting or including all remaining words. These endpoints are continuous under truncation by the subcritical bounds or absolute convergence of the series. The two intervals of extremes after the next decision overlap if the entire following level, with the current word absent, contributes more than a single change at the current level. This comparison is uniform in all other choices by (13) and its lower bounds. Indeed the largest loss in passing to the next level is $t^{5}$ in the first three cases and $t^{2}$ for growth. We have $6\cdot .90>5$ and $6\cdot .42>2$, and the exponential errors per letter are $\exp (o_{Y}(1))$. The polynomial factor is absorbed uniformly since the excess in the powers of $Y$ grows linearly with $n$. Nested subdivision therefore gives all defects from zero to the maximum. At level five alone the maximum is at least a constant times $Y^{-19.5}$ in the first three cases and $Y^{-9.9}$ for growth.
+
+\subsection{Intermediate changes}
+
+For bonds and walks take $j=3,\ldots ,20$ and $l=j$. For sites take $j=2,\ldots ,20$ and $l=j+1$. For growth take $j=2,\ldots ,10$ and $l=2j$. Put $\gamma =.95/(l-1)$. For every sufficiently large degree parameter $D$ we construct a factor of even degree $b\asymp D$ whose defect satisfies
+
+\[
+D_b\asymp b^{1+\gamma}t^j \tag{17}
+\]
+
+for $b=O(Y^{.93})$ in the first three cases and $b=O(Y^{.44})$ for growth. Constants may depend on $l$. The factor can be replaced by $b/2$ free lines of zero defect.
+
+Choose $\xi$ by $l\xi /(1+\xi )=1+\gamma$, so that $1/(l-1)<\xi <1/(l-2)$. There are simple graphs on $v$ vertices with girth $l$, $\asymp v^{1+\xi }$ edges and $\asymp v^{l\xi }$ cycles of length $l$, with at most $C_{h}v^{h\xi }$ cycles of length $h$ for $l\le h\le$ 500. For growth we can require that a positive proportion of the shortest cycles have no third internally disjoint half-path between any two opposite vertices.
+
+Here are details. Use independent edges of probability $v^{-1+\xi }$. The expected number of $l$-cycles is asymptotic to $v^{l\xi }/(2l)$ and its relative variance tends to zero, since every common proper subgraph of two distinct cycles is a forest. The edge count concentrates as well. Conditional on a fixed cycle, any specified excursion of length $h\le l-2$ between its vertices with new interior vertices has expected count $O(v^{h\xi -1})=o(1)$. A shorter cycle sharing an edge has a bounded number of such excursions with disjoint interiors. The same estimate applies to a third half-path for growth since $l/2\le l-2$. Thus the expected number of affected $l$-cycles is $o(v^{l\xi })$. Shorter cycles number $o(v^{1+\xi })$ in expectation. Delete one edge per shorter cycle. The upper bounds for the finite list of lengths follow simultaneously by Markov's inequality with sufficiently large constants. Choose $v$ of order $D^{1/(1+\xi )}$.
+
+In the free group on symbols $x_{i}$ indexed by vertices take the subgroup generated by $x^{-1}_{i}x_{j}$ for oriented edges. Mark it by both orientations, so $b$ is twice the edge count. Generators of a forest, one per edge, extend to a free basis by adjoining one root per component. Thus every word newly trivial relative to the free group on the edges has support containing a simple cycle. In particular the marked graph has girth $l$. Each shortest underlying cycle gives a distinct chordless cycle through the identity by choosing one start and orientation.
+
+For walks lift the whole cycle to the covering tree. For bonds require the cluster to be the cycle, testing its discovery edges successfully and its external boundary unsuccessfully. With deterministic exploration order this costs at least $t^{l-1}(1-t)^{bl}$. The untested cycle edge leads to a fresh lift at cost $t$. Distinct cycle vertex sets give disjoint events. For sites omit a nonroot cycle vertex, leaving an induced path. Its exact cluster event costs at least $t^{l-2}(1-t)^{bl}$. If several omitted vertices close the same path, each gives a distinct unused lift, open with probability $t$, and we sum their conditional expectations. The path and closing vertex determine the cycle. This accounts for the power $t^{l-1}$.
+
+For growth take the two paths between opposite vertices in each retained shortest cycle. Their products agree and determine the ordered endpoints in the vertex basis. A third simple half-path would have disjoint interior from both by girth and was excluded. Thus the corresponding pairs of words are disjoint and give distinct losses in the comparison of balls at every radius at least $l/2$. These lower bounds prove one half of (17).
+
+For length $i\le 500$ a fixed $h$-cycle in the support allows at most $C_{i}b^{i-h}$ words. Sum (12) over $l\le h\le i$, using $v^{h\xi }$ for the cycle counts. The extra lengths cost powers of $bt$ and $v^{\xi }t$ (replace $t$ by $\sqrt t$ for growth). The tail beyond 500 is $O((bt)^{501}/t)$ in the first three cases and $O((b\sqrt t)^{501})$ for growth. Both are negligible in the respective ranges. This proves (17).
+
+For each exponent take a geometric list of $D$'s from a fixed sufficiently large constant up to $Y^{.93}$, or $Y^{.44}$ for growth. A fixed sufficiently large number of copies at each size ensures that the batch at the next smaller size outweighs a single change at the larger size by (17). Add copies of the largest size until its total degree is of order $Y^{.958}$, or $Y^{.99}$ for growth. The entire batch at exponent $j$ contributes at least a constant times
+
+\[
+Y^{.958+.93\gamma}t^j\quad\text{or}\quad Y^{.99+.44\gamma}t^j
+\]
+
+respectively. Both powers of $Y$ exceed one since $l\le 21$. Hence this batch covers the smallest step of the preceding exponent. The last smallest step is covered by the first infinite level. Subdivision as before, in increasing exponent and decreasing size, gives an interval starting at zero. At the first exponent $j_{0}$ it has width at least
+
+\[
+c_2Y^{1.399}t^{j_0}\quad\text{or}\quad c_2Y^{1.12}t^2\quad\text{for growth}. \tag{18}
+\]
+
+The total degrees reserved, including $A_{E}$, are $O(Y^{.958})$ and $O(Y^{.99})$.
+
+\subsection{The largest changes}
+
+Use cliques of even degree $b$ in place of free lines. For sites and growth their defect is
+
+\[
+\frac{b(b-1)t^2}{(1+t)(1+bt)}.
+\]
+
+Increasing $b$ by two costs at most $2t$ and at most $C(b+1)t^{2}$. A first clique up to degree $4\sqrt Y+O(1)$ has steps covered by (18) and final defect exceeding $3t$. For growth work initially at degree $e=\lceil Y+1\rceil$ in place of $d$. This suffices for (16), and taking the direct product with $(\mathbb{Z}/2\mathbb{Z})^{d-e}$ with the union marking preserves the growth rate by comparison of ball sizes. For sites use a second clique up to degree $b=d-Y^{.959}+O(1)$. Its last defect exceeds (16) since $(d-b)t(1+bt)=o(1)$ for $d\le Y^{1.04}$. Its steps are covered by the first clique and the smaller factors.
+
+For walks and bonds we need the one-sided estimate
+
+\[
+D_{b+1}-D_b\le Ct^2u^{-8},\qquad u=1-bt,\quad t=o(u^4). \tag{19}
+\]
+
+For walks take differences in the numerator of (10) using $(b+1)_{j}-(b)_{j}=j(b)_{j-1}$ and monotonicity of the denominator. For bonds put $v=b+1$, $q_{j}=1-(1-t)^{j}$ and write $S_{v}$ for the old root cluster size. On adding a vertex the other old components can join the root only through this vertex. Conditional on the old root component the remaining graph is an independent percolated clique, so
+
+\[
+\chi_{v+1}-\chi_v=\mathbb{E} [q_{S_v}(1+(v-S_v)\mathbb{E} q_{S_{v-S_v}})],
+\]
+
+where the inner expectation is over the remaining clique, and its term is zero at $S_{v}=v$. By (8), $|\chi _{v-j}-1/u|\le C(t/u^{4}+jt/u^{2})$ for $j<v$. Using $0\le tj-q_{j}\le t^{2}j^{2}/2$ and $\mathbb{E} S^{2}_{v}=O(u^{-3})$ gives $\chi_{v+1}-\chi_v=t\chi_v+t^2v\chi_v/u+O(t^2/u^6)=t/u^2+O(t^2/u^6)$. Indeed replacing $(v-j)t/u$ by $vt/u$ costs at most $t^{2}\mathbb{E} S^{2}_{v}/u$ after averaging, also at $j=v$. Divide by $\chi _{v}\chi _{v+1}=u^{-2}(1+O(t/u^{3}))$ to obtain (19).
+
+Increase the even degree up to $(1-Y^{-.041})Y+O(1)$. This leaves enough degree for the reserved factors. At the last value the walk defect is comparable to $tY^{.041}$ by (10). For bonds the defect is
+
+\[
+D_b=1/\chi_v-u-\frac{bt^2}{1+t}\asymp tY^{.082}
+\]
+
+by (9). Since $Y\sim d$, these exceed the respective targets. Each upward step is $O(t^{2}Y^{.328})$, covered by (18) at $j_{0}=3$. The first crossing of the target therefore suffices, without monotonicity of the steps. All factors used are residually finite, and the unused degree can be filled freely. This proves Theorem 3.
+
+\begin{thebibliography}{99}
+
+\bibitem{r1}
+J. van den Berg and H. Kesten, Inequalities with applications to percolation and reliability, \emph{J. Appl. Probab.} \textbf{22} (1985), 556--569.
+
+\bibitem{r2}
+L. Blanchi, The joint range of Cheeger constants and random walk speeds on Cayley graphs, \href{https://hexagonmath.org/2612.03720}{Hexagon 2612.03720} (2026).
+
+\bibitem{r3}
+L. Blanchi, Spectral radii of Cayley graphs of fixed degree, \href{https://hexagonmath.org/2612.10263}{Hexagon 2612.10263} (2026).
+
+\bibitem{r4}
+L. Chayes and R. H. Schonmann, Mixed percolation as a bridge between site and bond percolation, \emph{Ann. Appl. Probab.} \textbf{10} (2000), 1182--1196.
+
+\bibitem{r5}
+A. Erschler, Growth rates of small cancellation groups, in Random Walks and Geometry, de Gruyter, Berlin, 2004, 421--430.
+
+\bibitem{r6}
+L. A. Gilch and S. Müller, Counting self-avoiding walks on free products of graphs, \emph{Discrete Math.} \textbf{340} (2017), 325--332.
+
+\bibitem{r7}
+E. R. Green, Graph products of groups, Ph.D. thesis, University of Leeds, 1990.
+
+\bibitem{r8}
+M. Kassabov and I. Pak, Monotone parameters on Cayley graphs of finitely generated groups, \emph{Groups Geom. Dyn.} \textbf{20} (2026), 1493--1521.
+
+\bibitem{r9}
+I. Kozáková, Critical percolation of free product of groups, \emph{Internat. J. Algebra Comput.} \textbf{18} (2008), 683--704.
+
+\bibitem{r10}
+S. Martineau, The set of connective constants of Cayley graphs contains a Cantor space, \emph{Electron. Commun. Probab.} \textbf{22} (2017), paper no. 12.
+
+\bibitem{r11}
+S. Martineau and F. Severo, Strict monotonicity of percolation thresholds under covering maps, \emph{Ann. Probab.} \textbf{47} (2019), 4116--4136.
+
+\bibitem{r12}
+A. Needham, Residual finiteness of graph wreath products, \href{https://arxiv.org/abs/2509.11170}{arXiv:2509.11170} (2025).
+
+\end{thebibliography}
+\end{document}
