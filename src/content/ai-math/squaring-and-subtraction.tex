@@ -317,63 +317,8 @@ The saving $\ell(n)-\ell(n^2)$ can tend to infinity even when $\delta(n^2)$ stay
 \]
 Then $F(X)^2=1+4X+28X^4+32X^7+16X^8$. At $X=T_t$ the five binary blocks are disjoint for large $t$, and $28=16+8+4$. Corollary~\ref{ordinary} gives $\ell(F(T_t))-t\to\infty$, whereas $\ell(F(T_t)^2)=t+O(1)$.
 
-\begin{proposition}\label{tie}
-The least $n\ge2$ with $\ell(n^2)\le\ell(n)$ is $267$. Moreover,
-\[
- \ell(267)=8,\qquad \ell(267^{2^h})=h+7\quad(h\ge1).
-\]
-In particular $H(267)=\Delta(267)=1$.
-\end{proposition}
-\begin{proof}
-The two chains
-\[
- (1,2,4,16,256,260,264,266,267),\quad (1,2,4,8,9,81,89,7921,71289)
-\]
-have the same length. To prove minimality and exclude earlier ties we tabulate all values up to $267^2$ attainable in eight operations or fewer. A second search checks all increasing prefixes through step ten with $a_{10}\ge267^{16}$. None contains a value of the form $3^u89^v$ with $u\ge0$, $v\ge1$. Since $a_{10}\le2^{512}$, any such value would divide $267^{512}$. Here is the full Python code.
-\begin{verbatim}
-def nexts(a):
-    return {x for u in a for v in a for x in (u+v,u*v) if x>a[-1]}
-cost={2:1}
-def visit(a):
-    if len(a)>8: return
-    for x in nexts(a):
-        if x<=267**2:
-            cost[x]=min(cost.get(x,9),len(a))
-            visit(a+(x,))
-visit((1,2))
-assert max(cost[n] for n in range(2,268))==8
-assert all(cost[n]<cost.get(n*n,9) for n in range(2,267))
-assert cost[267]==cost[267**2]==8
-
-def scan(a):
-    if a[-1]**(1<<(11-len(a))) < 267**16: return 0
-    if len(a)<11: return sum(scan(a+(x,)) for x in nexts(a))
-    assert all(x%89 or 267**512%x for x in a)
-    return 1
-assert scan((1,2))==19457
-\end{verbatim}
-
-Squaring from $267^2$ gives the upper bound. If a shorter chain existed, further squaring would give arbitrarily large $h$ with a shortest increasing chain of length $r\le h+6$. Maximal growth gives $a_{10}\ge267^{16}$, justifying the pruning in the second search. Hence the last addition occurs at some step $i\ge11$, since subsequent products alone would need a factor divisible by $89$ in the prefix.
-
-Put $t=2^{i-6}$ and $Y=a_i$. Then
-\[
- 267^t\le Y\le 2a_{i-1}\le 2^{16t+1},\qquad
- a_{i-1}\ge267^t/2>256^t.
-\]
-The normalized values $2^{1-j}\log a_j$ are nonincreasing for $j\ge1$, so they exceed $1/2$ for $1\le j<i$. Hence each such $a_j$ has length $j$ and defect less than one. By \cite[Theorem 1.2]{r10} the odd ones are powers of three or dyadic powers of $T_a+1$ for $a\ge1$. None is divisible by $89$, since $2$ has order $11$ modulo $89$.
-
-The product suffix thus uses $Y=3^u89^v$ as its only source of $89$. Expanding the products gives $2^h/v$ copies of $Y$, at most $2^{r-i}$. Thus $v$ is a power of two, $v\ge 2^{h-r+i}\ge t$ and $u\le v$. The upper bound on $Y$ leaves $v=t$ or $2t$. If $v=2t$, then $u<v$ and an earlier pure power of three greater than one is needed. By the same classification its normalized value is at most $(\log 3)/2$ (the two families have normalized values $(\log 3)/2$ and $(\log 27)/8$). This gives $Y\le2\cdot3^{8t}<89^{2t}$ for $t\ge32$. Thus $v=t$, forcing $Y=267^t$.
-
-Finally the normalized value of $a_{i-1}$ is less than $(\log267)/16<1/2+1/256$. In the classification the excess over $1/2$ below this threshold is at most $\log(17/16)/32$. Indeed, for powers of two it is dyadic of the form $2^{-j}$ and hence at most $1/512$. The powers of three are above the threshold. The remaining excesses have the form
-\[
- 2^{-a-k}\log(1+y/T_a),\qquad k=1,2,\quad y=1\ \text{or}\ T_b\ (0\le b<a).
-\]
-For $1\le a\le2$ these exceed $1/256$, and for $a\ge4$ use $y\le\sqrt{T_a}$. For $a=3$ only $y=16$, $k=1$ exceeds the claimed bound, and it exceeds $1/256$. Since $Y$ is odd, its summands are distinct and the smaller is at most $a_{i-2}\le256^t$. We obtain
-\[
- 267^t\le (256\cdot272)^{t/2}+256^t,
-\]
-false at $t=32$ and thereafter by division by $267^t$.
-\end{proof}
+\paragraph{Small examples.}
+Our computations suggest that the least $n\ge2$ for which $\ell(n)-\ell(n^2)\ge j$ is $267$, $203\,963$ and $228\,055\,139$ for $j=0,1,2$, respectively. The corresponding pairs of chain lengths $(\ell(n),\ell(n^2))$ appear to be $(8,8)$, $(11,10)$ and $(13,11)$.
 
 \section{Positive circuits and the cost of the input scale}
 Let $M_+(q)$ be the minimum gate count over $+,\times$ from $1,X$ for a polynomial $q\in\mathbb N_0[X]$ of positive degree. Define
