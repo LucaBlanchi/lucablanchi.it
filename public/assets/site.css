@@ -726,7 +726,6 @@ textarea:focus {
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: var(--muted);
   font-size: 1rem;
   margin: .25rem .25rem 0;
   scroll-margin-top: 9rem;
