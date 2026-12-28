@@ -1,7 +1,6 @@
 import { papers } from "./papers";
 
 // List subgroups in display order and papers in reading order within each list.
-// The index displays it bottom-up so revisions never move an article.
 const topics: Record<string, string[] | Record<string, string[]>> = {
   "Random polynomials and Galois theory": [
     "irreducibility-random-littlewood-polynomials",
@@ -114,7 +113,7 @@ export const paperTopics = Object.entries(topics).map(([title, lists]) => {
         remaining.delete(slug);
         return paper;
       });
-      return { heading, articles: articles.reverse() };
+      return { heading, articles };
     });
   return { title, groups };
 });
