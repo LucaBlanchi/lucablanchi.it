@@ -52,6 +52,7 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
       "planar-block-gluing-entropies",
       "cheeger-constants-random-walk-speeds",
       "spectral-radii-cayley-graphs-fixed-degree",
+      "finite-residual-spectral-fibres-cayley-graphs",
     ],
   },
   "Knot theory": ["alexander-quandle-colorings"],
