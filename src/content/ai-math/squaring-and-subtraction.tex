@@ -1,4 +1,4 @@
-% date: 2026-12-26
+% date: 2026-12-28
 % subject: math.NT
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
@@ -21,12 +21,12 @@
 \begin{document}
 \title[Addition--multiplication chains and squaring]{Addition--Multiplication Chains for Integers and Their Squares}
 \author{Luca Blanchi}
-\date{December 26, 2026}
+\date{December 28, 2026}
 \subjclass[2020]{Primary 11Y16; Secondary 68Q17}
 \keywords{Addition--multiplication chains, stable length, defects, subtraction}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $\ell(n)$ be the minimum number of additions and multiplications needed to obtain $n$ from $1$. We prove that $\ell(n)-\ell(n^2)$ is unbounded. Write $\ell_{\mathrm{st}}(n)$ for the eventual value of $\ell(n^{2^h})-h$. The number of squarings needed for stabilization is unbounded, and we give an effective upper bound in terms of the stable length and defect. For arbitrarily large $g$ there are infinitely many $n$ with $\ell(n)-\ell_{\mathrm{st}}(n)=g$.
+Let $\ell(n)$ be the minimum number of additions and multiplications needed to obtain $n$ from $1$. We prove that $\ell(n)-\ell(n^2)$ is unbounded even among integers whose squares have exactly seven ones in binary. Write $\ell_{\mathrm{st}}(n)$ for the eventual value of $\ell(n^{2^h})-h$. The number of squarings needed for stabilization is unbounded, and we give an effective upper bound in terms of the stable length and defect. For arbitrarily large $g$ there are infinitely many $n$ with $\ell(n)-\ell_{\mathrm{st}}(n)=g$.
 
 The proof uses the long runs of squarings forced by nearly maximal growth. For $T_t=2^{2^t}$ and a nonconstant monic integer polynomial $p$, we show that $\ell(p(T_t))-t$ is eventually constant if all coefficients of $p$ are nonnegative and tends to infinity otherwise. For $\ell_{\mathrm{st}}$ the corresponding criterion is that some positive integer power of $p$ have nonnegative coefficients.
 
@@ -79,9 +79,9 @@ where $\min\emptyset=\infty$. In this case $H(p(T_t))$ is eventually constant an
 The condition $\nu(p)<\infty$ is equivalent to the existence of an integer $k\ge1$ for which $p^k$ has nonnegative coefficients. Indeed, such a power has no positive real zero, so monicity gives $p(1)>0$. Handelman's theorem \cite{handelman} (see also \cite[Theorem 22]{sch}) then gives nonnegative coefficients for every sufficiently high power. Michelen and Sahasrabudhe \cite[Theorem 3]{ms} characterize this property in terms of $p$ itself. We retain the dyadic index $\nu(p)$ to bound the number of squarings needed for stabilization.
 
 \begin{theorem}\label{gains}
-The set of integers $g$ for which $\Delta(n)=g$ for infinitely many $n$ is unbounded. Both $H$ and $\ell(n)-\ell(n^2)$ are unbounded. For $G(X)=\max_{2\le n\le X}\Delta(n)$,
+The set of integers $g$ for which $\Delta(n)=g$ for infinitely many $n$ is unbounded. The stabilization time $H$ is unbounded. Put $G_1(X)=\max_{2\le n\le X}(\ell(n)-\ell(n^2))$ and $G(X)=\max_{2\le n\le X}\Delta(n)$. Then
 \[
- \frac{\log\log\log X}{\log\log\log\log X}\ll G(X)\le(1+o(1))\frac{\log X}{\log\log X}.
+ \frac{\log\log\log X}{\log\log\log\log X}\ll G_1(X)< G(X)\le(1+o(1))\frac{\log X}{\log\log X}.
 \]
 \end{theorem}
 Write $\tau(n)$ for the minimum cost when subtraction and negative intermediate values are allowed. Saranurak and Jindal \cite[Section 4]{r9} proved a saving of at least one operation on $T_t-1$ for large $t$. As a step towards deciding whether $\ell$ is polynomially bounded in $\tau$, they asked for a growing additive gap. We obtain a lower bound tending to infinity on the same sequence.
@@ -244,7 +244,7 @@ Finally for $p\ge0$ coefficientwise, the two sets of starting positions $je$ and
 Both offsets are bounded below by the growth bound. If $p$ has nonnegative coefficients, direct evaluation gives an upper bound for the ordinary offset. Lemma~\ref{scale} applied to its least recurrent value proves eventual constancy and rules out any bounded subsequence for a polynomial with a negative coefficient. If $\nu(p)$ is finite, evaluating $p^{2^{\nu(p)}}$ bounds the stable offset. Conversely, on any bounded subsequence of stable offsets pass to a fixed offset. Theorem~\ref{bound} gives $H=O_p(t)$ there, and Lemma~\ref{scale} bounds $H$. A fixed recurring $H$ now gives the ordinary criterion for $p^{2^H}$. When $\nu(p)$ is finite the horizons are uniformly bounded on the whole tail by the same contradiction argument. Taking the minimum of the finitely many offsets for these powers, each eventually constant or divergent, proves both assertions including constancy of the first minimizer.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{ordinary}
 The ordinary-length assertion of Theorem~\ref{polys} holds for any nonconstant integer polynomial of positive leading coefficient.
 \end{corollary}
 \begin{proof}
@@ -292,7 +292,7 @@ Every used suffix register has its support translatable into the output support:
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{gains}]
-For the quartic $P$ of the introduction the square has nonnegative coefficients. Thus $\ell(P(T_t)^2)\le t+O(1)$ and Lemma~\ref{negative} gives the claimed unbounded drop and lower bound on $G$, taking the largest $t$ with $P(T_t)\le X$. In fact both the one-step saving $1+\ell(P(T_t))-\ell(P(T_t)^2)$ and the total gain differ from the ordinary defect by $O(1)$.
+For the quartic $P$ of the introduction the square has nonnegative coefficients. Thus $\ell(P(T_t)^2)\le t+O(1)$ and Lemma~\ref{negative} gives the lower bound on $G_1$, taking the largest $t$ with $P(T_t)\le X$. Since $\ell_{\mathrm{st}}(n)\le\ell(n^2)-1$, we have $G_1(X)+1\le G(X)$. In fact both the one-step saving $1+\ell(P(T_t))-\ell(P(T_t)^2)$ and the total gain differ from the ordinary defect by $O(1)$.
 
 For persistence, let $q_s(X)=P(X+T_s)$. Its coefficients are positive for large $s$ by Taylor expansion. For each fixed such $s$, Theorem~\ref{polys} gives an eventual gain $g_s$ independent of $t$. The stable offset is bounded above uniformly in $s$, since $T_s$ is available while constructing $T_t$ for $t>s$ and $P^2(T_t+T_s)$ costs $t+O(1)$. Proposition~\ref{constant} and Lemma~\ref{negative} therefore give
 \[
@@ -310,23 +310,70 @@ Finally choose $L\ge4$ and consider
 For $2j<L$ the coefficient of $X^L$ in $R_L^j$ is $-j$. Choose a power of two $k\ge2L-4$. In degrees $k\le n\le(2L-1)k$ the coefficient in $R_L^k$ has positive leading term in $A$ of degree $k$: using $i$ high choices realizes every degree in $[k+i(2L-3),2k+i(2L-3)]$, and these intervals leave no gaps. For $n<k$ the leading degree in $A$ is $n$, attained with $n$ linear terms and constants, and symmetry handles the other end. Thus $A>7^k$ suffices by the absolute coefficient sum bound. The finite indices $\nu(R_L)$ are unbounded, proving the horizon claim by Theorem~\ref{polys}. For any prescribed $J\ge1$ choose such an index $v\ge J$ and replace $R_L$ by $R_L^{2^{v-J}}$. The ordinary defect then first becomes bounded at squaring $J$, with an unbounded drop at that step as $t\to\infty$.
 \end{proof}
 
-\paragraph{A small exact gain.}
-At least one of $267,71289=267^2$ has gain one. Both lengths equal eight, as witnessed by
+\paragraph{Squares with seven ones.}
+The saving $\ell(n)-\ell(n^2)$ can tend to infinity even when $\delta(n^2)$ stays bounded and the binary expansion of $n^2$ has exactly seven ones. Indeed, put
 \[
- (1,2,4,16,256,260,264,266,267),\quad (1,2,4,8,9,81,89,7921,71289).
+ F(X)=1+2X-2X^2+4X^3+4X^4.
 \]
-Here is the complete exclusion of shorter chains in Python.
+Then $F(X)^2=1+4X+28X^4+32X^7+16X^8$. At $X=T_t$ the five binary blocks are disjoint for large $t$, and $28=16+8+4$. Corollary~\ref{ordinary} gives $\ell(F(T_t))-t\to\infty$, whereas $\ell(F(T_t)^2)=t+O(1)$.
+
+\begin{proposition}\label{tie}
+The least $n\ge2$ with $\ell(n^2)\le\ell(n)$ is $267$. Moreover,
+\[
+ \ell(267)=8,\qquad \ell(267^{2^h})=h+7\quad(h\ge1).
+\]
+In particular $H(267)=\Delta(267)=1$.
+\end{proposition}
+\begin{proof}
+The two chains
+\[
+ (1,2,4,16,256,260,264,266,267),\quad (1,2,4,8,9,81,89,7921,71289)
+\]
+have the same length. To prove minimality and exclude earlier ties we tabulate all values up to $267^2$ attainable in eight operations or fewer. A second search checks all increasing prefixes through step ten with $a_{10}\ge267^{16}$. None contains a value of the form $3^u89^v$ with $u\ge0$, $v\ge1$. Since $a_{10}\le2^{512}$, any such value would divide $267^{512}$. Here is the full Python code.
 \begin{verbatim}
-def possible(n, a=(1,2)):
-    left = 8-len(a)
-    if a[-1] == n: return True
-    if left == 0 or a[-1]**(1 << left) < n: return False
-    return any(possible(n, a+(x,)) for x in
-               {x for i,u in enumerate(a) for v in a[:i+1]
-                  for x in (u+v,u*v) if a[-1] < x <= n})
-assert not possible(267) and not possible(71289)
+def nexts(a):
+    return {x for u in a for v in a for x in (u+v,u*v) if x>a[-1]}
+cost={2:1}
+def visit(a):
+    if len(a)>8: return
+    for x in nexts(a):
+        if x<=267**2:
+            cost[x]=min(cost.get(x,9),len(a))
+            visit(a+(x,))
+visit((1,2))
+assert max(cost[n] for n in range(2,268))==8
+assert all(cost[n]<cost.get(n*n,9) for n in range(2,267))
+assert cost[267]==cost[267**2]==8
+
+def scan(a):
+    if a[-1]**(1<<(11-len(a))) < 267**16: return 0
+    if len(a)<11: return sum(scan(a+(x,)) for x in nexts(a))
+    assert all(x%89 or 267**512%x for x in a)
+    return 1
+assert scan((1,2))==19457
 \end{verbatim}
-The pruning uses maximal growth by squaring. Growth gives $\ell_{\mathrm{st}}(267)\ge5$. Equality would give an odd number of defect strictly between zero and one on this orbit. By \cite[Theorem 1.2]{r10} the odd possibilities are powers of three or dyadic powers of $T_a+1$ with $a\ge1$, the latter prime to three. Neither contains both factors $3,89$. Thus $\ell_{\mathrm{st}}(267)$ is six or seven, and $\ell_{\mathrm{st}}(267^2)=1+\ell_{\mathrm{st}}(267)$ proves the assertion.
+
+Squaring from $267^2$ gives the upper bound. If a shorter chain existed, further squaring would give arbitrarily large $h$ with a shortest increasing chain of length $r\le h+6$. Maximal growth gives $a_{10}\ge267^{16}$, justifying the pruning in the second search. Hence the last addition occurs at some step $i\ge11$, since subsequent products alone would need a factor divisible by $89$ in the prefix.
+
+Put $t=2^{i-6}$ and $Y=a_i$. Then
+\[
+ 267^t\le Y\le 2a_{i-1}\le 2^{16t+1},\qquad
+ a_{i-1}\ge267^t/2>256^t.
+\]
+The normalized values $2^{1-j}\log a_j$ are nonincreasing for $j\ge1$, so they exceed $1/2$ for $1\le j<i$. Hence each such $a_j$ has length $j$ and defect less than one. By \cite[Theorem 1.2]{r10} the odd ones are powers of three or dyadic powers of $T_a+1$ for $a\ge1$. None is divisible by $89$, since $2$ has order $11$ modulo $89$.
+
+The product suffix thus uses $Y=3^u89^v$ as its only source of $89$. Expanding the products gives $2^h/v$ copies of $Y$, at most $2^{r-i}$. Thus $v$ is a power of two, $v\ge 2^{h-r+i}\ge t$ and $u\le v$. The upper bound on $Y$ leaves $v=t$ or $2t$. If $v=2t$, then $u<v$ and an earlier pure power of three greater than one is needed. By the same classification its normalized value is at most $(\log 3)/2$ (the two families have normalized values $(\log 3)/2$ and $(\log 27)/8$). This gives $Y\le2\cdot3^{8t}<89^{2t}$ for $t\ge32$. Thus $v=t$, forcing $Y=267^t$.
+
+Finally the normalized value of $a_{i-1}$ is less than $(\log267)/16<1/2+1/256$. In the classification the excess over $1/2$ below this threshold is at most $\log(17/16)/32$. Indeed, for powers of two it is dyadic of the form $2^{-j}$ and hence at most $1/512$. The powers of three are above the threshold. The remaining excesses have the form
+\[
+ 2^{-a-k}\log(1+y/T_a),\qquad k=1,2,\quad y=1\ \text{or}\ T_b\ (0\le b<a).
+\]
+For $1\le a\le2$ these exceed $1/256$, and for $a\ge4$ use $y\le\sqrt{T_a}$. For $a=3$ only $y=16$, $k=1$ exceeds the claimed bound, and it exceeds $1/256$. Since $Y$ is odd, its summands are distinct and the smaller is at most $a_{i-2}\le256^t$. We obtain
+\[
+ 267^t\le (256\cdot272)^{t/2}+256^t,
+\]
+false at $t=32$ and thereafter by division by $267^t$.
+\end{proof}
 
 \section{Positive circuits and the cost of the input scale}
 Let $M_+(q)$ be the minimum gate count over $+,\times$ from $1,X$ for a polynomial $q\in\mathbb N_0[X]$ of positive degree. Define

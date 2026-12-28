@@ -87,6 +87,7 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
     "derived-sets-addition-chain-defects",
     "unbounded-stabilization-gains",
     "squaring-and-subtraction",
+    "comparing-polynomial-values",
     "largest-classes-tropical-matrix-identities",
     "mahler-measures-monomial-specialization",
     "ordered-factorizations",
