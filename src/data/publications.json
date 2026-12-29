@@ -60,7 +60,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03038v1",
     "lean": {
       "project": "derived-sets-addition-chain-defects",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "edd06062943b38227573702a20277715e4bd9305"
     }
   },
   "dirichlet-eigenvalues": {
@@ -100,14 +100,14 @@
     "hexagon": "https://hexagonmath.org/abs/2612.07368v2",
     "lean": {
       "project": "green-tao-relative-removal",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "edd06062943b38227573702a20277715e4bd9305"
     }
   },
   "hilbert-fifth-problem": {
     "hexagon": "https://hexagonmath.org/abs/2612.07413v2",
     "lean": {
       "project": "hilbert-fifth-problem",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "edd06062943b38227573702a20277715e4bd9305"
     }
   },
   "homomorphism-counting-pushouts": {
@@ -335,7 +335,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03210v1",
     "lean": {
       "project": "strong-siblings-finite-p-groups",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "edd06062943b38227573702a20277715e4bd9305"
     }
   },
   "subgroup-growth-virtually-free-groups": {
