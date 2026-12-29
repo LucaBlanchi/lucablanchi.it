@@ -13,6 +13,21 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public/ai-math/checks'
 
 
+def matches_snapshot(manuscript, snapshot, spec):
+    if manuscript == snapshot:
+        return True
+    # A reviewed abstract revision must leave the entire rest of the source unchanged.
+    digest = spec.get('reviewedAbstractSha256')
+    if not digest:
+        return False
+    pattern = rb'\\begin\{abstract\}(.*?)\\end\{abstract\}'
+    current, original = [list(re.finditer(pattern, tex, re.S)) for tex in (manuscript, snapshot)]
+    return (len(current) == len(original) == 1
+            and hashlib.sha256(current[0][1]).hexdigest() == digest
+            and manuscript[:current[0].start()] == snapshot[:original[0].start()]
+            and manuscript[current[0].end():] == snapshot[original[0].end():])
+
+
 def archive(repo, slug, spec):
     project, commit = spec['project'], spec['commit']
     paths = ['LICENSE', project]
@@ -44,7 +59,7 @@ def archive(repo, slug, spec):
                 raise ValueError(f'Invalid snapshot file {name}')
         source = (ROOT / snapshot['source']).read_bytes()
         manuscript = re.sub(rb'\A(?:% (?:date|lean|scope|subject|cross-list): [^\n]*\n)+', b'', source)
-        if manuscript != read('paper/main.tex') or b'% lean: ' not in source:
+        if not matches_snapshot(manuscript, read('paper/main.tex'), spec) or b'% lean: ' not in source:
             raise ValueError(f'Review the statement correspondence and snapshot for {slug}')
         if z.testzip() or any({'.lake', '.git', '__pycache__'} & set(Path(n).parts)
                               or n.endswith(('.pyc', '.olean')) for n in z.namelist()):

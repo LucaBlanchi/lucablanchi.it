@@ -80,6 +80,11 @@ in the paper and test the commands from a fresh extraction of each archive.
 
 ## Lean supplements and public records
 
+Set `% lean: full` for the main results, `partial` for a substantive part
+and `selected` for individual lemmas or auxiliary arguments. Only the first
+two show badges. For all three, describe the exact statements, assumptions
+and omissions in `% scope:`. All three include the download and GitHub link.
+
 Use src/data/publications.json for published Hexagon and Palomar record URLs.
 Omit pending records and never include private submission URLs. The optional
 lean entry names a project and a full commit from LucaBlanchi/lean-formalizations.
@@ -97,6 +102,11 @@ files. Astro checks the embedded Git commit and checksum without needing the
 sibling repository. Commit the manifest, ZIP and checksum together. The
 historical ZIPs remain available through earlier commits. To revise a paper
 with a Lean badge, check statement coverage before updating its snapshot.
+For a reviewed abstract-only edit, an existing release can retain its original
+snapshot. Set `lean.reviewedAbstractSha256` to the SHA-256 of the current
+bytes between the abstract delimiters, including whitespace. The archive
+check still requires every byte outside the abstract to match. Remove the
+field when refreshing the snapshot.
 
 ## Changing the design
 

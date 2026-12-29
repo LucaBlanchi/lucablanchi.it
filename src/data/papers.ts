@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import records from "./publications.json";
 
 interface Publication {
-  lean?: { project: string; commit: string };
+  lean?: { project: string; commit: string; reviewedAbstractSha256?: string };
   hexagon?: string;
   palomar?: string;
 }
@@ -71,7 +71,8 @@ function loadPaper(path: string, source: string) {
       (palomar && !palomar.startsWith("https://palomar-registry.org/"))) {
     throw new Error("Expected public publication URLs for " + slug);
   }
-  if (hasLean !== Boolean(info.formalization) || (hasLean && !info.leanScope)) {
+  if (hasLean !== Boolean(info.formalization) ||
+      (hasLean && (!info.leanScope?.trim() || !["full", "partial", "selected"].includes(info.formalization ?? "")))) {
     throw new Error(`Lean verification requires both a supplement and explicit coverage in ${path}`);
   }
   return {
