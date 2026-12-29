@@ -60,7 +60,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03038v1",
     "lean": {
       "project": "derived-sets-addition-chain-defects",
-      "commit": "edd06062943b38227573702a20277715e4bd9305"
+      "commit": "aa5d4e7062555caa6674e04bbd91ddc598752038"
     }
   },
   "dirichlet-eigenvalues": {
@@ -100,14 +100,14 @@
     "hexagon": "https://hexagonmath.org/abs/2612.07368v2",
     "lean": {
       "project": "green-tao-relative-removal",
-      "commit": "edd06062943b38227573702a20277715e4bd9305"
+      "commit": "aa5d4e7062555caa6674e04bbd91ddc598752038"
     }
   },
   "hilbert-fifth-problem": {
     "hexagon": "https://hexagonmath.org/abs/2612.07413v2",
     "lean": {
       "project": "hilbert-fifth-problem",
-      "commit": "edd06062943b38227573702a20277715e4bd9305"
+      "commit": "aa5d4e7062555caa6674e04bbd91ddc598752038"
     }
   },
   "homomorphism-counting-pushouts": {
@@ -154,7 +154,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.07312v2",
     "lean": {
       "project": "lamplighter-kernel-dimensions",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "aa5d4e7062555caa6674e04bbd91ddc598752038"
     }
   },
   "largest-classes-tropical-matrix-identities": {
@@ -307,7 +307,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.10263v1",
     "lean": {
       "project": "spectral-radii-cayley-graphs-fixed-degree",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "aa5d4e7062555caa6674e04bbd91ddc598752038"
     }
   },
   "squaring-and-subtraction": {
@@ -335,7 +335,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03210v1",
     "lean": {
       "project": "strong-siblings-finite-p-groups",
-      "commit": "edd06062943b38227573702a20277715e4bd9305"
+      "commit": "aa5d4e7062555caa6674e04bbd91ddc598752038"
     }
   },
   "subgroup-growth-virtually-free-groups": {
