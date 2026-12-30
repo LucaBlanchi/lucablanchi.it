@@ -93,6 +93,7 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
       "squaring-and-subtraction",
       "comparing-polynomial-values",
       "rigidity-rounded-definable-functions",
+      "entropy-profiles-addition-multiplication-chains",
     ],
     "Integer complexity": [
       "stabilization-integer-complexity",
