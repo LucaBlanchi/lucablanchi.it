@@ -31,7 +31,11 @@
 \keywords{Addition chains, shortest addition chains, concentration, stabilization}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $\ell(n)$ be the minimum length of an addition chain for $n$. For $n$ uniform on the integers in $[2^N,2^{N+1})$ and $L=\log_2 N$, we show that $\ell(n)=N+N/L+O(N/L^2)$ with probability tending to one. The upper bound holds throughout the interval and uses intermediate sums from earlier blocks of digits. Any limiting law for $(\ell(n)-N-N/L)L^2/N$ is a point mass. We give a quantitative criterion for convergence in terms of local means. Averaged over $X\le N<2X$, the standard deviation is $O(X^{2/3}/\log X)$. We bound all higher moments and compare the fluctuations with the saving over repeated doubling. Weighting the multipliers by the von Mangoldt function and using a fixed zero-free half-plane for the Riemann zeta function improves this bound to $O(\log X/\log\log X)$.
+Let $\ell(n)$ be the length of a shortest addition chain for $n$, and put $L=\log_2 N$. We prove that every integer $2^N\le n<2^{N+1}$ satisfies
+\[
+ \ell(n)\le N+N/L+(c+o(1))N/L^2,
+\]
+where $c=0.653607275\ldots$ is an explicit constant. By choosing the positions of additions between doublings, we obtain two intermediate sums per insertion for later use. For $n$ uniform on this interval, put $V_N=(\ell(n)-N-N/L)L^2/N$. The laws of $V_N$ are tight and converge if and only if the Ces\`aro means of $\mathbb E V_N$ converge. Any such limit law is a point mass. We do not know whether these means converge. We bound the moments of $V_N$ about its median on average over $X\le N<2X$. The average standard deviation of $\ell(n)$ is $O(X^{2/3}/\log X)$. Weighting auxiliary multipliers by the von Mangoldt function improves this bound to $O(\log X/\log\log X)$ if all nontrivial zeros of the Riemann zeta function satisfy $\Re s\le1-\delta$ for some fixed $\delta>0$.
 \end{abstract}
 \maketitle
 
@@ -95,11 +99,11 @@ Every weak limit of the full sequence is a point mass. If $\alpha=\liminf b_N$ a
 All subsequential limits are supported on $[\alpha,\beta]$, and every $\delta_c$ with $c$ in this interval occurs along a subsequence.
 \end{theorem}
 
-We do not know whether $\alpha=\beta$. Section~\ref{sec:median} shows how multiplication controls the upward motion of the median, which is enough for the Ces\`aro criterion. Section~\ref{sec:stab} relates the fluctuations at a single exponent to the savings from stabilization. Section~\ref{sec:zeros} rules out convergence on bounded scales and uses a different choice of multipliers to relate the possible scales to the zeros of $\zeta$.
+We do not know whether $\alpha=\beta$. The proof of the uniform bound occupies Sections~\ref{sec:location} and~\ref{app:upper} and Appendix~A. The concentration argument starts in Section~\ref{sec:transfer}. Section~\ref{sec:median} shows how multiplication controls the upward motion of the median, which is enough for the Ces\`aro criterion. Section~\ref{sec:stab} relates the fluctuations at a single exponent to the savings from stabilization. Section~\ref{sec:zeros} rules out convergence on bounded scales and uses a different choice of multipliers to relate the possible scales to the zeros of $\zeta$.
 
 \section{Counting and a first construction}\label{sec:location}
-Write $F(N,k)=\#\{x\in{\mathcal D}_N:S_N(x)\le k\}$ and
-$\ell_{\st}(x)=\min_{u\ge0}(\ell(2^u x)-u)$. The minimum exists by monotonicity and the lower bound. Let $F_{\st}$ use this length instead. We use two counting estimates.
+For integers $N,k\ge1$ write $F(N,k)=\#\{x\in{\mathcal D}_N:S_N(x)\le k\}$ and
+$\ell_{\st}(x)=\min_{u\in\mathbb Z_{\ge0}}(\ell(2^u x)-u)$. The minimum exists by monotonicity and the lower bound. Let $F_{\st}$ use this length instead. We use two counting estimates.
 \begin{equation}\label{upperF}
  F(N,k)\le F_{\st}(N,k)\le (CN)^k\qquad(k\ge1).
 \end{equation}
@@ -234,7 +238,7 @@ A later band starts after $a+t$ bits following the leading one. Set
 \[
  d=\min(a,t-\Delta/2).
 \]
-Use the states retained from all earlier generations in bands ending by exponent $d$, excluding ordinary bands but including those supplied by the initial collection. If $d<N/T^{3/2}$ use an independent initial collection instead. We call the former bands regular. In a regular band the available length is at least $d-a_0-O(J\Delta)=d(1-o(T^{-1/4}))$. No band uses states produced in its own generation. A state formed by the end of exponent $b$ is less than $2^{b+1}$, since subsequent doublings alone must fit in the final prefix of that generation. Thus the available values are below $2^{d+1}$, a bound also satisfied by the small auxiliary entries below.
+If $d\ge N/T^{3/2}$, call the band regular. It may use the states retained from all nonordinary bands of earlier generations ending by exponent $d$, including bands that used the initial collection. When $d<N/T^{3/2}$, use only the initial collection. We sample this collection once, in generation zero, and share it among all bands that need it. In a regular band the available length is at least $d-a_0-O(J\Delta)=d(1-o(T^{-1/4}))$. No band uses states produced in its own generation. A state formed by the end of exponent $b$ is less than $2^{b+1}$, since subsequent doublings alone must fit in the final prefix of that generation. Thus the available values are below $2^{d+1}$, a bound also satisfied by the small auxiliary entries below.
 
 \subsection{Descriptions and their evaluation}
 Take
@@ -331,7 +335,7 @@ Use \eqref{upperF} and \eqref{lowerF} for $k\le N/(2L)$. Above this range put $M
 A set of short chains in one dyadic interval supplies short chains for many integers in a larger interval. To see this, write a target as a short multiplier times one of the given endpoints plus a remainder. On a logarithmic scale multiplication acts by translation. The Fourier estimate below makes the exceptional set small without any hypothesis on how the original endpoints are distributed.
 
 \begin{lemma}[Multiplicative transfer]\label{transfer}
-Suppose $A\subset{\mathcal D}_N$ has density $\delta>0$ and $S_N\le k$ on $A$. For $N^{2/3}\le m\le N$, we have $S_{N+m}\le k+Cm/\log m$ outside a proportion at most
+Suppose $A\subset{\mathcal D}_N$ has density $\delta>0$ and $S_N\le k$ on $A$. For sufficiently large $N$ and $N^{2/3}\le m\le N$, we have $S_{N+m}\le k+Cm/\log m$ outside a proportion at most
 \begin{equation}\label{exception}
  C\big(\delta^{-1}\exp(-cm^3/N^2)+\delta^{-2}2^{-N}\big).
 \end{equation}
@@ -415,7 +419,7 @@ The first moment bound of Theorem~\ref{B} implies
 \begin{equation}\label{mad}
  \frac1X\sum_{X\le N<2X}{\mathbb E}|V_N-b_N|\ll X^{-1/3}\log X .
 \end{equation}
-In particular the number of exponents in this range with ${\mathbb E}|V_N-b_N|>1/\log X$ is $O(X^{2/3}\log^2 X)$. Summing over dyadic ranges gives a set of density zero. There is a useful consequence even without a bound on $b_N$. For any deterministic centring and any denominator growing faster than $N^{2/3}/\log N$, some subsequence has normalised deviation from its own median tending to zero. If the laws converge globally, tightness forces a bounded subsequence of those normalised medians. Thus the limit must be a point mass. The same necessity holds for a putative limit under uniform sampling up to $Y$, with the appropriate normalisation at each integer, by subtracting the cumulative laws at consecutive powers of two.
+In particular the number of exponents in this range with ${\mathbb E}|V_N-b_N|>1/\log X$ is $O(X^{2/3}\log^2 X)$. Summing over dyadic ranges gives a set of density zero. There is a useful consequence even without a bound on $b_N$. For any deterministic centring and any denominator growing faster than $N^{2/3}/\log N$, some subsequence has normalised deviation from its own median tending to zero. If the laws converge globally, tightness forces a bounded subsequence of those normalised medians. Thus the limit must be a point mass. The same conclusion holds for uniform sampling on $1\le x<Y$ if the centring and scale are fixed on each shell $\mathcal D_N$ and satisfy the same growth condition on the scale. Indeed, writing $\mu_Y$ for the cumulative law, the law on $\mathcal D_N$ is $2\mu_{2^{N+1}}-\mu_{2^N}$.
 
 \begin{lemma}[Neighbouring medians]\label{sandwich}
 Write $D=\log X$, $\rho_X=D/X^{1/3}$ and $P_j(p)=Q_{V_j}(p)$, where $Q_Y$ denotes the quantile function of a random variable $Y$. For $X/2\le j\le 3X$ and $0<p\le1/4$ put
@@ -594,7 +598,7 @@ additional operations as $s\to\infty$. Enlarge the bound on small $s$ if needed.
 \begin{proof}
 Set $B=\lfloor\log s-2\log\log s\rfloor$. For a positive residual $v$, choose the first chain value $a$ strictly greater than $v/2^B$. If $a=1$, take the remaining digit $v<2^B$ and stop. Otherwise $a\le2v/2^B$ by the growth bound. Subtract $\lfloor v/a\rfloor a$ in the choice of instructions. The digit is less than $2^B$, and the residual decreases by a factor at least $2^{B-1}$ until zero. This expresses $r$ as a sum of at most $s/(B-1)+O(1)$ digit multiples of existing values.
 
-For each digit sum all assigned values into a bucket $B_j$. This takes at most one addition per term. Obtain $\sum j B_j$ by descending cumulative sums of the buckets and adding those sums, using $O(2^B)$ additions. Omit zeros, add the result to $y$, and sort the resulting positive program. The bound follows without a power-of-two assumption on the initial chain.
+Group the terms by digit, as in the exponentiation method of Yao \cite{Yao}. For each digit $j$ let $B_j$ be the sum of the chain values assigned to it. This takes at most one addition per term. Obtain $\sum j B_j$ by descending cumulative sums of the buckets and adding those sums, using $O(2^B)$ additions. Omit zeros, add the result to $y$, and sort the resulting positive program. The bound follows without a power-of-two assumption on the initial chain.
 \end{proof}
 
 \begin{proposition}[Comparison of quantiles]\label{coupling}
@@ -732,7 +736,7 @@ under dyadic comparability alone. The same applies to any limiting law with heav
 \subsection{Weighted multipliers}
 The transfer in Section~\ref{sec:transfer} uses all integers in a dyadic interval. We now weight the multipliers by the von Mangoldt function $\Lambda$. A smooth window cancels the contribution of the pole of $\zeta$ at every nonzero frequency. The distance of the zeros from the line $\Re s=1$ then controls the shift needed for transfer.
 
-The fixed-strip estimate below needs only the quasi-Riemann hypothesis, namely $\Re\rho\le1-\delta$ for some $\delta>0$ and all nontrivial zeros $\rho$. Theorem~1.1 of \cite{QRH} gives $\delta=1/8$. The stronger result in \cite[Theorem 1.1]{ERH} for the field $\mathbb Q$ gives $\delta=1/2$. We state the dependence on zeros up to finite height so that the transfer estimate can be used independently of either result.
+The fixed-strip estimate below needs only the quasi-Riemann hypothesis, namely $\Re\rho\le1-\delta$ for some $\delta>0$ and all nontrivial zeros $\rho$. Theorem~1.1 of the preprint \cite{QRH} states this with $\delta=1/8$. The stronger result in \cite[Theorem 1.1]{ERH} for the field $\mathbb Q$ gives $\delta=1/2$. We state the dependence on zeros up to finite height so that the transfer estimate can be used independently of either result.
 
 Write $\sigma_N^2=\operatorname{Var}(S_N)$ and put
 \[
@@ -774,7 +778,7 @@ By Mellin inversion and a contour shift from $2$ to $-1/2$,
 \end{align*}
 where the sum counts nontrivial zeros with multiplicity.
 
-We give details of uniformity since $|t|$ can be exponential in $X$. The classical local estimates for $\zeta'/\zeta$ and the zero count \cite[Chapter IX]{Titchmarsh} give $O(\ln(2+|v|))$ zeros with $|\gamma-v|\le1$. For fixed $t$ take horizontal sides at heights $t\pm V$ with $V\to\infty$ at distance $\gg1/\ln V$ from the ordinates. On these sides the logarithmic derivative is $O(\ln^2 V)$ by its expansion over the nearby zeros. The horizontal integrals vanish by rapid decay of $\widehat w$ in the strip. On the new line the functional equation and absolute convergence at real part $3/2$ bound the derivative ratio by $O(\ln(2+|\Im s-t|))$, giving the stated remainder.
+We give details of uniformity since $|t|$ can be exponential in $X$. The classical local estimates for $\zeta'/\zeta$ and the zero count \cite[Chapter IX]{Titchmarsh} give $O(\ln(2+|v|))$ zeros with $|\gamma-v|\le1$. For fixed $t$ take horizontal sides at heights $t\pm V$, choosing $V\to\infty$ so that $|\pm V-\gamma|\gg1/\ln V$ for every zero ordinate $\gamma$. Such a $V$ exists in each sufficiently large unit interval by the local count and symmetry of the zeros. On these sides the logarithmic derivative is $O(\ln^2 V)$ by its expansion over the nearby zeros. The horizontal integrals vanish by rapid decay of $\widehat w$ in the strip. On the new line the functional equation and absolute convergence at real part $3/2$ bound the derivative ratio by $O(\ln(2+|\Im s-t|))$, giving the stated remainder.
 
 For $|j|\le 2^{3N}$ we have $|t|\ll2^{9X}$. Each zero up to height $T_0=2^{10X}$ contributes in absolute value at most
 $C B^{1-\delta_X}(1+|\gamma+t|)^{-3}$. Summing over unit intervals costs $O(\ln(2+|t|))$. The remaining zeros contribute $O(B T_0^{-2}\ln T_0)$ since $|\gamma+t|\ge|\gamma|/2$ there for large $X$. At $j=0$ the sum over $d$ is asymptotic to $B\ln 2$ by the prime number theorem, independently of $\delta_X$.
@@ -783,7 +787,9 @@ Normalise the weights $\Lambda(d)w(d/B)$ to a probability measure on $\log d\bmo
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{weighted}]
-Write $D=\log X$. If $h>X^{9/10}$, \eqref{highmom} with $r=2$ gives the variance bound and Cauchy--Schwarz gives the first bound. Otherwise take $p=X^{-4}$ and $R=h/\log h$. By Lemma~\ref{weightedtransfer} with $m=h$, any density at least $p$ leaves fewer than a proportion $p$ of exceptions. Thus
+Write $D=\log X$. First suppose $h>X^{9/10}$. The full-interval estimate of Section~\ref{sec:transfer} gives a mean standard deviation of $O(X^{2/3}/D)$, which suffices for the first bound. Since $\sigma_N\ll X/D$ by \eqref{brauer}, the mean variance is $O(X^{5/3}/D^2)=O(hX/D^4)$.
+
+Now suppose $h\le X^{9/10}$ and take $p=X^{-4}$ and $R=h/\log h$. In Lemma~\ref{weightedtransfer} with $m=h$ and density at least $p$, the exceptional proportion is $O(X^{6-2K}+X^8 2^{-N})<p$ for $K>5$ and large $X$. Applying the lemma from $N-h$ to $N$ and from $N$ to $N+h$ gives
 \begin{equation}\label{weightedwidth}
  Q_N(1-p)-Q_N(p)\le q_{N-h}-q_{N+h}+CR .
 \end{equation}
@@ -855,7 +861,7 @@ In the centred expansion an index occurring just once in a row kills the term on
 For each shift $x$ and specified vector of extended descriptions use as $f(z)$ the probability of this vector when compiling $(x-z)\bmod 2^U$, averaging all internal coins. By \eqref{sizeK} there are at most $2^{3W_*}$ possibilities per block. The number of tests is bounded by $2^{U+20hW_*+O(h\log U)}$. With $p=\ceil{L^6}$ and tolerance $2^{-50hW_*}$, Markov's inequality gives failure probability $2^{-\Omega(ph^2L)}$ per test. The union bound and summation over the atoms prove the assertion.
 \end{proof}
 
-For at most $2(h+1)$ specified groups and a total of at most $6(h+1)$ blocks, the error is at most $\epsilon_0=2^{-10hW_*}$ by successive conditioning in compilation order. This works across bands because the dictionaries are fixed before the generation and every incoming shift is covered. In overlapping triples we take the product law on distinct blocks only. Modulo $2^{W_*}$ the states in question depend just on those triples. By \eqref{flat} and the lemma the expected fraction of groups with a failure is at most $4(U/W)L^{-30}+\epsilon_0=o(L^{-26})$, and the expected fraction of failed blocks is at most $4L^{-30}+\epsilon_0$. By Markov, except with probability $O(TL^{-26})$ per band, retention succeeds and at most a fraction $L^{-2}$ of blocks require ordinary windows.
+For at most $2(h+1)$ specified groups and a total of at most $6(h+1)$ blocks, the error is at most $\epsilon_0=2^{-10hW_*}$ by successive conditioning in compilation order. This works across bands because the dictionaries are fixed before the generation and every incoming shift is covered. In overlapping triples we take the product law on distinct blocks only. Modulo $2^{W_*}$ the states in question depend just on those triples. For failure of a whole group we instead apply the lemma to one block at a time and take a union bound. The total error is at most $(U/W)2^{-20hW_*}\le\epsilon_0$. Thus by \eqref{flat} the expected fraction of groups with a failure is at most $4(U/W)L^{-30}+\epsilon_0=o(L^{-26})$, and the expected fraction of failed blocks is at most $4L^{-30}+\epsilon_0$. By Markov, except with probability $O(TL^{-26})$ per band, retention succeeds and at most a fraction $L^{-2}$ of blocks require ordinary windows.
 
 \subsection{Two estimates for partial sums}
 We now prove the estimates that justify reuse. For each of $l\le h+1$ terms prescribe a class through generation $i$ and draw a uniform label independently with replacement. Consider
@@ -886,7 +892,7 @@ Assume the history through generation $i-1$ is good and the current dictionaries
 \]
 Indeed, fix the schedule and classes. For $\nu=0$, the suffix at positions $u_k-u_j$ has $F(g)$ at most $m_iL+m_iL/8+O(hT)$, by evaluating at the positions and at $g$. For $\nu=1$ all positive suffix positions fall by one and the suffix precision decreases to $g-1$. The maximum defining $F$ cannot increase. Replacing sampling without replacement by independent draws costs a density factor at most two, hence a collision factor at most four. Apply \eqref{rough} at the preceding generation to the low $g-\nu$ bits and use the independent uniform high bits. Since $E_{i-1}\le4m_iL/60$, this proves the bound, also after mixing by convexity. At generation zero use $D_0=0$ and independent uniform entries. In all cases projection to $v$ bits increases collision by at most $2^{W_*-v}$ by Cauchy--Schwarz.
 
-We estimate the expectation of each collision times the indicator of successful retention, without conditioning on which candidates were retained. Expand the two lists of draws. For new classes enlarge sums over retained groups to all candidates with only the sampled block successes required. The deterministic denominators cost $2^{O(h)}$ in total, even for repeated draws. Lemma~\ref{masks} then permits the ideal experiment with additive error $2^{O(h)}\epsilon_0$. Under that experiment distinct new groups are independent. Freeze the entire contribution of groups used at least twice across the two lists. For a group appearing once use the reference law at cost at most two.
+We estimate the expectation of each collision times the indicator of successful retention, without conditioning on which candidates were retained. Expand the two lists of draws. For each realisation with successful retention, the map from retained ranks to candidate indices is injective and preserves the equality pattern of the draws. Thus we can enlarge the sum to all candidate tuples with that pattern and keep only the success indicators of the sampled blocks. The deterministic denominators cost $2^{O(h)}$ in total, even for repeated draws. Lemma~\ref{masks} then permits the ideal experiment with additive error $2^{O(h)}\epsilon_0$. Under that experiment distinct new groups are independent. Freeze the entire contribution of groups used at least twice across the two lists. For a group appearing once use the reference law at cost at most two.
 
 If $r_b$ terms on side $b=1,2$ belong to repeated new groups, the cost of their coincidences is at most
 \[
@@ -913,9 +919,11 @@ It remains to justify \eqref{flat} itself. At generation $i$ prepare the fresh l
 
 If the two indices at shift zero differ, integration over one unused uniform entry gives exactly $2^{-W}$ conditional collision. If they agree but some other fresh indices differ, integrate the first differing entry to bound the total by $R^{-1}2^{-W+m}$. The diagonal of identical descriptions costs at most $1/K$. These estimates preserve the factor ${\mathbb P}(G)$ in the leading term, needed when subtracting the uniform collision.
 
-Agreement of all fresh indices costs $R^{-m}=2^{-mL+O(mT)}$. Fix the schedules and class assignments of the other terms. Within each description their groups are distinct. Descend from the most recent generation to the first $p<i$ at which the two collections do not cancel as identical group indices, internal labels and shifts. If none exists the descriptions were identical, since positions are increasing. This descent uses indices in the retained lists only. The cost of the $r_0$ already cancelled pairs is at most $2^{-r_0L+O(hT)}$. We may drop success indicators after generation $p$, since the cancelled values play no role and the denominators on success are fixed. Condition now on a good history through $p-1$, with the dictionaries for $p$ fixed if $p>0$.
+Agreement of all fresh indices costs $R^{-m}=2^{-mL+O(mT)}$. Fix the schedules and class assignments of the other terms. Within each description their groups are distinct. Descend from the most recent generation to the first $p<i$ at which the two collections do not cancel as identical group indices, internal labels and shifts. If none exists the descriptions were identical, since positions are increasing. This descent uses indices in the retained lists only. The cost of the $r_0$ already cancelled pairs is at most $2^{-r_0L+O(hT)}$.
 
-At generation $p$ enlarge to candidates as above. If $r'$ groups are shared, their equalities cost $2^{-r'L+O(hT)}$. Write $b_0=r_0+r'$. Older draws on each side are dominated by independent sampling with replacement at cost at most two per list. The matching imposes no restriction on these older indices, which are still random. The errors from replacing candidate laws by ideal laws are at most $2^{O(hT)}\epsilon_0$ after summing patterns.
+The cancelled values no longer enter the collision event. Since all sampling denominators on success are deterministic, we may discard the success indicators for generations later than $p$. For $p>0$ keep the good history through $p-1$ and fix the dictionaries of generation $p$ satisfying \eqref{flat}. Discard the partial sum tests in generation $p$, but keep the retention indicator until the retained ranks have been mapped to candidate indices. For $p=0$ the groups are independent uniform entries and no selection is needed.
+
+After this change of indices for $p>0$, enlarge the sum to all candidates, retaining only the success indicators of the sampled blocks. If $r'$ groups are shared, their equalities cost $2^{-r'L+O(hT)}$. Write $b_0=r_0+r'$. Older draws on each side are dominated by independent sampling with replacement at cost at most two per list. The matching imposes no restriction on these older indices, which are still random. The errors from replacing candidate laws by ideal laws are at most $2^{O(hT)}\epsilon_0$ after summing patterns.
 
 If a side has a singleton of generation $p$, take its first position $z$. Before $z$ at most $b_0$ terms are missing from the old list. Since $\max_j(u_j-(j-1)L)\le L+mL/16$, the preceding argument gives a side collision at most
 \[
@@ -980,6 +988,8 @@ ${\mathbb E}[{\mathbf 1}_G(2^W\CP_W(S)-1)]\le L^{-100}$ for large $N$. The integ
 \bibitem{ERH} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}}, preprint, 11 December 2026.
 
 \bibitem{Titchmarsh} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, second edition, revised by D. R. Heath-Brown, Clarendon Press, Oxford, 1986.
+
+\bibitem{Yao} A. C. Yao, \href{https://doi.org/10.1137/0205008}{\emph{On the evaluation of powers}}, SIAM J. Comput. \textbf{5} (1976), 100--103.
 
 \end{thebibliography}
 \end{document}
