@@ -27,7 +27,7 @@
 \keywords{Integer complexity, stable defect, ternary digit sum}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Multiplying an integer by $3^h$ increases its integer complexity by at most $3h$. We prove that both the saving over this bound and the first shift attaining the largest saving can grow at least as fast as $\log\log n$ along the same sequence. Both are $O(2^D)$ in terms of the stable defect $D$. The proof gives a sharp exponential bound for the ternary digit sum and determines the cost of integers with widely separated ternary digits. Restricting addition to increments by one changes even the stable complexity by an unbounded amount. In particular, the two compact sets considered by Arias de Reyna are distinct.
+Multiplying an integer by $3^h$ increases its integer complexity by at most $3h$. We prove that both the saving over this bound and the first shift attaining the largest saving can grow at least as fast as $\log\log n$ along the same sequence. Both are $O(2^D)$ in terms of the stable defect $D$. Among integers up to $X$ of stable defect at most a fixed integer $d\ge3$, the proportion that admit a saving is of order $(\log X)^{-3}$. We prove a sharp exponential bound for the ternary digit sum and construct families with prescribed savings by separating blocks of digits. Restricting addition to increments by one changes even the stable complexity by an unbounded amount. In particular, the two compact sets considered by Arias de Reyna are distinct.
 \end{abstract}
 \maketitle
 
@@ -50,7 +50,9 @@ Moreover
 \]
 \end{theorem}
 
-This answers the unboundedness and upper bound parts of Altman's Question 5.1.11 \cite{thesis}. The natural density of unstable integers ($G>0$) remains open. Altman's low-defect polynomials and algorithms \cite{low,alg} describe bounded defect and compute stabilization for individual inputs. We need control of every shift at once. The useful observation is that if two ternary blocks are far apart, every addition contributing to the lower block is multiplied by a divisor of the upper block. These divisors form a chain under divisibility.
+This answers the unboundedness and upper bound parts of Altman's Question 5.1.11 \cite{thesis}, also posed in \cite[Question 2]{alg}. His density question remains open. We give two counts that distinguish the full range from the small-defect regime. Up to $X$ there are more unstable integers ($G>0$) than any fixed power of $\log X$. Yet among inputs of stable defect at most an integer $d\ge3$ their proportion is of order $(\log X)^{-3}$ for fixed $d$ and tends to zero even for $d\le(1-\epsilon)\log_2\lfloor\log_3 X\rfloor$ (Theorem \ref{frequency}).
+
+Altman's low-defect polynomials and algorithms \cite{low,alg} describe bounded defect and compute stabilization for individual inputs. We need control of every shift at once. The useful observation is that if two ternary blocks are far apart, every addition contributing to the lower block is multiplied by a divisor of the upper block. These divisors form a chain under divisibility.
 
 \section{Digits and carries}
 Write $s_b$ for the digit sum in base $b$. We use $s_3(a)\le c(a)$, since $s_3(a)\le2(1+\log_3 a)$ for $a\ge9$ and direct inspection suffices below nine.
@@ -109,7 +111,7 @@ This gives a finite algorithm for all the normalized costs $f_h(n)-3k_s$. Enumer
 \begin{lemma}\label{two}
 Let $n=a3^k+b$ with positive $a,b$. Suppose an optimal formula for $3^hn$ has defect at most $R$. If
 \[
- k>C(R+1)(2^R+\log(a+b)+1)
+ k>2\max(\log_3 a,\log_3 b)+C2^R
 \]
 for a sufficiently large absolute $C$, there are $u_{i+1}\mid u_i\mid a3^{k+h}$ and positive $b_i$ such that
 \[
@@ -118,18 +120,44 @@ for a sufficiently large absolute $C$, there are $u_{i+1}\mid u_i\mid a3^{k+h}$ 
 For $f=c_1$ all $b_i=1$.
 \end{lemma}
 \begin{proof}
-Use the digit proof with $B$ increased, if necessary, to $\lceil2\cdot3^{R/3}\rceil+1$. The smaller operand of each remaining sum is at most $2\cdot3^{R/3}$ by the sum charge. Treat it as a constant even when it is a power of three. This preserves the pre-carry digit count and moves raw exponents by at most $O((R+1)^2)$, since there are $O(R+1)$ sums and $\log B=O(R+1)$. The total number of units before carrying is $O(2^R)$ (if no sums remain, the product after stripping pure powers has only $O((R+1)^2)$ digits), and each coefficient spans $O((R+1)^2)$ places by the atom bound. Thus all raw exponents are in two intervals around $h,h+k$ of radius $W=O(2^R+\log(a+b)+1)$. Their contributions equal the two blocks separately, since no carry crosses the gap. In the flattened tree with bounded atoms collected into vertex coefficients, the least raw exponent is the root parameter (choose every small addend). The greatest is the sum of parameters. Some nonroot parameter exceeds $2W$ since there are $O(R+1)$ vertices. Every term using this power exceeds the least exponent by more than $2W$ and hence belongs to the upper block. Terms omitting it all belong to the lower block by comparison with the full term. Follow the path from this vertex to the root. Deleting all additions along it gives the upper block. The discarded addends are multiplied by successive products of the factors further up this path, giving exactly the asserted divisors and cost bound.
+In the proof of Theorem \ref{digit} increase $B$ if necessary to $\lceil2\cdot3^{R/3}\rceil+1$. The smaller operand of each remaining sum is then an atom. Treat it as a constant even if it is a power of three. Moving this power into a coefficient does not change the pre-carry digit count. Each coefficient spans $O((R+1)^2)$ places since it uses $O(R+1)$ bounded atoms. The pre-carry count is still $O(2^R)$ by the induction for $J>0$ and the coefficient length bound for $J=0$.
+
+Write $E$ for the greatest raw exponent and call $E-e$ the loss of a term with exponent $e$. Put $A=\log_3 a$, $B'=\log_3 b$. Tracking each unit through the carries puts $E$ within $W=O(2^R)$ of $h+k+A$, since the leading digit descends from a unit and no unit moves more than the pre-carry count. Enlarging $W$ by an absolute factor, the losses lie in
+\[
+ [0,A+W]\quad\text{or}\quad[k+A-B'-W,k+A+W].
+\]
+The two groups supply exactly the upper and lower blocks, respectively, since no carry bridges the gap.
+
+At a product, losses add. Any one factor's loss occurs globally by choosing maximal terms in the other factors. Two losses in the first interval cannot sum to the second, and two losses in the second would exceed the maximum. These assertions follow from the hypothesis on $k$ with $C$ large enough. Thus at a product meeting both blocks precisely one factor meets both, and the other factors preserve block membership. At a sum meeting both, the frozen addend has exponent zero locally and hence maximal local loss. It belongs to the lower block.
+
+Starting at the root, descend into the unique mixed factor at products, and delete the frozen addend at sums until only the upper block remains. At each step complete terms by maximal choices in the surrounding factors. The deleted addends $b_i$ contribute with multipliers $u_i$ given by all surrounding factors. In order from the innermost deletion outwards these multipliers form the stated divisibility chain. The retained formula gives the cost inequality.
 \end{proof}
 
+For ordinary complexity and stable $n>1$, the eventual identity below follows from Altman and Arias de Reyna \cite[Theorem 1.18(2)]{aa} with $a=3$, $b=n$ and exponent $k-1$. The two-block estimate preserves the entire sequence even when $n$ is unstable and gives a threshold that can be iterated.
+
 \begin{corollary}\label{copy}
-For fixed $n>1$ and all sufficiently large $k$, uniformly in $h\ge0$,
+For $n>1$ and $k>2\log_3 n+C'2^{\delta(n)}$, uniformly in $h\ge0$,
 \[
  f(3^hn(3^k+1))=f(3^hn)+3k+1.
 \]
 \end{corollary}
 \begin{proof}
-The product bound makes Lemma \ref{two} applicable. Put $B=3^hn$ and let $T$ be the value just before the first path addition. Then $Tu_1=3^kB$ and $B\ge u_1$, so $T\ge3^k$. Removing $T$ leaves a formula for $B$. Strict inequality costs at least $3k+1$ for $T$ alone. At equality $u_1=B$, forcing one addition of $1$ and no further additions. The multipliers cost at least $f(B)$ since $B>1$.
+The product bound gives defect at most $\delta(n)+1$, so apply Lemma \ref{two}. Put $B=3^hn$ and let $T$ be the value just before the innermost deleted addition. Then $Tu_1=3^kB$ and $B\ge u_1$, so $T\ge3^k$. Removing $T$ leaves a formula for $B$. Strict inequality costs at least $3k+1$ for $T$ alone. At equality $u_1=B$, forcing one addition of $1$ and no further additions. The multipliers cost at least $f(B)$ since $B>1$.
 \end{proof}
+
+\begin{corollary}
+For every fixed $n>1$, at least
+\[
+ \exp\left(\left(\frac1{2\ln3}-o(1)\right)(\ln\ln X)^2\right)
+\]
+integers up to $X$ have the same sequence $(f_h-f_*)_{h\ge0}$ as $n$. In particular this lower bound holds for the number of unstable integers.
+\end{corollary}
+\begin{proof}
+Fix $q>3$ and $2/(q-1)<\alpha<1$. Multiply $n$ successively by $1+3^{k_i}$ with $\alpha q^i\le k_i\le q^i$, starting at a sufficiently large fixed index. Before step $i$ the logarithm to base three is at most $q^i/(q-1)+O_n(1)$ and the defect at most $\delta(n)+i$. Thus Corollary \ref{copy} applies throughout. After dividing out $n$, the ternary digits recover the subset sums of the $k_i$. Each $k_i$ exceeds the sum of its predecessors, so the smallest unexplained sum recovers the next exponent.
+
+Stop at $\lfloor\log_q\log_3 X\rfloor$ minus a sufficiently large fixed constant. The logarithm of the number of choices is $(\ln\ln X)^2/(2\ln q)+O_{q,n,\alpha}(\ln\ln X)$. Let $q$ decrease to three after taking the lower limit. For instability use $107$, with $f(107)=16$ and $f(321)=18$ in both models, by the last-operation recurrence (cf.\ \cite{alg}).
+\end{proof}
+
 
 \subsection{More than two blocks}
 Suppose $s\ge1$ and $a_s=1$. If distinct unordered pairs of indices, repetitions allowed, have sums of positions separated by a sufficiently large constant, then
@@ -139,6 +167,100 @@ Suppose $s\ge1$ and $a_s=1$. If distinct unordered pairs of indices, repetitions
 In fact every subformula's exponents translate into the full expansion by choosing one term at each surrounding product. Thus they form groups of bounded diameter separated by arbitrarily large gaps. At a product, two factors with multiple groups would give four sums forming a parallelogram, with both extremes separated from the middle terms. This contradicts the pair assumption. At a sum the smaller side is bounded. Delete it whenever it is below the highest group, stopping at single groups. The surviving highest group costs at least $3(h+k_s)$. Its single-group multipliers divide that power of three and hence are powers of three. The discarded terms therefore cost at least the digit sum of the lower part. Horner expansion gives equality.
 
 Without the pair assumption, take $m\ge2$ unit coefficients with widely separated positions from $0$ to $K'$. Then $f_*(n)\ge3K'+\lceil\log_2 m\rceil$. Indeed the same pruning retains the highest group at products by retaining both highest groups, since a lower choice loses more than the combined widths. The number of groups at a product is at most the product of the counts, and at a sum increases by at most one. Thus $j$ deletions allow at most $2^j$ groups. For $m=2^r$ equality requires every deleted summand to be one and every sum to join two single groups. All single groups retained in the highest product divide a power of three. The formula is therefore a power of three times $r$ binomials $3^{d_i}+1$, whose subset sums must be distinct. Conversely if the positions are exactly these distinct subset sums, the product attains equality already at shift zero.
+
+\section{How frequent is instability at small defect?}
+Write $L=\lfloor\log_3 X\rfloor$. Among the integers $n\le X$ with $D(n)\le d$, let $p_d(X)$ be the proportion with $K(n)>0$.
+
+\begin{theorem}\label{frequency}
+For either cost and each fixed integer $d\ge3$,
+\[
+ p_d(X)\asymp_d L^{-3}.
+\]
+Uniformly for integers $3\le d\le(1-\epsilon)\log_2 L$ with fixed $0<\epsilon<1$,
+\[
+ p_d(X)\ll_\epsilon 4^d(d+1)^C L^{-3}
+\]
+for an absolute $C$.
+\end{theorem}
+
+The upper bound comes from a loss of two free exponents in addition to the root exponent. To see why two suffice, we first construct examples with many free exponents.
+
+\subsection{An exact family}
+Fix $r\ge1$. Choose integers $4^i T\le a_i\le1.1\cdot4^i T$ for $1\le i\le r$, with $T$ sufficiently large in terms of $r$. Put
+\[
+ S=\sum_i a_i,\qquad n=\frac{32\prod_i(1+3^{a_i})+1}{3}.
+\]
+The coefficient $32$ is inexpensive and gives the constant term $11$ after division. The point is that $11$ cannot be obtained by two unit additions with nested multipliers dividing $32\cdot3^{S-1}$.
+
+\begin{proposition}\label{cube}
+For either cost,
+\[
+ f_h(n)=3(S-1)+10+
+ \begin{cases}2r+1&h=0,\\r+1&h\ge1.\end{cases}
+\]
+Thus $K(n)=1$, $G(n)=r$ and $D(n)<r+2$.
+\end{proposition}
+\begin{proof}
+For $h\ge1$ use the displayed product and one increment. For $h=0$ put
+\[
+ Q_i=\frac{\prod_{j=i}^r(1+3^{a_j})-1}{3^{a_i}}.
+\]
+Then $Q_r=1$ and $Q_i=1+3^{a_{i+1}-a_i}(1+3^{a_i})Q_{i+1}$ for $i<r$. Omitting the final unit factor gives $X_0=3^{a_1-1}Q_1$ at cost at most $3(S-1)+2(r-1)$. Now use $n=2(4(4X_0+1)+1)+1$.
+
+\emph{Blocks at a product.}
+These bounds keep the defect bounded in terms of $r$ for every $h$. In the expansion of \eqref{tree} group terms by the block they supply in $3^hn$. The blocks have values
+\[
+ 11\cdot3^h\quad(I=\varnothing),\qquad
+ 32\cdot3^{h-1+\sum_{i\in I}a_i}\quad(I\ne\varnothing).
+\]
+Every raw exponent differs from $h+\sum_{i\in I}a_i$ by $O_r(1)$ for its label $I$, by the carry bound. Identify labels with binary vectors ordered by their highest differing coordinate. A nonzero combination of the $a_i$ with integer coefficients of absolute value at most two has magnitude $\gg T$ by its last nonzero term.
+
+Complete a subformula's terms by fixed terms in all surrounding factors. At a product the labels $\lambda_{ij}$ for pairs of terms satisfy
+\[
+ \lambda_{ij}+\lambda_{i'j'}=\lambda_{ij'}+\lambda_{i'j}.
+\]
+Indeed the raw exponents satisfy this identity, so separation gives it coordinatewise. Each binary coordinate therefore varies in at most one factor. The occupied labels form a Cartesian product on disjoint coordinates, and their block values factor as well, by summing term values over each fibre. Changing an outside factor translates the labels without changing their order or which terms share a label.
+
+\emph{Cost of pruning.}
+Keep single-block factors intact. At other products prune both factors to their highest blocks. At a sum meeting several blocks remove the frozen addend, which occupies the least label. Starting with a final segment of binary order, each resulting support is again a final segment on its varying coordinates. Indeed removing the least label has this property. In a Cartesian splitting, setting the highest varying bit to one frees all smaller varying bits, so the factor without that bit is a full cube. The other projection is a final segment by fixing the cube bits at one.
+
+For $m$ occupied labels this pruning discards cost at least
+\[
+ P(m)=\lfloor\log_2 m\rfloor+s_2(m)-1.
+\]
+Induct on the formula using $P(1)=0$, $P(m)\le1+P(m-1)$ and $P(2^j m)=j+P(m)$. A partial removal leaving the least label occupied costs at least one and leaves $P$ unchanged. The retained top block costs at least $3(S+h-1)+10$ by Selfridge's bound.
+
+\emph{The first split.}
+Follow the formula until the least label disappears or a product splits the full cube into two nontrivial factors. Until then all other factors are single blocks. Removed summands contribute with nested multipliers dividing the top block, as in Lemma \ref{two}.
+
+If the product splits first, the remaining least block must equal $32\cdot3^{h-1}$. Indeed take the two-by-two minor indexed by the empty set and one singleton in each factor. Its determinant vanishes, and the other three entries are unchanged. This value is not integral at $h=0$. At positive $h$ at least one removal has already occurred and pruning the full cube costs another $P(2^r)=r$.
+
+If the least label disappears first, pruning what remains costs at least $P(2^r-1)=2r-2$. Removing $11\cdot3^h$ costs at least two since it does not divide the top block. At $h=0$ it costs at least three. A single summand of cost two contributes an even number. Two units would require $u+v=11$ with $u\mid v\mid32\cdot3^{S-1}$, forcing $u=1$ and $v=10$, impossible. This proves both lower bounds.
+\end{proof}
+
+Take $r=d-2$ and $T$ a sufficiently small fixed multiple of $L$ depending on $d$. This gives $\gg_d L^{d-2}$ distinct unstable inputs, since the ternary digits of $(3n-1)/32$ recover the subset sums. We next count all inputs and bound the unstable ones from above.
+
+\subsection{Counting the parameters}
+Consider an optimal formula for $N=3^{K(n)}n$ of defect at most $d$. Set aside $n=1$. Collapse maximal subformulas of value at most $B=1000(d+1)$ or a power of three. Freeze the smaller operand $y$ at each remaining sum $x+y$. The increase over the defect of $x$ is
+\[
+ f(y)-3\log_3(1+y/x).
+\]
+As $x>B/2$, this is at least $1-1/(100d)$ for $y=1$ and at least $1.1$ otherwise (check $y=2$ separately). Hence there are $j\le d$ visible sums. Put $s=d-j$. The total defect of nonpower atoms plus the sum of the increments in excess of one for $y>1$ is at most $s+0.01$. Thus the number of such atoms and the total cost of the $y>1$ are $O(s)$, both zero for $s=0$, by the minimum positive defect and the displayed formula.
+
+In \eqref{tree}, now letting $A_v$ collect the nonpower atoms, there are at most $4^j$ plane shapes and $(C(d+1))^{Cs}$ choices of constants per shape. Indeed specify each bounded atom by its vertex and its value in $[2,B]$. Specify each nonunit addend by its edge and encode all these addends by formulas of total length $O(s)$. The exponents sum to at most $M=L+1+O(2^d)$ by Theorem \ref{main}. For fixed $d$ this gives $O_d(L^{d+1})$ inputs, proving the lower bound for $p_d$. Conversely the sums of $d+1$ distinct powers of three with exponents in $[1,L-1]$ have defect at most $d$ by Horner, giving at least $\binom{L-1}{d+1}$ inputs.
+
+For unstable $n$, the root exponent is zero, since otherwise one could remove a factor of three at a saving of three. Let $H=\lceil C_0\log(d+1)\rceil$ for a large absolute $C_0$. We claim that for $s\le2$ at least $2-s$ nonroot exponents vanish. If precisely $2-s$ nonroot exponents are below $H$, then $K(n)=O(H)$.
+
+For $s=0$ all constants are one. Divisibility by three forces a root child $w$ with $e_w=0$ and $F_w\equiv2\bmod3$. Some child of $w$ must also have exponent zero. For $s=1$ all frozen addends are at most two, by the increment bound (check $y=3$ separately). No root atom can be divisible by three. Indeed a multiple of three of defect at most $1.01$ can be divided by three saving three, with a lone factor three omitted. To see this, induct through products. For a value $a\ge30$ a sum of nonunits charges at least $3\log_3(2-4/a)>1.01$, and a unit addition would give
+\[
+ \delta(a-1)\le0.01+3\log_3(30/29)<\delta(2),
+\]
+impossible since $a-1$ is not a power of three. For $a=3,6,\ldots,27$ the costs are $3,5,6,7,8,8,9,9,9$ by the last-operation recurrence. Thus for $s=1$ some root child has exponent zero. This proves the first claim.
+
+In the equality case set every power with exponent at least $H$ to zero. This preserves $N$ modulo $3^H$. The remaining value is positive and polynomially bounded in $d$. The root product contains only $O(1)$ nonunit constants and at most two surviving nonroot vertices, both with exponent zero. Thus $3^H$ exceeds this value for large enough $C_0$, proving the claim about $K$.
+
+Finally $i$ free exponents allow at most $\binom{M+i}i$ choices. Dividing by $\binom{L-1}{d+1}$ gives $O(((d+1)/L)^{d+1-i})$ uniformly, since $d(2^d+d)=o(L)$. For $s\le2$ fixing the required zeros leaves $i=d-2$ and polynomially many choices of their locations and of $K$. If an additional exponent is below $H$, fix it too and allow $O(2^d)$ choices of $K$ instead. For $s\ge3$ take $i=d-s$ and again allow $O(2^d)$ shifts. In both cases the extra factor $O(2^d)$ is absorbed by one fewer free exponent. Summation over $s\ge3$ is geometric with ratio bounded by $(C(d+1))^{C+1}/L$. This proves Theorem \ref{frequency}.
+
 
 \section{Two separations}
 \begin{proof}[Proof of the delay and saving assertions of Theorem \ref{main}]
@@ -198,6 +320,8 @@ Even for unrestricted binary inputs the stable decision belongs to $\mathrm{MA}$
 \bibitem{low} H. Altman, Integer complexity: Representing numbers of bounded defect, Theoret. Comput. Sci. 652 (2016), 64--85.
 
 \bibitem{alg} H. Altman, Integer complexity: Algorithms and computational results, Integers 18 (2018), A45.
+
+\bibitem{aa} H. Altman and J. Arias de Reyna, Integer complexity: Stability and self-similarity, Int. J. Number Theory 22 (2026), 1281--1326. Theorem numbering as in \href{https://arxiv.org/abs/2111.00671}{arXiv:2111.00671}.
 
 \bibitem{az} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound, Integers 12A (2012), A1.
 

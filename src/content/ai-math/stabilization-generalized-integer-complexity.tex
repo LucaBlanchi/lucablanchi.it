@@ -6,7 +6,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{28,62,107}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Stabilization in Generalized Integer Complexity}}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Bounds and Stabilization in Generalized Integer Complexity}}
 \raggedbottom
 \addtolength{\textheight}{14pt}
 \addtolength{\topmargin}{-7pt}
@@ -18,26 +18,70 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\suppfile}[2]{#2}
 \begin{document}
-\title[Stabilization in generalized integer complexity]{Stabilization in Generalized Integer Complexity}
+\title[Stabilization in generalized integer complexity]{Bounds and Stabilization in Generalized Integer Complexity}
 \author{Luca Blanchi}
 \date{December 30, 2026}
 \subjclass[2020]{Primary 11Y16; Secondary 11A63, 03E10}
 \keywords{Generalized integer complexity, stabilization, digit sums, defect}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $c_b(n)$ be the least number of copies of $b$ needed to write a positive multiple of $b$ using addition and multiplication. The sequence $c_b(b^hn)-h$ eventually stabilizes. Among integers of stable defect at most $D$, the largest saving is of order $2^D$ even when the first minimizing shift is prescribed and positive. For prime-power bases the largest such shift grows exponentially in $D$. In base two a saving of one can first occur at any prescribed positive shift. We also determine the derived sets of the defects and give counterexamples to two power formulae proposed by Zhang.
+Let $c_b(n)$ be the least number of copies of $b$ needed to write a positive multiple of $b$ using addition and multiplication. We disprove both formulas in Zhang's conjecture on powers of six and ten. In particular, $6^{16}$ and $10^{10}$ cost at most $47$ and $39$ twos, respectively. For every fixed $b\ge2$ we improve the logarithmic upper bound for all sufficiently large inputs and the lower bound on a set of density one among multiples of $b$. We study the saving $c_b(n)+h-c_b(b^hn)$ and the first shift $h$ that maximizes it. When $\min_h(c_b(b^hn)-h)-\log_b n\le D$, the largest saving is of order $2^D$ even for a prescribed positive delay. The maximum delay grows exponentially in $D$ for prime-power bases. We determine the derived sets of the defects.
 \end{abstract}
 \maketitle
 
+\section{Powers in base two}
+For $b\ge2$ write $c_b(n)$ for the least number of copies of $b$ needed to express a positive multiple $n$ of $b$ by addition and multiplication. Repeated subexpressions are charged separately. Since $6=2+2^2$ and $10=2+2^3$, we have $c_2(6^r)\le3r$ and $c_2(10^r)\le4r$. Zhang \cite[Conjecture 2]{zhang} conjectured equality in both bounds, with each additional factor of two costing one more leaf.
+
+\begin{theorem}\label{powers}
+For $m\ge0$ and $r\ge1$,
+\begin{align*}
+ c_2(2^m6^r)&\le m+3r-\lfloor r/16\rfloor,\\
+ c_2(2^m10^r)&\le m+4r-\lfloor r/10\rfloor,\\
+ c_2(2^m18^r)&\le m+5r-\lfloor r/8\rfloor.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+To find a short formula for $2^r q^r$ with $q$ odd, factor $q^r-1=2^s d_1\cdots d_j$ with the $d_i$ odd. Then
+\[
+ 2^r q^r=2^{r-1}\left(2+2^{s+1-j}\prod_{i=1}^j(2d_i)\right)
+ \qquad(j\le s+1).
+\]
+Thus we can distribute the factors of two in $2(q^r-1)$ to make each odd factor an admissible input. Omit factors with exponent zero. In searching over $r$ we favoured divisors of the form $1+2^a$ or $1+2^a(1+2^k)$, since subtracting one and removing powers of two then reduces them to one in at most two steps. This gives
+\begin{align*}
+ 3^{16}-1&=2^6\cdot5\cdot17\cdot41\cdot193,&
+ 5^{10}-1&=2^3\cdot3\cdot521\cdot781.
+\end{align*}
+Hence
+\begin{align*}
+ 6^{16}&=2^{15}(2+2^3\cdot10\cdot34\cdot82\cdot386),\\
+ 10^{10}&=2^9(2+2\cdot6\cdot1042\cdot1562).
+\end{align*}
+Use $82=2+2^3\cdot10$ and $386=2+2^6\cdot6$. The first cost is at most $15+1+3+4+6+8+10=47$. Using $130=2+2^7$ twice, in $1042=2+2^3\cdot130$ and $1562=2+2\cdot6\cdot130$, gives $9+1+1+3+12+13=39$. Removing eight outer factors of two from the first formula gives $18^8$ at cost $39$. Multiply independent blocks and use the elementary formulas for the remaining factors.
+\end{proof}
+
+This answers Zhang's Question 4 negatively for three values of $u$ in $(2^u+2)^r$. For Question 2 in variable base, take $q,t\ge2$ and $b=q^t-1$. Then
+\[
+ c_b(b^m(qb)^t)=m+t+2.
+\]
+Indeed $b^{m+t-1}(b+b^2)$ has this cost and exceeds $b^{m+t+1}$. Taking $q=2$, $t\ge3$, or $q=3$, $t\ge2$, disproves the respective formulas in infinitely many bases.
+
+\subsection{Replacing ones by twos}
+Zhang's Question 5 asks whether an optimal formula in ones, with additive blocks of at most three ones, remains optimal after replacing each one by two. TrureTuring \cite{replace} gives two optimal formulas for $11$ with different outcomes. For $3^r$ every optimal formula wastes at least $\lfloor r/16\rfloor$ leaves after replacement.
+
+Indeed the maximum value with $k$ ones is at most $3^{k/3}$ by Selfridge's bound \cite{az}. Equality for $k=3r$ forces a product of triples. For $r\ge2$ a sum with child costs $i,j\ge2$ has relative size at most $2\cdot3^{-2/3}<1$, and $1+3^{r-1/3}<3^r$ handles a unit child. At a product both children attain equality and their costs are multiples of three by integrality. The base case is $1+1+1$. Thus replacement always gives $6^r$ with $3r$ leaves, and Theorem \ref{powers} applies.
+
+
 \section{Two measures of instability}
-Fix $b\ge2$ and write $c(n)=c_b(n)$ for Zhang's complexity \cite{zhang}. The inputs are positive multiples of $b$. Each leaf of a formula has value $b$ and cost one. Write $s(n)$ for the base-$b$ digit sum and $v(n)=\max\{j:b^j\mid n\}$. By induction on formulae and Horner expansion,
+Fix $b\ge2$ and abbreviate $c_b(n)$ to $c(n)$. Write $s(n)$ for the base-$b$ digit sum and $v(n)=\max\{j:b^j\mid n\}$. By induction on formulae and Horner expansion,
 \[
  \log_b n\le c(n)\le\lfloor\log_b n\rfloor+s(n)-1.
 \]
 Thus $c(b^hn)-h$ is a nonincreasing sequence of integers bounded below.
 
-For example, $30$ costs seven copies of $2$, and so does $60$. The upper bounds follow from $30=2+2(2+2(2+4))$ and $60=(2+4)(2+8)$. By the minimum positive defect in Section 2, six leaves can produce only $64$ or a value at most $48$. For $30$ the last operation must be a sum, with smaller summand $2$ or at least $4$. In the former case the other summand $28$ needs at least six leaves since a five-leaf formula of positive defect has value at most $32\cdot3/4$. In the latter the product of the summands is at least $104>2^6$.
+For example, $30$ costs seven copies of $2$, and so does $60$. The upper bounds follow from $30=2+2(2+2(2+4))$ and $60=(2+4)(2+8)$. By the minimum positive defect in Section \ref{small}, six leaves can produce only $64$ or a value at most $48$. For $30$ the last operation must be a sum, with smaller summand $2$ or at least $4$. In the former case the other summand $28$ needs at least six leaves since a five-leaf formula of positive defect has value at most $32\cdot3/4$. In the latter the product of the summands is at least $104>2^6$.
 
 The monotonicity gives eventual stability immediately, as also recorded in \cite{stable}. To quantify it put
 \[
@@ -50,13 +94,9 @@ The delay $K(n)$ is the first zero of $g_n$ and the saving is $\Delta(n)=g_n(0)$
 At stable defect at most $D$, both delay and saving are $O_b(2^D)$. For every fixed $r\ge1$ the maximum saving subject to $K=r$ is $\asymp_{b,r}2^D$ as $D\to\infty$. If $b$ is a prime power, the maximum delay is $\gg_b 2^{2D/5}$. In base two every positive delay occurs with saving one.
 \end{theorem}
 
-These results concern Zhang's Question 3. His Question 2 has a simpler obstruction. For $q,t\ge2$, $b=q^t-1$ and $m\ge0$,
-\[
- c_b(b^m(qb)^t)=m+t+2.
-\]
-Indeed $b^{m+t-1}(b+b^2)$ has this cost and exceeds $b^{m+t+1}$. Taking $q=2$, $t\ge3$, or $q=3$, $t\ge2$, disproves the respective formulae in infinitely many bases. This leaves the fixed-base problem of Question 4 open.
+This quantifies the eventual stability in Zhang's Question 3. We first develop the formula trees used both for ordinary complexity (Question 1) and for the analysis of stabilization.
 
-\section{Formulae of small defect}
+\section{Formulae of small defect}\label{small}
 Replace $2+2$ by $2\cdot2$ in base two. A sum of values $a,d$ adds $\log_b(ad/(a+d))$ to their combined defects. This is at least $\kappa=\log_2(4/3)$ in base two and $\kappa=1-\log_b2$ otherwise. Products add defects. A normalized formula of defect $x$ therefore has at most $x/\kappa$ sums. Freezing the smaller operand $d$ at each sum and flattening products gives
 \begin{equation}\label{tree}
  F_v=b^{e_v}\prod_{w\text{ child of }v}(F_w+d_w),\quad e_v\ge0,
@@ -68,16 +108,78 @@ for optimal formulae, with $e_v>0$ at leaves. The total frozen cost is $O_b(x)$ 
 We have $s(n)\ll_b2^{D(n)}$ and $K(n)+\Delta(n)\ll_b2^{D(n)}$.
 \end{lemma}
 \begin{proof}
-For ordinary defect $x$, collapse subformulae of value at most $B=A_b(1+x)^2$ or a pure power into atoms, retaining both sides of other sums. If $J$ sums remain and $E$ is total atom defect, then
+For ordinary defect $x$, collapse subformulae of value at most $B=B_0(1+x)^2$ or a pure power into atoms, retaining both sides of other sums. If $J$ sums remain and $E$ is total atom defect, then
 \[
  x\ge E+J(1-a_b/B),\qquad a_b=2b/\ln b,
 \]
-since the smaller operand is at least $b$ and the larger exceeds $B/2$. Choose $A_b\ge 2a_b$. With $f(x)=x/(1+x)$ this gives $J+E-x\le f(x)-f(E)$.
+since the smaller operand is at least $b$ and the larger exceeds $B/2$. Choose $B_0\ge 2a_b$. With $f(x)=x/(1+x)$ this gives $J+E-x\le f(x)-f(E)$.
 
 Induct on $\lfloor2x\rfloor$ to bound the digit sum by $C_b2^{x+f(x)}$. For $J=0$ the product after stripping pure powers has at most $x/\kappa$ factors of size at most $B$, hence $O_b((1+x)\log(2+x))$ digits. Otherwise expansion gives at most $2^J$ coefficients times powers, each coefficient a product of atoms with defect at most $E\le x-1/2$ or the empty product. Induction and the preceding inequality give the bound even before carrying between coefficients.
 
 Apply this at the first minimizing shift $K$. Horner gives $\Delta+D\le s(n)-1$. For $K>0$ the formula cannot be divided by $b$ saving a leaf. In any such formula with $j$ sums the least exponent in the full expansion is at most $\max(1,j)$. At a sum one child must resist division. At a product both must, neither can be a leaf, and both must contain sums, so induction adds the bounds. Replacing the small factors by coefficient digits raises a selected minimum by at most $(D/\kappa)\log_b B$ after accounting for pure powers. The remaining $O_b(2^D)$ units need at most that many carries to reach positions at least $K+v(n)$. This proves the claim. Using the full expansion alone gives the effective bound $K\le1+j+2^j$ with $j=\lfloor\delta(n)/\kappa\rfloor$.
 \end{proof}
+
+\section{Bounds for ordinary complexity}\label{ordinary}
+Zhang's Proposition 1 gives $\log_b n\le c_b(n)\le b\log_b n-1$. The lower bound is exact on powers. In answer to Question 1 we improve it on a set of relative density one and improve the upper bound for all sufficiently large inputs.
+
+\begin{theorem}\label{bounds}
+For fixed $b\ge2$, all but $O_b(X^{1-\eta_b})$ positive multiples of $b$ up to $X$ satisfy $c_b(n)>1.04\log_b n$, for some $\eta_b>0$. Put
+\[
+ A_b=\limsup_{\substack{n\to\infty\\b\mid n}}\frac{c_b(n)}{\log_b n}.
+\]
+Then $A_2<1.465$, $A_3<1.930$ and $A_b<(b+1)/2$ for every $b$. As $b$ grows, $A_b\asymp\log b$.
+\end{theorem}
+
+\begin{proof}
+Put $L=\log_b X$. An exception has defect at most $0.04L$. In \eqref{tree} the number $j$ of edges is at most $\alpha L$, where $\alpha=0.1$ for $b=2$ and $\alpha=0.11$ otherwise. Indeed $j\kappa\le0.04L$, with $\kappa=\log_2(4/3)$ in base two and $\kappa\ge1-\log_3 2$ otherwise. Moreover $\sum_w(c(d_w)-1)\le0.04L$ by the defect increment at each sum. There are at most $4^j$ plane rooted trees, at most $2^{j+\lfloor0.04L\rfloor}$ choices of the costs by weak compositions, and at most $8^{\lfloor0.04L\rfloor}$ choices of the frozen formulas. Indeed a formula with $t$ leaves has at most $4^{t-1}$ binary shapes and $2^{t-1}$ labellings. The $j+1$ exponents sum to at most $L$ by the full term, giving at most $\binom{\lfloor L\rfloor+j+1}{j+1}$ choices. By Stirling's formula the logarithm of the count divided by $L$ is at most
+\[
+ \alpha\ln8+0.04\ln16+(1+\alpha)\ln(1+\alpha)-\alpha\ln\alpha+o(1)<\ln b.
+\]
+
+\emph{From a mean digit cost to a uniform bound.}
+Fix a radix $M\ge2$. Suppose a formula takes $bY$ to $b(MY+r)$ using its input once and $w(r)$ further leaves, for each $0\le r<M$. Then
+\begin{equation}\label{average}
+ A_b\le\frac{\sum_{r=0}^{M-1}w(r)}{M\log_b M}.
+\end{equation}
+We use the digit averaging argument of Konyagin and Oganesyan \cite[proof of Theorem 3, (5)--(8)]{ko}. Both factors in the final multiplication must now be multiples of $b$. Write $n=bN$, $S=\lfloor N/b\rfloor$, $H=\lceil\exp((\ln S)^{4/5})\rceil$. For $H\le k<2H$ put $Q=\lfloor S/k\rfloor$. Then
+\[
+ n=(bk)(bQ)+b(N-bkQ),\qquad 0\le N-bkQ<bk.
+\]
+The multiplier and nonzero remainder cost $O_b(\log H)$ by Horner's rule.
+
+For clarity, the discrepancy estimate used here, with $p=\lceil\ln S\rceil$, applies when $p^3<M^j$ and $\sqrt2 M^jH^5\le S$. The fractional parts of $Q/M^j$ as $k$ varies have discrepancy
+\[
+ \ll p^{-1}+(\ln p)\exp(-c(\ln H)^3/(\ln S)^2)=o(1).
+\]
+Their first base-$M$ digits are the digits of $Q$ at position $j-1$. Thus each such position has mean cost $\sum w(r)/M+o(1)$ uniformly. Only $O_M(\log H+\log p)$ positions up to $\lfloor\log_M S\rfloor$ are excluded. Ignore leading zeros and initialize the first nonzero digit at bounded cost. Averaging the total and taking a minimizing $k$ proves \eqref{average}.
+
+For $b=2,3$ set $M=6b^{k-1}$ with $k=16,9$, respectively. For each digit $r$ use $k-1$ ordinary radix-$b$ steps and one radix-six step in the cheapest order. An ordinary digit $t$ costs $1+t$. The other step costs $6/b$ for multiplication and at most $v_t$ for the addition of $bt$, where
+\[
+ (v_0,\ldots,v_5)=(0,1,2,3,3,4)\quad\text{or}\quad(0,1,2,2,3,4)
+\]
+respectively. A zero addend is omitted. Placing $i$ ordinary steps after the special one gives
+\[
+ w(r)=k-1+6/b+\min_{0\le i<k}
+ \left(s(r\bmod b^i)+v_{\lfloor r/b^i\rfloor\bmod 6}
+ +s(\lfloor r/(6b^i)\rfloor)\right).
+\]
+Summing gives $5\,064\,450$ and $731\,682$, respectively, yielding the stated bounds. Run the \suppfile{verify_zhang.py}{Python verifier} (\texttt{anc/verify\_zhang.py}) with Python 3 to reproduce these sums and check the three block formulas in Theorem \ref{powers}.
+
+For $b\ge4$ take $M=b^5$. Five ordinary steps have mean cost $5(b+1)/2$. At $r=b(b^4-1)$ they cost $5+4(b-1)$. Instead multiply by $b^5$ and add
+\[
+ br=\big(b(b^2-1)\big)\big(b(b^2+1)\big).
+\]
+The factors cost at most $1+2(b-1)$ and $4$ by Horner's rule. This saves $2b-7>0$ on one digit, enough for strictness.
+
+\emph{Dependence on the base.}
+Counting all formulas of at most $t$ leaves gives $O(8^t)$ values, so $A_b\ge\log_8 b$. For the reverse bound write each digit of $n$ in binary, with $d=\lceil\log_2 b\rceil$ bits. Collect terms with the same bit index $u$, $0\le u<d$. Those at positions $i>u$ contribute
+\[
+ (2b)^u\sum_{i=u+1}^{\lfloor\log_b n\rfloor}\epsilon_{iu}b^{i-u},
+ \qquad \epsilon_{iu}\in\{0,1\}.
+\]
+Omit empty rows and the unit factor. Each row costs at most $2u+2(\lfloor\log_b n\rfloor-u)$ since $2b=b+b$. All omitted low positions together contribute a multiple of $b$ bounded in terms of $b$ alone. Hence $A_b\le2d$.
+\end{proof}
+
 
 \section{Two distant blocks}
 Fix positive multiples $A,B$ of $b$. For large $k$ every normalized optimal formula for $b^h(b^kA+B)$ admits a path starting with a subformula $T$, followed by additions $d_i$ and multiplications. If $P_i$ is the product of multipliers after addition $i$, we can arrange that
@@ -194,6 +296,12 @@ Each tree gives a nondecreasing function of the nonroot parameters, hence no inf
 \begin{thebibliography}{99}
 
 \bibitem{aa} H. Altman and J. Arias de Reyna, Integer complexity: Stability and self-similarity, Int. J. Number Theory 22 (2026), 1281--1326.
+
+\bibitem{az} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound, Integers 12A (2012), A1.
+
+\bibitem{ko} S. Konyagin and K. Oganesyan, Upper and lower estimates for integer complexity, \href{https://arxiv.org/abs/2603.20876v2}{arXiv:2603.20876v2}, 2026.
+
+\bibitem{replace} TrureTuring, Replacing ones by twos in Zhang's Question 5, \href{https://www.trureturing.org/research/zhang-2024-l-complexity-question-5/}{formalization and examples}.
 
 \bibitem{stable} TrureTuring, Eventual stability of Zhang's $l$-complexity, \href{https://www.trureturing.org/research/zhang-2024-l-complexity-question-3/}{formalization of Question 3}.
 
