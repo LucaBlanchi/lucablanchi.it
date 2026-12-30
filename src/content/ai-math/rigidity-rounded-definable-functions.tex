@@ -1,0 +1,536 @@
+% date: 2026-12-30
+% subject: math.NT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Addition--Multiplication Chains and the Rigidity of Rounded Definable Functions}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Rigidity of rounded definable functions]{Addition--Multiplication Chains and the Rigidity of Rounded Definable Functions}
+\author{Luca Blanchi}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 11Y16; Secondary 03C64, 11J81, 03D35}
+\keywords{Addition--multiplication chains, Hardy fields, o-minimality, fractional powers}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $\ell(n)$ be the minimum number of additions and multiplications needed to obtain $n$ from $1$. For $F$ definable in an o-minimal expansion of the real field and eventually bounded below by a positive power of $x$, we show that $\ell(\lfloor F(n)\rfloor)\le\ell(n)+O(1)$ holds precisely when $\lfloor F(n)\rfloor$ eventually agrees with a polynomial with nonnegative integer coefficients. It suffices to test the inputs $2^{2^t}$ and $3\cdot 2^{2^t}$. We classify comparisons between rounded powers when the reference exponent is rational or less than one. For almost every pair of positive exponents $a,b$, the cost of $\lfloor n^b\rfloor$ exceeds that of $\lfloor n^a\rfloor$ by at most a bounded amount exactly when $a>1+b$. For $b=1$ the same threshold holds almost everywhere in $a$, yet no algorithm decides the comparison given a program approximating an irrational $a$ between three and four.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A chain starts with $1$. Each step appends the sum or product of two earlier entries, possibly equal. Write $\ell(n)$ for the least number of steps needed to obtain $n$ \cite{bahig,sj}. For eventually positive integer-valued functions on the integers, put
+\[
+ f\preceq g\quad\Longleftrightarrow\quad
+ \ell(f(n))\le\ell(g(n))+O(1)\qquad(n\to\infty).
+\]
+The two minima are taken independently. If $Q$ is a polynomial over $\mathbb N_0=\{0,1,\ldots\}$, one can compute $Q(n)$ by extending a chain for $n$ by a bounded number of steps. When does a comparison of the two minima force such a polynomial representation?
+
+All logarithms are binary except $\ln$. Put $\mathbb N=\{1,2,\ldots\}$ and
+\[
+ T_t=2^{2^t},\qquad P_a(n)=\lfloor n^a\rfloor,\qquad K(n)=\frac{\log n}{\log\log n}.
+\]
+Test indices $t$ are integers. Definability is with real parameters in an o-minimal expansion of the real field.
+
+\paragraph{Theorem A.}
+Suppose $F$ is definable on a final interval and $F(x)\ge x^\delta$ eventually for some $\delta>0$. For $f(n)=\lfloor F(n)\rfloor$ the following are equivalent.
+\begin{enumerate}
+\item $f\preceq P_1$.
+\item $\ell(f(mT_t))\le t+O(1)$ for $m=1,3$.
+\item Eventually $f(n)=Q(n)$ for some $Q\in\mathbb N_0[X]$.
+\end{enumerate}
+
+The two tests use the transcendence result for $2^r,3^r$ in \cite{four}. Adding $m=5$ gives a proof using only the classical six exponentials theorem at this step. No single multiplier $m\in\mathbb N$ suffices, as $F(x)=\sqrt{x/m}$ shows. The growth assumption also matters. The digital construction in Section 7 gives $\ell(\lfloor\log n\rfloor)=o(\log\log n)$.
+
+For integer polynomials $f,g$ of positive degree and positive leading coefficient, $f\preceq g$ forces $f\in\mathbb Q[g]$ \cite[Theorem 1.2]{poly}. We extend this to rounded definable $f$. For a sublinear reference function $G$ of at least positive power growth the comparison forces $F=aG+b+o(1)$ with $a\in\mathbb N$ and $b\ge0$. At $b=0$ even an exponentially small perturbation can decide the comparison.
+
+\paragraph{Theorem B.}
+If $a$ is positive rational or $0<a<1$, then for each real $b>0$,
+\[
+ P_b\preceq P_a\quad\Longleftrightarrow\quad b=a\ \text{ or }\ a,b/a\in\mathbb N.
+\]
+For instance, $\ell(n^3)-\ell(\lfloor n^{3/2}\rfloor)$ is unbounded above even though on square inputs the second output squared is the first.
+
+\paragraph{Theorem C.}
+For Lebesgue almost every $(a,b)\in(0,\infty)^2$,
+\[
+ \limsup_{n\to\infty}\frac{\ell(P_b(n))-\ell(P_a(n))}{K(n)}
+ =b-(a-1)_+.
+\]
+The same formula holds for $b=1$ and almost every $a>0$. Thus off a null set $P_b\preceq P_a$ exactly when $a>1+b$. In $(2,\infty)$ the set of $a$ with $P_1\preceq P_a$ has full measure, is meagre and contains no rational. On computable irrational inputs $a\in(3,4)$ this comparison is undecidable.
+
+The line $b=1$ requires a separate argument. The decision problem takes as input a program approximating $a$ with certified errors.
+
+Work on integer-valued definable functions \cite{bh,jq} imposes exact integrality or very close approximation to integers. Here $F(n)$ may have arbitrary distance from the nearest integer. Instead we exploit the few departures from squaring possible in a short chain \cite{sq,tarek}. Sections 2--4 recover the polynomial from these departures. Sections 5--6 treat relative comparisons, and Sections 7--9 study typical costs and exceptional exponents.
+
+\section{Short chains}
+
+\subsection{Accounting for departures from squaring}
+Suppose $\log N_t\sim D2^t$ with $D>0$ and $\ell(N_t)\le t+O(1)$. Starting with any infinite subsequence we may pass to further subsequences throughout. Put
+\[
+ \mathcal A=\{2^j\log m:j\in\mathbb Z,\ m\in\mathbb N,\ m\ge2\},
+ \qquad \Lambda=\{\log A\bmod 1:A\in\mathcal A\}.
+\]
+This countable set is dense in the circle, as one sees by rounding $2^{2^{k+\theta}}$ and taking two logarithms.
+
+We refine the decomposition in \cite[Lemmas 2.1 and 4.1]{sq}. Order a shortest chain increasingly as $1=x_0<x_1=2<\cdots<x_r=N_t$. Every useful operation increases both arguments. The maximum in $r\ge1$ steps is $T_{r-1}$, so $r=t+O(1)$. Call step $i\ge2$ exceptional if $x_i\ne x_{i-1}^2$. At such a step with $i\ge3$,
+\[
+ x_i\le x_{i-1}x_{i-2}\le x_{i-2}^3,
+\]
+also for a sum since $x_{i-2}\ge2$. Of $f$ exceptional steps at least $(f-1)/2$ can be paired disjointly with their predecessors by working from the right and omitting step 2 if needed. Each pair reduces the bound on $\log x_r$ by a factor $3/4$ relative to two squarings. Hence $f=O(1)$.
+
+Cut the runs of squarings at every interior entry used by an exceptional operation. There are at most $3f+1$ runs. Fix the operations and references between runs on a subsequence and take each length constant or tending to infinity. Absorb the constant runs into the intervening operations. For the remaining lengths $u_1,\ldots,u_s$ put $U_i=\sum_{j\le i}u_j$, $U_0=0$ and $S=U_s=t+b$ with $b$ fixed. Starting at a fixed integer $B_0\ge2$ we have
+\[
+ X_i=B_{i-1}^{2^{u_i}},\qquad
+ B_i=\sum_{j=0}^{d_i} c_{ij}(X_1,\ldots,X_{i-1})X_i^j,\qquad B_s=N_t.
+\]
+The cuts make the $c_{ij}$ fixed polynomials over $\mathbb N_0$. Each $d_i$ is positive since boundedly many operations on entries at most $B_{i-1}$ cannot reach $X_i$. A cut alone gives $B_i=X_i$.
+
+Write $c_i$ for the value of $c_{i,d_i}$ and set
+\[
+ a_i=(\log B_0)\prod_{k<i}d_k,\qquad p_i=\prod_{k>i}d_k,\qquad
+ \eta_i=\log\frac{B_i}{c_iX_i^{d_i}}\ge0.
+\]
+Inductively $\log X_i\sim a_i2^{U_i}$ since nonzero coefficients have logarithms $O(2^{U_{i-1}})=o(2^{U_i})$. If the last variable in $c_{ik}$ is $X_j$ of degree $q>0$, then
+\begin{equation}\label{coef}
+ \log c_{ik}\sim qa_j2^{U_j}.
+\end{equation}
+Earlier variables contribute $o(2^{U_j})$ to each monomial's logarithm and there is no cancellation. When $\eta_i>0$, let $r_i$ be the gap between the two highest degrees present in $X_i$. The ratio of lower terms to leading term is $X_i^{-r_i}2^{o(2^{U_i})}$, so $\log\eta_i=-(r_ia_i+o(1))2^{U_i}$.
+
+The leading term gives $D=2^b(\prod_i d_i)\log B_0$. In particular $2^D$ is algebraic. Iterating the identity defining $\eta_i$ gives
+\begin{equation}\label{sum}
+ \log N_t-D2^t=C_t+\sum_i E_{i,t},\quad
+ C_t=\sum_i p_i2^{S-U_i}\log c_i,\quad E_{i,t}=p_i2^{S-U_i}\eta_i.
+\end{equation}
+All contributions are nonnegative. For $C_t>0$, after extraction,
+\begin{equation}\label{large}
+ C_t\sim A2^{v_t},\qquad A\in\mathcal A,\quad v_t\in\mathbb Z.
+\end{equation}
+Each positive summand has this form by \eqref{coef} or constancy. Subtract the largest exponent from each exponent and take the differences constant or tending to $-\infty$. The surviving coefficients add to an element of $\mathcal A$ by factoring out a common power of two and adding logarithms. For $E_{i,t}>0$ we have
+\begin{equation}\label{small}
+ t-\log E_{i,t}\sim r_ia_i2^{U_i}
+\end{equation}
+since $U_i=o(2^{U_i})$. In particular $r_ia_i\in\mathcal A$.
+
+\subsection{Choosing the indices}
+We may include the exponential by Speissegger's Pfaffian closure theorem \cite{sp}. Its graph is a Rolle leaf of $dy-y\,dx=0$, by Rolle's theorem applied to $ye^{-x}$ along a path. Definable germs form a Hardy field \cite[Section 5]{vd}. We use eventual monotonicity and smoothness of every fixed finite order before rounding.
+
+\begin{lemma}
+If $z(t)$ and $w(t)=t-z(t)$ are definable and both tend to infinity, there are integers $t\to\infty$ along which the residues of $z(t),\log w(t),\log t$ converge to points outside $\Lambda$ in all three coordinates.
+\end{lemma}
+\begin{proof}
+No two distinct points of $\Lambda$ differ by a rational residue. Otherwise $\log m/\log n=2^r$ for some nonintegral rational $r$ and integers $m,n\ge2$. Then $2^r$ is algebraic irrational, contradicting Gelfond--Schneider applied to $m=n^{2^r}$ \cite[Theorem 1.2]{wa}.
+
+The three functions are $O(t)$ and belong to one Hardy field. By Abramoff, Berend and Kolesnik \cite[Theorem 3.5]{abk} their joint limit set on the torus is a finite union of translates of one closed subgroup. The limit $\gamma=\lim z'$ belongs to $[0,1]$ since $z,w$ diverge. Both logarithms diverge with derivative tending to zero since $w'$ is bounded. Taking first crossings of large integers plus a prescribed fraction shows that each logarithmic projection is the full circle. So are the corresponding subgroup projections, since proper closed subgroups of the circle are finite. If the first subgroup projection is full too, Haar measure on any translate gives measure zero to all three excluded sets.
+
+Otherwise the first coordinates form a finite set invariant under translation by $\gamma$, by shifting indices by one. For $\gamma=0$ or $1$, either $z$ or $w$ diverges with increments tending to zero, impossible since $z\equiv-w$ on integers. Thus $\gamma$ is a nonintegral rational. Some first coordinate lies outside $\Lambda$ by the first paragraph. On its translate use Haar measure for the other two coordinates.
+\end{proof}
+
+\section{The expansion forced by a short chain}
+
+We allow a small relative error to accommodate different inputs in one fibre of a rounded function.
+
+\begin{proposition}
+Let $H$ be definable with $\log H(x)/\log x\to D\in(0,\infty)$. Suppose for some $\kappa>0$ and all large integers $t$ there are positive integers $N_t$ with
+\[
+ \ell(N_t)\le t+O(1),\qquad \log N_t=\log H(T_t)+O(T_t^{-\kappa}).
+\]
+Then $H(x)=cx^D+O(x^{D-\eta})$ for some $c\in\mathbb N$, $\eta>0$. From every subsequence on which $\log t\bmod 1$ converges outside $\Lambda$ one can extract a further subsequence with a fixed $d\ge1$ and
+\begin{equation}\label{expansion}
+ N_t=\sum_{j=0}^d b_{j,t}T_t^{Dj/d},\qquad
+ b_{d,t}=c,\quad b_{j,t}\in\mathbb N_0,\quad b_{j,t}\le T_t^{o(1)}.
+\end{equation}
+Each coefficient is constant or diverges with $\log b_{j,t}\sim A2^{v_t}$ for some $A\in\mathcal A$ and integers $v_t$.
+\end{proposition}
+\begin{proof}
+For real $t$ put $h(t)=\log H(T_t)-D2^t$. It is definable, is $o(2^t)$ and has an extended limit. A limit of $-\infty$ contradicts \eqref{sum}. If $h\to+\infty$, apply Lemma 2.1 to $z=\log h$, for which $t-z\to\infty$. On the resulting indices extract the decomposition of Section 2 and take limits of the bounded ratios $E_{i,t}/h$. If all vanish, $C_t\sim h$, so \eqref{large} places the limiting residue of $z$ in $\Lambda$. Otherwise $t-\log E_{i,t}=t-z+O(1)$ for some $i$, and \eqref{small} places the limiting residue of $\log(t-z)$ in $\Lambda$. Both are impossible. Hence $H(x)\sim cx^D$ for some real $c>0$.
+
+Now start with any sequence on which $\log t\bmod 1$ converges outside $\Lambda$. In \eqref{sum} the left side tends to $\log c$. For $i<s$ we must have $c_i=1$ since $S-U_i\to\infty$. The bounded integer $c_s$ may be taken constant. No $E_{i,t}$ can have a positive subsequential limit by \eqref{small} and the choice of $\log t$. Hence $c_s=c$ and
+\begin{equation}\label{sign}
+ \log\frac{N_t}{cT_t^D}=\sum_i E_{i,t}\ge0.
+\end{equation}
+
+Write $e(t)=H(T_t)/(cT_t^D)-1$. Unless eventually zero it has a fixed sign. Since $h_1(t)=-\log|e(t)|\to\infty$ and $h_1(t)/2^t$ has a limit, failure of a power saving requires $h_1=o(2^t)$. Then the prescribed logarithmic error is $o(|e|)$. A negative sign contradicts \eqref{sign}. For a positive sign apply Lemma 2.1 to $z=\log(t+h_1)$, again with $t-z\to\infty$. Its third coordinate permits extraction for \eqref{sign}. The left side is asymptotic to $e/\ln 2$, so some summand is comparable to $e$ along a subsequence. By \eqref{small}, $t+h_1\sim r_ia_i2^{U_i}$, contradicting the first coordinate.
+
+With the power saving, the sum in \eqref{sign} is $O(2^{-\eta'2^t})$ for some $\eta'>0$. For $i<s$, $U_i-t\to-\infty$, so a positive term would give $t-\log E_{i,t}=o(2^t)$, impossible. Thus $B_i=X_i^{d_i}$ exactly for $i<s$. Consequently $X_s^{d_s}=T_t^D$. The last polynomial gives \eqref{expansion} with $d=d_s$, and \eqref{coef} gives the assertion on coefficients.
+\end{proof}
+
+Two restrictions need no definability. Suppose $\ell(N_t)\le t+O(1)$ and
+\[
+ N_t=T_t^D+(1+o(1))T_t^\beta L_t,\qquad
+ 0\le\beta<D,\quad L_t\to\infty,\quad \log L_t=o(2^t).
+\]
+Then $\beta/D$ is rational and every limit point of $\log\log L_t\bmod 1$ belongs to $\Lambda$. Indeed \eqref{sum} tends to zero, forcing $C_t=0$ without restricting $\log t$. The last paragraph of the proof gives \eqref{expansion} after further extraction from any subsequence. The largest lower exponent must equal $\beta$ and its coefficient is asymptotic to $L_t$. Likewise if $N_t=T_t^D(1+e_t)$ with $e_t>0$ tending to zero and $h_t=-\log e_t=o(2^t)$, every limit point of $\log(t+h_t)\bmod 1$ lies in $\Lambda$, by \eqref{small} for a largest summand. In particular $\ell(T_t^2+2^t)-t$ is unbounded since the residues of $\log t$ have the whole circle as limit set. Yet when $t=2^k$ the summand $2^t=T_k$ occurs during the squarings.
+
+\section{Rigidity on affine sequences}
+
+\begin{lemma}
+Suppose $H$ is definable, $\log H(x)/\log x\to D\in(0,\infty)$ and $N_t=\lfloor H(T_t)\rfloor$ satisfies $\ell(N_t)\le t+O(1)$ for all large integers $t$. If $P\in\mathbb Z[X]$ and $R=H-P$ is unbounded, then
+\[
+ R(x)\sim ax^\beta,\qquad a\in\mathbb Z\setminus\{0\},\quad
+ \beta>0,\quad\beta\in\mathbb Z\cup D\mathbb Q.
+\]
+\end{lemma}
+\begin{proof}
+Rounding gives logarithmic error $O(T_t^{-D/2})$. Round $2^{k+\theta}$ with fixed $\theta\bmod 1\notin\Lambda$ to obtain indices for Proposition 3.1. Subtract $P(T_t)$ in \eqref{expansion} as an identity of numbers. Each resulting coefficient is fixed or diverges to $+\infty$ with the same logarithmic asymptotic. For the largest surviving exponent $\rho$ and its coefficient $b_t$ we have
+\[
+ R(T_t)\sim N_t-P(T_t)\sim b_tT_t^\rho.
+\]
+Indeed $|R|\to\infty$, the exponents have fixed positive separations and $1\le|b_t|\le T_t^{o(1)}$. Thus $\beta=\lim\log|R(x)|/\log x$ equals $\rho$, and $L(x)=|R(x)|/x^\beta$ cannot tend to zero. If $L\to\infty$, apply Lemma 2.1 to $z=\log\log L(T_t)$, for which $t-z\to\infty$. Repeat the extraction on those indices. Now $b_t$ diverges and $\log L(T_t)\sim A2^{v_t}$ contradicts the choice of $z$. Hence $L$ has finite positive limit, $b_t$ is a fixed nonzero integer on the extraction and $\beta>0$ by unboundedness.
+\end{proof}
+
+\begin{theorem}
+Under the hypotheses of Theorem A fix $A\in\mathbb N_0$. Then $\ell(f(A+mT_t))\le t+O(1)$ for $m=1,3$ if and only if $f(A+n)=Q(n)$ eventually for some $Q\in\mathbb N_0[X]$. In this case $F(A+x)=Q(x)+O(1)$ on the real axis.
+\end{theorem}
+\begin{proof}
+Write $H(x)=F(A+x)$. Maximum growth gives $H(T_t)\le T_t^M+1$ for some fixed $M$. The definable set where $H(x)\le x^{M+2}$ is unbounded and hence contains a final interval. Thus $D=\lim\log H(x)/\log x$ is finite and positive. Applying Proposition 3.1 to $H(mx)$ gives $H(x)\sim cx^D$ with $c,c3^D\in\mathbb N$.
+
+We have $2^D$ algebraic by Section 2 and $3^D$ rational. The external result \cite{four} states that for irrational real $D$ at least one of these numbers is transcendental. Alternatively, given the third test $m=5$, we also have $c5^D\in\mathbb N$. For irrational $D$ the lists $(1,D)$ and $(\ln 2,\ln 3,\ln 5)$ are each linearly independent over $\mathbb Q$ by irrationality and unique factorization. The six exponentials theorem \cite[Theorem 2.1]{wa} would make one of the six exponentials of pairwise products transcendental. Either route gives $D\in\mathbb Q$. Taking the $3$-adic valuation of $(3^D)^s=3^r$ for $D=r/s$ gives $s\mid r$.
+
+Start with $P=cX^D$. If $H-P$ is unbounded, Lemma 4.1 gives $H(x)-P(x)\sim ax^\beta$ with $\beta$ rational and $a$ a nonzero integer. Apply the lemma to $H(3x)$ and $P(3x)$. Uniqueness gives $a3^\beta\in\mathbb Z$, so again $\beta$ is integral. Replace $P$ by $P+aX^\beta$. Positive integral exponents decrease strictly until $H-P$ is bounded. Its floor is eventually constant by monotonicity even at an integral limit. Adding this constant gives $Q\in\mathbb Z[X]$.
+
+Compare $Q(T_t)$ with \eqref{expansion} for $m=1$. Merge equal exponents and insert zero coefficients. A largest discrepancy would have modulus at least one in its coefficient and dominate all lower terms, whose coefficients are $T_t^{o(1)}$. Thus $Q$ has nonnegative coefficients. Conversely evaluate $Q(mX)$ at $T_t$ in $t+O(1)$ steps.
+\end{proof}
+
+This proves Theorem A by taking $A=0$, since $mT_t$ costs $t+O_m(1)$ and one may evaluate $Q$ on the last entry of a shortest chain for $n$.
+
+\begin{corollary}
+Under the same assumptions $f$ eventually agrees with a polynomial in $\mathbb Z[X]$ precisely when the tests hold for some shift $A\in\mathbb N_0$.
+\end{corollary}
+\begin{proof}
+Translate back by $A$. Conversely an integer polynomial of positive leading coefficient has positive Taylor coefficients at every sufficiently large integer.
+\end{proof}
+
+For tests at all positive integer multipliers one can avoid transcendence theory entirely. For nonintegral $D$, forward differences of order $j=\lceil D\rceil$ of $cm^D$ would be nonzero integers tending to zero, being asymptotic to $cD(D-1)\cdots(D-j+1)m^{D-j}$ by integration over the unit cube.
+
+\begin{corollary}
+Let $F,f$ be as in Theorem A and $g\in\mathbb Z[X]$ nonconstant with positive leading coefficient. If $f\preceq g$, eventually $f=Q\circ g$ for a unique $Q\in\mathbb Q[X]$. If the nonconstant coefficients of $g$ have gcd one, then $Q\in\mathbb Z[X]$. If moreover $g(0)=0$ and $g$ has nonnegative coefficients, the comparison holds exactly when such a $Q$ exists in $\mathbb N_0[X]$.
+\end{corollary}
+\begin{proof}
+Choose $A$ making the coefficients of $g(A+X)$ positive. The comparison implies the shifted tests, so Corollary 4.3 makes $f$ eventually polynomial. Apply \cite[Theorem 1.2]{poly}. Uniqueness follows from the infinite image of $g$.
+\end{proof}
+
+The conclusion persists without definability for $F(x)=\sum_{i=1}^s a_ix^{\beta_i}+a_0+o(1)$ with decreasing distinct positive exponents, nonzero $a_i$, $a_1>0$, if the error is eventually nonnegative or eventually strictly negative. Apply Theorem 4.2 to the sum without the error shifted upward by a fixed positive integer. Its floor is obtained from the given floor by adding one of finitely many nonnegative integers. Bounded difference from an integer polynomial forces integrality of each positive exponent and its coefficient by successive leading terms. The sign fixes the final floor at an integral constant term. Now apply \cite[Theorem 1.2]{poly}. Even a bounded perturbation suffices to determine the unbounded terms.
+
+\subsection{The arithmetic content of two tests}
+For $F(x)\sim x^D$, sufficiency of the two tests is equivalent to the assertion that $r>0$ and $2^r,3^r\in\mathbb N$ imply $r\in\mathbb N$, a question recorded in \cite[p.~14]{wald}. For general $F$ it is equivalent to the same assertion with $3^r\in\mathbb Q$ instead. Indeed Section 2 gives $2^{2^kD}\in\mathbb N$ for some $k\ge0$. Take $r=2^kD$ and use $c3^D\in\mathbb N$ with $c=1$ in the first case. Integrality of $r$ suffices for the valuation argument and descent. Conversely a nonintegral exception would give $F(x)=cx^r$, taking $c$ to clear the denominator of $3^r$. Both values $cm^r(2^r)^{2^t}$ cost $t+O(1)$ but the growth exponent excludes a polynomial.
+
+\section{Comparison with a sublinear function}
+
+Let $F,G$ be definable in the same structure and let $f,g$ be their floors on integers. Even when $g$ takes every large integer value, $f$ need not be constant on its fibres. For instance $\lfloor2\sqrt n\rfloor$ takes both $2k$ and $2k+1$ on each large fibre of $\lfloor\sqrt n\rfloor$.
+
+\begin{theorem}
+Assume eventually $F(x)\ge x^\delta$ and $x^\epsilon\le G(x)=o(x)$ for some $\delta,\epsilon>0$. If $f\preceq g$, then
+\begin{equation}\label{linear}
+ F(x)=aG(x)+b+o(1),\qquad a\in\mathbb N,\quad b\ge0.
+\end{equation}
+This suffices if $b>0$ or $F\ge aG$ eventually. If $b=0$ and $F<aG$ eventually, put
+\[
+ S=\{k\ge2:\text{some }n\text{ has }g(n)=k,\ f(n)=ak-1\}.
+\]
+Then $f\preceq g$ exactly when $\ell(ak-1)-\ell(k)$ is bounded above on $S$.
+\end{theorem}
+\begin{proof}
+Both functions are eventually continuous and strictly increasing. Since $G=o(x)$ and $G'$ has a limit, $G'\to0$. Put $H=F\circ G^{-1}$. For fixed $0<\theta<1$ take
+\[
+ n_t(\theta)=\lceil G^{-1}(T_t+\theta)\rceil,\qquad N_t(\theta)=f(n_t(\theta)).
+\]
+Then $G(n_t(\theta))=T_t+\theta+o(1)$ and $g(n_t(\theta))=T_t$, giving $\ell(N_t(\theta))\le t+O(1)$. Since $H(T_t)\le N_t(\theta)+1$, maximum growth and definability bound $H$ polynomially as in Theorem 4.2. Also $H(y)\ge y^\delta$ eventually. Thus
+\[
+ D=\lim_{y\to\infty}\frac{\log H(y)}{\log y}\in(0,\infty),\qquad
+ \frac{yH'(y)}{H(y)}\to D
+\]
+by l'H\^opital's rule since the derivative ratio has an extended limit. Moving a bounded distance from $T_t$ changes $\log H$ by $O(1/T_t)$ and rounding contributes $O(T_t^{-D/2})$. Proposition 3.1 applies for each $\theta$ with the same $c$.
+
+If $D>1$, choose $0<\theta_1<\theta_2<1$ with $cD(\theta_2-\theta_1)\notin\mathbb Z$. Since $H'(y)\sim cDy^{D-1}$,
+\[
+ N_t(\theta_2)-N_t(\theta_1)\sim cD(\theta_2-\theta_1)T_t^{D-1}.
+\]
+Choose indices with limiting residue of $\log t$ outside $\Lambda$ and extract twice for \eqref{expansion}. The difference has finitely many possible exponents with integral coefficients of modulus at most $T_t^{o(1)}$. On a further subsequence the largest surviving exponent is fixed and dominates since its coefficient has modulus at least one. It must equal $D-1$ and its coefficient must tend to the chosen noninteger.
+
+Thus $D\le1$ and $H'$ is bounded. Taking $n=\lceil G^{-1}(k)\rceil$ gives $g(n)=k$ and $0\le f(n)-\lfloor H(k)\rfloor\le M$ for a fixed integer $M$. Adding the nonnegative difference $\lfloor H(k)\rfloor+M-f(n)$ when positive gives $\ell(\lfloor H(k)+M\rfloor)\le\ell(k)+O(1)$. Theorem A gives an eventual polynomial, necessarily linear since $H$ is unbounded and $O(y)$. Its slope is an integer $a>0$. By definability $H(y)-ay$ has a limit $b$, finite by the bound on integer arguments. If $b<0$, choose $\theta$ with $a\theta+b$ negative and nonintegral. Then $N_t(\theta)=aT_t-k_0$ for a fixed integer $k_0>0$, impossible by the estimate below.
+
+Under \eqref{linear} the differences $f(n)-ag(n)$ lie in a fixed finite set. They are eventually nonnegative in the two sufficient cases. Otherwise the only possible negative difference for large $n$ is $-1$, giving the criterion.
+\end{proof}
+
+\subsection{Polynomial estimates and perturbations}
+Write $L(t)=\log t/\log\log t$ for large $t$. For integer polynomials $p$ of fixed positive degree with coefficients of modulus at most $t^2$ and positive leading coefficient, a negative coefficient implies
+\begin{equation}\label{negative}
+ \ell(p(T_t))\ge t+cL(t)
+\end{equation}
+for an absolute $c>0$ and all sufficiently large $t$ depending on the degree \cite[Lemma 2.1 and Proposition 2.2]{poly}. For fixed $p$, unbounded excess already follows from the coefficient comparison in Theorem 4.2 using only $m=1$.
+
+Even without definability, if $g(n)=cn^\alpha+O(1)$ with $c>0$, $0<\alpha\le1$, then $P_1\preceq g$ forces $\alpha=1$ and $1/c\in\mathbb N$. Put $D=1/\alpha$, $b=c^{-D}$ and take $n_k=\lceil b(k+M)^D\rceil$ for a large fixed integer $M$. Bounded derivative gives $k\le g(n_k)\le k+O(1)$, so $\ell(n_k)\le\ell(k)+O(1)$. Adding at most one gives the same bound for $\lfloor b(k+M)^D+1\rfloor$. Theorem A forces $D,b\in\mathbb N$. For $D\ge2$ take $n=bT_t^D+CT_t^{D-1}-1$ with a large fixed integer $C$. Then $cn^\alpha=T_t+C/(bD)+o(1)$, so $g(n)=T_t+O(1)$ with nonnegative offset, contradicting \eqref{negative}. The linear exception occurs for $g(n)=\lfloor n/b\rfloor$.
+
+For $n+\lfloor\log\log n\rfloor$ take $n=T_t-t+1$. The output is $T_t$ eventually, whereas $\ell(n)-t\to\infty$ by \eqref{negative}. For a simultaneous example use $W(X)=2+3X-X^2+2X^3+X^4$ from \cite[Section 4]{poly}. Direct multiplication gives positive coefficients in $W^2,W^3$, hence in every $W^d$ for $d\ge2$. Take $n=W(T_t)$ and $t=T_s$. Then $\log n=4\cdot2^t+o(1)$ with positive error. The corrections $\lfloor\log n\rfloor=4\cdot2^t$ and $\lfloor\log\log n\rfloor=t+2$ cost boundedly many extra steps since $2^t=T_s^2$ and $t=T_s$. For any fixed finite list of degrees $d\ge2$, all $n^d+\lfloor\log n\rfloor$ and $n^d+\lfloor\log\log n\rfloor$ together cost $t+O(1)$ while $\ell(n)-t\to\infty$. The reverse gaps are unbounded by Theorem A since the corrections are unbounded and sublinear.
+
+\section{Comparison with a rational power}
+
+Put $x=2T_t$, $V=x^4(1+x)$, $W=1-x+x^2$ and $n=V^2+W$. Then
+\[
+ n^{3/2}=V^3+\tfrac32 x^4(1+x^3)+O(x^{-1}).
+\]
+Indeed $VW=x^4(1+x^3)$ and the remainder is positive by strict convexity and of order $W^2/V$. The polynomial part is integral at even $x$ and gives the floor for large $t$, costing $t+O(1)$. In $n^3$ the coefficient of $x$ is $-3$, so \eqref{negative} after dilation gives $\ell(n^3)\ge t+cL(t)$.
+
+\begin{proof}[Proof of Theorem B]
+The stated conditions suffice by identity or multiplication. For $a<1$, Theorem 5.1 forces $b=a$ by comparing growth. Write $a=p/q\ge1$ in lowest terms. On $n=h^q$ the comparison gives $\ell(\lfloor h^{qb}\rfloor)\le\ell(h^p)+O(1)$. Corollary 4.4 forces $qb=kp$ for some $k\in\mathbb N$ by leading terms. It remains to exclude $p>q\ge2$ and $k\ge2$.
+
+Write $p=mq+u$, $kp=lq+v$ with $0<u<q$, $0\le v<q$. Then $l=km+\lfloor ku/q\rfloor$. We perturb a perfect power $N_0=V^q+W$ and expand at infinity for $s=a,ka$:
+\[
+ N_0^s=\sum_{j\ge0}\binom{s}{j}V^{qs-jq}W^j.
+\]
+Below $W/V^q\to0$, and $V$ is monic, so the convergent Laurent series has rational coefficients. Substitute $x=CX$ with a positive integer $C$ clearing denominators of all positive-degree coefficients in both expansions. Signs are unchanged. The constant plus the vanishing tail has eventually constant floor since a convergent series in $1/x$ is zero or eventually of constant sign near infinity.
+
+\emph{Case 1.} If $\lfloor ku/q\rfloor>0$, put
+\[
+ L=2u(l+1)+2,\qquad V=x^L(1+x)^m,\qquad W=(1-x+x^2)^u.
+\]
+For nonintegral $s$ the first omitted term $j_0=\lfloor s\rfloor+1$ has degree $(qs-j_0q)(L+m)+2uj_0<0$ and positive leading coefficient. The remaining tail is smaller by a factor $O(W/V^q)$. For integral $s$ the expansion terminates. For $s=a$ and $j\le m$,
+\[
+ V^{p-jq}W^j=x^{L(p-jq)}(1+x)^{p(m-j)}(1+x^3)^{uj}.
+\]
+Thus all coefficients are nonnegative, the constant term is zero and the remainder positive. For $s=ka$ only $j=l$ contributes to degree $Lv+1$, earlier terms being divisible by $x^{L(v+q)}$. Its coefficient is
+\[
+ \binom{ka}{l}(mv-ul)=-\binom{ka}{l}p\lfloor ku/q\rfloor<0.
+\]
+
+\emph{Case 2.} If $\lfloor ku/q\rfloor=0$, then $l=km$ and $v=ku>u$. The preceding coefficient vanishes. We use the first term beyond $l$. Set
+\[
+ D=l+3,\quad w=\left\lfloor\frac{(q-v)D+1}{l+1}\right\rfloor+1,\quad
+ e=(l+1)w-(q-v)D.
+\]
+Then $2\le e\le l+2<D$, so $e<v(D-1)$ and $(m+1)w\le(l+1)w<(q-u)D$. Also $w<(q-v+1)D/(l+1)$, hence $e+w<qD$. Take $V=x^{D-1}(1+x)$ and $W=x^w$. For $s=a$ the terms through $m$ have nonnegative coefficients and zero constant term. The first omitted term has negative degree $(m+1)w-(q-u)D$ and positive leading coefficient. For $s=ka$ the terms through $l$ are divisible by $x^{v(D-1)}$. The next term is
+\[
+ \binom{ka}{l+1}x^e(1+1/x)^{-(q-v)}.
+\]
+Its coefficient in degree $e-1\ge1$ is negative. The tail starts in degree $e+w-qD<0$.
+
+Thus in both cases at $n=N_0(CT_t)$ the first floor costs $t+O(1)$ by evaluation, while the second costs at least $t+cL(t)$ by \eqref{negative}.
+\end{proof}
+
+\section{Typical exponents}
+
+For a finite set $S$ of positive integers write $\ell(S)$ for the minimum length of one chain containing all members. On $2^L\le n<2^{L+1}$ we have $K(n)\sim L/\log L$ uniformly. We recall two estimates from \cite[Proposition 6.4]{poly}, refining the order of magnitude in \cite[Theorem 5]{sj}.
+
+\begin{lemma}
+At most $(r+1)2^{3r}(r+1)^{r+2j}$ ordered $j$-tuples can be obtained in at most $r$ steps.
+\end{lemma}
+\begin{proof}
+Delete unused operations. Number the remaining $s\le r$ gates in order of discovery, starting with the outputs in order and then reading both operands of each numbered gate in order. Reserve zero for the input. Record the $j$ output indices. At least $s-j$ of the $2s$ operand positions introduce a new gate. A bit at each position signals whether to assign the next index. The remaining positions require at most $s+j$ indices in $\{0,\ldots,s\}$. Another $s$ bits specify operations. These data determine the graph and outputs. Sum over $s$.
+\end{proof}
+
+\begin{lemma}
+A bounded number of binary strings of total length $b=O(L)$ can be constructed as integers in at most $(b+o(L))/\log L$ steps, omitting zero strings. A bounded number of concatenations of boundedly many strings, allowing repetitions and zeros but requiring positive final values, costs $O(\log L)$ additional steps.
+\end{lemma}
+\begin{proof}
+Use $k=\lfloor\log L-3\log\log L\rfloor$ bits per digit and $w=\lfloor\log L\rfloor$ digits per block. Double through $2^{kw}$ and tabulate $d2^{ki}$ by addition for $1\le d<2^k$, $0\le i<w$. This costs $O(kw+w2^k)=o(L/\log L)$. Add the nonzero terms within each block and use Horner's rule in base $2^{kw}$. A string of length $b'$ uses at most $\lceil b'/k\rceil+2\lceil b'/(kw)\rceil$ further steps. To append $t$ bits of value $z$ to $x$, form $2^tx+z$, omitting zero terms. Binary exponentiation supplies each $2^t$ in $O(\log L)$ steps.
+\end{proof}
+
+\subsection{A fixed reference family}
+For finite nonempty $A\subset(0,\infty)$ put
+\[
+ J(A,n)=\ell(\{P_a(n):a\in A\}),\qquad \rho(A)=\liminf_{n\to\infty}J(A,n)/K(n).
+\]
+Let $E_A$ consist of $b>0$ with $\ell(P_b(n))\le J(A,n)+O(1)$.
+
+\begin{theorem}
+We have $(0,\rho(A))\subset E_A$ and, for almost every $b>0$,
+\[
+ \limsup_{n\to\infty}\frac{\ell(P_b(n))-J(A,n)}{K(n)}=b-\rho(A).
+\]
+For $u>\rho(A)$ the set $E_A\cap[u,\infty)$ is meagre of Hausdorff dimension at most $\rho(A)/u$.
+\end{theorem}
+\begin{proof}
+Lemma 7.2 gives $\ell(P_b(n))\le(b+o(1))K(n)$ for each fixed $b$, proving the inclusion and upper bound. Choose $n_i\ge2^i$ with $J(A,n_i)/K(n_i)\to\rho(A)$ independently of $b$.
+
+For $0<v<w$ each output $P_b(n)=y$ confines $b\in[v,w]$ to an interval of length $O(n^{-v}/\log n)$ by differentiation. By Lemma 7.1 at most $n_i^{c+o(1)}$ such intervals cover the exponents with $\ell(P_b(n_i))\le cK(n_i)$. For $0<c<v$ their lengths are summable over $i$. Taking rational $c,v,w$ and applying Borel--Cantelli gives $\ell(P_b(n_i))/K(n_i)\to b$ almost everywhere.
+
+Now take $v=u$ and $c>\rho(A)$. Each $b\in E_A\cap[u,w]$ lies in every sufficiently late cover. For $su>c$ the sum of the $s$th powers of lengths is finite. Let $c\downarrow\rho(A)$ and take a countable union over $w$. For category take $\rho(A)<c<u$ and close the finitely many intervals at each level. The closed unions have measures tending to zero. Their intersection over any tail has empty interior.
+\end{proof}
+
+For $a\le1$ the sequence $P_a(n)$ takes every positive integer value, so $\rho(\{a\})=0$ by taking values $T_t$. For rational $a=p/q>0$, take $n=T_t^q$ for the same conclusion.
+
+\subsection{The plane and the line $b=1$}
+
+\begin{lemma}
+For almost every $a>0$, $\rho(\{a\})=(a-1)_+$. Along $n_k=\lceil2^{k/a}\rceil$ we have almost everywhere
+\[
+ \frac{\ell(P_a(n_k))}{K(n_k)}\to(a-1)_+,\qquad
+ \frac{\ell(n_k)}{K(n_k)}\to1.
+\]
+\end{lemma}
+\begin{proof}
+For every $a>0$, $0\le P_a(n_k)-2^k=O_a(n_k^{a-1})$. The power of two costs $O(\log k)$ and Lemma 7.2 applies to the positive remainder, giving the first upper bound. For $1<v<w$, $0<c<v-1$, each output at a fixed input on scale $L$ confines $a\in[v,w]$ to length $O(2^{-vL}/L)$. There are at most $2^{cL+o(L)}$ outputs of cost at most $cK(n)$ and $2^L$ inputs. The union has summable length in $L$. Borel--Cantelli for rational $v,w,c$ gives the lower bound on all large inputs almost everywhere.
+
+For the second limit restrict to $[v,w]\subset(0,\infty)$. For $n\ge3$ the condition $n_k=n$ confines $a$ to $[k/\log n,k/\log(n-1))$, of length $O_{v,w}(1/(kn))$ when it meets this interval for large $k$. By Lemma 7.1 those $n$ of cost at most $(1-\epsilon)K(n)$ for fixed $0<\epsilon<1$ contribute total length at most
+\[
+ \frac{C_{v,w}}{k}\sum_{L\ge k/w-1}2^{-\epsilon L/2}
+\]
+for large $k$. Sum in $k$ and apply Borel--Cantelli. Lemma 7.2 gives the opposite bound.
+\end{proof}
+
+Theorem 7.3 for $A=\{a\}$, Lemma 7.4 and Fubini give the plane assertion of Theorem C. The costs are Borel since the floor maps are countably valued and Borel. On $b=1$ the digital upper bound on $\ell(n)$ and $\rho(\{a\})$ bound the limsup by $1-(a-1)_+$. The common sequence in Lemma 7.4 attains it. A negative limsup implies the comparison and a positive one excludes it. The equality line is null and meets $b=1$ at one point.
+
+\begin{proposition}
+On a dense $G_\delta$ of positive $a$ we have $\limsup_{n\to\infty}(\ell(n)-\ell(P_a(n)))/K(n)=1$.
+\end{proposition}
+\begin{proof}
+Maximize $\ell(n)$ at $n_L\in[2^L,2^{L+1})$. The counting and digital bounds give $\ell(n_L)/K(n_L)\to1$. Fix an interior point $x$ of any open interval of positive exponents and set $j=\lfloor Lx\rfloor$. On
+\[
+ \frac j{\log n_L}<a<\frac{\log(2^j+1)}{\log n_L}
+\]
+we have $P_a(n_L)=2^j$ with cost $O_x(\log L)$. Both endpoints tend to $x$. Thus for every $\epsilon>0$ and $N$, the open floor intervals witnessing $\ell(n)-\ell(P_a(n))>(1-\epsilon)K(n)$ for some $n>N$ have dense union. Intersect over reciprocal integer tolerances and integer thresholds. Lemma 7.2 bounds the limsup from above.
+\end{proof}
+
+Together with Theorem B this proves the category and rational assertions of Theorem C.
+
+\section{Exceptional fibres}
+
+Take $1<c<2$ and let $g_c,f_c$ be the floors of
+\[
+ G_c(x)=\sqrt{x/c},\qquad F_c(x)=G_c(x)-\psi(x),
+ \qquad \psi(x)=x^{-6}\ \text{or}\ e^{-x}.
+\]
+For large $k$ the event $g_c(n)=k$, $f_c(n)=k-1$ is equivalent to $k\le\sqrt{n/c}<k+\psi(n)$, or
+\begin{equation}\label{window}
+ 0\le n-ck^2<c(2k\psi(n)+\psi(n)^2)\le6k\psi(k^2).
+\end{equation}
+At most one integer $n$ qualifies for each large $k$.
+
+\begin{theorem}
+For either $\psi$ there are increasing integers $s_j$ such that for every sequence $\epsilon_j\in\{0,1\}$ some $c\in(1,2)$ has exceptional set $S$ of Theorem 5.1 equal up to finitely many elements to
+\[
+ \{T_{s_j}+\epsilon_j:j\ge0\}.
+\]
+For this $c$, $f_c\preceq g_c$ holds exactly when only finitely many $\epsilon_j$ are zero.
+\end{theorem}
+\begin{proof}
+Put $k_j=T_{s_j}+\epsilon_j$. Approximate $c$ from above by $c_j=p_j/k_j^2$ with $p_j\equiv1\pmod{k_j}$. Admissible values have spacing $1/k_j$. If $k_j\nmid k$, then $k_j^2\nmid k^2$ and coprimality gives $\operatorname{dist}(c_jk^2,\mathbb Z)\ge k_j^{-2}$. For multiples we need a lower bound on $c_j-c$ as well.
+
+\emph{Polynomial decay.} Take $s_j=s_0+4j$ with $s_0$ large. Then $k_{j-1}^{15}\le k_j\le k_{j-1}^{17}$. Start with $c_0$ near $3/2$ and impose
+\[
+ k_j^{-13}/256\le c_j-c_{j+1}\le2k_j^{-13}/256.
+\]
+The spacing at the next stage is at most $k_j^{-15}$. Summing gives a limit in $(1,2)$ with $k_j^{-13}/256\le c_j-c\le3k_j^{-13}/256$. At $k=k_j$, $n=p_j$ the error is at most $3k_j^{-11}/256$, while $2ck_jp_j^{-6}>k_j^{-11}/32$.
+
+To check every other large integer take the entire interval $k_{j-1}^4\le k<k_j^4$. For nonmultiples,
+\[
+ \operatorname{dist}(ck^2,\mathbb Z)\ge k_j^{-2}-(3/256)k_j^{-5}
+ \ge\tfrac12 k_{j-1}^{-34}>6k_{j-1}^{-44}\ge6k^{-11}.
+\]
+For $k=mk_j$ the only possible $n$ is $m^2p_j$ since $0<(c_j-c)k^2<1/2$. For $m\ge2$ its error is at least $(m^2/256)k_j^{-11}>6m^{-11}k_j^{-11}$ since $2^{13}>6\cdot256$.
+
+\emph{Exponential decay.} Choose $s_{j+1}$ least with $\ln T_{s_{j+1}}\ge5(T_{s_j}+1)^2$. Doubling the logarithm at each step gives $5k_j^2\le\ln k_{j+1}\le11k_j^2$ for large $s_0$. Impose
+\[
+ e^{-3k_j^2}\le c_j-c_{j+1}\le2e^{-3k_j^2}.
+\]
+The spacing is at most $e^{-5k_j^2}$ and $e^{-3k_j^2}\le c_j-c\le3e^{-3k_j^2}$. At $k=k_j$, $n=p_j$ the error is at most $3k_j^2e^{-3k_j^2}<2k_je^{-2k_j^2}$, which suffices since $p_j<2k_j^2$.
+
+For $6k_{j-1}\le k<6k_j$ and $k_j\nmid k$ we have
+\begin{align*}
+ \operatorname{dist}(ck^2,\mathbb Z)
+ &\ge k_j^{-2}-108k_j^2e^{-3k_j^2}\ge\tfrac12 e^{-22k_{j-1}^2}\\
+ &>36k_{j-1}e^{-36k_{j-1}^2}\ge6ke^{-k^2}.
+\end{align*}
+For $k=mk_j$, $2\le m<6$, the sole candidate $m^2p_j$ has error at least $m^2k_j^2e^{-3k_j^2}>6mk_je^{-m^2k_j^2}$. These consecutive intervals again exhaust all large integers.
+
+Finally $\ell(T_s+1)\ge\ell(T_s)=s+1$ by maximum growth, whereas $\ell(T_s-1)-\ell(T_s)\to\infty$ by \eqref{negative}. Apply Theorem 5.1.
+\end{proof}
+
+Taking all bits one gives comparison with infinitely many exceptions. No finite list of polynomials over $\mathbb N_0$ supplies all outputs from $g_c(n)$, since one polynomial would agree with $X-1$ infinitely often. For polynomial decay the construction is effective for computable bits by rational endpoints and the bound on $c_j-c$. Taking $\epsilon_j=1$ exactly when a given machine has halted within $j$ steps proves undecidability from an approximation program for $c$ even in this semialgebraic family.
+
+For rational $c=u/v$ take $k=vT_t$, $n=ck^2$. Then $\ell(k)\le t+O_v(1)$ while $\ell(k-1)-t\to\infty$ by \eqref{negative}. For algebraic irrational $c$, \eqref{window} gives $|c-n/k^2|<6k^{-13}$ for large $k$. Along infinitely many such approximations the reduced denominators $b\le k^2$ would tend to infinity, and the bound $6b^{-13/2}$ contradicts Roth's theorem \cite{roth}. Thus among algebraic parameters precisely the irrationals give comparison.
+
+For each $k$, \eqref{window} confines $c$ to $O(k^2)$ intervals of length at most $6\psi(k^2)/k$. Summing powers of lengths gives Hausdorff dimension at most $3/13$ for the failure set in the polynomial case and zero in the exponential case. Yet for $k=T_t$ the open intervals just left of $n/k^2\in(1,2)$ of lengths $k^{-13}/256$ or $e^{-3k^2}$ respectively give exceptions for all large $t$ by the same estimates. Their union over any tail is dense in $(1,2)$ by spacing $k^{-2}$. The intersection over tails is a dense $G_\delta$ of failures. Hence comparison holds on a meagre set of full measure, definable in no o-minimal expansion of the real field.
+
+\section{Computable exponents}
+
+An approximation program for $a$ returns on input $N\ge1$ a rational within $2^{-N}$ of $a$. We separate the difficulty of detecting a uniform bound from that of rounding a computable real.
+
+\begin{theorem}
+Fix a nonempty rational open interval $I\subset(3,4)$. On programs promised to name irrational $a\in I$ with $n^a\notin\mathbb Z$ for every integer $n\ge2$, deciding $P_1\preceq P_a$ is $\Sigma^0_2$-complete. A $\Sigma^0_2$ set of indices answers correctly on promised inputs, and every $\Sigma^0_2$ set many-one reduces to the question with outputs always satisfying the promise.
+\end{theorem}
+
+\subsection{Effective points of comparison}
+We first construct a promised point satisfying the comparison in any given rational open subinterval. Full measure alone would not suffice. For $L\ge2$ set $h=\lceil\log L\rceil$, $r_L=\lfloor3L/(2h)\rfloor$. Exclude the closed intervals
+\[
+ \left[\frac{\log y}{\log n},\frac{\log(y+1)}{\log n}\right],
+ \qquad 2^L\le n<2^{L+1},\quad\ell(y)\le r_L.
+\]
+Each meeting $(3,4)$ has length at most $4\cdot2^{-3L}/L$ since $y+1\ge n^3$. For $\log L\ge256$ we have $\log(r_L+1)\le h$, and by Lemma 7.1 the logarithm of the number of outputs is at most
+\[
+ (r_L+3)h+3r_L\le3L/2+3h+9L/(2h).
+\]
+Including the $2^L$ inputs gives excluded length at most $2^{-L/4}$.
+
+Each level is a finite union of closed intervals with uniformly computable endpoints by enumeration of chains. Its measure inside any rational interval is computable. Moving endpoints by at most $\epsilon$ changes union length by at most $2\epsilon$ per interval, so coincident endpoints require no equality test.
+
+Choose a rational closed interval of positive length inside the given subinterval. Start exclusions late enough that the tail bound sums to less than this length. The remaining set has positive measure computable inside every rational interval by the same tail estimate. Enumerate the forbidden points
+\[
+ \mathbb Q\cup\{\log y/\log n:n,y\in\mathbb N,\ n\ge2\}
+\]
+as a uniformly computable sequence. At stage $s$ choose a rational closed interval of length at most $2^{-s}$ inside the interior of its predecessor, strictly separated from the first $s$ excluded levels of the tail and first $s$ forbidden points, meeting the remaining set in positive measure. Removing the finite closed exclusions and points leaves an open set carrying positive remaining measure. Such an interval exists, and strict separation and positivity are semidecidable, so dovetailing the searches terminates. The limit is computable, satisfies the promise and avoids the whole tail. Hence $\ell(P_a(n))>r_L$ on every sufficiently late scale whereas $\ell(n)\le(1+o(1))L/\log L$.
+
+\subsection{Forcing failure}
+In any rational open subinterval we can effectively find an arbitrarily short rational closed interval of positive length avoiding any given finite initial segment of the forbidden list and forcing $\ell(n)-\ell(P_a(n))>s$ for some $n>s$ throughout. Existence follows from the open witnesses in Proposition 7.5. Enumerate $n,y$ and rational closed intervals with $y<n^a<y+1$ strictly at both endpoints. Rational endpoints reduce these tests to integer arithmetic. Compute both costs by exhaustive search, which terminates by repeated addition of one. Dovetail with strict avoidance of the finite list.
+
+\begin{proof}[Proof of Theorem 9.1]
+For each proposed bound $b\in\mathbb N_0$ search for strict witnesses $y<n^a<y+1$ with $n\ge2$ and $\ell(n)-\ell(y)>b$. On promised inputs successive approximation detects every violation. An eventual bound can be enlarged to a global bound. The condition that some $b$ has no witness by any finite stage is $\Sigma^0_2$, with finite simulations defined even outside the promise.
+
+For hardness take an arbitrary predicate $\exists b\,\forall t\,R(e,b,t)$ with $R$ computable on nonnegative integers. At stage $s$ let $b_s$ be the least $b\le s$ satisfying $R(e,b,t)$ for every $t\le s$, using $s+1$ if none exists. This sequence is nondecreasing. It changes finitely often precisely when the predicate holds.
+
+Start with a promised point of comparison in $I$ and maintain an open rational interval containing the current point. Whenever $b_s$ increases, choose a rational open interval with closure inside the current interval and within $2^{-s-3}$ of the current point. Inside it force a gap greater than $s$ while avoiding the first $s$ forbidden points. Keep the interior of the resulting closed interval and choose a new promised point of comparison there. All future points remain in the closed witness interval. Between changes keep the current point.
+
+With finitely many changes the limit is a promised point of comparison. With infinitely many it avoids every forbidden point, stays in $I$ and has unbounded gaps. On input $N$ carry out the first $N+2$ stages and approximate the current point within $2^{-N-1}$. The sum of later movements is smaller than $2^{-N-1}$. This gives a name uniform in $e$ and completes Theorem C.
+\end{proof}
+
+\subsection{Questions}
+Does $P_1\preceq P_a$ hold for $a=\sqrt2$ or for $a=\sqrt{10}$? These two cases lie on opposite sides of the metric threshold. On $a=1+b$ the leading normalized gap alone cannot decide boundedness. What happens for almost every point of this line?
+
+Theorem 5.1 raises a different question. For fixed $a\in\mathbb N$, which sets $S$ of integers $k\ge2$ have $\ell(ak-1)-\ell(k)$ bounded above on $S$?
+
+\begin{thebibliography}{99}
+
+\bibitem{abk} M. Abramoff, D. Berend and G. Kolesnik, Density modulo 1 and Hardy fields, Israel J. Math. \textbf{267} (2025), 171--203.
+
+\bibitem{bahig} H. M. Bahig, On a generalization of addition chains: addition--multiplication chains, Discrete Math. \textbf{308} (2008), 611--616.
+
+\bibitem{bh} N. Bhardwaj, R. McCulloch, N. Ramachandran and K. Woo, Integer-valued o-minimal functions, Q. J. Math. \textbf{76} (2025), 715--729.
+
+\bibitem{sq} L. Blanchi, \href{https://hexagonmath.org/2612.08738v2}{Addition--multiplication chains for integers and their squares}, Hexagon 2612.08738v2 (2026).
+
+\bibitem{poly} L. Blanchi, \href{https://hexagonmath.org/2612.10533v1}{Addition--multiplication chains for polynomial values and powers}, Hexagon 2612.10533v1 (2026).
+
+\bibitem{vd} L. van den Dries, A. Macintyre and D. Marker, The elementary theory of restricted analytic fields with exponentiation, Ann. of Math. (2) \textbf{140} (1994), 183--205.
+
+\bibitem{jq} G. Jones and S. Qiu, Integer-valued definable functions in $\mathbb R_{\mathrm{an},\exp}$, \href{https://arxiv.org/abs/2005.08852v2}{arXiv:2005.08852v2} (2020).
+
+\bibitem{four} OpenAI, \href{https://github.com/openai/math/tree/0a7d702ba75d}{FourExponentials}, Lean formalization, revision 0a7d702ba75d, theorem \texttt{two\_pow\_three\_pow\_transcendental}. See also A. V. Sutherland, \href{https://math.mit.edu/~drew/schanuel/}{Verification files for Lean proofs of Schanuel's conjecture and related results}.
+
+\bibitem{roth} K. F. Roth, Rational approximations to algebraic numbers, Mathematika \textbf{2} (1955), 1--20, corrigendum, 168.
+
+\bibitem{sj} T. Saranurak and G. Jindal, Subtraction makes computing integers faster, \href{https://arxiv.org/abs/1212.2549}{arXiv:1212.2549} (2012).
+
+\bibitem{sp} P. Speissegger, The Pfaffian closure of an o-minimal structure, J. Reine Angew. Math. \textbf{508} (1999), 189--211.
+
+\bibitem{tarek} S. Tarek, H. M. Bahig and M. Anwar, Addition--multiplication chains with one small step, AIMS Math. \textbf{11} (2026), 16235--16263.
+
+\bibitem{wald} M. Waldschmidt, Diophantine Approximation on Linear Algebraic Groups, Grundlehren der mathematischen Wissenschaften 326, Springer, Berlin, 2000.
+
+\bibitem{wa} M. Waldschmidt, The role of complex conjugation in transcendental number theory, in N. Saradha (ed.), Diophantine Equations, Narosa, New Delhi, 2007, pp.~297--308.
+
+\end{thebibliography}
+\end{document}

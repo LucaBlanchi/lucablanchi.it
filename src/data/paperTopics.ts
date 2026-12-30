@@ -88,6 +88,7 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
     "unbounded-stabilization-gains",
     "squaring-and-subtraction",
     "comparing-polynomial-values",
+    "rigidity-rounded-definable-functions",
   ],
   "Number theory and combinatorics": [
     "largest-classes-tropical-matrix-identities",
