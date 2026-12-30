@@ -317,6 +317,9 @@
       "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
+  "stabilization-integer-complexity": {
+    "hexagon": "https://hexagonmath.org/abs/2612.12437v1"
+  },
   "stable-commutator-length-simplicial-volume": {
     "hexagon": "https://hexagonmath.org/abs/2612.07318v3",
     "lean": {
