@@ -27,7 +27,7 @@ The first three use the standard library. The last three require NumPy
   bound 100000005106557245, scaled pairing 84345271182019297296 and
   boundary norm 10219207. The upper bound including the boundary cost
   is 250000022040323465/41837922860007791. The script uses blocks.tsv,
-  laws.tsv and weights00.json through weights19.json. Both plain JSON
+  laws.tsv and weights00.json through weights39.json. Both plain JSON
   and .json.gz files are supported. Each flat array consists of pairs
   (number of zeros, next nonzero weight), continued across files.
   After the last pair, pad with zeros to 44886776 positions.

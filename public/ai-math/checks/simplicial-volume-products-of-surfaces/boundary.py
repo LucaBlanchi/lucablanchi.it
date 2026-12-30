@@ -39,7 +39,7 @@ def weights():
     """Each pair gives a zero run followed by one signed coefficient."""
     data = np.zeros(44886776, dtype=np.int64)
     start = count = 0
-    for part in range(20):
+    for part in range(40):
         path = ROOT / f'weights{part:02}.json'
         raw = path.read_bytes() if path.exists() else gzip.decompress(
             path.with_suffix('.json.gz').read_bytes())
