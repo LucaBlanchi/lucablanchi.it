@@ -16,7 +16,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03020v1",
     "lean": {
       "project": "baumslag-solitar-stability",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "biased-random-binary-polynomials": {
@@ -26,28 +26,28 @@
     "hexagon": "https://hexagonmath.org/abs/2612.05952v1",
     "lean": {
       "project": "cap-products-simplicial-volume",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "cheeger-constants-random-walk-speeds": {
     "hexagon": "https://hexagonmath.org/abs/2612.03720v1",
     "lean": {
       "project": "cheeger-constants-random-walk-speeds",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "cohomology-rings-bounded-fundamental-cycles": {
     "hexagon": "https://hexagonmath.org/abs/2612.05966v3",
     "lean": {
       "project": "cohomology-rings-bounded-fundamental-cycles",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "comparing-polynomial-values": {
     "hexagon": "https://hexagonmath.org/abs/2612.10533v1",
     "lean": {
       "project": "comparing-polynomial-values",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "countable-catalysts": {
@@ -73,21 +73,21 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03939v2",
     "lean": {
       "project": "ehrhart-periods-mcmullen-indices",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "finite-homomorphism-tests-subgroup-profiles": {
     "hexagon": "https://hexagonmath.org/abs/2612.03179",
     "lean": {
       "project": "finite-homomorphism-tests-subgroup-profiles",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "finite-residual-spectral-fibres-cayley-graphs": {
     "hexagon": "https://hexagonmath.org/abs/2612.10331v1",
     "lean": {
       "project": "finite-residual-spectral-fibres-cayley-graphs",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "galois-groups-projective-root-symmetries": {
@@ -117,7 +117,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.09284v2",
     "lean": {
       "project": "integral-homology-simplicial-seminorms",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "irreducibility-independent-integer-coefficients": {
@@ -137,7 +137,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03211v2",
     "lean": {
       "project": "joint-word-distributions",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "kronecker-spectral-edges": {
@@ -173,14 +173,14 @@
     "hexagon": "https://hexagonmath.org/abs/2612.09655v1",
     "lean": {
       "project": "manova-random-subframes",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "c61fd19e635836b37a4226ff8d35c68104a6811f"
     }
   },
   "mnev-universal-partition-theorem": {
     "hexagon": "https://hexagonmath.org/abs/2612.07349v2",
     "lean": {
       "project": "mnev-universal-partition-theorem",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "narrow-passages": {
@@ -193,7 +193,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03378v1",
     "lean": {
       "project": "non-normal-towers-p-adic-approximation",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "number-fields-random-polynomials": {
@@ -209,7 +209,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03370",
     "lean": {
       "project": "p-adic-betti-numbers",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "percolation-phase-diagrams-cayley-graphs": {
@@ -229,7 +229,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.05965v3",
     "lean": {
       "project": "product-inequalities-simplicial-volume",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "quantum-adaptivity-parallelism": {
@@ -239,14 +239,14 @@
     "hexagon": "https://hexagonmath.org/abs/2612.05950v2",
     "lean": {
       "project": "quantum-direct-product-xor-exponents",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "quantum-parity-composition": {
     "hexagon": "https://hexagonmath.org/abs/2612.03026v1",
     "lean": {
       "project": "quantum-parity-composition",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "quantum-query-bounds": {
@@ -261,7 +261,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03018v1",
     "lean": {
       "project": "radical-rule-polynomial-calculus",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "reducible-integer-matrices": {
@@ -286,21 +286,21 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03086v1",
     "lean": {
       "project": "simplicial-volumes-projective-lens-spaces",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "sofic-measure-entropy": {
     "hexagon": "https://hexagonmath.org/abs/2612.03763v1",
     "lean": {
       "project": "sofic-measure-entropy",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "spectral-multiplicities-ergodic-transformations": {
     "hexagon": "https://hexagonmath.org/abs/2612.03847",
     "lean": {
       "project": "spectral-multiplicities-ergodic-transformations",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "spectral-radii-cayley-graphs-fixed-degree": {
@@ -314,21 +314,21 @@
     "hexagon": "https://hexagonmath.org/abs/2612.08738v2",
     "lean": {
       "project": "squaring-and-subtraction",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "stable-commutator-length-simplicial-volume": {
     "hexagon": "https://hexagonmath.org/abs/2612.07318v3",
     "lean": {
       "project": "stable-commutator-length-simplicial-volume",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "stable-simplicial-volume-three-manifolds": {
     "hexagon": "https://hexagonmath.org/abs/2612.05953v1",
     "lean": {
       "project": "stable-simplicial-volume-three-manifolds",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "strong-siblings-finite-p-groups": {
@@ -345,7 +345,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.05964",
     "lean": {
       "project": "torsion-arithmetic-simplicial-volume",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "transverse-dirichlet-bounds": {
@@ -355,7 +355,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.08720v1",
     "lean": {
       "project": "unbounded-stabilization-gains",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "uniformization-theorem": {
@@ -365,7 +365,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.09651v1",
     "lean": {
       "project": "universal-classification-complexity-in-profinite-and-homological-fibres",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "weak-isomorphism-spectral-multiplicities": {
@@ -375,7 +375,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03050v1",
     "lean": {
       "project": "weakly-unbounded-quantum-queries",
-      "commit": "b306a541023f98cf97b5a5d0ea4d17105a1e62af"
+      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
     }
   },
   "weightless-integral-simplicial-volume": {
