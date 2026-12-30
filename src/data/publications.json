@@ -286,7 +286,7 @@
     "hexagon": "https://hexagonmath.org/abs/2612.03086v1",
     "lean": {
       "project": "simplicial-volumes-projective-lens-spaces",
-      "commit": "07b353e485daf8064f0a8a40de2d5beb34d3b43f"
+      "commit": "292aa831b5297f83cc8e03bc95f50332747582a7"
     }
   },
   "sofic-measure-entropy": {
