@@ -1,0 +1,475 @@
+% date: 2026-12-30
+% subject: math.GT
+% cross-list: math.AT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={A Finite Linear Program for the Simplicial Volume of Products of Surfaces}}
+\raggedbottom
+\addtolength{\textheight}{32pt}
+\addtolength{\topmargin}{-16pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Or}{\operatorname{Or}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\suppfile}[2]{#2}
+\begin{document}
+\title[Simplicial volume of products of surfaces]{A Finite Linear Program for the Simplicial Volume of Products of Surfaces}
+\author{Luca Blanchi}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 57N65; Secondary 55N10, 20J06, 90C05}
+\keywords{Simplicial volume, products of surfaces, fundamental cycles, linear programming}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We give a finite rational linear program for the simplicial volume of a product of closed oriented hyperbolic surfaces. In particular, this volume is rational and computable for any number of factors. For three surfaces we show that the ratio of the simplicial volume of the product to the product of the simplicial volumes lies strictly between $5.975435$ and $5.975441$. Wang's lower bound of $9/2$ comes from correcting the volume cocycle by a coboundary depending only on cyclic orders. We prove that the best such bound is $135/23$. To go further, we encode boundary configurations by planar trees with totally ordered internal edges. A quantitative realization theorem turns a chain of trees with small boundary into an upper bound. For two surfaces we construct asymptotically optimal cycles concentrated near any prescribed pentagon and star configuration.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $M=\Sigma_{g_1}\times\cdots\times\Sigma_{g_r}$ be a product of closed oriented surfaces of genera $g_i\ge2$. Write
+\[
+ V=\prod_{i=1}^r\|\Sigma_{g_i}\|=\prod_{i=1}^r(4g_i-4),
+ \qquad C_r=\frac{\|M\|}{V}.
+\]
+Here $\|M\|$ is the infimum of the $\ell^1$-norms of real singular fundamental cycles \cite{Gr}. Since any two such surfaces have a common finite cover and simplicial volume is multiplicative under finite covers, $C_r$ depends only on $r$.
+
+\begin{theorem}\label{general}
+For every $r\ge2$, $C_r$ is the minimum of an explicitly constructible finite rational linear program. In particular $C_r$ is rational and computable.
+\end{theorem}
+
+By the proportionality principle \cite[Remark 1.4 and Theorem 1.5]{LS}, every closed connected oriented manifold $Y$ covered isometrically by $(\mathbb H^2)^r$ with factors of curvature $-1$ satisfies
+\[
+ \|Y\|=C_r\,\Vol(Y)/\pi^r.
+\]
+Indeed, $\Vol(M)=\pi^r V$ by Gauss--Bonnet.
+
+Bucher-Karlsson \cite[Corollary 3]{BK} proved that $C_2=3/2$. For three factors her formula and the shuffle product give $C_3\le45/2$, improved to $21$ by \cite[Theorem 1.2]{Bl}. Meng \cite[Theorem 1]{Me} obtained $C_3\ge45/11$ by computing the supremum norm of the alternating volume cocycle. The conjecture that equality holds \cite[Conjecture 10]{Me} goes back to Fu and Meng \cite{FM}. Wang \cite[Theorem 1]{Wa} disproved it by adding the coboundary of a function supported on a single orbit of cyclic orders. He obtained $C_3\ge9/2$.
+
+\begin{theorem}\label{three}
+For three surfaces,
+\[
+  \frac{5040000000}{843453227}\le C_3\le\frac{250000022040323465}{41837922860007791}.
+\]
+\end{theorem}
+
+The interval has length less than $5.51\cdot10^{-6}$. In particular $C_3<6$. The exact value remains open.
+
+How far can Wang's method go? Among all corrections by coboundaries of functions of cyclic orders, the best lower bound is $135/23$ (Proposition~\ref{orders}). The lower bound in Theorem~\ref{three} uses the shapes of the trees as well. The upper bound uses a chain of ranked trees whose boundary is small compared with its mass. We bound the cost of closing this chain in both mass and volume pairing. Both numerical bounds have integer certificates.
+
+Bowen, De Loera, Develin and Santos studied a related optimization problem for products of two polygons \cite{BD}. Our program works with ideal vertices. The alternating volume cocycle on these vertices depends only on cyclic orders. Matching faces is harder. Four points on a circle already have a projective invariant, their cross ratio. We retain some information about cross ratios by recording the branches of a tree and the relative order of their lengths. When a vertex is deleted, two successive edges may merge. The longer edge then determines the rank of the new one.
+
+The two directions of Theorem~\ref{general} use different trees. A random Farey tessellation sends fundamental cycles to cycles of trees and preserves the volume pairing. Conversely, we place points on the circle at widely separated scales prescribed by a tree. The resulting face distributions agree approximately after projective normalization. We correct the remaining boundary after moving the vertices into the hyperbolic planes. The correction also gives efficient cycles for two surfaces with prescribed limiting shape (Section~\ref{two}).
+
+\section{The finite program}\label{program}
+
+Put $n=2r$, $X=(\mathbb H^2)^r$, $F=(S^1)^r$ and $G=\operatorname{Isom}(\mathbb H^2)^r$. Write $\epsilon$ for the product of the orientation signs. The boundary of an ordered tuple is the alternating sum of its deletions, numbered from zero. Write $\Alt$ for the signed average over permutations of the entries. It commutes with the boundary. Indeed each ordering of a face occurs once for each possible place of the omitted entry, with the same resulting sign.
+
+On the boundary circle let $\Or$ be the cyclic orientation of a triple, zero at repetitions. On $F$ set
+\[
+ \Theta=\Alt(\Or_1\smile\cdots\smile\Or_r).
+\]
+Before alternation the $i$th factor uses entries $2i-2,2i-1,2i$ in projection $i$. We use the alternation in the first line of \cite[(4)]{Me}, with the permutation acting on the vertex indices throughout. On $X$ define $\Omega$ by the same formula using signed triangle areas divided by $\pi$. Both are bounded by one and transform by $\epsilon$. They extend to a common cocycle on mixed tuples by using triangles with finite or ideal vertices. For the cocycle identity approximate each ideal point by the same sequence at every occurrence of that point. On $M$ the cocycle $\omega$ obtained from $\Omega$ on lifted vertices pairs to $V$ by straightening, Gauss--Bonnet and the product formula for the cohomology pairing. Alternation preserves the class by the cone homotopy in Section~\ref{transfer}.
+
+\subsection{Rows and faces}
+A row on $m$ positions is a planar trivalent tree with leaves labelled by the positions and a strict total order on its $m-3$ internal edges. Its cyclic order is read around the tree. We identify trees by isomorphisms preserving the labels, planar orders and ranks. In the real vector space $A_m$ on $r$ rows impose the relation that reflecting one row negates the generator. Use the quotient $\ell^1$-norm, equivalently the sum of absolute coefficients after choosing one orientation per row.
+
+Delete position $j$ in every row, suppress the bivalent vertex and renumber. Drop the rank of an edge that becomes pendant. If two internal edges merge, retain the higher rank. Restrict the order to the surviving ranks. More generally, each internal edge of a restriction inherits the largest rank on the path it replaces. Thus successive deletions are independent of their order, with labels adjusted. Write
+\[
+ D_m=\sum_{j=0}^{m-1}(-1)^j d_j,\qquad D=D_{n+1}.
+\]
+On $A_{n+1}$ evaluate $\Theta$ using the cyclic orders and put $t=(n+1)!\Theta$. This is an integer row vector. Our formula is
+\begin{equation}\label{lp}
+ C_r=(n+1)!\min\{\|x\|_1:x\in A_{n+1},\ Dx=0,\ tx=1\}.
+\end{equation}
+All matrices can be formed by finite enumeration. Splitting each coefficient into positive and negative parts gives a linear program with integer data.
+
+\subsection{From a fundamental cycle to trees}
+We first prove that the right side of \eqref{lp} is at most $C_r$. Translate the Farey tessellation by Haar probability on $\mathrm{PSL}_2(\R)/\mathrm{PSL}_2(\Z)$. The law is also invariant under reflection since a reflection preserving the standard tessellation normalizes the modular group. Give the edges of the dual trivalent tree independent uniform marks in $(0,1)$. A change of representative merely permutes the marks in law.
+
+A fixed finite set of distinct boundary points almost surely misses all tessellation vertices. Rays from a triangle towards these points cross infinitely many sides without backtracking. The sides leave every compact set, so the nested boundary intervals on the far side shrink to a point. The rays therefore give distinct ends in the given cyclic order. In the subtree spanned by the ends replace the pendant rays by leaves and the finite paths between consecutive branch vertices by single edges. Rank these edges by the maximum marks on their paths. The paths are edge-disjoint, so ties have probability zero. Only finite paths enter a maximum.
+
+This construction is measurable since the branch data are determined by countably many tests of membership in boundary intervals. It commutes with deletion for each marked tessellation. Apply it independently in the $r$ factors to tuples in $F$ with distinct entries in each projection.
+
+For a lifted singular simplex first sample a point of $F$ at each vertex using the product of visual probabilities based there. Sample independently by position, even at repeated vertices. The projected samples are almost surely distinct. Taking the expected tree tuple gives a chain map in the degrees in question, independent of the lift by equivariance under the deck group. It has norm at most one.
+
+To check the pairing, take the prism between the lifted vertices and their samples. On a $q$-tuple of vertices indexed from $0$ to $q-1$, its $i$th term uses the original vertices through $i$ and the sampled ones from $i$ onwards, with sign $(-1)^i$. Reuse each sample throughout the prism. The prism identity, averaged over the samples, shows that the expected ideal cocycle differs from $\omega$ by a coboundary. The tree construction leaves its value unchanged. Thus a fundamental cycle maps to a cycle with pairing $V$. Dividing by $(n+1)!V$ proves the asserted inequality.
+
+\section{Realizing the faces of a tree}\label{charts}
+
+For the converse we need a probability distribution of configurations for each row. Its restriction to a face should depend, up to a small error, only on the restricted row. We compare configurations modulo projectivities by sending the first three points to $(\infty,0,1)$ in $\mathbb{RP}^1$. We use the total variation norm of a signed measure, without the factor $1/2$.
+
+\begin{lemma}\label{scales}
+Given an integer $K\ge1$ and $\eta>0$, there is a finitely supported probability on increasing $K$-tuples of positive integers such that the law on any $k$ indices in increasing order differs from the law on the first $k$ by at most $\eta$ in total variation, for every $k\le K$.
+\end{lemma}
+\begin{proof}
+Gravin, Sun and Tang \cite[Lemma 2.4]{GST} give a quantitative version (take their probability distance at most $\eta/2$). For $K=1$ the assertion is immediate. Here is a short proof of existence. For each increasing tuple form the vector of differences between the point masses at its various subtuples and at its initial segments of the corresponding sizes. Work in the finite direct sum of the respective $\ell^1$ spaces. If zero lies outside the closed convex hull, strict separation gives bounded functions on subtuples whose sum of differences is at least some $a>0$ on every tuple.
+
+With $s$ differences, round each function down to a mesh smaller than $a/(2s)$. The rounded functions of each arity give a finite colouring. Successive applications of Ramsey's theorem \cite{Ra} yield an infinite set homogeneous for every arity. Any $K$ elements contradict separation. A finite convex combination sufficiently close to zero now suffices.
+\end{proof}
+
+Set $K=n-2$ and $R>4$. For a row with $k$ internal edges assign the first $k$ sampled indices $i_e$ to the edges in increasing rank. Conditional on the indices choose independent lengths
+\[
+             \ell_e\sim\operatorname{Unif}[R^{i_e},2R^{i_e}].
+\]
+The largest length on a path determines its scale. A related use of the maximum to approximate merged gaps occurs in \cite[Section 5]{GST}.
+
+\subsection{Coordinates on a configuration}
+Root the tree at the leaf labelled zero, placed at $\infty$ in $\mathbb{RP}^1$. The other leaves are linearly ordered. Give the top internal vertex base $0$ and width $1$. A vertex of base $x$ and width $w$ gives its left and right children bases $x$ and $x+w$. An internal child across edge $e$ receives width $w\exp(-\ell_e)$. Place each finite leaf at its base. The tail of smaller widths is bounded by a geometric series, so the order is strict.
+
+For an internal child $v$ of $p$ take $a,b$ to be the first leaves of the left and right children of $v$, respectively. Let $c$ be the first leaf of the other child of $p$ and $d$ the root. Then
+\begin{equation}\label{ratio}
+ -\log\left|\frac{(a-b)(c-d)}{(a-c)(b-d)}\right|=\ell_{pv}.
+\end{equation}
+Indeed, with $d=\infty$ the two remaining distances are the widths of $v$ and $p$. Conversely these coordinates determine any configuration of the given cyclic order up to projectivity. Normalize the top base and width and recover successive widths and bases down the tree. For a general configuration the logarithmic coordinates may be negative.
+
+\begin{lemma}\label{chart}
+Restrict to any subset of at least four leaves, choose any surviving root and allow either planar orientation. Index each new edge by the highest ranked old edge $e$ on its path. Its coordinate in the new chart is
+\begin{equation}\label{estimate}
+ \ell'_e=\ell_e+b_e+E_e,\qquad
+ 0\le b_e\le 2K R^{i_e-1},\qquad
+ |E_e|+\sum_f|\partial_{\ell_f}E_e|=O(e^{-R}),
+\end{equation}
+where $b_e$ is the sum of the other lengths on the path.
+\end{lemma}
+\begin{proof}
+Evaluate \eqref{ratio} for the four leaves selected in the new tree, using their original coordinates. Put $q=e^{-R}$. The absolute difference of two finite leaves is the width of their least common ancestor times $1+\delta$. The two tails divided by this width lie in $[0,q/(1-q)]$. Each term at depth $j$ is a product of $j$ exponentials, so
+\[
+ |\delta|\le\frac q{1-q},\qquad
+ \sum_f|\partial_{\ell_f}\delta|\le2\sum_{j\ge1}jq^j=\frac{2q}{(1-q)^2}.
+\]
+In homogeneous coordinates every determinant involving the old root has absolute value one, using representatives $(x,1)$ and $(1,0)$.
+
+For an old edge $f$ let $A,B,C,D'$ indicate whether $a,b,c,d$ lie below $f$ in the old rooting. A width contains the factor $\exp(-\ell_f)$ precisely when both leaves lie below $f$. Thus the coefficient of $\ell_f$ in the negative logarithm, apart from the tail terms, is
+\[
+ AB+CD'-AC-BD'=(A-D')(B-C).
+\]
+It is $1$ for the split $ab|cd$, $-1$ for $ac|bd$ and zero otherwise. The chosen leaves branch in pairs at the two ends of the new edge. Hence only the first split occurs among the two, precisely along the path between these branch vertices. This argument also covers a change of root or a reflection.
+
+All other lengths on the path are at most $2R^{i_e-1}$. The four logarithmic errors satisfy
+\[
+ |E_e|\le\frac{4q}{1-2q},\qquad
+ \sum_f|\partial_{\ell_f}E_e|\le\frac{8q}{(1-q)(1-2q)}.
+\]
+This proves \eqref{estimate}.
+\end{proof}
+
+\subsection{Comparison of laws}
+Condition on the indices and on all lengths except the highest ranked ones on the surviving paths. These paths are edge-disjoint. Consequently $b$ is constant as the remaining lengths vary over their rectangle $B$. The map $f(u)=u+b+E(u)$ is injective there, since the preceding row sum bound gives $\|DE\|_{\infty\to\infty}<1$ for $R>4$. Its Jacobian determinant is $1+O_K(e^{-R})$.
+
+For the uniform probability $U$ on $B$, change of variables gives
+\[
+ \|f_*U-U\|_{\mathrm{TV}}
+ \le 2U\{u:f(u)\notin B\}+2\sup_B|\det Df-1|.
+\]
+Indeed, integrate the positive part of the difference first outside $B$ and then on $B\cap f(B)$. In coordinate $e$ the fraction lost at the endpoints is at most $(b_e+2\sup_B|E_e|)/R^{i_e}$. Summing gives $O_K(1/R)$ regardless of the aspect ratio of $B$. Averaging over the discarded lengths and applying Lemma~\ref{scales} to the surviving indices gives error $O_K(1/R)+\eta$.
+
+Choose row representatives with the first three positions positively oriented, putting the sign into the coefficient. Use independent choices in the factors and normalize each configuration by its first three positions. Denote by $a_m(x)$ the resulting signed measure for $x\in A_m$. For an ideal face let $\mathcal N$ normalize each row again, multiplying the mass by the product of the projective signs. These signs depend only on the orders. Since the coordinates determine the normalized configuration, the comparison just proved, applied one factor at a time, gives
+\begin{equation}\label{faces}
+ \|\mathcal N\partial a_{n+1}(x)-a_n(Dx)\|_{\mathrm{TV}}
+ \le O_r(R^{-1}+\eta)\|x\|_1 .
+\end{equation}
+This estimate concerns normalized faces. The boundary before normalization need not be small.
+
+\section{From measures to finite fundamental cycles}\label{transfer}
+
+A continuous distribution cannot in general be approximated in total variation by finitely supported probabilities. We first move the vertices into $X$, then use a discretized smearing map. A chain homotopy makes the resulting boundary vanish exactly.
+
+\subsection{Two chain operators}
+Work on ordered tuples in $X$, allowing repetitions. Let $P$ be Alexander--Whitney followed by the shuffle map \cite{EZ}. In degree $j$, for each $p_1+\cdots+p_r=j$ with $p_i\ge0$, take in factor $i$ the block of $p_i+1$ entries beginning at position $\sum_{h<i}p_h$. Interleave the steps of the blocks with the shuffle signs. This chain map has at most $r^j$ terms. For $j<n$ some block contains at most two points. Reflection in a geodesic through them fixes the output tuple and reverses orientation. Thus
+\begin{equation}\label{vanish}
+ QP_j=0\quad(j<n)
+\end{equation}
+for every linear operator satisfying $Q(gu)=\epsilon(g)Q(u)$.
+
+Set $H_0=0$ and for $u=(x_0,\ldots,x_j)$ define
+\[
+ H_ju=x_0*(u-P_ju-H_{j-1}\partial u),
+\]
+where $*$ prepends a vertex. Since $P_0=1$, the chain in parentheses is a cycle by induction. The cone identity gives $\partial H+H\partial=1-P$. The same recursion with $\Alt$ in place of $P$ proves the alternation assertion in Section~\ref{program}. The operators are $G$-equivariant, bounded in each degree and act on compactly supported tuple measures by finite sums of Borel pushforwards.
+
+Write $M=\Gamma\backslash X$. Choose a Borel $\Gamma$-equivariant map $p:X\to\Gamma o$ of bounded displacement using a relatively compact fundamental domain. With Haar probability define
+\[
+ S_0(u)=\int_{\Gamma\backslash G}\epsilon(g)
+       [p(gx_0),\ldots,p(gx_j)]\,dg .
+\]
+Brackets mean straightening by iterated geodesic cones upstairs followed by projection. This is discrete smearing as in \cite[Section 4.3]{LS}. It commutes with the boundary, is contractive and satisfies $S_0(hu)=\epsilon(h)S_0(u)$ by right invariance. For tuples in a compact set only finitely many output simplices occur. Indeed representatives of $g$ can be taken in a compact set, and the orbit is locally finite. Thus $S_0$ sends compactly supported measures to finite singular chains.
+
+Evaluating $\Omega$ on the prism between $x\mapsto gx$ and $x\mapsto p(gx)$ and integrating with sign gives a bounded Borel functional $J_0$ with
+\[
+ S_0^*\omega-\Omega=\delta J_0,\qquad J_0(hu)=\epsilon(h)J_0(u).
+\]
+The two identities follow from the prism identity and right invariance respectively. Set $S=S_0\Alt$ and $J=J_0\Alt$. These identities persist since $\Omega\Alt=\Omega$ and alternation commutes with the boundary.
+
+For any compactly supported measure $b$ on $(n+1)$-tuples put $c=b-H_{n-1}\partial b$. Then $\partial c=P_{n-1}\partial b$. Applying \eqref{vanish} to $S$ and $J$ gives
+\begin{equation}\label{correct}
+ \partial Sc=0,\qquad
+ \omega(Sc)=\Omega(b)-\Omega H_{n-1}(\partial b).
+\end{equation}
+Alternating before smearing gives a useful bound on the correction. For $q\ge1$ put $B_q=\sum_{k=1}^q r^k$. Then
+\begin{equation}\label{cost}
+ \|\Alt H_q\|\le B_q.
+\end{equation}
+Indeed, expand the recursion on $(x_0,\ldots,x_q)$. The term $x_0*u$ repeats $x_0$, as does every term of $x_0*H_{q-1}d_i u$ for $i>0$. Alternation kills these terms even after further vertices are prepended. Only deletion of the first vertex continues the recursion. At depth $j$, the prefix $(x_0,\ldots,x_j)$ precedes a term of $P_{q-j}(x_j,\ldots,x_q)$. There are at most $r^{q-j}$ such terms, each of norm at most one after alternation. Sum over $0\le j<q$ and use $H_0=0$.
+
+\subsection{Moving ideal vertices into the planes}
+For $\xi\in S^1$ let $g_\xi$ be the rotation about the disc origin taking the reference point $\infty$ to $\xi$. At $\infty$ use the upper half-plane probability
+\[
+ (x,y)=(\pm e^U,e^W),\qquad U,W\ \text{independent uniform on }[L,2L],
+\]
+with independent fair sign. Push it by $g_\xi$ to obtain $\nu_\xi^L$. These measures concentrate uniformly at $\xi$ by the height bound. For $h$ in any fixed compact set of isometries,
+\begin{equation}\label{regular}
+ \|h_*\nu_\xi^L-\nu_{h\xi}^L\|_{\mathrm{TV}}=O(1/L)
+\end{equation}
+uniformly in $\xi$. Indeed $g_{h\xi}^{-1}hg_\xi$ acts by $(x,y)\mapsto(ax+b_0,|a|y)$ with $|a|,|a|^{-1},|b_0|$ bounded. Dilation translates the two logarithmic intervals by bounded amounts. After dilation the horizontal density is $1/(2L|x|)$ on two intervals at distance at least a constant times $e^L$ from zero. Its variation as a function, including endpoint jumps, is $O(e^{-L})$, so translation costs $O(e^{-L})$ in total variation.
+
+\subsection{The cost of a residual boundary}
+\begin{proposition}\label{residual}
+Let $x\in A_{n+1}$, $e=\|Dx\|_1$ and $B=B_{n-1}$. If $\Theta(x)>Be$, then
+\[
+ C_r\le\frac{\|x\|_1+Be}{\Theta(x)-Be}.
+\]
+\end{proposition}
+\begin{proof} Form $a=a_{n+1}(x)$ and replace every entry independently in each factor by the corresponding law $\nu_\xi^L$, obtaining $b$. Replacement commutes with deletion and $\|b\|_{\mathrm{TV}}\le\|x\|_1$. For fixed $R$ and fixed index law, $\Omega(b)\to\Theta(x)$ by bounded convergence, since each ideal projection has distinct entries.
+
+Write $K_L$ for the independent replacement kernel and let $Q$ be either $SH_{n-1}$ or $\Omega H_{n-1}$. On an ideal face first replace its entries and then apply its ideal normalizing projectivity to the interior tuple. By equivariance of $Q$ this introduces exactly the sign in $\mathcal N$. Alternatively, normalize the ideal face first and then replace its entries. The two procedures differ in variation by $o(1)$ as $L\to\infty$. Indeed the original ideal families are compact and avoid collisions, since the index law has finite support and the length intervals are compact. The normalizing projectivities therefore lie in a fixed compact set. Apply \eqref{regular} and telescope the product measures. Integrating the comparison over the signed faces gives, for fixed $R$ and index law,
+\[
+ Q(\partial b)=Q K_L(\mathcal N\partial a)
+     +O\bigl(L^{-1}\|Q\|_\infty\|x\|_1\bigr).
+\]
+The measure $a_n(Dx)$ has norm at most $e$. By \eqref{faces} and contractivity of $K_L$,
+\[
+ \|Q(\partial b)\|\le\|Q\|_\infty
+ \bigl(e+(O_r(R^{-1}+\eta)+o_{L\to\infty}(1))\|x\|_1\bigr).
+\]
+Both choices of $Q$ have norm at most $B$ by \eqref{cost}, since $S=S_0\Alt$ and $\Omega=\Omega\Alt$. The chain-valued integrals have finite common support at each fixed choice of parameters.
+
+Take $R\to\infty$ and $\eta\to0$, choosing $L$ sufficiently large after each choice of $R$ and index law. By \eqref{correct} the finite cycles $z=Sc$ satisfy
+\[
+ \|z\|_1\le\|x\|_1+Be+o(1),\qquad \omega(z)\ge\Theta(x)-Be-o(1).
+\]
+Their degrees $\omega(z)/V$ are eventually positive. Divide by the degree and pass to the limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+For $Dx=0$ the proposition gives $C_r\le\|x\|_1/\Theta(x)$ whenever $\Theta(x)>0$. This is the remaining inequality in \eqref{lp}. A feasible rational linear program with finite optimum has a rational optimum.
+\end{proof}
+
+\section{Three surfaces}\label{bounds}
+
+We use successively more information about a configuration. Cyclic orders suffice to evaluate volume. Tree shapes give a stronger lower bound, and rankings allow us to control the boundary in the upper bound.
+
+\subsection{Symmetries and encoding}
+We can alternate the positions and average over permutations of the factors. Both operations are contractive chain maps preserving $\Theta$. For factor symmetry one can use the exterior product calculation of \cite[Lemma 2.1]{Bl}. For three factors we give the argument in the form used by Wang \cite[Section 3.1]{Wa}. On a fixed tuple write each triangle cocycle as the coboundary of the edge function obtained by coning from vertex zero of the original tuple, held fixed throughout the alternation. Expand the three coboundaries before alternation. Terms using fewer than six positions cancel by exchanging two unused positions. For six distinct positions there is one omitted position. Once it is fixed the three edges are forced, since the overlapping triples must use each remaining position once. Reading the edges in order lists the six positions in increasing order. The coefficient is $(-1)^j$ for omitted position $j$, the sign of moving it to the front. Hence all seven choices give the same alternating expression. Exchanging two edge blocks is even, as required. The same argument applies to two factors.
+
+A word lists the cyclic ranks of the positions, starting with ranks numbered from zero. A rotation of ranks is free and a reflection changes sign. A tree is specified by its internal splits, each recorded by the side containing rank zero. These are cyclic intervals with at least two ranks on either side. Their complements are nested or disjoint. Rooting at zero leaves a binary tree on a linearly ordered set, giving $14$ shapes for six leaves and $42$ for seven. To take a face, remove the deleted rank from the splits, renumber, discard trivial splits and merge duplicates. For descending priorities keep the first occurrence of each surviving split.
+
+To compare triples, choose a row to be first and permute positions to make its word the identity. Try all rotations and reflections of that row. In each remaining row start at rank zero and take the lexicographically smaller direction. Sort the remaining rows. For trees transport the splits by the same rank maps and retain all ties of the words when comparing decorations. The sign is the position sign times the three orientation signs. A representative reached with opposite signs averages to zero. These choices exhaust the symmetries since the first row determines the position permutation once its rank map is fixed.
+
+\subsection{What cyclic orders alone determine}
+Forget the trees and retain only their words, with the same sign convention. Deletion now just removes a rank in each row and closes the gap. This projection commutes with $D$, preserves $\Theta$ and cannot increase mass. Thus the minimum $C_{\mathrm{ord}}$ in \eqref{lp} for words satisfies $C_{\mathrm{ord}}\le C_3$.
+
+\begin{proposition}\label{orders}
+We have $C_{\mathrm{ord}}=135/23$. On tuples with distinct entries in each projection,
+\[
+ \min_u\|\Theta+uD\|_\infty=23/135,
+\]
+where $u$ ranges over all real functions of the three cyclic orders on six positions.
+\end{proposition}
+\begin{proof}
+Define $h$ on faces by the following table. We include the functions $h_A,h_B$ used in Proposition~\ref{restricted}. In each half we omit the first word $012345$, extend by the signs above and set unlisted orbits to zero.
+\begin{equation}\label{facesigns}
+\begin{array}{ccrrr@{\quad}ccrrr}
+ & & h & h_A & h_B & & & h & h_A & h_B\\ \hline
+012345&014253&-2&-1&-1&013524&015342&4&2&0\\
+012453&025134&0&-1&-1&013524&021354&4&2&4\\
+012453&025143&-2&-1&0&013524&021453&4&3&3\\
+012453&025413&0&0&-1&013524&031452&3&2&2
+\end{array}
+\end{equation}
+Summing the seven signed face values gives
+\[
+ |270\Theta+hD|\le46.
+\]
+For this finite check fix the first word to $0123456$. Each remaining word starts at zero and takes the smaller of the two directions, leaving $(6!/2)^2=129600$ pairs. Thus $u=h/270$ gives the asserted norm bound and $C_{\mathrm{ord}}\ge270/46$.
+
+For the reverse inequalities, alternate the positions and average the factors in the following sum, again with first word $0123456$.
+\[
+\begin{array}{ccrrr}
+ \text{Second}&\text{Third}&\text{Coefficient}&t&hD\\ \hline
+0143652&0361425&-1&-560&-16\\
+0135624&0315264&-1&-1008&8\\
+0135624&0316254&-2&-1008&8\\
+0125634&0361524&2&784&4
+\end{array}
+\]
+The boundary vanishes. To check this, take the $28$ faces with their deletion signs, sum over all $6!$ position permutations with signs, normalize the words with their orientation signs and sort the rows. The coefficient of every resulting triple is zero. The averaged chain has mass at most six and pairing $5152/5040$, giving $C_{\mathrm{ord}}\le6\cdot5040/5152=135/23$.
+
+For arbitrary $u$, lift this cycle to oriented orders by averaging the eight independent row reflections with their signs. This lift is well defined on the signed quotient, commutes with deletion and preserves the pairing without increasing mass. Hence $\Theta+uD$ pairs to $5152/5040$ on a cycle of mass at most six, proving the claim.
+\end{proof}
+
+The next bound rules out lifting this cycle to a cycle of trees with the same mass and pairing.
+
+\subsection{A lower bound from unranked trees}
+For any functional $b$ on triples of six-leaf trees without ranks, the correction $bD$ vanishes on cycles. We use an integer table for which
+\begin{equation}\label{lower}
+ \max |10^6t+bD|=843453227 .
+\end{equation}
+The maximum is over unranked triples on seven positions. Pulling back along the map forgetting ranks and dividing by $5040\cdot10^6$ bounds $|\Theta(x)|/\|x\|_1$ for every nonzero cycle, proving the lower bound.
+
+Here are the details of the finite check. The table begins with zero for sign conflicts, followed by one entry for each of $137984$ signed orbit representatives. The function \texttt{construct} in the verifier assigns the indices. It traverses normalized pairs of words in lexicographic order, the first word being fixed to the identity. For each new pair it lists all maps to normalized triples of words, including stabilizers, and their actions on the $14^3$ triples of shapes. Shapes are enumerated by splitting the interval of leaves after rank zero in order of increasing left block size, recursively listing the left subtree first. Each as yet unassigned triple with no negative stabilizer gets the next index, propagated with signs. The verifier checks consistency under every listed map. The table was found by numerical optimization. Only the integer inequalities enter the proof.
+
+There are $1705$ orbits of triples of seven-letter words. For each representative compute $t$ by its $5040$ summands and look up the seven signed faces for every triple of shapes. This gives \eqref{lower} over $1705\cdot42^3=126320040$ cases. The absolute table entries are below $10^{12}$, so the sums fit in signed 64-bit integers.
+
+\subsection{An upper bound below six}
+The search for an upper bound starts with a small collection of unranked triples. We distribute their coefficients over rankings by minimizing the squared norm of the boundary numerically. After rounding, we retain the residual boundary and pay for it using Proposition~\ref{residual}. No optimality assumption enters this step.
+
+For $r=3$ we have $B_5=363$. The integer certificate gives a chain $x$ with
+\[
+\begin{aligned}
+ \|x\|_1&\le m=100000005106557245,\\
+ 5040\Theta(x)&=g=84345271182019297296,\\
+ \|Dx\|_1&=e=10219207.
+\end{aligned}
+\]
+Since $g>5040\cdot363e$, Proposition~\ref{residual} gives
+\[
+ C_3\le\frac{5040(m+363e)}{g-5040\cdot363e}
+ =\frac{250000022040323465}{41837922860007791}<6.
+\]
+We give the encoding and the boundary calculation to complete the proof of Theorem~\ref{three}.
+
+\paragraph{The chain.}
+A block fixes a triple of words and one tree shape per word. For each shape, \texttt{laws.tsv} lists probability distributions on its rankings. Each line gives a shape index and sixteen equally likely permutations, allowing repetitions. A permutation lists the four internal splits in decreasing priority, numbered from zero in lexicographic order of their sides containing rank zero.
+
+The $12375$ lines of \texttt{blocks.tsv} give the index of the word triple in \texttt{tops()} and three shape indices, all starting at zero. Within each block take all products of the three rows' laws in file order, last index varying fastest. Of the $44886776$ resulting terms, $10791554$ have nonzero integer weights. Multiply each weight by the sign of $t$ on its block, alternate the positions and average over factor permutations. The sum of absolute weights is $m$. Summing the weights times $|t|$ gives $g$.
+
+\paragraph{The boundary.}
+Delete position $j$ and restrict each ranking by the maximum rule. For every row used, the sixteen outcomes either coincide or split equally between two rankings. Duplicating a single outcome gives eight equally likely triples of ranked faces in either case.
+
+Group faces by the orbit of their three cyclic orders, ignoring the trees for this step. There are thirteen such orbits. Fix one representative per orbit and retain \emph{all} maps to it. Concretely, try all orderings $p$ of the six surviving labels. In each row list the new labels in circular order starting at zero and choose the smaller direction lexicographically. Sort the three lists, retaining ties, and minimize the resulting triple over $p$. Use the sign of $(j,p)$ times the three direction signs. This includes the deletion sign $(-1)^j$. Transport each split to the new ranks, keeping its priority.
+
+For an orbit $O$, the number $d_O$ of maps from any word triple to the representative is the order of its stabilizer under position and factor permutations modulo row reflections. Add the signed coefficients for all eight outcomes and all $d_O$ maps in an integer array $B_O$ indexed by triples of ranked faces. Then
+\[
+ e=\sum_O\frac{\|B_O\|_1}{8d_O}.
+\]
+Indeed, alternation commutes with the boundary. In the full average each word triple in $O$ receives the same number of maps. Its array is a signed permutation of the array at the representative, so summing the norms cancels the factor $1/|O|$. Retaining all maps accounts for cancellations from stabilizers, including those reversing sign.
+
+The verifier uses Python integers for global sums. Before each array update it checks that the cumulative sum of absolute contributions, counting all $8d_O$ copies, is below $2^{63}$. The largest such bound is $2606143352587291904$.
+
+\subsection{An exact cycle of ratio six}
+To see which orders are needed to improve on six, we first construct a cycle avoiding both exceptional types below. It uses the following three triples of words. The first word is always $0123456$. A term specifies one tree per word and a probability law on its rankings. Take the product of the three laws, alternate the positions and average over the six orders of the rows. The table groups terms by their words.
+\[
+\begin{array}{ccrrr}
+ \text{Second}&\text{Third}&\text{Terms}&\text{Coefficient sum}&t\\ \hline
+ 0146253&0315624&16&48&784\\
+ 0241635&0315264&4&-8&-784\\
+ 0246135&0362514&4&8&1232
+\end{array}
+\]
+The complete data are in \texttt{cycle.tsv}. Each line starts with a signed coefficient followed by three blocks, each giving the word, four splits and a string of 24 digits summing to six. List permutations of the four split indices in lexicographic order, using the order in the file. A digit divided by six is the probability of the corresponding list of splits in decreasing priority.
+
+To check the boundary, delete a position in each row and add the weights of rankings with the same restriction. The three resulting laws are still independent. Compare the triples of laws by the symmetries above, keeping the boundary sign $(-1)^j$ for deletion of position $j$. Equal triples up to symmetry give equal averaged faces up to sign. Of the $52$ classes from the $168$ faces, four admit both signs and the coefficients of each of the other $48$ sum to zero. Thus their signed sum $x$ in top degree satisfies
+\[
+ Dx=0,\qquad \|x\|_1\le64,\qquad
+ \Theta(x)=\frac{56\cdot784+8\cdot1232}{5040}=\frac{32}{3}.
+\]
+Thus $\|x\|_1/|\Theta(x)|\le6$.
+
+\subsection{Two order types required to improve on six}
+Let $E_A,E_B$ be the orbits of the following triples of words, ignoring trees:
+\[
+ E_A:\ (0123456,0125634,0361524),\qquad
+ E_B:\ (0123456,0135624,0316254).
+\]
+\begin{proposition}\label{restricted}
+In the tree program \eqref{lp} the optimal ratio $\|x\|_1/|\Theta(x)|$ among cycles with nonzero pairing is six if either $E_A$ or $E_B$ is excluded. More precisely, if $m_A,m_B$ are the respective absolute masses of a cycle on these orbits, then
+\[
+ 180|\Theta(x)|\le30\|x\|_1+\min(2m_A,4m_B).
+\]
+\end{proposition}
+\begin{proof}
+Use the last two columns of each half of \eqref{facesigns}. Summing the seven signed entries for each of the $1705$ triples gives
+\[
+ |180\Theta+h_A D|\le30+2\mathbf{1}_{E_A},\qquad
+ |180\Theta+h_B D|\le30+4\mathbf{1}_{E_B}.
+\]
+The exceptional values before taking absolute values are $32$ and $-34$ on the displayed representatives. Apply each inequality to the entire cycle. The preceding exact cycle avoids both orbits, proving sharpness.
+\end{proof}
+
+\subsection{Verification files}
+Run the following scripts with Python 3.10 or later and assertions enabled from the extracted \suppfile{simplicial-volume-products-of-surfaces-proof.zip}{verification archive} or the \texttt{anc/} directory of the source archive. The last three require NumPy. No optimization software is needed.
+\begin{itemize}
+\item \suppfile{simplicial-volume-products-of-surfaces/cyclic.py}{\texttt{cyclic.py}} verifies both tables in the proof of Proposition~\ref{orders} for $h$, the norm bound and the cycle.
+\item \suppfile{simplicial-volume-products-of-surfaces/upper.py}{\texttt{upper.py}} checks the trees, laws, pairing and boundary in \suppfile{simplicial-volume-products-of-surfaces/cycle.tsv}{\texttt{cycle.tsv}}.
+\item \suppfile{simplicial-volume-products-of-surfaces/gram.py}{\texttt{gram.py}} checks the boundary independently. For the boundary $y$ before averaging and the orthogonal projection $A$ given by signed averaging, it evaluates $\langle y,Ay\rangle=\|Ay\|_2^2$ up to a positive factor. The inner products factor over the rows.
+\item \suppfile{simplicial-volume-products-of-surfaces/verify.py}{\texttt{verify.py}} checks \eqref{lower} using \suppfile{simplicial-volume-products-of-surfaces/correction.csv}{\texttt{correction.csv}}.
+\item \suppfile{simplicial-volume-products-of-surfaces/boundary.py}{\texttt{boundary.py}} computes $m,g,e$ from \suppfile{simplicial-volume-products-of-surfaces/blocks.tsv}{\texttt{blocks.tsv}}, \suppfile{simplicial-volume-products-of-surfaces/laws.tsv}{\texttt{laws.tsv}} and the weight files below.
+\item \suppfile{simplicial-volume-products-of-surfaces/exceptions.py}{\texttt{exceptions.py}} uses \texttt{verify.py} to check Proposition~\ref{restricted}.
+\end{itemize}
+Read \texttt{weightsNN.json} in order (parts \suppfile{simplicial-volume-products-of-surfaces/weights00.json.gz}{00}, \suppfile{simplicial-volume-products-of-surfaces/weights01.json.gz}{01}, \suppfile{simplicial-volume-products-of-surfaces/weights02.json.gz}{02}, \suppfile{simplicial-volume-products-of-surfaces/weights03.json.gz}{03}, \suppfile{simplicial-volume-products-of-surfaces/weights04.json.gz}{04}, \suppfile{simplicial-volume-products-of-surfaces/weights05.json.gz}{05}, \suppfile{simplicial-volume-products-of-surfaces/weights06.json.gz}{06}, \suppfile{simplicial-volume-products-of-surfaces/weights07.json.gz}{07}, \suppfile{simplicial-volume-products-of-surfaces/weights08.json.gz}{08}, \suppfile{simplicial-volume-products-of-surfaces/weights09.json.gz}{09}, \suppfile{simplicial-volume-products-of-surfaces/weights10.json.gz}{10}, \suppfile{simplicial-volume-products-of-surfaces/weights11.json.gz}{11}, \suppfile{simplicial-volume-products-of-surfaces/weights12.json.gz}{12}, \suppfile{simplicial-volume-products-of-surfaces/weights13.json.gz}{13}, \suppfile{simplicial-volume-products-of-surfaces/weights14.json.gz}{14}, \suppfile{simplicial-volume-products-of-surfaces/weights15.json.gz}{15}, \suppfile{simplicial-volume-products-of-surfaces/weights16.json.gz}{16}, \suppfile{simplicial-volume-products-of-surfaces/weights17.json.gz}{17}, \suppfile{simplicial-volume-products-of-surfaces/weights18.json.gz}{18}, \suppfile{simplicial-volume-products-of-surfaces/weights19.json.gz}{19}). Each successive pair of entries gives a run of zeros and the next nonzero weight. Continue across files and pad the end with zeros. The script also reads the gzip-compressed copies in the verification archive.
+
+\section{Efficient cycles for two surfaces}\label{two}
+
+Bucher-Karlsson's extremal configuration gives the sharp constant by duality \cite[Proposition 4, Lemmas 9--10 and Section 5]{BK}. We use it to construct near-optimal cycles directly. Marasco \cite[Chapter 1, Definition 1.23 and Theorem 1]{Ma} showed that smearing a finite family of simplices cannot give a nontrivial cycle if every simplex has combinatorial volume sufficiently close to the maximum. The correction in \eqref{correct} allows a small part of the mass to have unrestricted shape.
+
+Call five points of $S^1\times S^1$ a \emph{pentagon and star} if their cyclic ranks are $i$ and $2i\bmod 5$ for $0\le i<5$, after labelling and choosing orientations. No regularity is assumed.
+
+\begin{theorem}\label{efficient}
+Let $M$ be a closed connected oriented manifold covered isometrically by $\mathbb H^2\times\mathbb H^2$. Fix a pentagon and star. There are finite rational fundamental cycles $z_N$ of norm at most $6\chi(M)+O(N^{-1})$ and lifted straight simplex diameters $O(N)$. Except for terms of total mass $O(N^{-1})$, their lifted vertices lie, up to isometry and permutation, within $O(2^{-N})$ of the prescribed vertices in the Euclidean metric of the closed bidisc.
+\end{theorem}
+\begin{proof}
+Use the full isometry group in the smearing integral if deck transformations exchange factors. The cocycle $\Omega$ is invariant under factor exchange, and the operators in \eqref{vanish} need only be equivariant for factorwise isometries. The pairing is $V=\Vol(M)/\pi^2=4\chi(M)$ by Gauss--Bonnet, as one sees by passing to a finite cover preserving both oriented factors and using the Euler forms of the two plane bundles.
+
+Order the ideal tuple $v$ as above in positively oriented circles, reflecting a factor if necessary. Of the $120$ signed terms of $\Theta(v)$, $100$ are positive, giving $2/3$. Every face admits an even permutation induced by an orientation-reversing isometry. On the face $0,1,2,3$ use $(0\,2)(1\,3)$. A double transposition of four points preserves their cross ratio, hence is projective. It preserves orientation in the first factor and reverses it in the second. The other faces follow by cyclic relabelling \cite[Lemmas 9--10]{BK}.
+
+Replace the entries of $\Alt v$ by the laws of Section~\ref{transfer} with $L=N$, giving $b$. For $Q=SH_3$ or $\Omega H_3$, the expected value of $Q$ on each alternating face equals its negative up to $O(1/N)$ by \eqref{regular} applied to the five face symmetries. Thus the correction in \eqref{correct} costs $O(1/N)$ in both mass and pairing.
+
+The interior points are at hyperbolic distance $O(N)$ from the origin by the half-plane distance formula. The correction only recombines their coordinates. Discretization moves every vertex a bounded distance, so all lifted diameters are $O(N)$ by convexity. Undoing the smearing isometry and then the rotation at each ideal vertex, the corresponding main vertex has height at least $e^{N-O(1)}$. The Cayley transform gives disc distance $O(e^{-N})$ from its prescribed limit. The area error is also $O(e^{-N})$ since the disc area formula uses arguments of $1-z_i\overline z_j$, which stay away from zero for distinct ideal limits. Consequently $Sc$ has mass at most $1+O(1/N)$ and degree $(2/3+O(1/N))/V$.
+
+Separate the main terms and the correction before collecting cancellations. On this finite list the boundary equations have integer coefficients. Approximate the real solution in their kernel by a rational one within $1/N$ in $\ell^1$. The pairing changes by at most $1/N$ and the correction mass remains $O(1/N)$. Divide by the resulting positive rational degree. Since $3V/2=6\chi(M)$, all the estimates follow.
+\end{proof}
+
+
+For products of surfaces this construction can be made algorithmic. Use regular fundamental $4g$-gons with angles $\pi/(2g)$ and an algebraic pentagon and star. All side pairings are algebraic in the disc model. Choose $o$ at the polygon centres. Enumerate ordered orbit tuples with first vertex $o$ and other vertices in increasing balls, using algebraic bounds on the hyperbolic cosine of the radius. Crossing sides of polygons meeting the ball enumerates them in finite time. Allow both signs. For a prescribed rational tolerance, mark as good the signed tuples that can be moved within that tolerance of the ideal tuple, with the sign given by the isometry and permutation. This is decidable by real quantifier elimination. Impose the boundary equations, degree one, mass at most $6\chi(M)$ plus the tolerance and mass outside the good set at most the tolerance. For an algebraic ideal pair $\xi$, send $\gamma o$ to $\gamma\xi$. This is well defined because the deck action is free. Compute degree by evaluating $\Theta$ on the resulting ideal tuples and dividing by $V$, using the prism identity of Section~\ref{program}. These are rational linear constraints, feasible eventually by the proof above.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bl} L. Blanchi, \href{https://hexagonmath.org/abs/2612.05965}{Product inequalities for simplicial volume}, preprint, 2026.
+
+\bibitem{BD} L. Bowen, J. A. De Loera, M. Develin and F. Santos, \href{https://doi.org/10.1016/j.top.2004.10.007}{The Gromov norm of the product of two surfaces}, \emph{Topology} \textbf{44} (2005), 321--339. \href{https://doi.org/10.1016/j.top.2008.05.001}{Erratum}, \emph{Topology} \textbf{47} (2008), 471--472.
+
+\bibitem{BK} M. Bucher-Karlsson, \href{https://arxiv.org/abs/math/0703587}{The simplicial volume of closed manifolds covered by $\mathbb H^2\times\mathbb H^2$}, \emph{J. Topol.} \textbf{1} (2008), 584--602.
+
+\bibitem{EZ} S. Eilenberg and J. A. Zilber, On products of complexes, \emph{Amer. J. Math.} \textbf{75} (1953), 200--204.
+
+\bibitem{FM} J. Fu and X. Meng, \href{https://arxiv.org/abs/2103.09997v1}{Lower bound for the simplicial volume of closed manifolds covered by $\mathbb H^2\times\mathbb H^2\times\mathbb H^2$}, arXiv:2103.09997v1, 2021.
+
+\bibitem{GST} N. Gravin, E. Sun and Z. G. Tang, \href{https://arxiv.org/abs/2204.01418v3}{Online ordinal problems: optimality of comparison-based algorithms and their cardinal complexity}, in \emph{64th IEEE Symposium on Foundations of Computer Science}, 2023.
+
+\bibitem{Gr} M. Gromov, Volume and bounded cohomology, \emph{Publ. Math. IHES} \textbf{56} (1982), 5--99.
+
+\bibitem{LS} C. L\"oh and R. Sauer, \href{https://arxiv.org/abs/0710.1635}{Degree theorems and Lipschitz simplicial volume for nonpositively curved manifolds of finite volume}, \emph{J. Topol.} \textbf{2} (2009), 193--225.
+
+\bibitem{Ma} D. Marasco, \href{https://etd.adm.unipi.it/theses/available/etd-11092023-171224/unrestricted/TesiMarasco.pdf}{Efficient cycles for $\mathbb H^2\times\mathbb H^2$ and products in bounded cohomology}, Ph.D. thesis, University of Pisa, 2023.
+
+\bibitem{Me} X. Meng, \href{https://arxiv.org/abs/2103.09997v2}{Lower bound for the simplicial volume of closed manifolds covered by $\mathbb H^2\times\mathbb H^2\times\mathbb H^2$}, arXiv:2103.09997v2, 2022.
+
+\bibitem{Ra} F. P. Ramsey, On a problem of formal logic, \emph{Proc. London Math. Soc.} (2) \textbf{30} (1930), 264--286.
+
+\bibitem{Wa} Z. Wang, \href{https://doi.org/10.5281/zenodo.25739617}{A smaller volume cocycle and a lower bound for simplicial volume in three hyperbolic-plane factors}, Zenodo, 29 December 2026.
+
+\end{thebibliography}
+\end{document}

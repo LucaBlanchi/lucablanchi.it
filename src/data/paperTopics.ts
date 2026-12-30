@@ -69,6 +69,7 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
     "cap-products-simplicial-volume",
     "torsion-arithmetic-simplicial-volume",
     "product-inequalities-simplicial-volume",
+    "simplicial-volume-products-of-surfaces",
     "weightless-integral-simplicial-volume",
     "cohomology-rings-bounded-fundamental-cycles",
     "stable-simplicial-volume-three-manifolds",
