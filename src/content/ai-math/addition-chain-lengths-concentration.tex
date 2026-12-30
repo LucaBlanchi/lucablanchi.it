@@ -1,0 +1,985 @@
+% date: 2026-12-30
+% subject: math.NT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={The Typical Length of a Shortest Addition Chain}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\CP}{\operatorname{cp}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+\title[The typical length of a shortest addition chain]{The Typical Length of a Shortest Addition Chain}
+\author{Luca Blanchi}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 11Y16; Secondary 11B75, 11K65}
+\keywords{Addition chains, shortest addition chains, concentration, stabilization}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $\ell(n)$ be the minimum length of an addition chain for $n$. For $n$ uniform on the integers in $[2^N,2^{N+1})$ and $L=\log_2 N$, we show that $\ell(n)=N+N/L+O(N/L^2)$ with probability tending to one. The upper bound holds throughout the interval and uses intermediate sums from earlier blocks of digits. Any limiting law for $(\ell(n)-N-N/L)L^2/N$ is a point mass. We give a quantitative criterion for convergence in terms of local means. Averaged over $X\le N<2X$, the standard deviation is $O(X^{2/3}/\log X)$. We bound all higher moments and compare the fluctuations with the saving over repeated doubling. Weighting the multipliers by the von Mangoldt function and using a fixed zero-free half-plane for the Riemann zeta function improves this bound to $O(\log X/\log\log X)$.
+\end{abstract}
+\maketitle
+
+\section{The distribution of shortest lengths}
+Starting from one, $N$ doublings reach $2^N$. How many more additions does it take to reach a typical integer between $2^N$ and $2^{N+1}$? We study separately the size of this extra cost and its variation among integers with the same number of bits.
+
+An addition chain is a strictly increasing sequence $1=a_0,\ldots,a_s=x$ in which each $a_i$ with $i>0$ is a sum of two earlier entries, possibly equal. Its length is $s$, and $\ell(x)$ is the least such $s$. All logarithms are binary except $\ln$. Put
+\[
+ {\mathcal D}_N=[2^N,2^{N+1})\cap{\mathbb Z},\qquad
+ S_N(x)=\ell(x)-N,\qquad L=\log N,\quad T=\log L.
+\]
+We call $S_N$ the excess. The estimate $a_i\le 2^i$ gives $S_N\ge0$. Unless another law is specified, $x$ is uniform on ${\mathcal D}_N$.
+
+Brauer's construction \cite{Brauer} and Erd\H os's counting argument \cite{Erdos} give $S_N\sim N/L$ in probability. Erd\H os \cite[p.~80]{Erdos} asked for a more precise estimate and for an asymptotic distribution. De Koninck, Doyon and Verreault \cite{DK1,DK2} estimated the lower tail by counting the integers attainable with a given excess. The bounds in \cite[Corollary 10]{Stab} place $S_N-N/L$ between $-CN/L^2$ and $CNT/L^2$ with probability tending to one. We remove the factor $T$ from the upper bound, uniformly in the target.
+
+\begin{theorem}[Location]\label{A}
+Let $r_*$ be the solution of $r-2=\ln r$ in $[3,4]$, and put $c_+=\log(r_*/2)=0.653607275\ldots$. Uniformly for $x\in{\mathcal D}_N$,
+\[
+ S_N(x)\le \frac NL+(c_++o(1))\frac{N}{L^2}.
+\]
+
+For some absolute $C,c>0$,
+\[
+ {\mathbb P}(S_N<N/L-CN/L^2)\le 2^{-cN/L}.
+\]
+\end{theorem}
+The difficulty in the upper estimate is to avoid paying for a table of nearly $N$ entries. Each time we insert an addend between doublings we can choose both the addend and the position. We arrange for the same insertion to produce two intermediate sums available for later use.
+
+Write $Q_N(p)=\min\{s:{\mathbb P}(S_N\le s)\ge p\}$, $q_N=Q_N(1/2)$ and
+\[
+ V_N=\frac{L^2}{N}(S_N-N/L),\qquad b_N=\frac{L^2}{N}(q_N-N/L).
+\]
+
+\begin{theorem}[Concentration]\label{B}
+Let $I$ be an interval of $W$ consecutive integers in $[X,2X)$, with $W\ge X/\log X$. Then
+\[
+ \frac1W\sum_{N\in I}{\mathbb E}|S_N-q_N|\ll \frac{X^{2/3}}{\log X}.
+\]
+The same bound holds with the standard deviation in place of the mean absolute deviation. For each $A\ge1$ there is an exceptional set meeting every such $I$ in at most $CW/A$ indices. Outside this set, simultaneously for all $t\ge1$,
+\[
+ {\mathbb P}(|S_N-q_N|>CAtX^{2/3}/\log X)\le 2e^{-ct^3}.
+\]
+Moreover, for every fixed $r>1$,
+\[
+ \frac1X\sum_{X\le N<2X}\mathbb E|V_N-b_N|^r\ll_r X^{-1/3}.
+\]
+\end{theorem}
+
+The average is over bit lengths. A set of exceptional exponents of density zero can still account for a positive proportion of the integers along a subsequence of initial intervals. On $[X,2X)$ the mean deviation, mean standard deviation and tail bounds are independent of Theorem~\ref{A}. Shorter averages and the higher moments use its control of the medians.
+
+\begin{theorem}[Limit criterion]\label{C}
+For $c\in{\mathbb R}$ the following three convergence statements are equivalent.
+\[
+ V_N\Rightarrow\delta_c,\qquad b_N\longrightarrow c,\qquad
+ \frac1X\sum_{3\le N\le X}{\mathbb E} V_N\longrightarrow c .
+\]
+Every weak limit of the full sequence is a point mass. If $\alpha=\liminf b_N$ and $\beta=\limsup b_N$, then
+\[
+ -\infty<\alpha\le\beta\le c_+ .
+\]
+All subsequential limits are supported on $[\alpha,\beta]$, and every $\delta_c$ with $c$ in this interval occurs along a subsequence.
+\end{theorem}
+
+We do not know whether $\alpha=\beta$. Section~\ref{sec:median} shows how multiplication controls the upward motion of the median, which is enough for the Ces\`aro criterion. Section~\ref{sec:stab} relates the fluctuations at a single exponent to the savings from stabilization. Section~\ref{sec:zeros} rules out convergence on bounded scales and uses a different choice of multipliers to relate the possible scales to the zeros of $\zeta$.
+
+\section{Counting and a first construction}\label{sec:location}
+Write $F(N,k)=\#\{x\in{\mathcal D}_N:S_N(x)\le k\}$ and
+$\ell_{\st}(x)=\min_{u\ge0}(\ell(2^u x)-u)$. The minimum exists by monotonicity and the lower bound. Let $F_{\st}$ use this length instead. We use two counting estimates.
+\begin{equation}\label{upperF}
+ F(N,k)\le F_{\st}(N,k)\le (CN)^k\qquad(k\ge1).
+\end{equation}
+\begin{equation}\label{lowerF}
+ F(N,k)\ge(c_\eta N)^k\qquad(1\le k\le(1-\eta)N/L).
+\end{equation}
+Here $\eta>0$ is fixed and $N$ is sufficiently large in \eqref{lowerF}. De Koninck, Doyon and Verreault first treated $k=\floor{\theta N/L}$ for fixed $0<\theta<1$ \cite[Theorems 3.1 and 3.2]{DK1}. Their sharper bounds \cite[Theorem 2]{DK2} give \eqref{lowerF} for $k>N^{0.9}$ in the indicated range and the upper bound for $F(N,k)$ for all $k>N^{0.9}$. We use \cite[Theorem 8]{Stab} for the full range and the stable estimate. These estimates concern cumulative counts. They allow $\eta$ to be fixed in \eqref{lowerF}, which is insufficient by itself to locate saturation to order $N/L^2$.
+
+Throughout the paper a finite acyclic program of positive additions can be converted into a chain. Remove unused values, merge equal values and sort the rest. The two summands of any retained sum are strictly smaller than the sum. Omit zero contributions. Subtractions used in choosing the instructions are never operations in the chain.
+
+With a table of the positive integers below $2^B$, we may append $s$ bits to a state $P$ using $s$ doublings and at most $\ceil{s/B}$ further additions. The table costs at most $2^B$ additions. With $B=\floor{L-2T}$ this gives
+\begin{equation}\label{brauer}
+ S_N\le N/L+2NT/L^2+O(N/L^2).
+\end{equation}
+On the other hand, \eqref{upperF} shows that $S_N\ge N/L-C'N/L^2$ except on a set of probability at most $2^{-cN/L}$, by taking $C'>\log C+1$. The same lower bound applies to the stable excess.
+
+\subsection{An elementary construction with a random prefix}
+The factor $2T$ in \eqref{brauer} comes from paying for the whole table in advance. We can make use of values formed while reading the number. We first prove the following weaker version of the upper bound. Its proof illustrates why it is useful to choose both an addend and the time of its insertion.
+
+\begin{proposition}\label{prefix}
+For each fixed $A>0$, outside a proportion $o(L^{-A})$ of ${\mathcal D}_N$,
+\[
+ S_N\le N/L+O(N\log T/L^2).
+\]
+\end{proposition}
+\begin{proof}
+Put $h=\ceil T$, $q=B\floor{N/(BT)}$, $b=\floor{L-5\log T}$ and $W=hb$. Append the first $q$ bits after the leading one by the table method, reaching $P$. Record the state after every $2h$ complete windows. The low $W$ bits of these states are disjoint strings since $2hB\ge W$. They are independent and uniform. Split the samples into $h$ disjoint lists of equal size $M\asymp N/(LT^3)$, discarding the remainder.
+
+A description of a $W$-bit word uses a sum
+\begin{equation}\label{simplecode}
+ S=H_1+\sum_{j=2}^h2^{u_j}H_j,\qquad
+ 1\le u_j\le d=\floor{L/2},
+\end{equation}
+where $H_j$ is drawn from list $j$. To pass from $X$ to $2^WX+S$, insert each $H_j$ when $u_j$ doublings remain, putting $u_1=0$. Repeated positions are allowed. The cost beyond the $W$ doublings is $h$.
+
+For an independent uniform target modulo $2^W$, let $Z$ count the matching descriptions. With $K=M^hd^{h-1}$ we have ${\mathbb E} Z=K2^{-W}$. Two descriptions with different first indices collide with probability $2^{-W}$. For distinct descriptions with the same first index, some variable has coefficient $\pm 2^a$ or $2^a-2^c\ne0$ in the difference, of 2-adic valuation at most $d$. Conditioning on the remaining variables bounds the collision probability by $2^{d-W}$. Consequently
+\[
+ {\mathbb P}(Z=0)\le\frac{\operatorname{Var}Z}{({\mathbb E} Z)^2}
+ \le 2^W/K+2^d/M=o(L^{-A})
+\]
+for every fixed $A$, since $\log K-W\ge2h\log T-T-O(h)$.
+
+Reserve $v$ bits just below $P$, where $q+\ceil{2L}\le v<q+\ceil{2L}+W$ and $N-q-v$ is divisible by $W$. Write the remaining digits from the bottom in radix $R=2^W$. Starting with $c_0=0$, for digit $d_i$ choose the first description in a fixed order giving
+\begin{equation}\label{carry}
+ S_i\equiv d_i-c_i\pmod R,\qquad c_{i+1}=(S_i+c_i-d_i)/R.
+\end{equation}
+If none exists, use the canonical residue, appended by the table method. Each carry is nonnegative by congruence, and is at most $\max_i S_i/(R-1)\le 2^{q+1}$ since $S_i\le\max(R-1,h2^{q+1+d})$.
+
+Conditional on the prefix and all lower digits, the next corrected residue is uniform. Thus the expected fraction of failures has the bound just proved, even with a shared dictionary. By Markov's inequality at most a fraction $1/L$ fail outside a set of probability $o(L^{-A})$ for each fixed $A$. The reserved integer is independent of the last carry and is smaller than it with probability at most $2^{q+1-v}$. Otherwise append the reserved integer diminished by this carry and evaluate the blocks from high to low. Equation~\eqref{carry} telescopes to give exactly the target. Each failure needs $O(h)$ additions beyond the doublings. The total excess is bounded by
+\[
+ (q+v)/B+(N-q-v)/b+O(N/L^2)=N/L+O(N\log T/L^2).
+\]
+\end{proof}
+
+\subsection{Removing randomness from the input}
+The proof above tests at most $2h$ samples at a time. This gives a short, independent way of obtaining the same saving for every input.
+\begin{proposition}\label{uniformweak}
+The bound of Proposition~\ref{prefix} holds uniformly in $x$.
+\end{proposition}
+\begin{proof}
+Keep $B,h,W,b,d$ and take $U=B\ceil L$, $q=6+(U+5)\floor{N/(T(U+5))}$. We first produce $P-1$, where $P$ is the prefix of exponent $q$, then $P$. Precompute $R_1=\floor{\sqrt N}$ independent uniform $U$-bit integers at cost $O(R_1U)=o(N/L^2)$.
+
+We shall use one sum of eight distinct table entries per $U$-bit block. The index sets can be fixed so that any $2h$ or fewer incidence rows are linearly independent over $\mathbb F_2$. Indeed, take independent uniform rows of weight eight. If $s$ rows sum to zero, their union has size at most $4s$. The probability of any dependence is at most
+\[
+ \sum_{s=2}^{2h}N^s\binom{R_1}{4s}
+ \left(\frac{\binom{4s}8}{\binom{R_1}8}\right)^s
+ \le\sum_{s=2}^{2h}(CNs^4/R_1^4)^s=o(1).
+\]
+An odd minor is invertible modulo $2^U$. Thus any $2h$ or fewer of the resulting sums are jointly uniform modulo $2^U$.
+
+Write $P-1$ with a seven-bit head, of value at least 63, followed by pairs consisting of five bits and a $U$-bit block. Process the pairs from below. For block $x_0$, five-bit digit $v_0$, table sum $S$ and incoming borrow $a\in\{0,1\}$, initially zero, set
+\[
+ y=(x_0-a-S)\bmod 2^U,\; c=(a+S+y-x_0)/2^U,\;
+ a'={\mathbf 1}_{\{v_0<8\}},\; w=v_0+23a'-c.
+\]
+Then $0\le c\le8$, $0\le w<32$, and
+\[
+ 2^U(w+9a')+y+S=2^Uv_0+x_0-a+2^{U+5}a'.
+\]
+The outgoing borrow $a'$ is deterministic. Starting from the head diminished by the final borrow, append $w$, add $9a'$ if positive, append $y$ by windows and then add the eight entries. Sample after each $2h$ full windows within $y$, before adding $S$. The low $W$ bits are disjoint substrings within each adjusted block, with joint uniformity for every collection of at most $2h$ samples. The cost beyond $q$ doublings and the tables is at most $q/B+O(q/U+1)$.
+
+The second moment in Proposition~\ref{prefix} gives a choice of tables missing at most a fraction $L^{-10}$ of the residues. Group the remaining digits into portions of $V=W\ceil L$ bits, leaving a correction field $v$ as before with $V$ in place of $W$. For any target modulo $2^V$, subtracting a uniform $V$-bit integer modulo $2^V$ makes the probability of any failure in the portion at most $\ceil L L^{-10}<1/2$. Here \eqref{carry} is used internally with zero initial carry. By a union bound, a list of $V+1$ such integers suffices simultaneously for all $2^V$ targets. Its cost is $O(V^2)$.
+
+For each portion apply this list to its digit less the incoming carry, reduced modulo $2^V$. Add the chosen integer at the end of the portion. If $A$ is the resulting contribution, $x_0$ the digit and $c$ the incoming carry, the next carry is $(A+c-x_0)/2^V$. Summing the shifted contributions as a geometric series bounds all carries by $2^{q+2}$. Start the correction field at $P$ if its value covers the last carry and at $P-1$ otherwise, appending the corrected residue modulo $2^v$. The extra $O(N/V)$ additions and the tables cost $O(N/L^2)$.
+\end{proof}
+
+\begin{corollary}[Vanishing third coefficient]
+Let $S_N^{\mathrm{st}}(x)=\ell_{\mathrm{st}}(x)-N$. For $U_N=S_N$ or $S_N^{\mathrm{st}}$,
+\[
+ \frac{L^2}{NT}\left(U_N-\frac NL\right)\longrightarrow0
+ \quad\text{in probability},
+ \qquad
+ \max_{{\mathcal D}_N}U_N=\frac NL+o(NT/L^2).
+\]
+\end{corollary}
+\begin{proof}
+Proposition~\ref{uniformweak} gives the upper estimate since $\log T=o(T)$. The lower estimate from \eqref{upperF} holds with probability tending to one, hence also for the maximum. This argument does not use the construction in Section~\ref{app:upper}.
+\end{proof}
+
+\subsection{How to obtain two usable values from one insertion}
+
+Suppose the next contribution is $H$ and a doubling immediately precedes it. Both schedules
+\[
+ x,\ 2x,\ 2x+H \qquad\text{and}\qquad x,\ x+H,\ 2x+H
+\]
+have the same cost and the same output. In the first schedule, using $2x$ later as a shifted addend amounts to changing the shift of $x$. In the second, both new sums can serve as separate choices. Their difference is $x$, so a proof of the gain must account for the dependence between them.
+
+If $d$ prefix bits are available, retaining both sums gives about $2d/L$ choices. An increasing schedule of $s$ insertions in about $sL$ places contributes roughly $(eL)^s$ choices up to factors subexponential in $s$. This suggests $\log(2ed)+o(1)$ bits per addition. Section~\ref{app:upper} justifies this calculation, including the case of two descriptions using different states from the same insertion.
+
+At a stage extending a prefix of exponent $a$ to one of exponent about $ra$, the usable prefix at position $x$ has length close to $\min(a,x-a)$. The second restriction leaves room for the carry. The loss compared with the reference width $\log(2ex)$ integrates to
+\[
+ \int_a^{ra}\ln\frac{x}{\min(a,x-a)}\,dx=a(r\ln r-r+2)
+ \quad(r\ge2).
+\]
+
+Averaging the reference width gives $L+1$. The integral above describes the cost of reserving room for carries. Optimising the ratio $r$ yields Theorem~\ref{A}.
+
+\section{Reusing intermediate sums}\label{app:upper}
+We now prove the uniform upper bound in Theorem~\ref{A}. Fix the integer $x$ throughout. We choose a random program for this fixed target. Two choices count as different descriptions even when their numerical values agree.
+
+The construction proceeds in generations. Within each generation we use sums from earlier generations to describe blocks of digits. We group neighbouring blocks together because intermediate sums in nearby blocks need not be independent. The only probabilistic input to the length calculation is Proposition~\ref{success}, proved in the appendix.
+
+\subsection{Prefixes and the available sums}
+Fix $3\le r\le4$ and set
+\[
+ J=\ceil{2\log_r T},\quad a_i=\floor{Nr^{i-J}}\ (0\le i\le J),
+ \quad \Delta=\ceil{N/T^6},\qquad B=\floor{L-4T}.
+\]
+Write $P_i=\floor{x/2^{N-a_i}}$. First form $P_0-1$ by ordinary $B$-bit windows and add one. In generation $i$ we extend from $a=a_{i-1}$ to $a_i$, obtaining both $P_i-1$ and $P_i$. Divide the new digits from left to right into bands of length $\Delta$, absorbing the remainder in the first band. That band, of length in $[\Delta,2\Delta)$, always uses ordinary windows.
+
+A later band starts after $a+t$ bits following the leading one. Set
+\[
+ d=\min(a,t-\Delta/2).
+\]
+Use the states retained from all earlier generations in bands ending by exponent $d$, excluding ordinary bands but including those supplied by the initial collection. If $d<N/T^{3/2}$ use an independent initial collection instead. We call the former bands regular. In a regular band the available length is at least $d-a_0-O(J\Delta)=d(1-o(T^{-1/4}))$. No band uses states produced in its own generation. A state formed by the end of exponent $b$ is less than $2^{b+1}$, since subsequent doublings alone must fit in the final prefix of that generation. Thus the available values are below $2^{d+1}$, a bound also satisfied by the small auxiliary entries below.
+
+\subsection{Descriptions and their evaluation}
+Take
+\[
+ h=\ceil{T^{60}},\quad w=\floor{L/T},\quad m_i=\ceil{h^{2/3}64^i},
+\]
+\[
+ \eta=T^{-1/4},\quad W_*=h\ceil{L+4},\quad R=\floor{N/L^{20}}.
+\]
+Write $m=m_i$, $s=h-m$. Uniformly $mT=o(h\eta)$, $m_i\ge60m_{i-1}$ and $JhT=o(w)$. The block width is
+\[
+ W=\begin{cases}
+ \floor{h(\log(2ed)-\eta)}&\text{in a regular band},\\
+ \floor{h(L-30T)}&\text{with the initial collection}.
+ \end{cases}
+\]
+Here $e=\exp(1)$. We have $W=hL+O(hT)$ and $W\le W_*\le2W$. A description specifies the integer
+\[
+ S=\sum_{b=0}^{m-1}2^b A_b+\sum_{j=1}^s2^{u_j}H_j .
+\]
+Each $A_b$ comes from its own fresh list of $R$ independent uniform integers in $[1,2^{W_*}]$, prepared for this band. The $H_j$ are labelled entries from the available collection. The increasing positions satisfy
+\[
+ u_1\ge w,\qquad u_{j+1}-u_j\ge w,\qquad
+ |u_j-jL|\le mL/16,\qquad u_s\le W-mL/2 .
+\]
+The logarithm of the number of schedules is at least $s\log(eL)-O(s/T+\log h)$. Indeed choose the integers $u_j-j(w-1)$ as an ordered subset of size $s$ in $[1,\floor{s(L-w+1)}]$. In independent sampling the probability of a repetition is $O(h/L)$. At the thresholds $j(L-w+1)\pm mL/16$ within the range, the expected counts differ from $j$ by at least $cm$. Hoeffding's inequality bounds the probability of any order statistic violating its interval by $O(h\exp(-cm^2/h))=o(1)$. The last constraint follows from $m\gg hT/L$. Stirling's formula gives the estimate.
+
+\subsection{Grouping the intermediate sums}
+Each nonordinary band supplies one class of groups. A candidate group consists of a full superblock of $U=W\ceil{hL^2}$ bits. Use ordinary windows for the leading remainder of length less than $U$. Of $M=\floor{\Delta/U}$ candidates retain the first $\floor{(1-1/T)M}$ for which every block succeeds, in a fixed order. Abort if there are too few. Each retained group supplies $2(U/W-2)(s-1)$ labels. Omit the two highest blocks and the first real insertion in evaluation order ($j=s$) of every other block. For each remaining insertion replace $x,2x,2x+H_j$ by $x,x+H_j,2x+H_j$ and keep both new states. The gap constraints supply a dedicated preceding doubling. The final state is unchanged, and no other instruction requires the replaced pure doubling. We will use the omitted insertion in a collision estimate. The initial class consists of $R$ independent groups of one uniform entry in $[1,2^{W_*}]$ each.
+
+Choose labels independently uniformly from the union of available classes, conditioned on distinct groups within the description. This conditioning event has probability $1-O(h^2 2^{-L+O(T)})$ since each class has at least $2^{L-O(T)}$ groups. Given the classes, groups are uniform without replacement within each class, and internal labels are uniform independently. In a regular band the number of labels is at least $(2d/L)(1-o(\eta))$, by the available length and the retention rule. Consequently the number $K$ of descriptions satisfies
+\begin{equation}\label{sizeK}
+ W+500T\le\log K\le2W_* .
+\end{equation}
+Indeed the schedules and labels give at least $s\log(2ed)-o(h\eta)$ bits in the regular case, and the fresh lists lose only $O(mT)$ compared with $m\log(2ed)$. For the initial class use $\log R\ge L-21T$. The upper bound follows from at most $O(N)$ labels and at most $W^s$ schedules.
+
+\subsection{Testing and decoding a block}
+For independent copies $Z,Z'$ write $\CP_v(Z)={\mathbb P}(Z\equiv Z'\bmod 2^v)$. Our test for the uniform description in a fixed band is
+\begin{equation}\label{flat}
+ 2^W\CP_W(S)-1\le L^{-30}.
+\end{equation}
+If $p_z$ is the proportion giving residue $z$, select a uniform matching description when $2^Wp_z\ge1/2$. Otherwise record failure and use the canonical residue in ordinary windows. These alternatives, including the residue in case of failure, constitute the extended description. For uniform $z$, the left side of \eqref{flat} is the mean square of $2^Wp_z-1$. Failure thus has probability at most $4L^{-30}$ and each successful description has unconditional probability at most $2/K$.
+
+Compile from the least significant end with initial borrow one to produce the predecessor. In a superblock of digit $v$ and incoming borrow $c$, choose a sum $Z$ of $m_0' =1000h^2$ mask entries in $[0,2^U)$ as specified below. Compile
+$y=(v-c-Z)\bmod 2^U$ starting with zero internal borrow. Use \eqref{carry} successively on its blocks, with fresh coins. The internal rule sees only $y$. If the assembled integer contribution is $A$, the outgoing borrow is $(c+A+Z-v)/2^U$, a nonnegative integer. In evaluation order, from the most significant end, insert terms at the prescribed distances from the end of each block, adding the masks last in each superblock. Use the same borrow rule with canonical residues for remainders.
+
+For a successful block,
+\[
+ S/2^W\le h2^{d+1}+2^{W_*+m-W}.
+\]
+The second term comes from the fresh lists and $W_*+m-W=O(hT)\ll\Delta/2\le d$. A failed block contributes less than $2^W$. Summing the geometric series of block weights and then the mask contributions gives, for the total contribution $F$ of a nonordinary band,
+\[
+ F/2^\Delta\le1+4h2^d+2m_0'.
+\]
+Thus the outgoing borrow is at most $2^{-\Delta}$ times the incoming one plus $C(h+m_0'+1)2^d$. After $j$ bands it is bounded by $jC'(h+m_0'+1)2^{t-\Delta/2}$ by induction, since $t$ decreases by $\Delta$. At the first band of width $b$ the borrow is therefore below $2^b$. If its digit is $v$, the high bit of $2^b+v-c$ selects $P_{i-1}$ when one and $P_{i-1}-1$ when zero. Append the remaining $b$ bits by windows and evaluate the compiled bands. Telescoping gives $P_i-1$, followed by one addition for $P_i$.
+
+\begin{proposition}\label{success}
+For sufficiently large $N$ one can choose the tables and the descriptions so that every nonordinary band passes \eqref{flat}, enough groups are retained in every nonordinary band, and the fraction of failed blocks in each such band is at most $L^{-2}$. The masks in each band are drawn from $m'_0$ tables of $R$ entries each.
+\end{proposition}
+
+\subsection{Length of the resulting chain}
+By binary construction the initial entries, mask tables and fresh lists cost
+\[
+ O\big(T^6(Rm_0' h^2L^3+m_JRW_*)\big)=o(N/L^2).
+\]
+Ordinary tables cost $O(2^B)$. There are at most $N$ principal doublings. Terminal mask additions cost $O(N/L^3)$ since $U\asymp h^2L^3$, and failed blocks cost $O(N/L^3)$ since each needs $O(h)$ windows. Leading remainders, rounding and the additions of one cost at most a polynomial in $L$. The initial prefix, ordinary bands and bands using the initial class have total length $O(N/T^2+JN/T^{3/2})=o(N/T)$. Their excess over one addition per $L$ bits is $o(N/L^2)$.
+
+In the regular bands $W/h=L+\log(2ed/N)-\eta+O(1/h)$. Expanding its reciprocal, with total quadratic error $O(NT^2/L^3)$, gives an upper bound for the excess of
+\[
+ \frac NL+\frac{N}{L^2}
+ \left(-\sum_{\mathrm{regular}}\frac{\Delta}{N}\log(2ed/N)+o(1)\right).
+\]
+Replace the sum by the integrals of $-\log(2e\min(a,x-a)/N)$ on $[a,ra]$, divided by $N$. The pointwise error on regular bands is $O(\Delta T^{3/2}/N)=o(1)$. Omitted parts contribute $O(J T^{-3/2}\log T)=o(1)$ by integrability at zero, and integer endpoints change the average by $o(1)$. Since $\int_0^N\ln(ex/N)\,dx=0$, the factor two contributes $-1$ to the coefficient in binary units. The remaining integral per generation in natural units is
+\[
+ \int_a^{ra}\ln\frac{x}{\min(a,x-a)}\,dx
+ =a\left(\int_1^r\ln u\,du-\int_0^1\ln t\,dt\right)
+ =a(r\ln r-r+2).
+\]
+Summing $a$ gives $N/(r-1)+o(N)$. The coefficient is $(r\ln r-r+2)/((r-1)\ln2)-1$. Its derivative has the sign of $r-2-\ln r$, yielding the stated minimum $\log(r_*/2)$ within this family of schedules.
+
+\begin{corollary}[Counts through saturation]\label{saturation}
+Uniformly for integer $k\ge1$,
+\[
+ \log F(N,k)=\min(N,kL)+O(k),\qquad
+ \log F_{\st}(N,k)=\min(N,kL)+O(k).
+\]
+In particular $\ell_{\st}(x)$ and $\ell(x)$ both equal $N+N/L+O(N/L^2)$ outside at most $2^{N-cN/L}$ exceptions.
+\end{corollary}
+\begin{proof}
+Use \eqref{upperF} and \eqref{lowerF} for $k\le N/(2L)$. Above this range put $M=\min(N,\floor{k(L-C_0)})$. Since $M\ge N/3$ for large $N$, Theorem~\ref{A} gives excess at most $k$ throughout ${\mathcal D}_M$ for $C_0$ sufficiently large. Doubling $N-M$ times embeds that shell injectively in the desired set. The last assertion follows from \eqref{upperF} as in Section~\ref{sec:location}.
+\end{proof}
+
+\section{Concentration by multiplication}\label{sec:transfer}
+A set of short chains in one dyadic interval supplies short chains for many integers in a larger interval. To see this, write a target as a short multiplier times one of the given endpoints plus a remainder. On a logarithmic scale multiplication acts by translation. The Fourier estimate below makes the exceptional set small without any hypothesis on how the original endpoints are distributed.
+
+\begin{lemma}[Multiplicative transfer]\label{transfer}
+Suppose $A\subset{\mathcal D}_N$ has density $\delta>0$ and $S_N\le k$ on $A$. For $N^{2/3}\le m\le N$, we have $S_{N+m}\le k+Cm/\log m$ outside a proportion at most
+\begin{equation}\label{exception}
+ C\big(\delta^{-1}\exp(-cm^3/N^2)+\delta^{-2}2^{-N}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $D=2^{m-1}$ and place masses proportional to $1/d$ at $\log d\bmod1$ for integers $D\le d<2D$, obtaining a probability measure $\nu$ on the circle. We first show
+\begin{equation}\label{fourier}
+ \max_{1\le |j|\le 2^{3N}}|\widehat\nu(j)|\ll\exp(-cm^3/N^2).
+\end{equation}
+Put $t=2\pi|j|/\ln2$. For $t\le\sqrt D$, comparison of $\sum d^{-1+it}$ with its integral gives an error $O((1+t)/D)$ by integrating the absolute derivative. The integral is zero since $t\ln2$ is a multiple of $2\pi$. For $\sqrt D<t<D$ the second derivative estimate \cite[Chapter 2]{GK} applied to $t\ln x/(2\pi)$ on each subinterval gives $O(\sqrt t+D/\sqrt t)$ before weighting, hence $O(D^{-1/4})$ by partial summation.
+
+For $t\ge D$, Bellotti's bound \cite[(1.7), Theorem~1.5]{Bellotti} for the unweighted partial sums over this interval is
+\[
+ 8.7979 D^{1-1/(132.94357\lambda^2)},\qquad \lambda=\ln t/\ln D.
+\]
+The bound for $d^{it}$ follows by taking the shift in that theorem down to zero in each finite sum and conjugating if necessary. Since $\ln t\ll N$, partial summation proves \eqref{fourier}. The normalising sum of the weights is bounded away from zero.
+
+Extend $f(z)={\mathbf 1}_A(\floor{2^{N+z}})$, $0\le z<1$, periodically. Its mean $\mu$ satisfies $\mu\asymp\delta$ since each integer $a\in A$ contributes an interval of length $\log(1+1/a)$. Its variation is $O(2^N)$, so $|\widehat f(j)|\ll 2^N/|j|$ for $j\ne0$. Parseval and \eqref{fourier} give
+\[
+ \norm{f*\nu-\mu}_2^2\ll \mu\exp(-cm^3/N^2)+2^{-N}.
+\]
+Indeed $\sum|\widehat f(j)|^2=\mu$ and the tail beyond $2^{3N}$ costs $O(2^{-N})$. The measure of the zero set of the convolution is at most this bound divided by $\mu^2$.
+
+For $2^{N+m}\le y<2^{N+m+1}$ with $(f*\nu)(\log y)>0$, there is $d'=d$ or $2d$ such that $2^N\le y/d'<2^{N+1}$ and $q=\floor{y/d'}\in A$. This follows by reducing $\log(y/d)$ modulo one, since $y/d$ lies between $2^N$ and $2^{N+2}$. For the integer $z=\floor y$ one has $\floor{z/d'}=q$ exactly. A missing integer therefore contributes its whole unit interval to the exceptional set. Logarithmic and uniform densities differ by bounded factors on the shell.
+
+Write $z=d'q+r$, $0\le r<d'$. After computing $q$, prepare the positive digits below $2^B$ and their multiples of $q$ separately, where $B=\floor{\log m-2\log\log m}$. Read $d'$ and $r$ in parallel in radix $2^B$. Each window costs at most two additions besides the shift, and the total shift is at most $m+1$. The extra length is $m+O(m/\log m)$, as required.
+\end{proof}
+
+There is also a version within one shell. Apply the proof to $y\in[2^mz-2^{m-1},2^mz)$ for $z\in{\mathcal D}_N$ other than the first integer. These intervals are disjoint. A good $y$ gives $2^mz=d'q+r'$ with $0\le r'<d'+2^{m-1}$. Thus $\ell(2^mz)-N-m\le k+O(m/\log m)$ with the same exceptional bound up to constants and $2^{-N}$. Removing the shift from an arbitrary chain would require a separate argument.
+
+\subsection{Mean deviation}
+Fix $X^{-2}\le p<1/2$ and set $m=\ceil{KX^{2/3}(1+\ln(1/p))^{1/3}}$. Taking $K$ sufficiently large in Lemma~\ref{transfer}, the exceptional proportion for $\delta\ge p$ is less than $p$ uniformly for $X\le N<2X$, with source shell $N-m$. Hence
+\[
+ Q_N(1-p)-Q_N(p)\le Q_{N-m}(p)-Q_N(p)+O(m/\log X).
+\]
+On summing over $N$ only $m$ positive boundary terms remain from the difference on the right, each $O(X/\log X)$ by \eqref{brauer}. We obtain
+\[
+ \frac1X\sum_{X\le N<2X}(Q_N(1-p)-Q_N(p))
+ \ll \frac{X^{2/3}}{\log X}(1+\ln(1/p))^{1/3}.
+\]
+Integrating from 0 to $1/2$ gives the mean absolute deviation, also for atomic distributions. On $0<p<X^{-2}$ we use the deterministic bound $O(X/\log X)$. This proves the mean estimate on the full interval.
+
+\subsection{A single exceptional set for all tail levels}
+Put $H=\ceil{KX^{2/3}}$. For $X/2\le u\le3X$ and $H\le m\le X/3$, Lemma~\ref{transfer} implies
+\begin{equation}\label{grid}
+ Q_{u+m}(1-p)\le Q_u(p)+Cm/\log X,\qquad
+ p=\exp(-c_0m^3/X^2)<1/2.
+\end{equation}
+Choose $c_0>0$ sufficiently small in comparison with the exponents in \eqref{exception}, then increase $K$. Dividing \eqref{exception} by $p$ leaves terms bounded by constant multiples of $\exp(-(c/9-2c_0)m^3/X^2)$ and $\exp(3c_0m^3/X^2-X\ln(2)/2)$.
+
+On an integer grid $u_i$ of spacing $H$ in $[X/2,3X]$, each positive increment of $q_{u_i}$ is $O(H/\log X)$ by \eqref{grid}. Thus $d_i=|q_{u_{i+1}}-q_{u_i}|$, extended by zero, has sum $O(X/\log X)$ by telescoping and \eqref{brauer}. Discard grid cells whose index belongs to an interval on which the average of $d_i$ exceeds $AH/\log X$. At most $O(X/(AH))$ cells are discarded. Indeed, greedily choose disjoint witness intervals in decreasing order of length. Their triples cover the union and the sum of their lengths is at most $(\sum d_i)\log X/(AH)$.
+
+For an integer $N$ in a retained cell and $|j|\le X/4$, bracket $N+j$ by grid points at distances between $H$ and $2H$. By \eqref{grid}, $q_{N+j}$ lies below the left median plus $O(H/\log X)$ and above the right median minus the same error. Connect each grid point to the left endpoint of the cell of $N$, extending the interval of increments by one index if necessary to include the index of that cell. Applying the same bounds at $N$ gives
+\[
+ |q_{N+j}-q_N|\ll A(H+|j|)/\log X .
+\]
+For $1\le t\le X/(5H)$ take $m=\ceil{Ht}$ in \eqref{grid} and compare the two quantiles of $N$ with $q_{N-m},q_{N+m}$. This gives the tail estimate on the full interval. For larger $t$ the threshold exceeds the deterministic range by \eqref{brauer} after enlarging the constant.
+
+\subsection{Shorter averages}
+Write $D=\log X$ and let $I\subseteq[X,2X)$ have $W$ consecutive indices. We claim the more general estimate
+\begin{equation}\label{shortmean}
+ \frac1W\sum_{N\in I}{\mathbb E}|S_N-q_N|\ll
+ \frac{X^{2/3}}D\left(1+\frac X{WD}\right).
+\end{equation}
+For $X^{-2}\le p<1/2$, Theorem~\ref{A} gives $Q_n(p)=n/\log n+O(X/D^2)$ uniformly for $X/2\le n\le3X$. Sum the quantile difference in the mean deviation argument over $I$. Cancellation leaves at most $\min(m,W)$ pairs, with the smaller index carrying the positive sign. The main terms have nonpositive difference, so the boundary contribution is $O(mX/D^2)$. Integration gives \eqref{shortmean}.
+
+In fact \eqref{shortmean} holds with $\|S_N-q_N\|_r$ in place of the mean deviation for every fixed $1\le r<\infty$, with a constant depending on $r$. To see this, integrate in the quantile variable on the strips $p\le\min(v,1-v)\le 2p$ for $p=2^{-j}$, $j\ge2$. Each strip contributes at most
+\[
+ (2p)^{1/r}\big(Q_N(1-p)-Q_N(p)\big)
+\]
+to the norm by the triangle inequality. Stop at the smallest dyadic $p\ge X^{-2r}$. The transfer and cancellation above (or the full interval argument for $W=X$) apply down to this threshold, since the shifts are still $O_r(X^{2/3}D^{1/3})$ and the exponentially small errors are negligible. The average width is bounded by the right side of \eqref{shortmean} times $O((1+j)^{1/3})$. The resulting series converges, and the remaining tails cost $O_r(X^{-2}X/D)$ by \eqref{brauer}. Taking $r=2$ proves the assertion about standard deviations.
+
+To localize the exceptional set, note that on any $r$ consecutive grid increments
+\[
+ \sum d_i\ll rH/D+X/D^2 .
+\]
+Indeed the positive increments total $O(rH/D)$ and the difference of the endpoint medians is $O(rH/D+X/D^2)$ by Theorem~\ref{A}. Thus for $A$ above an absolute constant every interval witnessing exclusion has length less than $X/(HD)$. If $W\ge X/D$, all witnesses meeting $I$ lie within $O(W/H)$ consecutive cells, on which the variation is $O(W/D)$. The same disjoint selection as above excludes only $O(W/A)$ indices of $I$. For bounded $A$ this count is automatic. This proves the tail estimate with a single exceptional set for all $I$. We prove the higher moment estimate in Section~\ref{sec:median}.
+
+\section{Convergence of the centre and higher moments}\label{sec:median}
+The first moment bound of Theorem~\ref{B} implies
+\begin{equation}\label{mad}
+ \frac1X\sum_{X\le N<2X}{\mathbb E}|V_N-b_N|\ll X^{-1/3}\log X .
+\end{equation}
+In particular the number of exponents in this range with ${\mathbb E}|V_N-b_N|>1/\log X$ is $O(X^{2/3}\log^2 X)$. Summing over dyadic ranges gives a set of density zero. There is a useful consequence even without a bound on $b_N$. For any deterministic centring and any denominator growing faster than $N^{2/3}/\log N$, some subsequence has normalised deviation from its own median tending to zero. If the laws converge globally, tightness forces a bounded subsequence of those normalised medians. Thus the limit must be a point mass. The same necessity holds for a putative limit under uniform sampling up to $Y$, with the appropriate normalisation at each integer, by subtracting the cumulative laws at consecutive powers of two.
+
+\begin{lemma}[Neighbouring medians]\label{sandwich}
+Write $D=\log X$, $\rho_X=D/X^{1/3}$ and $P_j(p)=Q_{V_j}(p)$, where $Q_Y$ denotes the quantile function of a random variable $Y$. For $X/2\le j\le 3X$ and $0<p\le1/4$ put
+\[
+ u=(1+\ln(1/p))^{1/3},\quad
+ h=\min\{\floor{X/16},\ceil{KX^{2/3}u}\}.
+\]
+For a sufficiently large absolute $K$,
+\begin{equation}\label{sandbounds}
+ b_{j+h}-C\rho_Xu\le P_j(p)\le b_j\le P_j(1-p)
+ \le b_{j-h}+C\rho_Xu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Unless the cutoff applies, transfer the lower $p$-quantile at $j$ forward to $j+h$, and the median at $j-h$ forward to $j$. In both cases \eqref{exception} is less than $p$ by the choice of $K$, since $h^3/X^2\ge K^3(1+\ln(1/p))$ and $h\le X/16$. The cost in excess is $O(h/D)$. Changing the centre $j/\log j$ costs as much, and the normalising factor changes by a relative $O(h/X)$. Since $b_j$ is bounded, this gives \eqref{sandbounds}. At the cutoff $\rho_Xu\gg D$, which suffices by $|V_j|\ll D$.
+\end{proof}
+
+Thus convergence of $b_N$ implies convergence in probability to the same constant. Conversely convergence in law to a constant implies convergence of the medians. Theorem~\ref{A} bounds the medians and gives uniform integrability of every fixed power of $V_N$, since $V_N\ge-L$ and the lower exceptional probability is exponentially small. By \eqref{sandbounds} any subsequential limit is supported on $[\alpha,\beta]$.
+
+To see that every intermediate point occurs, couple consecutive shells by appending a fair bit. This gives $S_{N+1}\le S_N+1$, hence $b_{N+1}-b_N\le C L^2/N$. A value strictly between $\alpha$ and $\beta$ is crossed from below infinitely often. For any sufficiently small fixed $\eta>0$, consider a first upcrossing at $N$ after a visit at least $\eta$ below the level. At least $c\eta N/L^2$ consecutive indices just before it have medians within $\eta$ of that level, by the one-sided increment bound. This exceeds the number of exceptional indices from \eqref{mad} in $[N/2,N]$. Letting $\eta$ decrease along a diagonal subsequence gives the claimed point mass. The endpoints follow by closure, or by Lemma~\ref{sandwich} when they coincide.
+
+\subsection{How fast can the median increase?}
+The small shifts in Lemma~\ref{sandwich} compare nearby quantiles. To control the median over a fixed proportion of a shell index we use products instead.
+
+\begin{lemma}\label{prod}
+There is an absolute $p_0>0$ such that, for $N\ge m\ge1$ and $N$ large,
+\[
+ Q_{N+m+1}(p_0)\le q_N+q_m+O(\log N).
+\]
+\end{lemma}
+\begin{proof}
+Put $X=2^N$, $Y=2^m$, $H=N^2$. Take the sets of excess at most the respective medians, each of density at least $1/2$. Each product $ab$ can be placed in $[2XY,4XY)$ by multiplying it by $\lambda=1$ or $2$. Keep at least half the pairs with the same $\lambda$, discarding those within $H$ of the upper boundary. The latter cost $O(Y+H)$ pairs by fixing $b$. There are $\gg XYH$ remaining triples $(a,b,r)$ with $0\le r<H$.
+
+Two equal values of $\lambda ab+r$ imply $|ab-a'b'|<H$. Given $b,b'$ with $g=\gcd(b,b')$, there are at most $1+2H/g$ possible differences. Each fixes $a$ modulo $b'/g$ and then $a'$ is determined. This gives
+\[
+ (1+2H/g)(1+Xg/Y)\ll (X/Y)(g+H)
+\]
+pairs. Each leaves at most $H$ choices of $(r,r')$. Since $\sum_{b,b'}g\le\sum_{d\le 2Y}d(2Y/d)^2\ll Y^2\log(2Y)$, the sum of squared multiplicities is $O(XYH^2)$. Cauchy--Schwarz gives $\gg XY$ different integers. Scaling a chain for $b$ by the previously constructed $a$ gives $\ell(ab)\le\ell(a)+\ell(b)$. The remainder costs $O(\log N)$ additions by the binary method.
+\end{proof}
+
+Put $\omega(x)=x\log(e/x)$ for $0<x\le 1$, with $\omega(0)=0$. For $X/2\le n<n+g\le3X$ and $g\le X$ we have
+\begin{equation}\label{modulus}
+ b_{n+g}\le b_n+C(\omega(g/X)+\rho_X).
+\end{equation}
+Indeed, set $a=\ceil{K X^{2/3}}$ with $K$ large. If $g\le 2a$, appending digits in windows of $\floor{D/2}$ bits costs $O(\sqrt X+g/D)$ beyond the doublings. For $2a<g<X/4$ apply Lemma~\ref{prod} with $m=g-a-1$ and transfer the resulting density $p_0$ forward by $a$. By Theorem~\ref{A},
+\begin{equation}\label{advance}
+ q_{n+g}\le q_n+\frac{m}{\log m}
+       +O\left(\frac{m}{\log^2m}+\frac aD\right).
+\end{equation}
+Now $\log m\gg D$, and for $f(x)=x/\log x$,
+\[
+ f(n+g)-f(n)=g/D+O(g/D^2),\qquad f(m)-m/D=\frac{m\log(X/m)}{D\log m}.
+\]
+Changing the normalising factor on the centred median costs $O(g/X)$. This proves \eqref{modulus}, the case $g\ge X/4$ following from boundedness.
+
+\subsection{Reconstruction from local means}
+A mean over nearby exponents might conceal a large deviation at its centre. The one-sided bound \eqref{modulus} forces such a deviation to persist on one side. To control cancellation from the tails we use a weighted maximum.
+
+\begin{theorem}\label{reconstruct}
+For a fixed real $c$ put
+\[
+ D_N(W;c)=\max_I\left|\frac1W\sum_{j\in I}\mathbb EV_j-c\right|,
+\]
+where $I$ runs over intervals of $W$ consecutive integers in $[3N/4,5N/4]$. For a sufficiently large absolute $K_0$, whenever $K_0 N^{2/3}\le W\le N/64$ and $t\ge1$,
+\begin{equation}\label{localtail}
+ \Pr\big(|V_N-c|>C[D_N(W;c)+\omega(W/N)+t\rho_N]\big)
+ \le 2\exp(-a t^3).
+\end{equation}
+Here $a>0$, and the constants are uniform for $c$ in a fixed bounded set.
+\end{theorem}
+\begin{proof}
+Let $w(j)=\max(0,1-8|j-N|/N)$ and $M=\max_{j\ge3} w(j)|b_j-c|$. Suppose the maximum is positive and attained at $n$ with $b_n>c$. For $n-2W\le j<n-W$, apply \eqref{sandbounds} with $X=N$ and $p=1/4$, taking $K_0$ large enough that $h\le W$. By \eqref{modulus} from $j+h$ to $n$,
+\[
+ P_j(1/4)\ge b_n-O(\omega(W/N)+\rho_N).
+\]
+For $0<p<1/4$ use the same sandwich with its own shift $h=h(p)$. Since $|b_{j+h}-c|$ is bounded and $|w(n)-w(j+h)|\le 8(2W+h)/N$, we obtain
+\[
+ w(n)(P_j(p)-c)\ge -M-O(W/N+\rho_N(1+\ln(1/p))^{1/3}).
+\]
+Integrating the two bounds over the top three quarters and the bottom quarter respectively gives
+\[
+ w(n)(\mathbb EV_j-c)\ge M/2-O(\omega(W/N)+\rho_N).
+\]
+If $b_n<c$, use $n+W\le j<n+2W$, the upper bound on $P_j(3/4)$ through $b_{j-h}$, and integrate the remaining upper tail. This gives the same estimate with $c-\mathbb EV_j$. Averaging over the chosen interval in either case gives
+\[
+ M\ll D_N(W;c)+\omega(W/N)+\rho_N .
+\]
+This also holds if $M=0$. Since $w(N\pm h)\ge1/2$, \eqref{sandbounds} at $j=N$ with $p=e^{-t^3}/4$ proves \eqref{localtail}.
+\end{proof}
+
+For $W=\ceil{K_0N^{2/3}}$ the error $\omega(W/N)$ is $O(\rho_N)$. Thus $D_N(W;c)=O(\rho_N)$ for all large $N$ is equivalent to cubic exponential tails for $|V_N-c|$ at scale $\rho_N$ for all large $N$. The reverse implication follows by integration at each index in the window.
+
+Write $A(y)=y^{-1}\sum_{3\le j\le y}\mathbb EV_j$ and $\delta_N=\sup_{N/2\le y\le2N}|A(y)-c|$. Differencing partial sums at integer endpoints gives $D_N(W;c)\le 4N\delta_N/W$. If $\delta_N\to0$, choose $W/N$ to be the larger of $K_0 N^{-1/3}$ and $\sqrt{\delta_N/\log(e/\delta_N)}$, rounding $W$ up and taking the second quantity to be zero at zero. Then
+\[
+ \Pr\left(|V_N-c|>C\left[\sqrt{\delta_N\log(e/\delta_N)}+t\rho_N\right]\right)
+ \le 2e^{-at^3}.
+\]
+This proves the remaining implication in Theorem~\ref{C}, since the converse follows from uniform integrability. Under its equivalent conditions we have convergence in every finite $L^p$ by uniform integrability. For fixed $\varepsilon>0$ the probability of $|V_N-c|>\varepsilon$ is at most $2\exp(-a_\varepsilon N/L^3)$ for all large $N$. Hence $V_N\to c$ almost surely under every coupling of the uniform shell laws, by Borel--Cantelli.
+
+\subsection{Higher moments and large fluctuations}
+The mean deviation estimate alone allows a few widely dispersed shells to dominate the variance. To locate them put
+\[
+ Y_j=\sup_{0<p\le1/4}\frac{P_j(1-p)-P_j(p)}{(1+\ln(1/p))^{1/3}} .
+\]
+Thus $\Pr(|V_j-b_j|>CtY_j)\le 2e^{-t^3}$ for $t\ge1$, by taking $p=e^{-t^3}/4$.
+
+\begin{proposition}\label{jumps}
+For $H=X^{2/3}$ and $C_0\rho_X\le\varepsilon\le1$, the indices $j\in[X,2X)$ with $Y_j>\varepsilon$ lie in
+$O(\varepsilon^{-1}\log(e/\varepsilon))$ intervals of length $\ceil H$. In particular, for each fixed $r>1$,
+\begin{equation}\label{highmom}
+ \sum_{X\le j<2X}\mathbb E|V_j-b_j|^r
+ \ll_r\sum_{X\le j<2X}Y_j^r\ll_r H .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For each such $j$ choose a witnessing $p$. With $h,u$ as in Lemma~\ref{sandwich},
+\[
+ b_{j-h}-b_{j+h}\ge\varepsilon u/2
+\]
+if $C_0$ is large. Select disjoint intervals $[j-h,j+h]$ greedily in decreasing order of length. Their triples cover the exceptional indices. If $J\ge1$ intervals are selected, the total decrease is bounded by the net change and the recoveries in the intervening gaps. The net change is bounded. By \eqref{modulus} and concavity of $\omega$, the gaps contribute $O(1+\log J+J\rho_X)$ since their lengths sum to $O(X)$ and each is at most $X$. Thus
+\[
+ \varepsilon\sum_{i=1}^J u_i\ll 1+\log J+J\rho_X.
+\]
+Absorb the last term using $u_i\ge1$. This gives $J\ll\varepsilon^{-1}\log(e/\varepsilon)$ and then the same bound on $\sum u_i$. Since $h_i\ll Hu_i$, the covering follows.
+
+By \eqref{sandbounds} and the boundedness of the medians, $Y_j=O(1)$. Integrating the counting estimate up to one and using the cover at one above it gives
+\[
+ \sum Y_j^r\ll_r X\rho_X^r+H+H\int_0^1 v^{r-2}\log(e/v)\,dv\ll_r H .
+\]
+The tail bound gives the first inequality in \eqref{highmom}.
+\end{proof}
+
+In particular the mean variance is $O(X^{5/3}/D^4)$. Equality in order of magnitude along a sequence of dyadic ranges requires an entire interval of $\gg H$ consecutive indices in each such range with variance $\gg X^2/D^4$. This condition is also sufficient.
+
+Indeed, write $v_j=\operatorname{Var}(V_j)$. If $\sum v_j\gg H$, the indices with $Y_j\le\epsilon$ contribute $O(\sqrt\epsilon H)$ by \eqref{highmom} with $r=3/2$. For fixed small $\epsilon$, the rest occupy $O_\epsilon(1)$ intervals of length $\ceil H$ and $v_j=O(1)$. Hence $\gg H$ indices in one interval have $v_j$ bounded below. Uniform fourth moments imply that for some fixed $p>0$ the widths $P_j(1-p)-P_j(p)$ there are bounded below: the outer quantiles contribute $O(\sqrt p)$ to the second moment about $b_j$ by Cauchy--Schwarz. The two quantiles are bounded, so by subdividing their range into sufficiently small fixed bins we find two such indices $\gg H$ apart with the same pair of bins. Appending $g\le\ceil H$ bits gives $S_{j+g}\le S_j+g$ under the natural coupling. Thus the lower quantile propagates forward as an upper bound and the upper quantile backward as a lower bound, with error $O(HD^2/X)=o(1)$ after normalisation. The gap persists throughout the intervening interval, proving the claim. In particular, by \eqref{sandbounds}, if $b_j$ converges, or merely varies by $o(1)$ on every interval of length $O(H)$ uniformly in $[X/2,3X]$, the mean variance is $o(X^{5/3}/D^4)$.
+
+\section{Fluctuations and stabilization}\label{sec:stab}
+Appending $s$ doublings to a shortest chain for $z$ saves no steps. A shortest chain for $2^s z$ may do better. Write
+\[
+ \Delta_s(z)=\ell(z)+s-\ell(2^s z),\qquad d(U)=\inf_{a\in{\mathbb R}}{\mathbb E}|U-a|.
+\]
+A median attains the infimum. For each fixed $z$ the gain eventually becomes constant \cite[Theorem 1.5]{Altman}. Masierak \cite[Theorem 3.1]{Masierak} gives an effective bound on the shift needed for stabilization. Here $z$ ranges over a dyadic interval and the shifts need not reach stabilization. We first bound the dispersion at a single exponent by the mean saving, then compare it with the dispersion of the saving itself.
+
+\begin{proposition}[A finite shift]\label{shift}
+Let $Z$ be uniform on ${\mathcal D}_N$, $R=N^{2/3}/L$ and $K$ a sufficiently large absolute constant. For $M=\ceil{KN^{2/3}(1+2\ln N)^{1/3}}$,
+\[
+ d(S_N)\le {\mathbb E}\Delta_M(Z)+O(R).
+\]
+For $1\le t\le N^{1/3}/(2K)$ and $m=\ceil{KtN^{2/3}}$ we also have
+\[
+ {\mathbb P}(|S_N-q_N|>CtR)\le C e^{-ct^3}+3{\mathbb P}(\Delta_m(Z)>tR).
+\]
+\end{proposition}
+\begin{proof}
+Put $T_s=S_N(Z)-\Delta_s(Z)$. This decreases weakly with $s$. For $N^{-2}\le p\le1/2$ take $s=\ceil{KN^{2/3}(1+\ln(1/p))^{1/3}}$. Apply the within-interval version of Lemma~\ref{transfer} to $\{S_N\le Q_N(p)\}$. The exceptional mass is less than $p$, so
+\[
+ Q_{T_M}(1-p)\le Q_{T_s}(1-p)\le Q_N(p)+O(R(1+\ln(1/p))^{1/3}),
+\]
+where $Q_U$ denotes the quantile function of a random variable $U$. Integrate the width $Q_N(1-p)-Q_N(p)$ as in Section~\ref{sec:transfer}. The integral of $Q_N-Q_{T_M}$ over the upper half is at most its integral over the whole unit interval, namely ${\mathbb E}\Delta_M(Z)$, since the integrand is nonnegative. For $p<N^{-2}$ use \eqref{brauer}.
+
+For the upper tail use the same transfer from $\{S_N\le q_N\}$ at shift $m$. Outside mass $O(e^{-ct^3})$ we have $T_m\le q_N+(C-1)tR$ for large $C$. If the lower tail below $q_N-CtR$ has mass above $C'e^{-c't^3}$, take it as the source. By \eqref{exception}, for $c'$ small and $C'$ large this gives $T_m<q_N-tR$ on more than three quarters of the interval. Thus ${\mathbb P}(\Delta_m>tR)\ge1/4$, since ${\mathbb P}(S_N\ge q_N)\ge1/2$. This controls the lower tail, of mass at most $1/2$, by twice the gain probability.
+\end{proof}
+
+For $Z$ uniform on ${\mathcal D}_N$ there are two ways to move to the next $s$ digits. Multiplying by $2^s$ gives a sparse subset of the larger interval. Appending $s$ independent bits gives its uniform law. We compare these two lengths by using a chain already built for one endpoint to make a bounded change to that endpoint. The comparison holds at every quantile.
+
+\subsection{Changing the last digits}
+
+\begin{lemma}[Adding a remainder]\label{offset}
+Suppose a chain has reached $y\ge2^s$. For every $0\le r\le2^s$ it can be used to obtain $y+r$ with at most
+\[
+ U(s)=s/\log s+O(s\log\log s/\log^2 s)
+\]
+additional operations as $s\to\infty$. Enlarge the bound on small $s$ if needed.
+\end{lemma}
+
+\begin{proof}
+Set $B=\lfloor\log s-2\log\log s\rfloor$. For a positive residual $v$, choose the first chain value $a$ strictly greater than $v/2^B$. If $a=1$, take the remaining digit $v<2^B$ and stop. Otherwise $a\le2v/2^B$ by the growth bound. Subtract $\lfloor v/a\rfloor a$ in the choice of instructions. The digit is less than $2^B$, and the residual decreases by a factor at least $2^{B-1}$ until zero. This expresses $r$ as a sum of at most $s/(B-1)+O(1)$ digit multiples of existing values.
+
+For each digit sum all assigned values into a bucket $B_j$. This takes at most one addition per term. Obtain $\sum j B_j$ by descending cumulative sums of the buckets and adding those sums, using $O(2^B)$ additions. Omit zeros, add the result to $y$, and sort the resulting positive program. The bound follows without a power-of-two assumption on the initial chain.
+\end{proof}
+
+\begin{proposition}[Comparison of quantiles]\label{coupling}
+Let $Z$ be uniform on $\mathcal D_N$ and $A_s(z)=\ell(2^s z)-N-s$. For every $s\ge1$,
+\[
+ \sup_{0<p<1}|Q_{A_s(Z)}(p)-Q_{N+s}(p)|\le U(s).
+\]
+In particular, writing $d_r(Y)=\inf_a\|Y-a\|_r$ for $1\le r<\infty$,
+\begin{equation}\label{gaincompare}
+ |d_r(S_N)-d_r(\Delta_s(Z))|\le d_r(S_{N+s})+U(s).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $Y=2^sZ+R$ with $R$ independent and uniform on the integers in $[0,2^s)$. Applying Lemma~\ref{offset} twice gives
+\[
+ A_s(Z+1)-U(s)\le S_{N+s}(Y)\le A_s(Z)+U(s).
+\]
+The law of $A_s(Z+1)$ replaces one occurrence of zero by one, since $A_s(2^N)=0$ and $A_s(2^{N+1})=1$. It therefore dominates the law of $A_s(Z)$ stochastically. Taking quantiles proves the first assertion. Coupling by equal quantiles now gives $d_r(A_s(Z))\le d_r(S_{N+s})+U(s)$. Apply the triangle inequality modulo constants to $A_s(Z)=S_N(Z)-\Delta_s(Z)$. For the original coupling we also have $\mathbb E|S_{N+s}(Y)-A_s(Z)|\le 3U(s)$, since the positive part is at most $U(s)$ and the mean difference at least $-U(s)$.
+\end{proof}
+
+\subsection{The gain on average}
+
+Uniformly for $\sqrt X\le s\le X$,
+\begin{equation}\label{averagedgain}
+ 0\le\frac1X\sum_{X\le N<2X}\mathbb E\Delta_s(Z)
+ \ll \frac{s\,[1+\log(X/s)+\log\log X]}{\log^2 X}.
+\end{equation}
+Indeed, the upper pointwise bound gives $\mathbb E\Delta_s\le{\mathbb E} S_N-{\mathbb E} S_{N+s}+U(s)$. Sum and cancel interior terms. In the two boundary intervals use ${\mathbb E} S_n=n/\log n+O(X/\log^2X)$, a consequence of the location estimates and their exponentially small lower exceptions. Pairing terms $X+i,2X+i$ for $0\le i<s$ gives a net contribution after division by $X$ of $-s/\log X+O(s/\log^2X)$. Subtract this leading term from $U(s)$ to obtain \eqref{averagedgain}.
+
+The same estimate holds simultaneously for all these shifts along almost every sequence $z_N=\lfloor 2^N\xi\rfloor$, $1\le\xi<2$, replacing expectations by the actual gains, for all sufficiently large $X$. Indeed the first inequality applies to every descendant. The upper endpoint bound is uniform and the lower estimate fails at some final prefix in the range from $2X$ to $3X$ only on a set of measure $2^{-\Omega(X/\log X)}$. Apply Borel--Cantelli.
+
+\subsection{One shift suffices}
+\begin{theorem}\label{gain}
+Put $M=\ceil{N^{5/6}/\sqrt L}$ and $E=M/L$. For each sufficiently large $N$, at least half the shifts $M\le s<2M$ satisfy, simultaneously for $t\ge1$,
+\[
+ \Pr\big(|S_N(Z)-\Delta_s(Z)-q_{N+s}|>CtE\big)\le2e^{-ct^3}.
+\]
+\end{theorem}
+\begin{proof}
+Use the grid in Section~\ref{sec:transfer} with $X=N$, spacing $H=\ceil{KN^{2/3}}$ and $A=C_1(1+N/(ML))$. By the local variation bound, an interval of $r$ grid increments witnessing exclusion satisfies
+\[
+ rAH/L\ll rH/L+N/L^2,
+\]
+so $r=O(M/H)$ for $C_1$ sufficiently large. All witnesses meeting $[N+M,N+2M)$ therefore lie in $O(M/H)$ cells of total variation $O(M/L+N/L^2)$. Disjoint selection excludes at most $O((M+N/L)/A)$ indices, fewer than $M/2$ for large $C_1$. On the rest the grid argument gives cubic exponential tails about $q_{N+s}$ at scale
+\[
+ AH/L\ll H/L+HN/(ML^2)\ll E.
+\]
+Proposition~\ref{coupling} transfers these tails to $A_s(Z)$ since $U(s)=O(E)$.
+\end{proof}
+
+For any such deterministic choice $s=s_N$, integration gives
+\[
+ \|S_N(Z)-\Delta_s(Z)-q_{N+s}\|_r\ll r^{1/3} E\qquad (r\ge1).
+\]
+Thus on any scale growing faster than $E$ the two variables $S_N$ and $\Delta_s+q_{N+s}$ have identical subsequential limiting laws after the same centring and scaling. In particular $|d_r(S_N)-d_r(\Delta_s)|\ll r^{1/3}E$. Since $E=o(N/L^2)$, uniform integrability shows that $V_N-b_N\to0$ in probability if and only if $d(\Delta_s)=o(N/L^2)$. This comparison does not reach the finer scale $N^{2/3}/L$.
+
+The corresponding mean bound holds over all $M$ shifts. Indeed \eqref{shortmean} and the quantile comparison give
+\[
+ \frac1M\sum_{M\le s<2M}\mathbb E|A_s(Z)-q_{N+s}|
+ \ll \frac{N^{2/3}}L\left(1+\frac N{ML}\right)+\frac ML\ll E .
+\]
+
+\section{Limiting distributions and the zeros of the Riemann zeta function}\label{sec:zeros}
+\subsection{Lower bounds on dispersion}
+The spacing of the possible lengths matters on bounded scales. Even without a precise estimate of the median, its growth forces many exponents at which the length is spread over at least two values.
+
+\begin{proposition}\label{spread}
+Put $G_X=X^{-1}\sum_{X\le N<2X}\mathbb E\Delta_1(Z)$ for integer $X$, with $Z$ uniform on the respective shells. Then
+\[
+ \frac1X\sum_{X<N\le2X}d(S_N)\ge\frac{1-o(1)}{\log X}+G_X,
+\]
+\[
+ \frac1X\sum_{X<N\le2X}\operatorname{Var}(S_N)
+ \ge\frac{2/3-o(1)}{\log X}+\frac{G_X}2.
+\]
+At least $(1-o(1))X/\log X$ exponents in this range satisfy all three conditions
+\[
+ \sup_j\Pr(S_N=j)\le2/3,\quad
+ d(S_N)\ge1/3,\quad \operatorname{Var}(S_N)\ge2/9.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $F_N(j)=\Pr(S_N\le j)$. Appending an independent fair bit $B$ gives $S_{N+1}\le S_N+B$ under the natural coupling. Thus
+\begin{equation}\label{cdfstep}
+ F_{N+1}(j)\ge \tfrac12(F_N(j)+F_N(j-1)).
+\end{equation}
+The even branch alone gives $F_{N+1}(j)\ge\Pr(A_1(Z)\le j)/2$. Hence $Q_{N+1}(p/2)\le Q_{A_1(Z)}(p)$. Integrating $Q_{N+1}(p)-Q_{N+1}(p/2)$ from zero to one gives exactly $d(S_{N+1})$, at least $\mathbb ES_{N+1}-\mathbb ES_N+\mathbb E\Delta_1$. Telescope and use $\mathbb ES_N\sim N/\log N$.
+
+For the variance put
+\[
+ W(x)=\begin{cases}
+ x-x^2/3&0\le x\le1/2,\\
+ x/2+1/6&1/2\le x\le1,
+ \end{cases}
+ \qquad R_N=\sum_{j\ge0}(2/3-W(F_N(j))).
+\]
+Write $x=F_N(j)$, $z=\Pr(A_1(Z)\le j)$ and $y=F_{N+1}(j)$. Then $x\le z$ and $z/2\le y\le1$. By concavity the minimum of $W(y)+y(1-y)$ on this interval is attained at an endpoint, giving
+\[
+ W(y)+y(1-y)\ge\min(z-z^2/3,2/3)\ge W(z)\ge W(x)+(z-x)/2.
+\]
+The sum of $z-x$ over $j\ge0$ is $\mathbb E\Delta_1$. The sum of $y(1-y)$ equals $\frac12\mathbb E|S_{N+1}-S'_{N+1}|$ for independent copies, at most $\operatorname{Var}(S_{N+1})$ by integrality. Thus
+\[
+ \operatorname{Var}(S_{N+1})\ge R_{N+1}-R_N+\tfrac12\mathbb E\Delta_1 .
+\]
+The location estimate gives $R_N\sim 2N/(3\log N)$ by splitting at $(1\pm\epsilon)N/\log N$ and using $S_N=O(N/\log N)$. Sum from $N=X$ to $2X-1$.
+
+Finally each increase of $Q_N(2/3)$ is by at most one. Its net increase in the given range is $(1+o(1))X/\log X$. On an increase, at $j=Q_{N-1}(2/3)$ equation \eqref{cdfstep} gives $1/3\le F_N(j)<2/3$. The two sides are separated by at least one, proving the atom and mean deviation bounds. The independent-copy variance identity gives the product of the two masses as a lower bound.
+\end{proof}
+
+\begin{theorem}[No global limit on a bounded scale]\label{lattice}
+For any deterministic real $c_N$ and any $0<s_N\le C$, the laws of $(S_N-c_N)/s_N$ do not converge weakly along the full sequence, even to a point mass.
+\end{theorem}
+
+\begin{proof}
+If the limit were $H$, its support would have spacing at least $1/C$. Indeed two support points closer than that could be enclosed in disjoint open intervals of combined diameter less than $1/C$, each eventually of positive probability. Hence $H$ has an atom $x$. Put $a=H(x-)$, $b=H(x)$ in distribution-function notation and choose $a<p<b$. The $p$-quantile after normalisation converges to $x$. In a small interval about $x$ with continuity endpoints there is exactly one lattice site carrying mass for large $N$. Thus with $j_N=Q_N(p)$,
+\[
+ F_N(j_N-1)\to a,\qquad F_N(j_N)\to b.
+\]
+Since $j_N\sim N/\log N$ there are infinitely many increases, each exactly one. Along them \eqref{cdfstep} gives $a\ge(a+b)/2>a$, a contradiction.
+\end{proof}
+
+The same contradiction applies if the scales are bounded on an infinite sequence of whole ranges $[X,2X)$. Indeed the argument for the atom applies along their union, and $Q_{2X-1}(p)-Q_X(p)\sim X/\log X$ guarantees an increase inside each range. Thus for scales comparable on dyadic intervals, convergence requires $s_N\to\infty$.
+
+If $s_{N+1}/s_N\to1$ and a global \emph{nondegenerate} limit exists, then $s_N\to\infty$. To see this, choose two continuity points of the quantile function of the limit in $(0,1)$ at which the quantiles differ by $D>0$. The corresponding integer quantile gap $g_N$ satisfies $g_N/s_N\to D$. In particular $s_N$ is bounded below eventually. Along any bounded subsequence the distance from $Ds_N$ to the integers tends to zero. If $\liminf s_N$ were finite and $\limsup s_N$ infinite, the ratio assumption would give a subsequence tending to any fixed real strictly above the lower limit, including one whose product with $D$ is not integral. A bounded full sequence is excluded by Theorem~\ref{lattice}.
+
+Suppose that $\max_{X\le N<2X}s_N\le C\min_{X\le N<2X}s_N$ for a fixed $C$ and all large $X$. A nondegenerate limit requires $s_N=O(N^{2/3}/\log N)$. Indeed $d(S_N)\ge c s_N$ eventually by the two separated quantiles, and Theorem~\ref{B} gives the assertion.
+
+If on some subsequence of dyadic ranges the scale is bounded below throughout the range by $c X^{2/3}/\log X$, a global limiting law has tails at most $C'\exp(-c't^3)$ outside a bounded interval. Choose in each such range a good exponent in the simultaneous tail estimate of Theorem~\ref{B}, with the exceptional-set parameter fixed sufficiently large. The normalised medians stay bounded by tightness. The tail estimate passes to the limit by applying the open-set inequality for weak convergence. Thus for comparable scales on dyadic intervals, a global nondegenerate Gaussian law would require
+\[
+ s_N\longrightarrow\infty,\qquad s_N=o(N^{2/3}/\log N)
+\]
+under dyadic comparability alone. The same applies to any limiting law with heavier than cubic exponential tails. These arguments do not prove existence of a law on any intervening scale.
+
+\subsection{Weighted multipliers}
+The transfer in Section~\ref{sec:transfer} uses all integers in a dyadic interval. We now weight the multipliers by the von Mangoldt function $\Lambda$. A smooth window cancels the contribution of the pole of $\zeta$ at every nonzero frequency. The distance of the zeros from the line $\Re s=1$ then controls the shift needed for transfer.
+
+The fixed-strip estimate below needs only the quasi-Riemann hypothesis, namely $\Re\rho\le1-\delta$ for some $\delta>0$ and all nontrivial zeros $\rho$. Theorem~1.1 of \cite{QRH} gives $\delta=1/8$. The stronger result in \cite[Theorem 1.1]{ERH} for the field $\mathbb Q$ gives $\delta=1/2$. We state the dependence on zeros up to finite height so that the transfer estimate can be used independently of either result.
+
+Write $\sigma_N^2=\operatorname{Var}(S_N)$ and put
+\[
+ \delta_X=\min_{\substack{\zeta(\beta+i\gamma)=0,\ 0<\beta<1\\|\gamma|\le2^{10X}}}(1-\beta),
+ \qquad h=\ceil{K\log X/\delta_X}.
+\]
+\begin{theorem}\label{weighted}
+For a sufficiently large absolute $K$,
+\[
+ \frac1X\sum_{X\le N<2X}\sigma_N\ll\frac h{\log h},
+ \qquad
+ \frac1X\sum_{X\le N<2X}\sigma_N^2\ll\frac{hX}{\log^4 X}.
+\]
+In particular, if every nontrivial zero has real part at most $1-\delta$ for some $\delta>0$, these bounds are respectively $O_\delta(\log X/\log\log X)$ and $O_\delta(X/\log^3 X)$.
+\end{theorem}
+
+\begin{lemma}\label{weightedtransfer}
+Under the hypotheses on $A$ and $k$ of Lemma~\ref{transfer}, write $\eta$ for the density of $A$. For $X/2\le N\le3X$ and $\log X\le m\le N$ the conclusion holds with exceptional proportion
+\[
+ \ll \eta^{-1}X^2 2^{-2\delta_Xm}+\eta^{-2}2^{-N}.
+\]
+\end{lemma}
+\begin{proof}
+Choose a nonnegative smooth function $\psi$ compactly supported in $(-2,0)$ with $\sum_{r\in\mathbb Z}\psi(u+r)=1$. Divide a bump positive on an interval longer than one by its periodisation. Set $B=2^m$, $w(x)=\psi(\log x)/x$, and write
+\[
+ \widehat w(s)=\int_0^\infty w(x)x^{s-1}\,dx .
+\]
+For $t=2\pi j/\ln 2$, $j\in\mathbb Z$, periodisation gives
+\[
+ \widehat w(1+it)=(\ln 2)\int_{\mathbb R}\psi(u)e^{2\pi iju}\,du
+ =(\ln 2)\mathbf1_{\{j=0\}} .
+\]
+By Mellin inversion and a contour shift from $2$ to $-1/2$,
+\begin{align*}
+ \sum_{d\ge1}\Lambda(d)w(d/B)d^{it}
+ &=\frac1{2\pi i}\int_{(2)}-\frac{\zeta'}{\zeta}(s-it)\widehat w(s)B^s\,ds\\
+ &=B^{1+it}\widehat w(1+it)-\sum_\rho B^{\rho+it}\widehat w(\rho+it)\\
+ &\quad+O(B^{-1/2}\ln(2+|t|)),
+\end{align*}
+where the sum counts nontrivial zeros with multiplicity.
+
+We give details of uniformity since $|t|$ can be exponential in $X$. The classical local estimates for $\zeta'/\zeta$ and the zero count \cite[Chapter IX]{Titchmarsh} give $O(\ln(2+|v|))$ zeros with $|\gamma-v|\le1$. For fixed $t$ take horizontal sides at heights $t\pm V$ with $V\to\infty$ at distance $\gg1/\ln V$ from the ordinates. On these sides the logarithmic derivative is $O(\ln^2 V)$ by its expansion over the nearby zeros. The horizontal integrals vanish by rapid decay of $\widehat w$ in the strip. On the new line the functional equation and absolute convergence at real part $3/2$ bound the derivative ratio by $O(\ln(2+|\Im s-t|))$, giving the stated remainder.
+
+For $|j|\le 2^{3N}$ we have $|t|\ll2^{9X}$. Each zero up to height $T_0=2^{10X}$ contributes in absolute value at most
+$C B^{1-\delta_X}(1+|\gamma+t|)^{-3}$. Summing over unit intervals costs $O(\ln(2+|t|))$. The remaining zeros contribute $O(B T_0^{-2}\ln T_0)$ since $|\gamma+t|\ge|\gamma|/2$ there for large $X$. At $j=0$ the sum over $d$ is asymptotic to $B\ln 2$ by the prime number theorem, independently of $\delta_X$.
+
+Normalise the weights $\Lambda(d)w(d/B)$ to a probability measure on $\log d\bmod1$. Its nonzero Fourier coefficients in the required range are $O(X2^{-\delta_Xm})$. Apply the Parseval argument of Lemma~\ref{transfer}. Now $B/4<d<B$, so the adjusted multiplier is one of $d,2d,4d$. The extra bit changes the cost by $O(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{weighted}]
+Write $D=\log X$. If $h>X^{9/10}$, \eqref{highmom} with $r=2$ gives the variance bound and Cauchy--Schwarz gives the first bound. Otherwise take $p=X^{-4}$ and $R=h/\log h$. By Lemma~\ref{weightedtransfer} with $m=h$, any density at least $p$ leaves fewer than a proportion $p$ of exceptions. Thus
+\begin{equation}\label{weightedwidth}
+ Q_N(1-p)-Q_N(p)\le q_{N-h}-q_{N+h}+CR .
+\end{equation}
+The same bound with an enlarged constant holds for $\sigma_N$, since the outer tails contribute $O(p(X/D)^2)$ to the second moment about the median. On summation the difference of medians leaves $O(h)$ boundary terms of size $O(X/D)$, giving the first estimate.
+
+For the variance we need to control large decreases separately. For $X/2\le n<n+g\le3X$ we claim
+\begin{equation}\label{holder}
+ b_{n+g}-b_n\le C(g/X)^{3/4}.
+\end{equation}
+For $g\le\max(3h,X^{1/3})$ appending $g$ bits costs at most $g$ in excess. This suffices since $D^2(g/X)^{1/4}=o(1)$ in this range. For larger $g<X/4$, repeat \eqref{advance} with $a=h$, using Lemma~\ref{weightedtransfer} after the product. Here $m=g-h-1\gg X^{1/3}$ and the last error $a/D$ in \eqref{advance} is replaced by $O(R+D)$, including the remainder in Lemma~\ref{prod}. Hence
+\[
+ b_{n+g}-b_n\le C\big(\omega(g/X)+(R+D)D^2/X\big)
+ \ll(g/X)^{3/4}.
+\]
+For $g\ge X/4$ boundedness suffices.
+
+On each progression of step $2h$ in $[X-h,2X+h]$, let $J$ count decreases of $b_n$ larger than $\lambda>0$. By \eqref{holder} and concavity the total recovery over the intervening gaps is $O((J+1)^{1/4})$. Hence $J\lambda\ll 1+J^{1/4}$, so $J\ll\lambda^{-4/3}$ when nonzero. Integration against $2\lambda\,d\lambda$ up to the absolute bound for the decreases gives a bounded sum of their squares. The positive increments contribute $O((X/h)(h/X)^{3/2})$ by \eqref{holder}. Summing the $2h$ progressions gives
+\[
+ \sum_{X\le N<2X}|b_{N+h}-b_{N-h}|^2\ll h .
+\]
+Returning to \eqref{weightedwidth} costs $O(h/D)$ in the centre and $O(h/D^2)$ in rescaling the bounded medians. Thus the mean variance is $O(R^2+hX/D^4)=O(hX/D^4)$.
+\end{proof}
+
+\begin{corollary}\label{zlimit}
+Suppose $(S_N-c_N)/s_N$ has a nondegenerate weak limit and the positive scales are comparable on dyadic intervals. Then $s_N\to\infty$ and for integer $X$
+\[
+ \delta_X\ll\frac{\log X}{s_X\log s_X}.
+\]
+If all nontrivial zeros satisfy $\Re\rho\le1-\delta$ with $\delta>0$, then
+\[
+ s_N=O_\delta(\log N/\log\log N).
+\]
+For a limit with unbounded support this improves to $s_N=o(\log N/\log\log N)$. The constants may also depend on the law and the comparability constant.
+\end{corollary}
+\begin{proof}
+Divergence follows from Theorem~\ref{lattice} and the dyadic argument above. Separated quantiles give $\sigma_N\gg s_N$ eventually. Thus $s_X\ll h/\log h$ by Theorem~\ref{weighted}, which implies $s_X\log s_X\ll h$. Under the strip hypothesis $h=O_\delta(\log X)$. If $s_X\gg\log X/\log\log X$ along a subsequence, choose in each corresponding range an index for which the width in \eqref{weightedwidth} is $O_\delta(\log X/\log\log X)$ by its mean bound. After normalisation these intervals have bounded length and mass tending to one. Tightness keeps them in a common compact set. The limiting law therefore has bounded support.
+\end{proof}
+
+Thus if a nondegenerate limit exists on comparable scales and the ratio $s_N\log\log N/\log N$ is unbounded, there must be zeros arbitrarily close to the line $\Re s=1$. The argument does not establish the existence of such a limit.
+
+It remains to decide whether the Ces\`aro mean in Theorem~\ref{C} converges and whether the mean deviation bound of Theorem~\ref{B} holds at every exponent. Proposition~\ref{shift} gives a sufficient condition for the latter, namely $\mathbb E\Delta_M(Z)\ll N^{2/3}/L$.
+
+\appendix
+\section{Collision estimates for the construction in Section 3}
+We prove Proposition~\ref{success}. The difficulty is that the two sums produced by a single insertion are dependent, and later generations may reuse either of them. First we replace a fixed target by nearly uniform block residues for the small collections of blocks tested below. Next we control collisions of partial sums by induction on the generation. The final step compares two complete descriptions, separating the case where they use the same groups.
+
+\subsection{Replacing uniform digits by short tables}
+In the ideal experiment each internal $y$ is independently uniform. The corrected block residues are then independent uniform variables, by conditioning successively on less significant blocks. Extended descriptions are independent. If the sampled block succeeds, the two states at insertion $j$ are
+\begin{equation}\label{stateY}
+ Y_{j,\nu}=H_j+2^{g-\nu} X+\sum_{k>j}2^{u_k-u_j-\nu}H_k,\qquad g=W-u_j,\quad \nu=0,1.
+\end{equation}
+
+Here $X$ is the state at the start of the block and $\nu=1$ denotes the earlier state. In formulas for a single label we write $Y$ for either state.
+
+Modulo $2^{2W}$ the incoming state $X$ is $S_1+2^W S_2$, with contributions of the two immediately preceding blocks in evaluation order, nearest first. The low half is uniform. Given $S_1$, the second residue randomises the high half, including any carry. Thus $X$ is uniform modulo $2^{W_*}$ independently of the sampled description. The measure with the sampled success indicator is dominated by twice the reference law in which the description is uniform and $X$ is independent uniform. We need this assertion for a single label only. Several labels in one group may depend on overlapping triples.
+
+\begin{lemma}\label{masks}
+For each fixed band dictionary there are $m_0'$ tables of size $R$ such that choosing one independent uniform index per table for each superblock and summing the entries gives the following property. For any input and incoming borrow, the joint law of extended descriptions on any at most $6(h+1)$ specified blocks of that superblock differs from the ideal law in total variation by at most $2^{-20hW_*}$.
+\end{lemma}
+\begin{proof}
+Initially choose the table entries $B_{ij}$ independently uniformly modulo $2^U$. For $0\le f\le1$ of uniform mean $\mu$ and integer $p\ge1$,
+\[
+ {\mathbb E}\left|R^{-m_0'}\sum_{j_1,\ldots,j_{m_0'}}
+ f\left(\sum_i B_{i,j_i}\right)-\mu\right|^{2p}
+ \le ((2p)^2/R)^{pm_0'} .
+\]
+In the centred expansion an index occurring just once in a row kills the term on integration. At most $p$ distinct indices remain per row, giving at most $R^p(2p)^{2p}$ assignments. Each integrand is bounded by one in absolute value.
+
+For each shift $x$ and specified vector of extended descriptions use as $f(z)$ the probability of this vector when compiling $(x-z)\bmod 2^U$, averaging all internal coins. By \eqref{sizeK} there are at most $2^{3W_*}$ possibilities per block. The number of tests is bounded by $2^{U+20hW_*+O(h\log U)}$. With $p=\ceil{L^6}$ and tolerance $2^{-50hW_*}$, Markov's inequality gives failure probability $2^{-\Omega(ph^2L)}$ per test. The union bound and summation over the atoms prove the assertion.
+\end{proof}
+
+For at most $2(h+1)$ specified groups and a total of at most $6(h+1)$ blocks, the error is at most $\epsilon_0=2^{-10hW_*}$ by successive conditioning in compilation order. This works across bands because the dictionaries are fixed before the generation and every incoming shift is covered. In overlapping triples we take the product law on distinct blocks only. Modulo $2^{W_*}$ the states in question depend just on those triples. By \eqref{flat} and the lemma the expected fraction of groups with a failure is at most $4(U/W)L^{-30}+\epsilon_0=o(L^{-26})$, and the expected fraction of failed blocks is at most $4L^{-30}+\epsilon_0$. By Markov, except with probability $O(TL^{-26})$ per band, retention succeeds and at most a fraction $L^{-2}$ of blocks require ordinary windows.
+
+\subsection{Two estimates for partial sums}
+We now prove the estimates that justify reuse. For each of $l\le h+1$ terms prescribe a class through generation $i$ and draw a uniform label independently with replacement. Consider
+\[
+ X=\sum_{j=1}^l c_j2^{e_j}H_j,\qquad
+ 0\le e_1\le\cdots\le e_l\le W_*,
+\]
+where $c_j\in\{\pm1,\ \pm(2^a-1):1\le a\le W_*\}$.
+
+All exponents and moduli below are indexed by integers. Define
+\[
+ F(v)=\max_{0\le z\le v}\big(z-L\#\{j:e_j<z\}\big),\;
+ E_i=4m_iL,\; \Gamma_i=3m_iL,\; E'_i=C(i+1)hT,
+\]
+where $C$ is a sufficiently large absolute constant. For every $0\le v\le W_*$ require
+\begin{equation}\label{rough}
+ \CP_v(X)\le 2^{-v+F(v)+E_i},
+\end{equation}
+\begin{equation}\label{sat}
+ \CP_v(X)\le 2^{-lL+E'_i}
+ \quad\text{if }\ \max_j(e_j-(j-1)L)\le v-lL-\Gamma_i .
+\end{equation}
+The second estimate is needed when all the choices can be distinguished up to a small loss. Its hypothesis passes to every sublist, since deleting $k$ terms raises the right side by $kL$ and the left by at most $kL$. Empty lists have collision one. There are $2^{O(hT)}$ tests.
+
+Assume the history through generation $i-1$ is good and the current dictionaries pass \eqref{flat}. For a new single label the reference law of \eqref{stateY} satisfies
+\[
+ \CP_{W_*}(Y)\le 2^{-W_*+D_i},\qquad D_i=2m_iL .
+\]
+Indeed, fix the schedule and classes. For $\nu=0$, the suffix at positions $u_k-u_j$ has $F(g)$ at most $m_iL+m_iL/8+O(hT)$, by evaluating at the positions and at $g$. For $\nu=1$ all positive suffix positions fall by one and the suffix precision decreases to $g-1$. The maximum defining $F$ cannot increase. Replacing sampling without replacement by independent draws costs a density factor at most two, hence a collision factor at most four. Apply \eqref{rough} at the preceding generation to the low $g-\nu$ bits and use the independent uniform high bits. Since $E_{i-1}\le4m_iL/60$, this proves the bound, also after mixing by convexity. At generation zero use $D_0=0$ and independent uniform entries. In all cases projection to $v$ bits increases collision by at most $2^{W_*-v}$ by Cauchy--Schwarz.
+
+We estimate the expectation of each collision times the indicator of successful retention, without conditioning on which candidates were retained. Expand the two lists of draws. For new classes enlarge sums over retained groups to all candidates with only the sampled block successes required. The deterministic denominators cost $2^{O(h)}$ in total, even for repeated draws. Lemma~\ref{masks} then permits the ideal experiment with additive error $2^{O(h)}\epsilon_0$. Under that experiment distinct new groups are independent. Freeze the entire contribution of groups used at least twice across the two lists. For a group appearing once use the reference law at cost at most two.
+
+If $r_b$ terms on side $b=1,2$ belong to repeated new groups, the cost of their coincidences is at most
+\[
+ 2^{-(r_1+r_2)L/2+O(hT)} .
+\]
+Indeed each part of size $k\ge2$ of the equality partition imposes $k-1\ge k/2$ equalities among uniform group indices of a class of size $2^{L-O(T)}$. There are at most $2^{O(h\log h)}$ partitions.
+
+On either side let $z$ be the first position of a new singleton, truncated at $v$, or $v$ if absent. For an independent $Y$ and odd $c$ we have
+\[
+ \CP_v(X_{\mathrm{old}}+2^z cY)\le
+ \CP_z(X_{\mathrm{old}})\CP_{v-z}(Y).
+\]
+The two old sums must first agree modulo $2^z$. Then a difference of two independent copies of $Y$ must take one specified residue, with probability at most its collision by Cauchy--Schwarz. Other independent terms only decrease collision. Since $F_{\mathrm{old}}(z)\le F(v)+r_bL$, the side collision is bounded by
+\[
+ 2^{-v+F(v)+r_bL+E_{i-1}+D_i}.
+\]
+Cauchy--Schwarz between the two side laws, allowing any fixed translation, cancels the coincidence cost in $r_1,r_2$.
+
+Under the hypothesis of \eqref{sat}, if there is a singleton then $z<v$ and
+$F_{\mathrm{old}}(z)\le v-lL-\Gamma_i+r_bL$. Indeed the maximum for the full list up to $z$ occurs at zero or at a position up to and including $z$. The margin $\Gamma_i$ absorbs $E_{i-1}+D_i$. Without a singleton use \eqref{sat} for the old sublist to give $2^{-(l-r_b)L+E'_{i-1}}$. The same cancellation applies. At initialisation the old list is empty with errors zero. Tests involving only old classes are inherited. Since $E_i-E_{i-1}-D_i\gg hT$ and $E'_i-E'_{i-1}=ChT$, Markov's inequality and a union bound establish both estimates except with probability $o(L^{-20})$ per generation on histories reaching these tests. The additive error remains negligible even multiplied by $2^{W_*+(h+1)L}$.
+
+\subsection{Collision of two full descriptions}
+It remains to justify \eqref{flat} itself. At generation $i$ prepare the fresh lists after all previous generations, and test all its dictionaries before compiling any of its bands. Write $G$ for success up to the start of this generation. On $G$ all class sizes are deterministic. We estimate ${\mathbb E}[{\mathbf 1}_G\CP_W(S)]$ over histories and fresh lists, drawing two descriptions independently.
+
+If the two indices at shift zero differ, integration over one unused uniform entry gives exactly $2^{-W}$ conditional collision. If they agree but some other fresh indices differ, integrate the first differing entry to bound the total by $R^{-1}2^{-W+m}$. The diagonal of identical descriptions costs at most $1/K$. These estimates preserve the factor ${\mathbb P}(G)$ in the leading term, needed when subtracting the uniform collision.
+
+Agreement of all fresh indices costs $R^{-m}=2^{-mL+O(mT)}$. Fix the schedules and class assignments of the other terms. Within each description their groups are distinct. Descend from the most recent generation to the first $p<i$ at which the two collections do not cancel as identical group indices, internal labels and shifts. If none exists the descriptions were identical, since positions are increasing. This descent uses indices in the retained lists only. The cost of the $r_0$ already cancelled pairs is at most $2^{-r_0L+O(hT)}$. We may drop success indicators after generation $p$, since the cancelled values play no role and the denominators on success are fixed. Condition now on a good history through $p-1$, with the dictionaries for $p$ fixed if $p>0$.
+
+At generation $p$ enlarge to candidates as above. If $r'$ groups are shared, their equalities cost $2^{-r'L+O(hT)}$. Write $b_0=r_0+r'$. Older draws on each side are dominated by independent sampling with replacement at cost at most two per list. The matching imposes no restriction on these older indices, which are still random. The errors from replacing candidate laws by ideal laws are at most $2^{O(hT)}\epsilon_0$ after summing patterns.
+
+If a side has a singleton of generation $p$, take its first position $z$. Before $z$ at most $b_0$ terms are missing from the old list. Since $\max_j(u_j-(j-1)L)\le L+mL/16$, the preceding argument gives a side collision at most
+\[
+ 2^{-W+b_0L+L+mL/16+E_{p-1}+D_p}
+ \le 2^{-W+b_0L+mL/4}.
+\]
+Here $p<i$ and the geometric growth of $m_i$ is essential. For a side without a singleton the bound is $2^{-(s-b_0)L+E'_{p-1}}$ by \eqref{sat}. Indeed the full schedule qualifies at $v=W$ since $W-sL=mL+O(hT)$, and the condition passes to sublists. For $p=0$ use zero errors for the empty old list. If at least one side has a singleton, taking the geometric mean and including the costs for all matched indices and fresh entries gives at most $2^{-W-mL/4}$ for large $N$, including $2^{O(hT)}$ factors.
+
+\emph{All groups paired, but a pair differs.}
+Freeze the other pairs of generation $p$. At $p=0$ the difference is a uniform entry times a difference of powers of two. Its valuation as a coefficient is at most $W-w$, giving a factor at most $2^{-w}$ in addition to the index cost $2^{-hL+O(hT)}$. No older terms remain.
+
+For $p>0$ pass to the ideal law, retaining only the success flags of the sampled blocks. For each distinct sampled block the law restricted to success is dominated by twice the uniform law on descriptions. Apply this bound only once per block, even when two triples overlap. Replace draws inside those descriptions by sampling with replacement at bounded cost. Fix schedules and classes, then freeze the underlying random choices other than the index left free below. In particular we do not condition on the values of states computed from that index. We distinguish three cases.
+
+If the insertions differ, select the later one in evaluation order and leave its addend $H_j$ free. Its coefficient in either version of \eqref{stateY} is one. Its index cannot occur as a variable of the earlier state, even in overlapping triples. Accidental equality of numerical entries does not identify their random indices. If the insertion is the same but the external shifts differ, the coefficient of $H_j$ is a difference of powers of two. In both cases the free term is $c2^u H_j$ for an allowed odd $c$ and one of the original external positions $u$.
+
+Finally suppose both descriptions use the same insertion at the same external shift $u$, but different states. Write $v_j$ for the inner schedule in generation $p$. Their difference is
+\[
+ \pm 2^u x=\pm2^{u+\delta}Y_{j+1,0},\qquad \delta=v_{j+1}-v_j-1.
+\]
+We have $j<s_p=h-m_p$ because the first insertion was excluded. The state $Y_{j+1,0}$ exists even if it is not retained. Freeze all choices in this group except $H_{j+1}$. Its coefficient is $\pm2^{u+\delta}$, where $0\le\delta\le L+m_pL/8$.
+
+Replace $u$ in the full outer schedule by $u+\delta$ and sort. Each order statistic increases by at most $\delta$. Hence the new shifts $e_j$ satisfy
+\[
+ \max_j(e_j-(j-1)L)\le 2L+m_iL/16+m_pL/8
+ \le W-sL-\Gamma_{p-1}
+\]
+by $W-sL=m_iL+O(hT)$, $m_i\ge60m_p$ and $hT=o(m_iL)$. In particular the changed shift is in range. The condition passes to every sublist, just as for the original schedule.
+
+In all three cases call the remaining free entry $H$.
+
+Given its class, $H$ is independent of the exterior old draws. Put it on the side containing that position in its full schedule, changing the sign if necessary. The enlarged list still qualifies for \eqref{sat}. The geometric mean of the collision estimates for $s-b_0+1$ and $s-b_0$ terms is
+\[
+ 2^{-(s-b_0+1/2)L+E'_{p-1}}.
+\]
+Including the matched and fresh indices gives at most $2^{-W-L/3}$ since $E'_{p-1}+O(hT)=o(w)$ and $W=hL+O(hT)$.
+
+Combining the cases, using \eqref{sizeK} and $w\gg JhT$, gives
+${\mathbb E}[{\mathbf 1}_G(2^W\CP_W(S)-1)]\le L^{-100}$ for large $N$. The integrand is nonnegative. Markov's inequality and a union bound over $O(T^6)$ bands, together with the preceding retention and partial sum estimates, show that the probability of a first failure is $o(1)$. This order of testing avoids any assumption that the successful dictionaries are independent.
+
+\begin{thebibliography}{99}
+
+\bibitem{Altman} H. Altman, \href{https://doi.org/10.1016/j.tcs.2017.12.002}{\emph{Internal structure of addition chains: Well-ordering}}, Theoret. Comput. Sci. \textbf{721} (2018), 54--69. \href{https://arxiv.org/abs/1409.1627}{arXiv:1409.1627}.
+
+\bibitem{Bellotti} C. Bellotti, \href{https://doi.org/10.1016/j.jmaa.2024.128249}{\emph{Explicit bounds for the Riemann zeta function and a new zero-free region}}, J. Math. Anal. Appl. \textbf{536} (2024), 128249. \href{https://arxiv.org/abs/2306.10680}{arXiv:2306.10680}.
+
+\bibitem{Stab} L. Blanchi, \emph{Stabilization and the distribution of addition chain lengths}, \href{https://hexagonmath.org/abs/2612.08720}{Hexagon 2612.08720} (2026).
+
+\bibitem{Brauer} A. Brauer, \href{https://doi.org/10.1090/S0002-9904-1939-07068-7}{\emph{On addition chains}}, Bull. Amer. Math. Soc. \textbf{45} (1939), 736--739.
+
+\bibitem{DK1} J.-M. De Koninck, N. Doyon and W. Verreault, \href{https://doi.org/10.7169/facm/241106-7-4}{\emph{On the minimal length of addition chains}}, Funct. Approx. Comment. Math. \textbf{74} (2026), 95--117. \href{https://arxiv.org/abs/2504.07332}{arXiv:2504.07332}.
+
+\bibitem{DK2} J.-M. De Koninck, N. Doyon and W. Verreault, \emph{On the distribution of the minimal length of addition chains}, \href{https://arxiv.org/abs/2609.28374}{arXiv:2609.28374} (2026).
+
+\bibitem{Erdos} P. Erd\H os, \href{https://doi.org/10.4064/aa-6-1-77-81}{\emph{Remarks on number theory III. On addition chains}}, Acta Arith. \textbf{6} (1960), 77--81.
+
+\bibitem{GK} S. W. Graham and G. Kolesnik, \emph{Van der Corput's Method of Exponential Sums}, London Mathematical Society Lecture Note Series \textbf{126}, Cambridge University Press, 1991.
+
+\bibitem{Masierak} P. Masierak, \emph{Effective stabilization of shortest addition chains under repeated doubling}, \href{https://arxiv.org/abs/2611.37265}{arXiv:2611.37265} (2026).
+
+\bibitem{QRH} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf}{\emph{The quasi-Riemann hypothesis: A zero-free half-plane $\Re s>7/8$}}, preprint, 30 September 2026.
+
+\bibitem{ERH} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}}, preprint, 11 December 2026.
+
+\bibitem{Titchmarsh} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, second edition, revised by D. R. Heath-Brown, Clarendon Press, Oxford, 1986.
+
+\end{thebibliography}
+\end{document}
