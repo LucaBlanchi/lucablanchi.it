@@ -26,7 +26,9 @@
 \keywords{Addition--multiplication chains, Hardy fields, o-minimality, fractional powers}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $\ell(n)$ be the least number of additions and multiplications needed to obtain $n$ from $1$. For $F$ definable in an o-minimal expansion of the real field and growing at least as fast as a positive power, we show that $\ell(\lfloor F(n)\rfloor)\le\ell(n)+O(1)$ precisely when the rounded values eventually agree with a polynomial with nonnegative integer coefficients. A single sequence of inputs suffices, even if the bound holds only on a set of indices of lower density greater than one half. We classify all such targets relative to rounded rational powers. For almost every pair of positive exponents $a,b$, the difference $\ell(\lfloor n^b\rfloor)-\ell(\lfloor n^a\rfloor)$ is bounded above exactly when $a>1+b$. We obtain a two-term estimate along prescribed curves by determining the maximal cost of an $L$-bit integer to within $O(L/(\log L)^2)$. When $b/a$ is algebraic irrational we also give a quantitative obstruction to simultaneous short chains.
+Let $\ell(n)$ be the minimum number of additions and multiplications needed to obtain $n$ from $1$. Suppose that $F$ is definable in an o-minimal expansion of the real field and satisfies $F(x)\ge x^\delta$ eventually for some $\delta>0$. We prove that $\ell(\lfloor F(n)\rfloor)\le\ell(n)+O(1)$ if and only if $\lfloor F(n)\rfloor$ eventually agrees with a polynomial with nonnegative integer coefficients. It suffices to test a single sequence of inputs on a set of indices of lower density greater than $1/2$. A perturbation of repeated squaring detects nonintegral exponents through their binomial coefficients.
+
+For a positive rational exponent $a$, we classify the targets of cost at most $\ell(\lfloor n^a\rfloor)+O(1)$. If $a$ is nonintegral, the only possibilities are $\lfloor cn^a\rfloor+d$ with integers $c\ge1$ and $d\ge0$. For almost every pair $a,b>0$, the difference $\ell(\lfloor n^b\rfloor)-\ell(\lfloor n^a\rfloor)$ is bounded above exactly when $a>1+b$. For $b=1$ the decision problem is $\Sigma^0_2$-complete even for computable $a\in(3,4)$ promised to satisfy $n^a\notin\mathbb Z$ for all integers $n\ge2$. We also determine the second term in the maximum cost of an $L$-bit integer, reducing the coefficient in Moreira's upper bound from $3+\varepsilon$ to the optimal value $1$.
 \end{abstract}
 \maketitle
 
@@ -81,7 +83,13 @@ Put $G_{a,b}(n)=\ell(P_b(n))-\ell(P_a(n))$. For almost every pair $(a,b)\in(0,\i
 \]
 This holds also for almost every $a$ along any prescribed positive $C^1$ curve $b=b(a)$ with $b'$ and $(b/a)'$ nonzero almost everywhere, and along $b=1$. In particular, off a planar null set, $P_b\preceq P_a$ exactly when $a>1+b$.
 
-Section 7 gives the second term, using a uniform construction for integers of given bit length proved in the appendix. On $b=a-1$ both terms vanish almost everywhere. Even on $b=1$, the almost sure rule has many exceptions. In $(2,\infty)$ the set of $a$ with $P_1\preceq P_a$ has full measure, is meagre and contains no rational. Sections 8 and 9 show how undecidability enters both through rounding on individual fibres and through the choice of exponent.
+The estimate on curves comes from a second result about individual integers. Write $U=\log L$ and $V=\log U$. We prove
+\[
+ \max_{1\le n<2^L}\ell(n)=\frac{L}{U}+\frac{LV}{U^2}+O\left(\frac{L}{U^2}\right).
+\]
+Moreira \cite[pp.~348--349]{moreira} obtained coefficients $1-\varepsilon$ and $3+\varepsilon$ for the second term in an almost-everywhere lower bound and a uniform upper bound, respectively. His model allows subtraction, but his upper bound uses only additions and multiplications. To attain the coefficient $1$ uniformly, we use the intermediate values computed for one block of digits as a table for the next. Section 7 derives the estimate on curves and the appendix gives the construction.
+
+On $b=a-1$ both terms in the estimate for the cost difference vanish almost everywhere. Even on $b=1$, the almost sure rule has many exceptions. In $(2,\infty)$ the set of $a$ with $P_1\preceq P_a$ has full measure, is meagre and contains no rational. Sections 8 and 9 show how undecidability enters both through rounding on individual fibres and through the choice of exponent.
 
 Work on integer-valued definable functions \cite{bh,jq} imposes exact integrality or very close approximation to integers. Here $F(n)$ may have arbitrary distance from the nearest integer. Our starting point is that a chain close to the growth bound can depart from squaring only a bounded number of times \cite{sq,tarek}.
 
@@ -211,7 +219,11 @@ Thus $L(x)=R(x)/x^\beta$ tends to infinity with $\log L=o(\log x)$ on the real t
 Thus the first extraction has constant coefficients. By the proof of Proposition 3.1, $D/d=2^b a_s\in\mathcal A$. The desired inequalities with $\theta=D/d$ hold on this extraction and hence eventually on the real axis by definability.
 \end{proof}
 
-The positive powers and their coefficients in such an expansion are unique by successive comparison of leading terms. This gives a short alternative test for polynomiality. Use $T_t$ and $3\cdot5^{2^t}$, allowing separate sets of indices. For each positive exponent $\beta$ the two expansions give algebraic $2^\beta,5^\beta$ and rational $3^\beta$ by division of coefficients. The six exponentials theorem \cite[Theorem 2.1]{wa} applied to $(1,\beta)$ and $(\ln2,\ln3,\ln5)$ forces $\beta$ rational, hence integral by the valuation at 3. The first expansion supplies nonnegative integer coefficients. One may also use $T_t,3T_t$ by invoking the stronger result on $2^\beta,3^\beta$ in \cite{four}. Neither alternative is needed below.
+\paragraph{Two tests for polynomiality}
+We can already deduce (iii) from (i) in Theorem A. This gives a proof of the global classification used in Theorem B independent of the single-sequence argument in Section 4. Both $T_t$ and $3\cdot5^{2^t}$ cost $t+O(1)$ steps. Apply Theorem~\ref{plain} with $(m,B)=(1,2)$ and $(3,5)$. The positive powers in the expansions of $F(x)$ and $F(3x)$ agree by successive comparison of leading terms. For each such exponent $\beta$, the theorem makes $2^\beta$ and $5^\beta$ algebraic. The coefficient in the second expansion divided by that in the first is $3^\beta$, so it is rational. The six exponentials theorem \cite[Theorem 2.1]{wa} applied to $(1,\beta)$ and $(\ln2,\ln3,\ln5)$ forces $\beta$ to be rational. Taking the valuation at 3 then gives $\beta\in\mathbb N$. The first expansion now gives (iii), including the constant term.
+
+\paragraph{The density threshold for the unperturbed test}
+The strict inequality in Proposition 3.1 and Theorem~\ref{plain} is necessary. Take $H(x)=x\,2^{\sqrt{\log x}}$, definable in the real exponential field. For every even $t$ we have $H(T_t)=T_tT_{t/2}$, of cost at most $t+2$. Yet $H$ has order one and $H(x)/x\to\infty$. This example concerns the unperturbed inputs only.
 
 \section{A single test for polynomiality}
 
@@ -269,7 +281,7 @@ again impossible. Thus $h$ has finite limit. Taking $z=0$ in the same two compar
 \[
  H(x)\sim cx^D,\qquad c=C_l\in\mathbb N.
 \]
-Every other positive constant term besides $DT$ belongs to $DS$. Thus $C_i=1$ for $i<l$ with $U_i\le s+O(1)$, by the principal weight $ \gg 2^{t-U_i}$. A coefficient at $U_i=t-s+O(1)$ could still contribute to $DS$.
+Apart from the principal term $DT$ and the final constant $\log C_l$, all positive constant contributions are accounted for by $DS$. Thus $C_i=1$ for $i<l$ with $U_i\le s+O(1)$, by the principal weight $ \gg 2^{t-U_i}$. A coefficient at $U_i=t-s+O(1)$ could still contribute to $DS$.
 
 \subsection{Matching the binomial coefficients}
 Write $\epsilon(x)=H(x)/(cx^D)-1$. We will show that $D$ is integral and $\epsilon=O(x^{-\kappa})$ for some $\kappa>0$. If the saving fails, $w(t)=-\log|\epsilon(T_t)|$ tends to infinity and is $o(T)$ by definability.
@@ -318,7 +330,11 @@ because that edge alone contributes $q_{lj}a_j2^{U_j}$ to $DS$. Thus for $\mu=\i
 If the saving still failed, $w=o(T)$ and $w/2^{\sqrt t}\to\infty$. After matching, $Z_t\sim\epsilon(n_t)$ since rounding is negligible. Any surviving ratio loses powers at $U_i-s\to+\infty$, so its negative logarithm is asymptotic to $r a_i2^{U_i}$ even after weighting. Taking the largest contribution forces the limiting residue of $\log w$ into $\Lambda$, a contradiction.
 
 \subsection{Descent}
-Return to an arbitrary admissible sequence. With the saving now established, the matching gives $Z_t=O(2^{-\kappa' T})$ for some $\kappa'>0$. A remaining ratio at any $i<l$ would have negative logarithm $O(2^{U_i})=o(T)$. Hence all earlier polynomials are monomials and all terms of highest degree in $X_l$ together evaluate exactly to $c n_t^D$. Deleting them leaves a polynomial over $\mathbb N_0$ representing $H(x)-cx^D$. This is an identity of evaluations. No subtraction gate is needed.
+Return to an arbitrary admissible sequence. With the saving now established, the matching gives $Z_t=O(2^{-\kappa' T})$ for some $\kappa'>0$. A remaining ratio at any $i<l$ would have negative logarithm $O(2^{U_i})=o(T)$. Hence all earlier polynomials are monomials and all terms of highest degree in $X_l$ together evaluate exactly to $c n_t^D$. Since $c n_t^D$ is an integer,
+\[
+ \lfloor H(n_t)-c n_t^D\rfloor=\lfloor H(n_t)\rfloor-c n_t^D.
+\]
+Thus deleting these monomials from $\Phi_l$ represents $H(x)-cx^D$ without a subtraction gate. We started with an arbitrary admissible sequence, so the new remainder is represented in the sense required for the next step.
 
 An unbounded represented remainder must tend to positive infinity. If its order is zero, the last degree is zero. Its largest monomial then gives $\log H(n_t)\sim A2^{U_j}$ for an earlier $j$ and $A\in\mathcal A$. Choose $z=\log\log H(T_t)$ with limiting residue outside $\Lambda$. Since $z,t-z\to\infty$ and $z(\tau)-z(t)=o(1)$, this is impossible. Each deletion thus lowers a positive integral order until the remainder is bounded. Its floor is eventually constant by monotonicity and nonnegative by representation. This proves Theorem A.
 
@@ -522,7 +538,7 @@ Since $\log\log P_b(n)-\log\log P_a(n)=O_{a,b}(1)$, comparison for such a ratio 
 
 \section{Typical exponents}
 
-For a finite set $S$ of positive integers write $\ell(S)$ for the minimum length of one chain containing all members. On $2^L\le n<2^{L+1}$ we have $K(n)\sim L/\log L$ uniformly. Saranurak and Jindal \cite[Theorem 5]{sj} obtained the order of magnitude of the typical cost. We recall the counting argument of \cite[Proposition 6.4]{poly} and sharpen the uniform construction there to determine the second term.
+For a finite set $S$ of positive integers write $\ell(S)$ for the minimum length of one chain containing all members. On $2^L\le n<2^{L+1}$ we have $K(n)\sim L/\log L$ uniformly. Moreira's count for a single output \cite[Theorem 1]{moreira} gives the lower bound below. We adapt the single-output argument in the proof of \cite[Proposition 6.4]{poly} to ordered tuples. For the typical order of magnitude of addition--multiplication chain length see also \cite[Theorem 5]{sj}.
 
 \begin{lemma}
 At most $(r+1)2^{3r}(r+1)^{r+2j}$ ordered $j$-tuples can be obtained in at most $r$ steps.
@@ -549,6 +565,7 @@ For $r=\lfloor cF_L-AE_L\rfloor$ the logarithm of the count is at most $r\log r+
 \]
 This proves the counting assertion and the lower bound. The appendix proves the upper bound for $L$-bit integers with $c=1$. The function $F_L$ is eventually increasing and $F_{cL+O(1)}=cF_L+O(E_L)$, giving the result for all shorter lengths as well.
 \end{proof}
+The same two-term estimate holds for Moreira's cost $\tau$, which also allows subtraction. Indeed $\tau(n)\le\ell(n)$, and allowing a third operation adds only $O(r)$ to the logarithm of the count in Lemma 7.1. For the first-order conclusions of this section the uniform bound in \cite[Proposition 6.4]{poly} already suffices.
 
 \subsection{A fixed reference family}
 For finite nonempty $A\subset(0,\infty)$ put
@@ -605,7 +622,7 @@ by rounding the input and then the output. The derivative of $b/a$ confines $a$ 
 Thus each output occupies measure $O(2^{-kc(a_0)u}/k)$. Since $L=ku+O(1)$ and $c(a)=c(a_0)+O(1/k)$, Lemma~\ref{digital} at $ku$ bounds the total measure where $\ell(z)<cF_L-AE_L$ by $O(2^{-\gamma k/\log k})$ for some $\gamma>0$ and sufficiently large $A$. Sum over $k$ and use a countable compact exhaustion, omitting $a=1$ if necessary.
 \end{proof}
 
-We obtain $\rho(\{a\})=(a-1)_+$ almost everywhere. Theorem 7.3 and Fubini give the planar assertion of Theorem C, since the costs are Borel. On the critical line $b=a-1$ the upper bound is $O(E_L)$, still diverging. For fixed integral $b>1$ the threshold is $a=2$, independently of $b$.
+We obtain $\rho(\{a\})=(a-1)_+$ almost everywhere. Theorem 7.3 and Fubini give the planar assertion of Theorem C, since the costs are Borel. On the critical line $b=a-1$ the upper bound is $O(E_L)$, still diverging. For each fixed integer $b>1$ and almost every $a>0$, we have $P_b\preceq P_a$ exactly when $a>2$. At $a=2$ Theorem B gives comparison exactly for even $b$.
 
 \begin{corollary}
 For almost every $\alpha>0$, simultaneously for every $a>0$ and $b=\alpha a$, comparison fails if $a<2$ and $a<1+b$.
@@ -749,7 +766,7 @@ For large $k$ the exceptional window is
 \[
  c\in\left(\frac{n}{(k+\psi(n))^2},\frac n{k^2}\right].
 \]
-Write $J_{n,k}$ for its interior. Membership in this open interval is semidecidable. The condition that some bound on $\ell(k-1)-\ell(k)$ has no strictly witnessed violation is $\Sigma^0_2$ by finite simulation. It is equivalent to comparison on irrationals, and removing the rational names gives the correct set on all valid inputs by Section 8. Rationality is $\Sigma^0_2$ since it amounts to some rational lying in every closed approximation interval.
+For $n\ge1$ and $k\ge2$ write $J_{n,k}$ for the interior of this interval. The left endpoint is excluded by the strict inequality in \eqref{window}, and the right endpoint is rational. Membership in this open interval is semidecidable. The condition that some bound on $\ell(k-1)-\ell(k)$ has no strictly witnessed violation is $\Sigma^0_2$ by finite simulation. It is equivalent to comparison on irrationals, and removing the rational names gives the correct set on all valid inputs by Section 8. Rationality is $\Sigma^0_2$ since it amounts to some rational lying in every closed approximation interval.
 
 For the first hardness assertion use Theorem 8.1 with a zero at each increase of the least candidate in the proof of Theorem 9.1 and ones otherwise. The construction is uniform. In the exponential case search for the next scale with
 $5(T_{s_j}+1)^2<\ln T_{s_{j+1}}<(21/2)T_{s_j}^2$ by strict tests. Doubling ensures existence. Likewise choose each rational approximant by strict inequalities and use the explicit tail bounds. The limit is transcendental, since algebraic irrationals have finitely many exceptions and rationals have exceptions at every large multiple of a denominator.
@@ -903,7 +920,7 @@ by geometric growth of the nominal widths. Together with the initial cost and th
 
 \bibitem{jq} G. Jones and S. Qiu, Integer-valued definable functions in $\mathbb R_{\mathrm{an},\exp}$, \href{https://arxiv.org/abs/2005.08852v2}{arXiv:2005.08852v2} (2020).
 
-\bibitem{four} OpenAI, \href{https://github.com/openai/math/tree/0a7d702ba75d}{FourExponentials}, Lean formalization, revision 0a7d702ba75d, theorem \texttt{two\_pow\_three\_pow\_transcendental}. See also A. V. Sutherland, \href{https://math.mit.edu/~drew/schanuel/}{Verification files for Lean proofs of Schanuel's conjecture and related results}.
+\bibitem{moreira} C. G. T. de A. Moreira, On asymptotic estimates for arithmetic cost functions, Proc. Amer. Math. Soc. \textbf{125} (1997), 347--353, \href{https://doi.org/10.1090/S0002-9939-97-03583-1}{doi:10.1090/S0002-9939-97-03583-1}.
 
 \bibitem{roth} K. F. Roth, Rational approximations to algebraic numbers, Mathematika \textbf{2} (1955), 1--20, corrigendum, 168.
 
