@@ -83,13 +83,23 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
     "joint-word-distributions",
     "strong-siblings-finite-p-groups",
   ],
-  "Addition chains and arithmetic complexity": [
-    "derived-sets-addition-chain-defects",
-    "unbounded-stabilization-gains",
-    "squaring-and-subtraction",
-    "comparing-polynomial-values",
-    "rigidity-rounded-definable-functions",
-  ],
+  "Addition chains and arithmetic complexity": {
+    "Addition chains": [
+      "derived-sets-addition-chain-defects",
+      "unbounded-stabilization-gains",
+      "continued-fraction-addition-chains",
+    ],
+    "Addition–multiplication chains": [
+      "squaring-and-subtraction",
+      "comparing-polynomial-values",
+      "rigidity-rounded-definable-functions",
+    ],
+    "Integer complexity": [
+      "stabilization-integer-complexity",
+      "stabilization-generalized-integer-complexity",
+      "counting-integers-bounded-defect",
+    ],
+  },
   "Number theory and combinatorics": [
     "largest-classes-tropical-matrix-identities",
     "mahler-measures-monomial-specialization",

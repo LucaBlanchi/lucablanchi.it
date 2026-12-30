@@ -1,0 +1,207 @@
+% date: 2026-12-30
+% subject: math.NT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Counting Integers of Bounded Complexity Defect}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Counting integers of bounded defect]{Counting Integers of Bounded Complexity Defect}
+\author{Luca Blanchi}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 11Y16; Secondary 05C05, 11A63}
+\keywords{Integer complexity, low-defect polynomials, rooted trees, stabilization}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We determine the leading term in the number of integers of complexity defect at most $D$, both before and after stabilization. For integer $D=d$ the coefficient of $(\log_3 X)^{d+1}$ is $(d+1)^{d-2}/(d!)^2$, as conjectured by Altman and Zelinsky. The same coefficient occurs when additions are restricted to increments by one and in Zhang's model with any fixed base. At nonintegral thresholds the coefficient includes a count of vertex labels, correcting one range in the conjectured formula for ordinary complexity. The proof recovers a labelled rooted tree from separated blocks of digits. In Zhang's model the degree of the root determines the distribution of positive stabilization indices.
+\end{abstract}
+\maketitle
+
+\section{Counting by defect}
+The complexity of a positive integer is the least number of ones needed to express it by addition and multiplication. Altman and Zelinsky \cite{az} showed that the count at bounded defect has order $(\log X)^{\lfloor D\rfloor+1}$. They conjectured leading constants for integral thresholds \cite[Conjecture 8.7]{draft} and, in a longer draft \cite[Section 12]{longdraft}, for all real thresholds and for leaders. They also outlined a count by labelled trees, using Cayley's formula and automorphism groups. We follow this approach, using low-defect polynomials \cite{low} and their trees \cite{aa}. Two difficulties remain. Distinct trees might produce the same integers, and even a single tree may count its values repeatedly. We show that, to leading order, both multiplicities are accounted for by tree isomorphisms.
+
+We consider three costs $c$, always charging separately for repeated subformulae. In the classical models use ones, allowing all sums or only increments by one. Set $(b,a)=(3,3)$. In Zhang's model \cite{zhang} use copies of a fixed integer $b\ge2$ and arbitrary sums and products, on positive multiples of $b$. Set $a=1$. In each case put
+\[
+ c_*(n)=\min_{h\ge0}(c(b^hn)-ah),\quad
+ \delta(n)=c(n)-a\log_b n,\qquad D(n)=c_*(n)-a\log_b n.
+\]
+The minimum exists by monotonicity and the logarithmic lower bound, respectively Selfridge's and Zhang's. Write $K(n)$ for the first minimizing shift. For $D=d+u$, $d=\lfloor D\rfloor\ge0$, let $R_d(u)$ count ordered lists of $d+1$ labels from Section \ref{labels} whose weights sum to at most $u$. Only the label $1$ has weight zero.
+
+\begin{theorem}\label{count}
+With $L=\log_b X$ and fixed $D\ge0$, either condition $\delta(n)\le D$ or $D(n)\le D$ selects
+\[
+ \frac{(d+1)^{d-2}}{(d!)^2}R_d(u)L^{d+1}+O_D(L^d)
+\]
+inputs $n\le X$. Constants may depend on the model and base.
+\end{theorem}
+
+The first five integral thresholds give coefficients $1$, $1/2$, $1/4$, $1/9$ and $25/576$, starting at $D=0$. At $D=7/4$ Zhang's bases $2,3,10$ give $5/2,3,3/2$. Within either count the limiting distribution of the corresponding defect is the law of $d$ plus the sum of weights for a uniform admissible list. Indeed apply the theorem at smaller thresholds and divide.
+
+\section{Labels below defect one}\label{labels}
+A label $z$ has normalized cost $\lambda(z)$ and weight $\beta(z)=\lambda(z)-a\log_b z$. We strip factors of $b$ and subtract $a$ per factor from cost. An omitted factor has label one and cost zero.
+
+\subsection{Classical models}
+Use the following list, removing duplicates and retaining weights at most $u$.
+\[
+\begin{array}{c|c}
+ z&\lambda(z)\\ \hline
+ 1&0\\
+ 2^j\ (1\le j\le9)&2j\\
+ 5\cdot2^j\ (0\le j\le3)&5+2j\\
+ 7\cdot2^j\ (0\le j\le2)&6+2j\\
+ 13,\ 19&8,\ 9\\
+ 3^j+1\ (j\ge1)&3j+1
+\end{array}
+\]
+This is the classification of \cite[Theorem 48]{az} after stripping threes. Every listed cost is attainable also with increments, using $5=4+1$, $7=6+1$, $13=12+1$ and $19=18+1$. The last weights increase to one.
+
+In case (18) of \cite[Conjecture 12.8]{longdraft}, two more labels enter before $13$. Indeed
+\[
+ 9\beta(2)<\beta(82)<\beta(244)<\beta(13)<\beta(730).
+\]
+Each of $82=3^4+1$ and $244=3^5+1$ can occur only with unit labels, since even $\beta(82)+\beta(2)>1$. Thus in this range add $d+1$ to the conjectured multiplier for each of the two weights at most $u$. For example, $R_0(0.98)=19$ rather than $18$.
+
+\subsection{Zhang's model}
+Besides one use $z=1+b^j$ with $\lambda=j+1$, where $j\ge1$ for $b=2$ and $j\ge0$ otherwise. Each nonunit label requires at least one external factor $b$, and $b^H z$ costs $H+\lambda(z)$ for $H\ge1$.
+
+Indeed normalize $2+2$ to $2\cdot2$ in base two. A sum of $x,y$ contributes $\log_b(xy/(x+y))$ beyond their defects. Its minimum $\kappa$ is $\log_2(4/3)$ in base two and $1-\log_b2$ otherwise. For $b\ge4$ at most one sum is possible below defect one. A single sum of powers must have smaller exponent one since otherwise the defect is at least $2-\log_b2$. For $b=2,3$ at most two sums occur and both must attain the minimum if there are two. Indeed the next charges are at least $\log_2(3/2)$ and $\log_3 2$, respectively. Two minimal sums are disjoint and give stripped labels $9$ and $4$, already listed. Integrality and the logarithmic bound prove optimality.
+
+Writing $J$ for the number of nonunit labels of weight at most $u$, we have
+\[
+ R_d(u)=1+(d+1)J+\binom{d+1}2\mathbf1_{\{u\ge2\kappa\}}.
+\]
+Only the minimum positive weight can occur twice, since the two smallest distinct positive weights sum to at least one. In all models products of labels in an admissible list are indivisible by $b$. For composite $b$ in Zhang's model there is at most one nonunit label.
+
+\section{Formula trees}
+We give the reduction in detail since counting stable inputs requires control of division by large powers. Fix $0<\rho<1$. At a sum $x+y$ with $x\ge y$ freeze $y$ as a constant. The change in defect over $x$ is
+\[
+ c(y)-a\log_b(1+y/x).
+\]
+For sufficiently large output it is at least $1-\rho$. Indeed this is immediate for $c(y)\ge1+a\log_b2$, and the remaining $y$ are bounded. Collapse smaller outputs to atoms. Remove redundant unit factors and collect powers. This gives
+\begin{equation}\label{tree}
+ F_v=A_v b^{e_v}\prod_{w\text{ child of }v}(F_w+y_w),
+ \qquad e_v\ge0,
+\end{equation}
+with empty multiplicative constants allowed. Require nonempty leaves, treating the classical input one separately. The cost is $a\sum e_v+\sum C_v+\sum c(y_w)$ where $C_v$ pays for $A_v$. Every optimal formula of defect at most $D$ has such a description with at most $D/(1-\rho)$ edges. Pure powers have optimal cost $a$ per exponent. Other retained atoms cost boundedly much and have defect bounded away from zero, by finiteness and equality in the logarithmic bound. Thus $\sum C_v+\sum c(y_w)=O_\rho(D+1)$, by the change formula. There are $\exp(O_\rho(D+1))$ shapes with constants, by encoding ordered trees and the constant formulae. Their expanded polynomials in $b^{e_v}$ have coefficient sum $b^{O_\rho(D+1)}$ by evaluation at unit variables.
+
+At fixed $D$, any input with $D(n)\le D$ has bounded $K$ and bounded saving $c(n)-c_*(n)$. Indeed after expansion into individual powers only boundedly many units occur. Carrying does not increase their number, and Horner bounds ordinary defect by a constant times digit sum plus a constant. At a first stable shift $K>0$, the root exponent must vanish unless deleting a power would leave the empty expression. That exception is a pure power and has bounded first shift. Otherwise the constant choices in the root product supply a unit at bounded position. Each carry decreases the unit count, so $K+\max\{j:b^j\mid n\}$ is bounded. All these bounds are effective for rational $D$.
+
+\subsection{The families contributing to the leading term}
+Choose $\rho$ so $D/(1-\rho)<d+1$. The full monomial shows $\sum e_v\le L+O_D(1)$ even after stabilization. Fewer than $d$ edges, or a bounded nonroot exponent, therefore give $O_D(L^d)$ inputs. With $d$ edges the formula defect increases weakly to
+\[
+ \sum_v(C_v-a\log_b A_v)+\sum_w c(y_w)
+\]
+as all nonroot exponents tend to infinity. Divide by $b^{\sum e_v}$ to see this. If the limit exceeds $D$, some nonroot parameter must be bounded. Otherwise all $d$ addends cost one. The remaining factors have total defect at most $u$, so their stripped labels $z_v$ have the costs of Section \ref{labels}. No integral excess is possible.
+
+Write $A_v=b^{r_v}z_v$, and let $q_v$ count children. The resulting values are $b^H G_{\mathrm{root}}$ with
+\[
+ G_v=z_v\prod_{w\text{ child of }v}(1+b^{t_w}G_w).
+\]
+Classically $t_v=r_v+e_v$ off the root and $H=r_0+e_0$. In Zhang's model extract one $b$ from each sum, giving $t_v=r_v+e_v+q_v-1$ and $H=r_0+e_0+q_0$. Here $0$ denotes the root. For all sufficiently large $t_v$ the classical construction works for $H\ge0$ except the isolated unit, and Zhang's for
+\begin{equation}\label{root}
+ H\ge q_0+\mathbf1_{\{z_0\ne1\}},\qquad H\ge1.
+\end{equation}
+Indeed supply a factor $b$ for each nonunit label in Zhang's model and fill the remaining exponents with pure powers. The cost in either case is
+\begin{equation}\label{cost}
+ a(H+\sum t_v)+d+\sum_v\lambda(z_v).
+\end{equation}
+Its defect is at most the limiting one. For stable cost one can supply any missing root powers by shifting, then subtract their cost. The root level is exactly the valuation when the $t_v$ are positive.
+
+\section{Recovering a tree from its value}
+Order nonroot vertices by ancestry, ancestors first. Expansion of $G_{\mathrm{root}}$ has one term for each order ideal $I$, with exponent $\mathbf1_I\cdot t$ and coefficient $z_0\prod_{v\in I}z_v$. At fixed $H$ discard the strips
+\[
+ |(\mathbf1_I-\mathbf1_J)\cdot t|\le W\qquad(I\ne J),
+\]
+where $W$ exceeds three times the maximum coefficient digit length. Each costs $O_D(L^{d-1})$ vectors for $d\ge1$, by fixing all but one coordinate. The digit blocks now identify their starting positions and coefficients uniquely, since the latter are indivisible by $b$ and internal gaps are shorter than the gaps between blocks.
+
+Suppose two separated representations agree. They have equal $H$, and some bijection of ideals preserves positions and coefficients. For each possible bijection the position equations form a linear system in $t,t'$. Each list of ideal vectors spans $\mathbb R^d$, by successive differences along a maximal chain. Thus either the projection to $t$ is lower dimensional, costing $O_D(L^{d-1})$ more vectors, or the system gives an invertible linear correspondence. In the latter case its transpose or inverse transpose, according to direction, identifies the two polytopes spanned by the ideal vectors.
+
+Each ideal vector is a vertex since all coordinates are zero or one. Incomparable ideals cannot span an edge, because their sum equals the sum of the intersection and union vectors. Ideals differing by one element do span an edge by fixing all other coordinates. Orient the edges by increasing block position. Positivity of $t$ makes every edge respect inclusion, and every cover occurs. Thus reachability recovers inclusion. The join-irreducible ideals are precisely the principal ideals, so we recover the forest, and adjoining the root recovers the tree. The empty coefficient gives the root label and successive coefficient ratios and position differences recover the other labels and parameters.
+
+\begin{proof}[Proof of Theorem \ref{count}]
+The logarithm of the value differs from $H+\sum t_v$ by $O_D(1)$. Each labelled tree contributes a simplex of volume $L^{d+1}/(d+1)!$ up to $O_D(L^d)$ lattice points, divided by its automorphism order by the preceding argument. Fixed vectors of nonidentity automorphisms satisfy a coordinate equality. All discarded values affect the count by at most the same error. With a specified root on $d+1$ numbered vertices, Cayley's formula gives $(d+1)^{d-1}$ trees. Multiply by $R_d(u)$ and divide by $d!$ for permutations fixing the root. The resulting weight times the simplex volume gives the claimed term. For $d=0$ count powers times a single label directly.
+\end{proof}
+
+\section{Positive stabilization indices}
+Assume $d\ge1$. At fixed valuation $H$ the preceding errors are $O_D(L^{d-1})$. Indeed the root exponent before division is bounded by $H+K$, leaving at most $d-1$ free parameters in each exceptional family. Any improvement on \eqref{cost} after shifting saves at least one, so the resulting stable defect is at most $D-1$, also accounting for $O_D(L^{d-1})$ values in this slice. An optimal formula at an earlier shift that already realizes the stable minimum must therefore have the same tree and parameters up to isomorphism outside these exceptions. Apply the recovery argument after adjusting the two root levels to the same valuation.
+
+Classically the cost is available already at $H=0$. Thus only $O_D(L^{d-1})$ inputs of stable defect at most $D$ are unstable, since instability bounds $H$. For $d=0$ only the unit is unstable. Moreover all four classical costs (ordinary and stable in either model) agree except for $O_D(L^d)$ inputs in the unrestricted stable count, since the same label formulae work in both models. The number of classical leaders of defect at most $D$, meaning inputs indivisible by three or with $c(n)<c(n/3)+3$ when divisible, is
+\[
+ \frac{(d+1)^{d-1}}{(d!)^2}R_d(u)L^d+O_D(L^{d-1}).
+\]
+Indeed valuation zero gives this simplex count and any divisible leader has bounded valuation by the root deletion argument. At each positive bounded level the generic formula can be divided by three at a saving of three.
+
+\begin{theorem}
+In Zhang's model put $R=R_d(u)$, $R_+=J+d\mathbf1_{\{u\ge2\kappa\}}$ and $Y\sim\operatorname{Bin}(d-1,1/(d+1))$. For each $r\ge1$ the number of inputs $n\le X$ with $D(n)\le D$ and $K(n)=r$ is
+\[
+ \frac{(d+1)^{d-1}}{(d!)^2}
+ \big((R-R_+)\Pr(Y\ge r)+R_+\Pr(Y\ge r-1)\big)L^d
+ +O_D(L^{d-1}).
+\]
+\end{theorem}
+\begin{proof}
+By \eqref{root} the generic index at fixed $H\ge1$ is $\max(0,q_0+\mathbf1_{\{z_0\ne1\}}-H)$. Every positive index occurs at most once per tree and parameter vector. There are $R_+$ assignments with nonunit root. The root degree minus one counts occurrences of the root in the Pr\"ufer code, hence has law $Y$. Count the possible levels $H\ge1$ and use the fixed-level simplex volume $L^d/d!$ and the same orbit count as before. Only boundedly many levels can contribute.
+\end{proof}
+
+For integral $d\ge2$ the conditional law of $K$ among unstable inputs thus converges, first as $X\to\infty$ and then as $d\to\infty$, to
+\[
+ \Pr(K=r)\longrightarrow\Pr(Z\ge r),\qquad Z\sim\operatorname{Pois}(1),\quad r\ge1.
+\]
+Indeed $R=1$, $R_+=0$ and the normalizing sum of the binomial tails is $\mathbb E Y\to1$. At $d=2$ only a root with two children at $H=1$ contributes to leading order. Outside the exceptional set its value $b(1+b^i)(1+b^j)$ has stable cost $i+j+3$ and Horner cost at most $i+j+4$. Hence $L^2/4+O(L)$ inputs save one and only $O(L)$ save more.
+
+\subsection{Multiplicity of optimal formulae}
+Up to associativity and commutativity, identifying also $2+2$ with $2\cdot2$ in Zhang's base two, the number of optimal formulae for $n$ is at most $\exp(O((1+\delta(n))^2))$. Indeed retain the formulae of all frozen atoms and addends in \eqref{tree}. They have total size $O(1+\delta(n))$ after extracting pure powers, whose optimal products are unique under these conventions. Put $M=b^{O(1+\delta(n))}$ large enough to bound the expanded unit count. Every exponent lies within $M$ places of one of at most $M$ nonzero digits. The full term and one term omitting each nonroot subtree recover all parameters by subtraction, as their differences give subtree sums up to known offsets. This gives at most $(O(M^2))^{O(1+\delta(n))}$ choices per shape. For Zhang's $b\ge4$ even the formula is unique outside $O_D(L^d)$ inputs of ordinary defect at most $D$. Indeed the recovered tree fixes all the exponents, and each remaining vertex product has defect below one and thus at most one sum, uniquely determined by the label and the available powers.
+
+\section{Effective counting and varying thresholds}
+For rational $D$ one can determine every profile $(c(b^hn)-ah-c_*(n))_{h\ge0}$ occurring below stable defect $D$, and count inputs of each profile up to $b^m$ by eventual quasi-polynomials in $m$.
+
+Here are details on the inequality defining the domain. In a fixed tree the set of parameters with declared defect exceeding $D$ is upward closed. To find its minimal elements, compare the limiting defect with $D$ by clearing rational powers. If the limit is at most $D$ the set is empty. Otherwise increase all free parameters equally until a violating vector is found. Outside its upper orthant some coordinate is smaller, so recurse in finitely many slices, fixing that coordinate. The same test applies with coordinates already fixed by using the surviving leading terms. This gives a Presburger description.
+
+Equality and order between two tree evaluations are Presburger conditions. Expand the coefficients into units and perform all possible carries, branching on equality of affine positions. There are boundedly many steps. Compare the resulting finite digit lists from the highest differing place. This also handles a variable shift or the bound $b^m$. At fixed $D$ the effective bounds of Section 3 on $K$ and saving bound the ordinary defects at all relevant shifts, so all minima are taken over finite lists of tree types. Minimize their affine costs by quantification over parameters. Choose one representation per input by minimizing the type index and then the parameter vector lexicographically. The resulting fibres are finite. Presburger decision enumerates the attainable profiles and Woods's counting theorem \cite{woods} gives eventual quasi-polynomiality.
+
+Finally for $L\ge1$ and variable $D$, Section 3 gives
+\[
+ \#\{n\le b^L:D(n)\le D\}
+ \le e^{C(D+1)}(L+C(D+1)+2)^{D/(1-\rho)+2}
+\]
+with $C$ depending on $\rho$ and the model. In fact for a shifted tree put $p=\sum e_v-h$. Then
+\[
+ n=b^p\sum_I A_I b^{-\sum_{v\notin I}e_v},\qquad -O_\rho(D+1)\le p\le L,
+\]
+by the full term and coefficient sum. Keep $p$ fixed and truncate all parameters at $\lceil L+C'(D+1)\rceil$. The increase is below one for sufficiently large $C'$ by the coefficient sum. Taking the floor recovers $n$. Count these descriptions. With $\rho<\epsilon<1$ and $D=(1-\epsilon+o(1))L\ln b/\ln L$, summation over $b^{L-1}<n\le b^L$ gives, outside $O_\epsilon(X^{1-\eta})$ inputs up to $X$ for some $\eta>0$,
+\[
+ c_*(n)\ge a\log_b n+(1-\epsilon)\frac{\ln n}{\ln\ln n}.
+\]
+This concerns stable complexity. The stronger almost-everywhere bound for ordinary integer complexity in \cite{ko} does not transfer by monotonicity.
+
+\begin{thebibliography}{99}
+
+\bibitem{low} H. Altman, Integer complexity: Representing numbers of bounded defect, Theoret. Comput. Sci. 652 (2016), 64--85.
+
+\bibitem{aa} H. Altman and J. Arias de Reyna, Integer complexity: Stability and self-similarity, Int. J. Number Theory 22 (2026), 1281--1326.
+
+\bibitem{az} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound, Integers 12A (2012), A1.
+
+\bibitem{longdraft} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound, \href{https://hjaltman.github.io/onegendraft.pdf}{unpublished draft}, Section 12.
+\bibitem{draft} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound I, \href{https://hjaltman.github.io/onegenp1draft.pdf}{early draft}, Conjecture 8.7.
+
+\bibitem{ko} S. Konyagin and K. Oganesyan, Upper and lower estimates for integer complexity, \href{https://arxiv.org/abs/2603.20876}{arXiv:2603.20876}, 2026.
+
+\bibitem{woods} K. Woods, Presburger arithmetic, rational generating functions, and quasi-polynomials, J. Symbolic Logic 80 (2015), 433--449.
+
+\bibitem{zhang} P. Zhang, The 2-complexity of even positive integers, Integers 24 (2024), A109.
+\end{thebibliography}
+\end{document}

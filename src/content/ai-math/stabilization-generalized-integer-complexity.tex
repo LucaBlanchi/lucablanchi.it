@@ -1,0 +1,202 @@
+% date: 2026-12-30
+% subject: math.NT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Stabilization in Generalized Integer Complexity}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Stabilization in generalized integer complexity]{Stabilization in Generalized Integer Complexity}
+\author{Luca Blanchi}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 11Y16; Secondary 11A63, 03E10}
+\keywords{Generalized integer complexity, stabilization, digit sums, defect}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $c_b(n)$ be the least number of copies of $b$ needed to write a positive multiple of $b$ using addition and multiplication. The sequence $c_b(b^hn)-h$ eventually stabilizes. Among integers of stable defect at most $D$, the largest saving is of order $2^D$ even when the first minimizing shift is prescribed and positive. For prime-power bases the largest such shift grows exponentially in $D$. In base two a saving of one can first occur at any prescribed positive shift. We also determine the derived sets of the defects and give counterexamples to two power formulae proposed by Zhang.
+\end{abstract}
+\maketitle
+
+\section{Two measures of instability}
+Fix $b\ge2$ and write $c(n)=c_b(n)$ for Zhang's complexity \cite{zhang}. The inputs are positive multiples of $b$. Each leaf of a formula has value $b$ and cost one. Write $s(n)$ for the base-$b$ digit sum and $v(n)=\max\{j:b^j\mid n\}$. By induction on formulae and Horner expansion,
+\[
+ \log_b n\le c(n)\le\lfloor\log_b n\rfloor+s(n)-1.
+\]
+Thus $c(b^hn)-h$ is a nonincreasing sequence of integers bounded below.
+
+For example, $30$ costs seven copies of $2$, and so does $60$. The upper bounds follow from $30=2+2(2+2(2+4))$ and $60=(2+4)(2+8)$. By the minimum positive defect in Section 2, six leaves can produce only $64$ or a value at most $48$. For $30$ the last operation must be a sum, with smaller summand $2$ or at least $4$. In the former case the other summand $28$ needs at least six leaves since a five-leaf formula of positive defect has value at most $32\cdot3/4$. In the latter the product of the summands is at least $104>2^6$.
+
+The monotonicity gives eventual stability immediately, as also recorded in \cite{stable}. To quantify it put
+\[
+ c_*(n)=\min_{h\ge0}(c(b^hn)-h),\quad g_n(h)=c(b^hn)-h-c_*(n),
+ \quad D(n)=c_*(n)-\log_b n.
+\]
+The delay $K(n)$ is the first zero of $g_n$ and the saving is $\Delta(n)=g_n(0)$. The ordinary defect is $\delta(n)=D(n)+\Delta(n)$.
+
+\begin{theorem}\label{main}
+At stable defect at most $D$, both delay and saving are $O_b(2^D)$. For every fixed $r\ge1$ the maximum saving subject to $K=r$ is $\asymp_{b,r}2^D$ as $D\to\infty$. If $b$ is a prime power, the maximum delay is $\gg_b 2^{2D/5}$. In base two every positive delay occurs with saving one.
+\end{theorem}
+
+These results concern Zhang's Question 3. His Question 2 has a simpler obstruction. For $q,t\ge2$, $b=q^t-1$ and $m\ge0$,
+\[
+ c_b(b^m(qb)^t)=m+t+2.
+\]
+Indeed $b^{m+t-1}(b+b^2)$ has this cost and exceeds $b^{m+t+1}$. Taking $q=2$, $t\ge3$, or $q=3$, $t\ge2$, disproves the respective formulae in infinitely many bases. This leaves the fixed-base problem of Question 4 open.
+
+\section{Formulae of small defect}
+Replace $2+2$ by $2\cdot2$ in base two. A sum of values $a,d$ adds $\log_b(ad/(a+d))$ to their combined defects. This is at least $\kappa=\log_2(4/3)$ in base two and $\kappa=1-\log_b2$ otherwise. Products add defects. A normalized formula of defect $x$ therefore has at most $x/\kappa$ sums. Freezing the smaller operand $d$ at each sum and flattening products gives
+\begin{equation}\label{tree}
+ F_v=b^{e_v}\prod_{w\text{ child of }v}(F_w+d_w),\quad e_v\ge0,
+ \qquad \text{cost}=\sum_v e_v+\sum_w c(d_w)
+\end{equation}
+for optimal formulae, with $e_v>0$ at leaves. The total frozen cost is $O_b(x)$ since the increment over the larger operand is at least $c(d)-\log_b2$. There are finitely many shapes and constants at bounded defect. Expanding even the frozen sums gives at most $2^{x/\kappa}$ powers of $b$. Each exponent lies within that many places below some final nonzero digit, since a carry consumes $b-1$ units.
+
+\begin{lemma}
+We have $s(n)\ll_b2^{D(n)}$ and $K(n)+\Delta(n)\ll_b2^{D(n)}$.
+\end{lemma}
+\begin{proof}
+For ordinary defect $x$, collapse subformulae of value at most $B=A_b(1+x)^2$ or a pure power into atoms, retaining both sides of other sums. If $J$ sums remain and $E$ is total atom defect, then
+\[
+ x\ge E+J(1-a_b/B),\qquad a_b=2b/\ln b,
+\]
+since the smaller operand is at least $b$ and the larger exceeds $B/2$. Choose $A_b\ge 2a_b$. With $f(x)=x/(1+x)$ this gives $J+E-x\le f(x)-f(E)$.
+
+Induct on $\lfloor2x\rfloor$ to bound the digit sum by $C_b2^{x+f(x)}$. For $J=0$ the product after stripping pure powers has at most $x/\kappa$ factors of size at most $B$, hence $O_b((1+x)\log(2+x))$ digits. Otherwise expansion gives at most $2^J$ coefficients times powers, each coefficient a product of atoms with defect at most $E\le x-1/2$ or the empty product. Induction and the preceding inequality give the bound even before carrying between coefficients.
+
+Apply this at the first minimizing shift $K$. Horner gives $\Delta+D\le s(n)-1$. For $K>0$ the formula cannot be divided by $b$ saving a leaf. In any such formula with $j$ sums the least exponent in the full expansion is at most $\max(1,j)$. At a sum one child must resist division. At a product both must, neither can be a leaf, and both must contain sums, so induction adds the bounds. Replacing the small factors by coefficient digits raises a selected minimum by at most $(D/\kappa)\log_b B$ after accounting for pure powers. The remaining $O_b(2^D)$ units need at most that many carries to reach positions at least $K+v(n)$. This proves the claim. Using the full expansion alone gives the effective bound $K\le1+j+2^j$ with $j=\lfloor\delta(n)/\kappa\rfloor$.
+\end{proof}
+
+\section{Two distant blocks}
+Fix positive multiples $A,B$ of $b$. For large $k$ every normalized optimal formula for $b^h(b^kA+B)$ admits a path starting with a subformula $T$, followed by additions $d_i$ and multiplications. If $P_i$ is the product of multipliers after addition $i$, we can arrange that
+\begin{equation}\label{path}
+ TP_1=b^{k+h}A,\quad b^h B=\sum_i d_iP_i,\quad P_{i+1}\mid P_i .
+\end{equation}
+Here $T$ ends immediately before the first addition. Removing it leaves a formula for the lower block. Deleting the addends leaves one for the upper block.
+
+Indeed the defect is bounded uniformly in $k,h$ by building the two terms separately. In \eqref{tree} the least exponent before expanding the constants is the root parameter and the largest is $\sum e_v$. They are $h+O(1)$ and $k+h+O(1)$ respectively by the carry bound. Every exponent belongs to one of these two bounded intervals. Some nonroot parameter exceeds both widths for large $k$. Each term containing it lies in the upper interval by comparison with the root exponent, and each term omitting it lies in the lower by comparison with the largest. No carry connects the two intervals. Follow that power to the root to obtain \eqref{path}.
+
+\begin{proposition}\label{step}
+For fixed $n$, $M=n(1+b^k)$ and all sufficiently large $k$, uniformly in $h\ge0$, put $B=b^hn$. Then
+\[
+ c(b^hM)\ge c(B)+k+1.
+\]
+Equality holds exactly if $B=b$ or $b^2\mid B$ and $c(B)=c(B/b)+1$. Hence $c_*(M)=c_*(n)+k+1$. If $v(n)=1$ and $n>b$, then $K(M)=K(n)+1$ and $\Delta(M)\ge\Delta(n)+1$.
+\end{proposition}
+\begin{proof}
+In \eqref{path}, $B\ge bP_1$, so $T\ge b^{k+1}$. Equality in cost forces $T=b^{k+1}$, $P_1=B/b$, a single addition of $b$ and optimal cost for the remaining formula. Conversely use $(B/b)(b^{k+1}+b)$ with the unit multiplier omitted. Equality holds beyond the first stable shift of $n$, but at a positive first shift the preceding normalized cost is strictly larger. At zero the hypotheses on $n$ exclude equality.
+\end{proof}
+
+In particular every delay occurs. More precisely, for $d\ge1$ choose positive integers $t_1<\cdots<t_d$ successively sufficiently large and put $P_d=\prod_i(1+b^{t_i})$, $S_d=\sum_i t_i$. Then
+\[
+ c(b^H P_d)=S_d+d+\max(H,d)\quad(H\ge1).
+\]
+For the upper bound put $Q=(P_d-1)/b^{t_1}$ and define $Q'$ similarly on the tail. For $d>1$,
+\[
+ bQ=b+b^{t_2-t_1-1}\bigl(b(1+b^{t_1})\bigr)(bQ').
+\]
+Starting with $Q=1$ for one factor gives $c(bQ)\le S_d-t_1+2d-1$. Use $bP_d=b+b^{t_1}(bQ)$ and split off up to $H-1$ individual factors multiplied by $b$. For the lower bound induct from one factor using Proposition \ref{step}. Each previous positive drop forces one extra leaf at that shift, as does $H=1$ when adding a second or later factor.
+
+\section{Exponential savings at a fixed delay}
+For an integer $d\ge1$, let $m=2^d$ and choose $G,s,k$ successively large. Set
+\[
+ q=\prod_{i=0}^{d-1}(1+b^{G2^i})=\sum_{j=0}^{m-1}b^{Gj},
+ \quad B=b(1+qb^s),\qquad N=B(1+b^k).
+\]
+Then $D(bq)\le d$ by supplying one factor $b$ to each binomial after shifting. Also $B$ is stable with $c(B)=s+c_*(bq)+1$. Indeed the upper bound holds for $s\ge K(bq)$ and \eqref{path} requires at least one addend besides the upper block at every shift. Thus $K(N)=1$ and $D(N)\le d+2$.
+
+We show $\Delta(N)\ge m-d-1$. Assume $\Delta(N)\le m$. The full expansion then has at most $M=2^{\lceil(m+d+2)/\kappa\rceil}$ terms. In \eqref{path} for $N$, let $C$ be the cost after removing $T$ and put $e=C-\log_b P_1$. Since $TP_1=b^kB$,
+\[
+ \sum_i c(d_i)\le e\le\Delta(N)+D(B)+1\le m+d+2.
+\]
+Every term for $B$ lies within $M$ places below $1$ or $1+s+jG$ for $0\le j<m$.
+
+A nonempty $P_i$, translated by a term of $d_i$, misses position one since its translated exponents are at least two. If it meets two intervals, divide it by its least formal power. The result $U$ is a sum of at most $M$ powers with exponents $jG+w$, $|w|\le2M$, including zero and some $j>0$. There are boundedly many lists in terms of $b,d$ alone. The part at $j=0$ is at most $Mb^{2M}$ and fixes all valuations at primes dividing $b$ once $G$ is large. Thus the largest divisor $U'$ coprime to $b$ is at least $b^{G-4M}/M$. It divides $1+qb^s$ because $P_i\mid b^kB$. For each possible list this requires $s$ to lie in at most one residue class modulo the order of $b$ modulo $U'$, which is at least $\log_b(U'+1)$. Choose $G$ so large that these possible classes together have density below $1/2$, then take $s$ arbitrarily large outside them.
+
+Now each $P_i$ spans at most $M$ places and each $d_i$ at most $m+d+2$. Taking $G$ larger than their combined widths plus $2M$ at the outset, each $d_iP_i$ meets just one interval. Every interval is needed. Hence $e\ge m+1$, as required. Apply Proposition \ref{step} another $r-1$ times to obtain fixed delay $r$, increasing defect by less than one per step. Taking $d=\lfloor D\rfloor-r-1$ proves the saving assertion.
+
+\section{One saving in base two}
+For fixed $t\ge1$ put $u=2^s+7$, $a=2^tu-1$, $n=2^{k+1}a+2u$ and $L=k+s+2t+3$. For large $s$ and then large $k$,
+\[
+ c_2(2^hn)=L+h+3+\mathbf{1}_{h\le t}.
+\]
+Indeed $2(2^j+w)$ for fixed $w>0$ and large $j$ has stable and ordinary cost $j+1+s_2(w)$. All multipliers in \eqref{path} are powers of two, so the discarded operands cost at least the digit sum of the lower block, matching Horner. Indeed $s_2(x)\le c_2(x)$ for positive even $x$ since $x\le2^{c_2(x)}$, and binary shifts preserve digit sum. Apply this with $w=7\cdot2^t-1$ of weight $t+2$. The upper block costs $L+h$. Horner adds four, and
+\[
+ 2^{t+1}n=(2^{k+t+1}+2)(2a)+4
+\]
+gives the improved bound from shift $t+1$ on.
+
+Suppose the deleted addends cost at most three. The last multiplier is $2^v$ since $(a,u)=1$, and $v\le h$ since the addends are even. Divide the lower block by $2^{v+1}$. We obtain $u2^{h-v}$ as a sum of terms $(d_i/2)(P_i/2^v)$, with successive multiplier ratios either one or even and odd parts dividing $a$. One addend is impossible by size. With two, the coefficients are $(1,1),(2,1)$ or $(1,2)$. The first two force $h=v$ and the odd part of $u-1$ to divide $a$, impossible since $(a,u-1)\mid2^t-1$. The last requires the multiplier ratio $2(u2^i-1)$ with $i=h-v-1\ge0$. At zero the same contradiction applies, and for $0<i<t$ division of $a$ by $u2^i-1$ leaves remainder $2^{t-i}-1$. This excludes the last case for $h\le t$.
+
+With three addends all coefficients are one. Write $u2^{h-v}=QR+Q+1$. If $Q=1$ this reduces to the preceding case. Otherwise $Q$ is even, $h=v$ and $u-1=Q(R+1)$. If $R=1$ use the odd part of $u-1$ again. Otherwise $R$ is even, $v_2(Q)=1$ and $Q\le2(2^t-1)$ by the gcd bound. For fixed such $Q$, the odd part of $(2^s+6-Q)/Q$ tends to infinity since $Q=6$ cannot divide $2^s+6$. Yet it divides $2^t(Q+1)-1$ by substitution in $a$. This proves the formula. Delay one follows by shifting an example of delay two.
+
+\section{Exponential delay for prime powers}
+Let $b=p^a$ with $p$ prime. The next construction forces a formula to produce a long string of digits $b-1$ until a large denominator has been cleared. For an integer $d\ge1$ put $t=4^d$ and
+\[
+ q_i=\sum_{j=0}^3 b^{j4^{i-1}},\quad
+ F=1+(b-1)(1+X_0)\prod_{i=1}^d(X_i+q_i),\quad
+ n=b^{1-t}F(b^{e_0},\ldots,b^{e_d}).
+\]
+Choose $e_0>t$ and each successive exponent sufficiently large relative to the preceding ones. As $\prod q_i=(b^t-1)/(b-1)$, $v(n)=1$. Writing $S=\sum e_i$, Horner gives cost at most $e_i+5$ for $b(b^{e_i}+q_i)$, $i\ge1$. Multiply these factors by $b(1+b^{e_0})$ and $b(b-1)$ and add $b^{d+2}$. The resulting $b^{t+d+1}n$ costs at most $S+6d+b+3$, so its defect is at most $5d+b+1$.
+
+\subsection{Lifting the equality}
+Fix a defect bound $R$ and $0\le h<t$. Write $\alpha=b^{h+1-t}$. Any optimal formula of defect at most $R$ for $b^hn$ gives an identity of Laurent polynomials for $\alpha F$ over $\mathbb Z[1/b]$, with each power in \eqref{tree} replaced by $b^r X^\nu$. Order vectors by the last coordinate at which they differ. Every term of every subexpression has nonnegative vector in this order.
+
+To see this, expand the tree. Each exponent lies a bounded distance from a subset sum of the $e_i$ by the carry bound, including the bounded shifts coming from coefficients on either side. The bounds depend on $R,b,d$, never on the $e_i$. The sum of the tree parameters and that sum minus any nonroot subtree sum both occur. Subtracting recovers each parameter as $r+\nu\cdot e$ with bounded integer offsets and vectors. There are finitely many possible vectors even after expansion. Choose $e_0$ large and each subsequent $e_i$ larger than a sufficiently large multiple of $1+\sum_{j<i}e_j$. Then the sign of any nonzero vector difference in these finite lists determines the sign of the numerical difference despite all offsets. In particular negative vectors are impossible in subexpressions, and different vectors in the full expansion cannot exchange carries. Dividing each block by its common power gives the Laurent identity. The choices work simultaneously for the finitely many shifts.
+
+\subsection{Removing the two lowest terms}
+Put $P=\alpha(b-1)\prod_{i=1}^d(X_i+q_i)$ and $P_0=\alpha(b^t-1)$. The polynomial
+\[
+ PX_0+P+\alpha-C
+\]
+is irreducible over the rational Laurent ring whenever $C\ne\alpha$. Its two coefficients in $X_0$ are coprime, and localization inverts only monomials. Start at $C=0$. In the root product exactly one factor is a nonunit, of the form $F_w+d_w$. All other factors combine to a monomial $mX^\nu$. Remove $mX^\nu d_w$ and descend into $F_w$, retaining the multiplier. This always removes a lowest term because all vectors inside $F_w$ are nonnegative in the chosen order.
+
+While the constant remains, every removal is constant. The first is at least $b$, being an actual product of a positive integer and an allowed addend. Thus the cumulative $C$ cannot equal $\alpha\le1$. Descent must exhaust the constant since the tree is finite. After removing a further $C_1X_0$ the remainder is
+\[
+ (P-C_1)X_0+P-P_0.
+\]
+Until $C_1=P_0$ this is again irreducible, with lowest term at $X_0$. Thus descent must remove all of $P_0X_0$.
+
+The highest coefficient remains $\alpha(b-1)$ throughout. Each multiplier coefficient $m$ divides it in $\mathbb Z[1/b]$, by multiplication of leading terms. Hence $m=b^zp^ru$ with $z\in\mathbb Z$, $0\le r<a$ and $u\mid b-1$. The coefficients removed at $X_0$ sum to $P_0=\alpha(b^t-1)$. Multiply them all by the same sufficiently large power of $b$ to clear denominators. Their sum now has digit sum $(b-1)t$, while each scaled coefficient $md_w$ contributes digit sum $O_b(c(d_w))$ by digit length. The removed addends are distinct occurrences. Consequently
+\[
+ (b-1)t=s(b^t-1)\ll_b\sum_w c(d_w)\ll_b R.
+\]
+Choose $R$ a sufficiently small positive multiple of $t$ before choosing the exponents. No shift below $t$ can have defect at most $R$, whereas shift $t+d+1$ has defect at most $5d+b+1$. Thus $K\ge t$, and some single drop is $\gg_b t/(d+2)$. Taking $d=\lfloor(D-b-1)/5\rfloor$ completes Theorem \ref{main}.
+
+\section{The defect sets}
+Let $\mathcal D,\mathcal S$ be the sets of ordinary and stable defects. The following is the counterpart for Zhang's model of the structure studied in \cite{aa} for ordinary integer complexity.
+\begin{theorem}
+Both sets are well ordered of type $\omega^\omega$. Their common closure satisfies
+\[
+ C=\bigsqcup_{j\ge0}(\mathcal S+j),\qquad C^{(r)}=C+r
+ \quad(r=0,1,\ldots).
+\]
+In particular the Cantor--Bendixson rank of $\delta(n)$ in $C$ is $\Delta(n)$.
+\end{theorem}
+\begin{proof}
+For a convergent sequence of distinct ordinary defects fix a tree \eqref{tree} along a subsequence and let each parameter be constant or tend to infinity. The root exponent cancels in $F_{\mathrm{root}}/b^{\sum e_v}$, so some nonroot parameter diverges. Only terms containing every diverging power survive in this ratio. Delete $d_w$ whenever the subtree at $w$ contains such a power, then replace each diverging exponent by one. The resulting formula of value $N$ and cost $L$ gives limiting defect $D(N)+L-c_*(N)+A$, where $A\ge1$ is the cost deleted. Conversely Proposition \ref{step} gives stable defects $D(n)+1-\log_b(1+b^{-k})$ tending strictly increasingly to $D(n)+1$. Since $\mathcal S\subset\mathcal D\subset\mathcal S+\mathbb N_0$, these inclusions give the closure and derivative identities by iteration. Two stable defects differing by an integer agree, since the inputs differ by a power of $b$. This proves disjointness and the rank assertion.
+
+Each tree gives a nondecreasing function of the nonroot parameters, hence no infinite descent by Dickson's lemma. Its image for $j$ parameters has type at most $\omega^j$. Indeed each strict initial segment ending at an attained value lies in finitely many slices with one coordinate smaller than the corresponding coordinate at that value. Induction and finite natural sums give type below $\omega^j$ for this segment. Each bounded interval needs only finitely many trees. This yields the upper bound $\omega^\omega$. The increasing approximations above give the reverse bound already in $\mathcal S$, by iterating them inside disjoint intervals approaching each successive integer.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{aa} H. Altman and J. Arias de Reyna, Integer complexity: Stability and self-similarity, Int. J. Number Theory 22 (2026), 1281--1326.
+
+\bibitem{stable} TrureTuring, Eventual stability of Zhang's $l$-complexity, \href{https://www.trureturing.org/research/zhang-2024-l-complexity-question-3/}{formalization of Question 3}.
+
+\bibitem{zhang} P. Zhang, The 2-complexity of even positive integers, Integers 24 (2024), A109.
+\end{thebibliography}
+\end{document}

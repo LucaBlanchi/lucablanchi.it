@@ -1,0 +1,210 @@
+% date: 2026-12-30
+% subject: math.NT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Stabilization and Ternary Digits in Integer Complexity}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\suppfile}[2]{#2}
+\begin{document}
+\title[Stabilization in integer complexity]{Stabilization and Ternary Digits in Integer Complexity}
+\author{Luca Blanchi}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 11Y16; Secondary 11A63, 11B83}
+\keywords{Integer complexity, stable defect, ternary digit sum}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Multiplying an integer by $3^h$ increases its integer complexity by at most $3h$. We prove that both the saving over this bound and the first shift attaining the largest saving can grow at least as fast as $\log\log n$ along the same sequence. Both are $O(2^D)$ in terms of the stable defect $D$. The proof gives a sharp exponential bound for the ternary digit sum and determines the cost of integers with widely separated ternary digits. Restricting addition to increments by one changes even the stable complexity by an unbounded amount. In particular, the two compact sets considered by Arias de Reyna are distinct.
+\end{abstract}
+\maketitle
+
+\section{Stabilization}
+Let $c(n)$ be the fewest ones in a formula for $n$ using addition and multiplication. Write $c_1$ for the same minimum when every sum must have a summand $1$. Formulae are trees, so repeated operands are charged separately. For either cost $f$ put
+\[
+ f_h(n)=f(3^hn)-3h,\quad f_*(n)=\min_{h\ge0}f_h(n),\quad
+ D(n)=f_*(n)-3\log_3 n.
+\]
+The sequence decreases weakly and is bounded below by $3\log_3 n$ by Selfridge's bound \cite{az}. Write $K(n)$ for the first minimizing $h$, $G(n)=f(n)-f_*(n)$ and $\delta(n)=D(n)+G(n)$. In particular $f_*(1)=0$.
+
+\begin{theorem}\label{main}
+For either cost, $K,G\ll2^D$. On a common sequence in both models,
+\[
+ \min(K(n),G(n))\gg\log\log n,\qquad D(n)\ll\log\log n.
+\]
+Moreover
+\[
+ \limsup_{n\to\infty}\frac{(c_1)_*(n)-c_*(n)}{\log_2\log_3 n}\ge0.444 .
+\]
+\end{theorem}
+
+This answers the unboundedness and upper bound parts of Altman's Question 5.1.11 \cite{thesis}. The natural density of unstable integers ($G>0$) remains open. Altman's low-defect polynomials and algorithms \cite{low,alg} describe bounded defect and compute stabilization for individual inputs. We need control of every shift at once. The useful observation is that if two ternary blocks are far apart, every addition contributing to the lower block is multiplied by a divisor of the upper block. These divisors form a chain under divisibility.
+
+\section{Digits and carries}
+Write $s_b$ for the digit sum in base $b$. We use $s_3(a)\le c(a)$, since $s_3(a)\le2(1+\log_3 a)$ for $a\ge9$ and direct inspection suffices below nine.
+
+\begin{theorem}\label{digit}
+For either cost,
+\[
+ s_3(n)\le (13/\sqrt2)\,2^{D(n)}.
+\]
+The exponent is sharp. The supremum of $s_3(n)2^{-D(n)}$ is computable and is not attained.
+\end{theorem}
+\begin{proof}
+First work with ordinary defect $x=\delta(n)$. Collapse maximal subformulae of value at most $B=\lceil6+12(1+x)^2\rceil$ or a power of three into atoms. Optimality holds at each node. Products add defects. A sum of operands $a,b\ge2$ charges $3\log_3(ab/(a+b))$ in addition to their defects. For a unit addend charge $1-3\log_3(1+1/a)$ above the other defect. Both charges are at least $1-6/B$ since $a+b>B$ (in the first case $ab/(a+b)\ge2-4/B$). Hence for $J$ remaining sums and total atom defect $E$ excluding unit addends,
+\[
+ x\ge E+(1-6/B)J.
+\]
+
+Put $g(x)=x/(2+2x)$. We prove the stronger bound $(13/2)2^{x+g(x)}$ by induction on $\lfloor2x\rfloor$. For $J=0$ strip powers of three from each atom $a$, leaving $u$. If its defect is below $3/5$, then $u=2^j$ with defect at least $j(2-3\log_3 2)$ by \cite[Theorem 48]{az} applied to ordinary complexity. Thus $\log_3 u\le6\delta(a)$. Otherwise $\log_3 u\le(5/3)\delta(a)\log_3 B$. Consequently
+\[
+ s_3(n)\le2(1+x\max(6,(5/3)\log_3 B))\le(13/2)2^{x+g(x)}.
+\]
+For reproducibility, the last elementary inequality on $[0,16]$ is checked by the following rational test. For $i=0,\ldots,1599$ put $v=i/100$, $w=v+1/100$, $B'=\lceil6+12(1+w)^2\rceil$. Take the least integer $j$ with $3^j\ge(B')^{100}$. Then
+\[
+ 2(1+w\max(6,j/60))\le(13/2)\sum_{r=0}^{50}\frac{((v+g(v))\,693/1000)^r}{r!}.
+\]
+Here $0.693<\ln2$ follows by summing the first three terms of $2\sum_{j\ge0}3^{-2j-1}/(2j+1)$. The \suppfile{verify_digit_bound.py}{Python verifier} (\texttt{anc/verify\_digit\_bound.py}) implements the test.
+For $x\ge16$ use $B\le3^{2x}$ and compare the resulting quadratic bound at 16 and its logarithmic derivative thereafter.
+
+For $J>0$ distribute products over sums. There are at most $2^J$ terms $a_i3^{e_i}$, where pure powers have been taken out and each coefficient is a product of bounded atoms with defect at most $E$, or is $1$. Induction applies since $E\le x-2/3$. Even before carrying, the sum of coefficient digit sums satisfies the desired estimate, because
+\[
+ J+E-x\le6(x-E)/(B-6)\le g(x)-g(E).
+\]
+Apply this to a minimizing shift. Multiplication by $3^r+1$ for $3^r>n$ doubles the digit sum while increasing stable defect by strictly less than one, by multiplying shifted formulae. This proves nonattainment. The product of $3^{2^i}+1$ for $0\le i<j$ has digit sum $2^j$ and defect at most $j$, proving sharpness.
+\end{proof}
+
+For comparison, $2^{15}(3^{10}+1)$ costs at most $61$ and has digit sum $32$, giving a lower bound greater than $5.2484$ for the supremum. We give the computability argument below. First apply the proof at $N=3^Kn$ for $n>1$. If $K>0$, some raw exponent $e_i$ must be zero. Otherwise the formula can be divided by three at a saving of at least three. Indeed a marked power $3^r$ can be reduced at cost saving three, omitting a factor $3$ entirely in a product. In a product at least one factor has all exponents positive, and in a sum both do. An isolated $3$ saves only two, which suffices in each branch of a sum. The entire expression cannot be an isolated $3$. This contradicts minimality of $K$.
+
+There are at most $10D$ bounded nonpower atoms, since the least positive defect for nonunits is $2-3\log_3 2$ \cite{az}. Expanding the coefficients into digits therefore leaves a unit at a position at most $10D\log_3 B$. Each ternary carry decreases the count by two and moves a unit up just one place. Hence $K\ll2^D$ by the pre-carry estimate. Ternary Horner expansion gives $G+D\le s_3(n)$, completing the upper bounds.
+
+\subsection{Effective parameterization}
+For a defect budget $R$, freeze the smaller operand $b$ at every sum. It is at most $2\cdot3^{R/3}$ by the sum charge. Below value five use products of twos and threes, treating $1$ separately. All remaining sums and each two charge more than $1/10$ (for two nonunit operands the ratio is at least $6/5$). Flattening products therefore yields finitely many rooted trees with at most $10R$ edges, evaluated recursively as
+\begin{equation}\label{tree}
+ F_v=A_v3^{e_v}\prod_{w\text{ child of }v}(F_w+b_w).
+\end{equation}
+Here $A_v$ collects twos, $e_v\ge0$, and each edge costs $f(b_w)$, with $b_w=1$ in the restricted case. Empty products of value one cost zero only as omitted factors. Require $A_v3^{e_v}>1$ at leaves. The total cost is $3\sum e_v+C$ with fixed $C$. Every allowed evaluation gives a formula, possibly nonoptimal.
+
+For fixed trees the digit sum takes only finitely many values, each on an effectively Presburger definable set of parameters. Indeed expand the fixed coefficients into units. At each carry choose three equal affine exponents and replace them by one exponent increased by one. The number of steps is bounded by the initial unit count. At termination require no triple equal. All tests are linear.
+
+To compute the supremum in Theorem \ref{digit}, replace $g(x)$ by $\epsilon x/(1+x)$ for rational $0<\epsilon<1$ and use $B=\lceil6+6(1+x)^2/\epsilon\rceil$. The same induction works with prefactor the supremum of $s_3(n)2^{-\delta(n)}$ for $\delta(n)\le R$, since for sufficiently large effective $R$ the product bound above is below $2^x$ for $x>R$. Enlarge this prefactor to include every evaluation of the finite list for $R$, using formula cost in place of optimal cost. At fixed digit sum the ratio decreases weakly in each parameter, since $F_{\mathrm{root}}/3^{\sum e_v}$ does. Enumerate the finitely many coordinatewise minimal vectors by Dickson's lemma, testing exhaustion by Presburger decision. Include the ratio $1$ for stable unit cost. The resulting maximum lies between $2^{-\epsilon}$ times the desired supremum and that supremum, as ordinary and stable suprema agree by shifting.
+
+\section{Separated ternary digits}
+Consider $n=\sum_{i=0}^s a_i3^{k_i}$ with $s\ge1$, fixed positive $a_i$, $0=k_0<\cdots<k_s$. Ternary Horner expansion bounds the defect of every optimal formula for $3^hn$ independently of $h$ and the gaps. In \eqref{tree} the full monomial has exponent $S=\sum e_v$. Omitting one subtree gives exponent $S-\sum_{v\text{ in subtree}}e_v$. Each monomial occurs positively. Expanding coefficients and carrying shows that each exponent lies within a bounded distance of some $h+k_i$. Hence $S=h+k_s+O(1)$ and each subtree sum is a difference of two such positions up to a bounded integer. In particular the root parameter, obtained by subtracting child sums from $S$, is $h$ plus an affine function of the $k_i$.
+
+This gives a finite algorithm for all the normalized costs $f_h(n)-3k_s$. Enumerate the indicated offsets, recover every parameter by subtraction, impose nonnegativity and leaf bounds and test equality by carrying on both sides. The cost offsets are constant for each choice. All tests are linear, and only the lower bound on the root parameter involves $h$ after cancelling the common shift. In particular for two blocks the profile is eventually independent of $k_1$ uniformly in $h$, since $K$ is uniformly bounded.
+
+\begin{lemma}\label{two}
+Let $n=a3^k+b$ with positive $a,b$. Suppose an optimal formula for $3^hn$ has defect at most $R$. If
+\[
+ k>C(R+1)(2^R+\log(a+b)+1)
+\]
+for a sufficiently large absolute $C$, there are $u_{i+1}\mid u_i\mid a3^{k+h}$ and positive $b_i$ such that
+\[
+ b3^h=\sum b_i u_i,\qquad f(3^hn)\ge f(a3^{k+h})+\sum f(b_i).
+\]
+For $f=c_1$ all $b_i=1$.
+\end{lemma}
+\begin{proof}
+Use the digit proof with $B$ increased, if necessary, to $\lceil2\cdot3^{R/3}\rceil+1$. The smaller operand of each remaining sum is at most $2\cdot3^{R/3}$ by the sum charge. Treat it as a constant even when it is a power of three. This preserves the pre-carry digit count and moves raw exponents by at most $O((R+1)^2)$, since there are $O(R+1)$ sums and $\log B=O(R+1)$. The total number of units before carrying is $O(2^R)$ (if no sums remain, the product after stripping pure powers has only $O((R+1)^2)$ digits), and each coefficient spans $O((R+1)^2)$ places by the atom bound. Thus all raw exponents are in two intervals around $h,h+k$ of radius $W=O(2^R+\log(a+b)+1)$. Their contributions equal the two blocks separately, since no carry crosses the gap. In the flattened tree with bounded atoms collected into vertex coefficients, the least raw exponent is the root parameter (choose every small addend). The greatest is the sum of parameters. Some nonroot parameter exceeds $2W$ since there are $O(R+1)$ vertices. Every term using this power exceeds the least exponent by more than $2W$ and hence belongs to the upper block. Terms omitting it all belong to the lower block by comparison with the full term. Follow the path from this vertex to the root. Deleting all additions along it gives the upper block. The discarded addends are multiplied by successive products of the factors further up this path, giving exactly the asserted divisors and cost bound.
+\end{proof}
+
+\begin{corollary}\label{copy}
+For fixed $n>1$ and all sufficiently large $k$, uniformly in $h\ge0$,
+\[
+ f(3^hn(3^k+1))=f(3^hn)+3k+1.
+\]
+\end{corollary}
+\begin{proof}
+The product bound makes Lemma \ref{two} applicable. Put $B=3^hn$ and let $T$ be the value just before the first path addition. Then $Tu_1=3^kB$ and $B\ge u_1$, so $T\ge3^k$. Removing $T$ leaves a formula for $B$. Strict inequality costs at least $3k+1$ for $T$ alone. At equality $u_1=B$, forcing one addition of $1$ and no further additions. The multipliers cost at least $f(B)$ since $B>1$.
+\end{proof}
+
+\subsection{More than two blocks}
+Suppose $s\ge1$ and $a_s=1$. If distinct unordered pairs of indices, repetitions allowed, have sums of positions separated by a sufficiently large constant, then
+\[
+ f_h(n)=3k_s+\sum_{i<s}s_3(a_i).
+\]
+In fact every subformula's exponents translate into the full expansion by choosing one term at each surrounding product. Thus they form groups of bounded diameter separated by arbitrarily large gaps. At a product, two factors with multiple groups would give four sums forming a parallelogram, with both extremes separated from the middle terms. This contradicts the pair assumption. At a sum the smaller side is bounded. Delete it whenever it is below the highest group, stopping at single groups. The surviving highest group costs at least $3(h+k_s)$. Its single-group multipliers divide that power of three and hence are powers of three. The discarded terms therefore cost at least the digit sum of the lower part. Horner expansion gives equality.
+
+Without the pair assumption, take $m\ge2$ unit coefficients with widely separated positions from $0$ to $K'$. Then $f_*(n)\ge3K'+\lceil\log_2 m\rceil$. Indeed the same pruning retains the highest group at products by retaining both highest groups, since a lower choice loses more than the combined widths. The number of groups at a product is at most the product of the counts, and at a sum increases by at most one. Thus $j$ deletions allow at most $2^j$ groups. For $m=2^r$ equality requires every deleted summand to be one and every sum to join two single groups. All single groups retained in the highest product divide a power of three. The formula is therefore a power of three times $r$ binomials $3^{d_i}+1$, whose subset sums must be distinct. Conversely if the positions are exactly these distinct subset sums, the product attains equality already at shift zero.
+
+\section{Two separations}
+\begin{proof}[Proof of the delay and saving assertions of Theorem \ref{main}]
+Let $T$ grow, $t=\lfloor\epsilon T\rfloor$ with $\epsilon>0$ sufficiently small, and choose a prime
+\[
+ 3^{0.999T}<p<3^T,\quad p\equiv-1\pmod{3^t},\qquad b=(p+1)/3^t,
+\]
+with $2\lfloor\log_2 p\rfloor+s_2(p)\le3.97T$ and $s_3(b)\ge0.99(T-t)$. Indeed Maynard's lower bound \cite{may} with $x=3^T$, $q=3^t$, $x\ge q^8$, supplies $\gg_\epsilon 3^{T-3t/2}$ primes below $x$. At most $3^{0.999T-t}+1$ are too small. The binary and ternary tests discard $O(3^Te^{-cT})$ and $O(3^{T-t}e^{-c'(T-t)})$ candidates by the bounded independent digit tail bound, padding to full blocks and using $2.5\log_2 3<3.97$. Choose $\epsilon$ after these rates.
+
+Take $k=2^{10T}$ and $n=p3^k+b$. Binary Horner gives $c_1(p)\le3.97T$. Ternary Horner starting at $p$ gives defect below $4T$ for every shift. For $h<t$, $b3^h<p$, so all divisors in Lemma \ref{two} are powers of three. Thus
+\[
+ f_h(n)\ge3k+3\log_3 p+s_3(b)\ge3k+(3.987-0.99\epsilon)T.
+\]
+But $3^tn=p(3^{k+t}+1)+1$ gives $f_t(n)\le3k+3.97T+2$. Both conclusions follow since $\log\log n\asymp T$.
+\end{proof}
+
+\subsection{Ordinary and restricted complexity}
+The following example separates the compact sets of Arias de Reyna by the criterion in \cite[Section 4.2]{arias}.
+For all large $k$ and $n=73\cdot3^k+79$, every normalized cost is $3k+19$ in the ordinary model and $3k+20$ in the restricted model. Indeed $73=8\cdot9+1$ costs 13 even after stabilization. A cost of $12+3h$ for $73\cdot3^h$ would leave defect below both residual sum charges in the normalization of Section 2, forcing a product of twos and threes. Use $73(3^k+1)+6$ or Horner with $s_3(79)=7$ for the upper bounds.
+
+In particular the distinction persists under every shift. We do not need a numerical threshold for $k$, or a stability test at the particular exponent $21$ discussed in \cite{arias}.
+
+A saving would leave budget five for the $b_i$ in Lemma \ref{two}, or six unit additions in the restricted case. Some multiplier must contain 73 by digit sums. Take the least exponent $u$ on such a multiplier, necessarily $u\le h$. Dividing by $3^u$ gives $79\cdot3^{h-u}=73A+R$, with $s_3(A)\le6$ and $0\le R\le5$. Indeed the remaining terms have exponents at most $u$ by nesting, and in the ordinary model each remaining summand has cost at most four and hence value at most its cost. The remainders for $h-u=0,\ldots,6$ are $6,18,54,16,48,71,67$. At seven the quotient has ternary prefix $10020122$, of digit sum eight, retained at all later steps.
+
+\begin{proof}[Proof of the limsup in Theorem \ref{main}]
+Fix small $\epsilon>0$. Put $B=\lfloor(1-\epsilon)T\rfloor$, $L=\lfloor(1-\epsilon/2)T\rfloor$ and choose $b=3^M\in[T^2,3T^2)$. There is a prime $3^T<p<2\cdot3^T$ with
+\begin{align*}
+ c(p)&\le(3.556+\epsilon)T,\qquad s_3(p+b)>B,\\
+ b3^t\bmod p&>B\quad(0\le t\le T-M+L),\qquad
+ s_3(\lfloor3^{T+L}/p\rfloor)>B.
+\end{align*}
+For the first test use the block construction of Amano \cite[Theorem 4]{amano}. In radix $2^{15}3^{14}5$ its bounded digit costs have mean per ternary place below $3.556$. Padding to a full block range and allowing bounded initial cost gives $O_\epsilon(3^Te^{-c_\epsilon T})$ exceptions by the exponential tail bound. The second test has the same estimate by ternary digit counting. For the third, each positive $b3^t-r$, $0\le r\le B$, excludes at most two such primes, hence $O(T^2)$ in all. For the last, each quotient between $3^L/2-1$ and $3^L$ occurs on an interval of length $O(3^{T-L})$, and exponentially few as a fraction have digit sum at most $B$. Apply the prime number theorem.
+
+Put $k=2^T$ and $n=p3^k+p+b$. The expression $p(3^k+1)+b$ gives $c(n)\le3k+(3.556+\epsilon)T+1+3M$. If $(c_1)_*(n)\le3k+3\log_3p+B$, apply Lemma \ref{two} with $R=B$ at a minimizing shift. At most $B$ unit additions remain. As above, some multiplier contains $p$, and division at its least exponent gives $(p+b)3^t=pA+R'$ with $s_3(A)\le B$, $0\le R'\le B$. The remainder test forces $t>T-M+L$. But $A=3^t+\lfloor b3^t/p\rfloor$ has no carry into the leading digit and the second term retains the forbidden quotient prefix. This contradiction proves the assertion on letting $\epsilon$ tend to zero.
+\end{proof}
+
+\section{Polynomial values and decision procedures}
+Let $P$ have integer coefficients, degree $d$, positive leading coefficient and a negative coefficient. In either model,
+\[
+ \liminf_{k\to\infty}\frac{f_*(P(3^k))-3dk}{\log_2 k}
+ =\liminf_{k\to\infty}\frac{f(P(3^k))-3dk}{\log_2 k}=1.
+\]
+The lowest negative coefficient forces a borrow leaving $k-O(1)$ consecutive ternary twos. Apply Theorem \ref{digit}. For the reverse inequality choose a large fixed integer $A$ so $P=(X-A)Q+P(A)$ with $Q$ positive coefficientwise by synthetic division. Horner gives $f(Q(3^k))\le3(d-1)k+O(1)$. Choose $3^u>A$ and write $3^k-A=3^u(3^{k-u}-1)+(3^u-A)$. For $R_j=(3^j-1)/2$, the identities $R_{2j}=R_j(3^j+1)$ and $R_{2j+1}=3R_{2j}+1$ starting at $R_2,R_3$ give
+\[
+ c_1(3^j-1)\le3j+\lfloor\log_2 j\rfloor+s_2(j)-2.
+\]
+Take $k-u$ a power of two. For $3^j-1$ itself the excess over $3j+\log_2 j$ is eventually constant along $j=m2^r$ for fixed $m$. It is bounded below by the digit estimate and nonincreasing by the doubling factorization, with changes in integer steps. In the restricted model add the fixed constants by increments.
+
+For completeness, deciding $f(n)\le t$ or $f_*(n)\le t$ is fixed-parameter tractable in $r=\max(0,t-\lfloor3\log_3 n\rfloor)$. For stable cost try $h\ll2^r$ by Section 2. In \eqref{tree} enumerate tree types for budget $r+1$. Every full or omitted exponent is within a computably bounded distance of a nonzero digit position of $3^hn$, by the carry argument. The number of positions is bounded in terms of $r$ or the answer is negative. Enumerating these choices recovers all parameters, leaving polynomial-time evaluation in the input length with parameter-dependent overhead.
+
+Even for unrestricted binary inputs the stable decision belongs to $\mathrm{MA}$. Above a binary Horner bound accept immediately. Otherwise $r=O(\log n)$, so $h$ has polynomial bit length. In a witnessing tree each frozen summand has logarithm $O(r+1)$ and admits a formula of that size. The tree and all binary exponents have polynomial descriptions. Check costs and syntax deterministically, and equality to $3^hn$ by modular evaluation at a random prime. Indeed repeated squaring gives a circuit of polynomial size $s$, so a nonzero difference has at most $2^{O(s)}$ distinct prime divisors. Sample uniformly in a sufficiently long $O(s)$-bit interval until a prime is found, testing primality in polynomial time and rejecting on timeout after $O(s)$ trials. The prime number theorem makes both error probabilities arbitrarily small with suitable constants.
+
+\begin{thebibliography}{99}
+
+\bibitem{thesis} H. Altman, Integer Complexity, Addition Chains, and Well-Ordering, Ph.D. thesis, University of Michigan, 2014.
+
+\bibitem{low} H. Altman, Integer complexity: Representing numbers of bounded defect, Theoret. Comput. Sci. 652 (2016), 64--85.
+
+\bibitem{alg} H. Altman, Integer complexity: Algorithms and computational results, Integers 18 (2018), A45.
+
+\bibitem{az} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound, Integers 12A (2012), A1.
+
+\bibitem{amano} K. Amano, Integer complexity and mixed binary-ternary representation, LIPIcs 248 (2022), 29:1--29:16.
+
+\bibitem{arias} J. Arias de Reyna, Arithmetical self-similar compact sets, Integers 24 (2024), A21.
+
+\bibitem{may} J. Maynard, On the Brun--Titchmarsh theorem, Acta Arith. 157 (2013), 249--296.
+\end{thebibliography}
+\end{document}

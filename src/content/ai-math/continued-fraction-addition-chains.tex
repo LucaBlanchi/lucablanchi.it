@@ -1,0 +1,190 @@
+% date: 2026-12-30
+% subject: math.NT
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Optimality and Worst-Case Lengths of Continued Fraction Addition Chains}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\suppfile}[2]{#2}
+\begin{document}
+\title[Continued fraction addition chains]{Optimality and Worst-Case Lengths of Continued Fraction Addition Chains}
+\author{Luca Blanchi}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 11Y16; Secondary 11A55, 11K50}
+\keywords{Addition chains, continued fractions, Euclidean algorithm}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We determine the worst-case constants for dichotomic continued fraction chains, as conjectured by Brlek, Cast\'eran, Habsieger and Mallette. For extremal residual pairs the Euclidean quotients alternate between $7$ and $1$, up to exceptions of negligible total logarithmic weight. The total strategy, which optimizes over one auxiliary integer at a time, exceeds the shortest addition chain by a fixed positive proportion for almost all integers. We give upper and lower bounds for the size of the exceptional set and prove the geometric sum bound for Fermat's strategy conjectured by Bergeron, Berstel and Brlek.
+\end{abstract}
+\maketitle
+
+\section{Euclidean division and addition chains}
+An addition chain starts at $1$ and appends sums of two previous entries, possibly equal. Write $\ell(n)$ for the minimum number of additions needed to reach $n$. An efficient way to construct a chain is to choose an intermediate integer $b$, write $n=qb+r$, and compute $b$ and $r$ together by Euclid's algorithm. One can then follow a chain for $q$ scaled by $b$ and add $r$ if necessary.
+
+We use the conventions of Bergeron, Berstel and Brlek \cite{bbb}. A strategy prescribes a nonempty set of choices $2\le b<n$. Its length $h$ has initial values $h(2^j)=j$ for $j\ge0$ and $h(3)=2$. Otherwise $h(n)$ is the least allowed $L(n,b)$, where for $a=qb+r$, $0\le r<b<a$,
+\[
+ L(a,b)=h(q)+
+ \begin{cases}h(b)&r=0,\\1+L(b,r)&r>0.\end{cases}
+\]
+Put $L(a,0)=h(a)$. For $b>0$, with $g=\gcd(a,b)$ and Euclidean quotients $q_1,\ldots,q_j$ in order,
+\begin{equation}\label{cost}
+ L(a,b)=h(g)-1+\sum_{i=1}^j(1+h(q_i)),\qquad
+ \binom ab=M_{q_1}\cdots M_{q_j}\binom g0,\quad
+ M_q=\begin{pmatrix}q&1\\1&0\end{pmatrix}.
+\end{equation}
+All logarithms are binary unless a base is indicated or $\ln$ is used.
+
+The dichotomic strategy takes $b=\lfloor n/2^k\rfloor$ with $k=\lceil\lfloor\log n\rfloor/2\rceil$. Write $s,L_\sigma$ for its lengths. Brlek et al.\ \cite[p.~444]{brlek} proposed the periodic pattern $7,1$ for the worst case. We prove their two conjectured constants and describe how often a nearly extremal input can depart from this pattern. The two ratios are approximately $1.90369$ for a pair and $1.45184$ for a single output. We then consider the opposite question raised in \cite[pp.~35--36]{bbb}. How often can even the best choice at every division yield a shortest chain?
+
+\section{The worst case}
+Put $\rho=(9+\sqrt{77})/2$, the larger eigenvalue of $M_7M_1$, and $t=\rho^{1/6}$. The exponent reflects the cost $6$ of the period in \eqref{cost}.
+
+\begin{theorem}\label{worst}
+We have
+\[
+ \limsup_{a\to\infty}\max_{1<b<a}\frac{L_\sigma(a,b)}{\log a}
+ =\frac6{\log\rho},\qquad
+ \limsup_{n\to\infty}\frac{s(n)}{\log n}=\frac12+\frac3{\log\rho}.
+\]
+\end{theorem}
+
+A single linear form need only be an eigenform after a full period. To keep track of both possible starting points, set
+\[
+ \alpha=(\rho-1)^{-1},\quad \beta=(1+\alpha)/t,\quad\gamma=1/t,
+ \quad A=(1,\alpha),\quad B=(\beta,\gamma).
+\]
+Then $AM_1=tB$ and $BM_7=t^5A$. For $v=(x,y)^T$ with $x\ge y\ge0$ put $H(v)=\min(Av,Bv)$.
+
+\begin{lemma}\label{growth}
+For every $q\ge1$, $H(M_qv)\ge t^{1+s(q)}H(v)$.
+\end{lemma}
+\begin{proof}
+Normalize $x=1$ and put $u_*=(1-\beta)/(\gamma-\alpha)$. The minimum switches from $B$ to $A$ at $y=u_*$. Thus it suffices to compare each of $AM_q,BM_q$ with $t^{1+s(q)}H$ at $0,u_*,1$.
+
+Here are reproducible details for the initial range $1\le q<512$. Enclose the root of $t^{12}-9t^6+1$ by 80 bisections on $[7/5,3/2]$. For $u=0,u_*,1$ use respectively $h=\beta,1+\alpha u_*,1+\alpha$. Substitution with rational intervals gives
+\[
+ q+u+\alpha>t^{1+s(q)}h\quad(q\ne1),\qquad
+ \beta(q+u)+\gamma>t^{1+s(q)}h\quad(q\ne7).
+\]
+The two omitted comparisons follow from the identities above. The same test gives $1/7<u_*<1/2$, $\beta,\gamma<1$, $t^9<32$ and $3(t-1)>\gamma/\beta$. The accompanying \suppfile{verify_cf.py}{Python verifier} (\texttt{anc/verify\_cf.py}) performs these comparisons.
+
+Suppose the lemma holds below $n\ge512$. Then $s(g)\le\log_t g$ for $g<n$. Indeed for $g\ge3$ apply the lemma to $(1,0)^T$ to obtain $t^{s(g)}\le(g+\gamma/\beta)/t\le g$. The cases $1,2$ are immediate. For $0<b<a<n$, iteration in \eqref{cost} now gives
+\[
+ L_\sigma(a,b)\le\log_t g-1+\log_t\frac{H((a,b)^T)}{\beta g}
+ \le\log_t a,
+\]
+since $1+\alpha=t\beta$. This also holds for $b=0$.
+
+At the dichotomic split write $a=\lfloor n/2^k\rfloor$. Since $a\ge2^{k-1}$, the quotient is $2^k$ or $2^k+1$, of cost $k$ or $k+1$ respectively (split $2^k+1$ at a power of two). Hence
+\begin{equation}\label{split}
+ s(n)\le k+2+\log_t a\le\log_t n-2,
+\end{equation}
+as $k\ge5$ and $\log_t2>9/5$. Powers of two satisfy the same bound. Both forms at $M_nv$ are at least $\beta nx$, whereas $H(v)\le t\beta x$. Thus the growth factor is at least $n/t\ge t^{1+s(n)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{worst}]
+The pair bound now holds without restriction. The first inequality of \eqref{split} gives $s(n)\le(1+\log_t2)(\log n)/2+O(1)$. Conversely take $(a,b)^T=(M_7M_1)^j(2,1)^T$. Then $\log a=j\log\rho+O(1)$ and $L_\sigma(a,b)=6j+O(1)$. For $m=\lfloor\log a\rfloor$, the integer $n=2^ma+b$ has $\lfloor\log n\rfloor=2m$ since $b<a/7<2^m$. Thus $s(n)=m+1+L_\sigma(a,b)$, proving both lower bounds.
+\end{proof}
+
+\begin{corollary}
+As $a\to\infty$, the ratio $L_\sigma(a,b)/\log a$ converges to the upper constant precisely when
+\[
+ \log g+\sum_{q_i\notin\{1,7\}}\log(q_i+1)
+ +\#\{i<j:q_i=q_{i+1}\in\{1,7\}\}=o(\log a).
+\]
+For single inputs apply this test to the residual pair after the first division.
+\end{corollary}
+\begin{proof}
+Sum the nonnegative losses $\log_t(H(M_qv)/H(v))-1-s(q)$ from right to left in \eqref{cost}. Their sum plus $\log_t g-s(g)$ is $\log_t a-L_\sigma(a,b)+O(1)$. For large $q$ the loss is comparable to $\log q$ by \eqref{split}, and strictness gives a positive minimum for each remaining $q\ne1,7$ (for $q\ge512$ use $k(\log_t2-1)>4$). The gcd term is likewise comparable to $\log g$ up to bounded error. For $1$ equality requires $y/x\le u_*$ and for $7$ it requires $y/x\ge u_*$. The output ratios lie in $[1/2,1]$ and $[1/8,1/7]$ respectively. Hence alternation costs nothing after the first letter, and each repetition costs at least a positive constant by compactness. Each run starts with bounded loss. For single inputs the discarded quotient contributes $k+O(1)$ to the cost, with $\log a=k+O(1)$ for the residual pair. A zero remainder gives $g=a$.
+\end{proof}
+
+\subsection{Mean square}
+Using the series for the mean in \cite[Theorem 2]{brlek}, we obtain
+\[
+ \sum_{n\le X}(s(n)-C\log n)^2\ll X\ln(2X),\qquad
+ C=\frac12+\frac{6\ln2}{\pi^2}\sum_{q\ge1}(1+s(q))\ln\frac{(q+1)^2}{q(q+2)}.
+\]
+Indeed the mean and variance estimates of Baladi and Vall\'ee \cite[Theorem 3(b)]{bv} apply to the moderate cost $1+s(q)=O(\ln(q+1))$. Over coprime pairs $0<b<a\le Y$ the sum of quotient costs has mean $\mu\ln Y+O(1)$ and variance $O(\ln(2Y))$, with $\mu=(2C-1)/\ln2$. By \eqref{cost} the sum of $(L_\sigma(a,b)-\mu\ln Y)^2$ over pairs of gcd $g$ is $O((Y/g)^2(\ln(2Y)+\ln^2 g))$. Sum over $g$. On a dyadic block of fixed $\lfloor\log n\rfloor$ take $Y=2^{k+1}$. Each residual pair occurs at most twice since $2^k\le2a$. The $O(Y)$ zero remainders contribute $O(Y\ln^2Y)$. Now use $s(n)=k+L_\sigma(a,r)+O(1)$ and sum over blocks.
+
+\section{How often is a continued fraction chain optimal?}
+Write $h_*$ for the length of the total strategy, allowing any single auxiliary integer at each step. This restriction matters. The $m$-ary strategy of \cite[Theorem 2]{bbb} uses several simultaneous auxiliaries and achieves asymptotic ratio one. Let $N(m,u)$ count $2^m\le n<2^{m+1}$ with $h_*(n)\le m+u$, and $E(m)$ those with $h_*(n)=\ell(n)$.
+
+\begin{theorem}
+Uniformly for integers $1\le u\le m/2$,
+\[
+ \log N(m,u)\asymp u\log(m/u),\]
+\[
+ (1/2-o(1))\log^2m\le\log E(m)\ll m\log\log m/\log m.
+\]
+For almost all $n$, $h_*(n)>1.005\,\ell(n)$.
+\end{theorem}
+\begin{proof}
+Expand \eqref{cost} recursively into products and continuants. For the reversed quotients $u_1,\ldots,u_j$ we have $a=gK_j$, with $K_0=1$, $K_1=u_1\ge2$ and $K_i=u_iK_{i-1}+K_{i-2}$. Use $3=K_2(2,1)$ and leaves $2^e$, including $1$. The length is the sum of leaf exponents plus $B$, the sum of $j-1$ over continuants of arity $j\ge2$. For $\phi=(1+\sqrt5)/2$,
+\[
+ K_j/(u_1\cdots u_j)\le\phi^{j-1}
+\]
+by the Fibonacci recurrence inequality for the ratios and the initial bounds $1,3/2$. Consequently $B\le(h_*(n)-\log n)/(1-\log\phi)$.
+
+Flatten adjacent products and combine power-of-two children of each product. The sum of product arities minus one per product is at most the number of continuant nodes, hence at most $B$. There are at most $2B+1$ leaves and $4B+1$ vertices. Plane trees with three vertex types therefore give at most
+\[
+ O(12^{4b+1})\binom{m+u+2b+1}{2b+1},\qquad b=\lfloor u/(1-\log\phi)\rfloor,
+\]
+possibilities by distributing the leaf exponents. The binary method supplies $\binom mu$ inputs. This proves the first estimate. For $u=\lfloor m/100\rfloor$ the upper bound is $O(2^{0.9m})$ by $b<0.033m$ and $\binom nk\le(en/k)^k$. Brauer's bound $\ell(n)\le m+O(m/\log m)$ \cite{brauer} gives the density assertion and the upper bound for $E$.
+
+For the other direction put $r=\lfloor(\log m)/2-3\log\log m\rfloor$, $d=2r+3$, $M=\lfloor(m-1)/(rd)\rfloor$. Choose two independent uniform vectors $x,y\in\{1,\ldots,M\}^r$. Consider
+\[
+ U=2^{m-d\sum x_i}\prod_i(1+2^{dx_i}),\qquad
+ V=3\cdot2^{m-1-d\sum y_i}\prod_i(1+2^{dy_i}).
+\]
+Both lie in the block for large $m$ since $(1+2^{-d})^r=1+o(1)$. Exact division and the binary method give costs at most $m+r,m+r+1$. Among the $2^{2r}$ subset sums of the combined list the expected number of colliding pairs is at most $2^{4r}/(2M)=o(2^{2r})$, by conditioning on all but one coordinate. With probability tending to one almost all sums occur once. In the product after removing the initial shift, each such sum contributes a separate digit $3$ in base $2^d$, since even $3\cdot2^{2r}<2^d$. Thus the binary weight $s_2(UV)$ is at least $(2-o(1))2^{2r}$. Sch\"onhage's bound \cite{sch} gives
+\[
+ \ell(UV)\ge\log(UV)+\log s_2(UV)-2.13>2m+2r-1.
+\]
+Saving a step on each factor would contradict this by concatenation. Independence implies at least one family attains its stated cost on a proportion $1-o(1)$ of vectors. Each value has at most $r!$ preimages. Strip the shift and the known factor $3$ if present. In the resulting polynomial in $2^d$ no carries occur, so the least positive exponent identifies a factor which can be divided out repeatedly. Taking logarithms of $(1-o(1))M^r/r!$ proves the claim.
+\end{proof}
+
+\section{Fermat's strategy}
+Allow shifts by powers of two, that is, auxiliary values $\lfloor N/2^{2^j}\rfloor\ge2$. Its length $F$ is bounded by the binary length $w(t)=\lfloor\log t\rfloor+s_2(t)-1$ at input $t$. A related geometric sum construction appears in \cite{duboc} for another continued fraction method. Here the initial auxiliary value must come from an allowed shift. The following gives the conjecture of \cite[p.~35]{bbb} for $d=1$.
+
+\begin{proposition}
+For $d$ a power of two and $t\ge1$,
+\[
+ F(Q_{d,t})\le d(t-1)+w(t),\qquad Q_{d,t}=\sum_{i=0}^{t-1}2^{di}.
+\]
+\end{proposition}
+\begin{proof}
+Induct on $t$, starting with the binary bound for $t\le2$. If $t=2p$ is a power of two, shifting by $dp$ gives exact division by $Q_{d,p}$ with quotient $2^{dp}+1$, costing at most $dp+1$. Otherwise write $t=pm$ with $p$ a power of two and $m\ge3$ odd. The same shift gives
+\[
+ Q_{d,t}=2^{dp}Q_{d,t-p}+Q_{d,p},\qquad Q_{d,t-p}=Q_{d,p}Q_{dp,m-1}.
+\]
+The cost is at most $dp+1+F(Q_{d,p})+F(Q_{dp,m-1})$. Apply induction and $w(t)=w(p)+1+w(m-1)$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{bv} V. Baladi and B. Vall\'ee, Euclidean algorithms are Gaussian, J. Number Theory 110 (2005), 331--386.
+
+\bibitem{bbb} F. Bergeron, J. Berstel and S. Brlek, Efficient computation of addition chains, J. Th\'eor. Nombres Bordeaux 6 (1994), 21--38.
+
+\bibitem{duboc} F. Bergeron, J. Berstel, S. Brlek and C. Duboc, Addition chains using continued fractions, J. Algorithms 10 (1989), 403--412.
+
+\bibitem{brauer} A. Brauer, On addition chains, Bull. Amer. Math. Soc. 45 (1939), 736--739.
+
+\bibitem{brlek} S. Brlek, P. Cast\'eran, L. Habsieger and R. Mallette, On-line evaluation of powers using Euclid's algorithm, RAIRO Inform. Th\'eor. Appl. 29 (1995), 431--450.
+
+\bibitem{sch} A. Sch\"onhage, A lower bound for the length of addition chains, Theoret. Comput. Sci. 1 (1975), 1--12.
+\end{thebibliography}
+\end{document}
