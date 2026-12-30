@@ -27,7 +27,7 @@
 \keywords{Integer complexity, stable defect, generalized integer complexity, digit sums}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-Let $c(n)$ be the least number of ones needed to write $n$ using addition and multiplication. How much smaller than $c(n)$ can $c(3^hn)-3h$ be? The maximum saving and the first shift attaining it are both $O(2^D)$, where $D$ is the stable defect of $n$. Both exceed a constant times $\log\log n$ along the same sequence, even if additions are restricted to increments by one. In Zhang's model, where every leaf is a fixed integer $b\ge2$ and shifts are by powers of $b$, savings of order $2^D$ occur at every prescribed positive delay. For prime powers the delay can grow exponentially in $D$. The key observation is that in an optimal formula of small defect for an integer with two widely separated blocks of digits, the additions supplying the lower block lie on a single path. We also show that restricting addition to increments can increase the stable cost by an unbounded amount. In Zhang's model we improve the logarithmic bounds and disprove the conjectured formulas for powers of six and ten.
+Let $c(n)$ be the least number of ones needed to express $n$ by addition and multiplication. We show that the total decrease of $c(3^hn)-3h$ and the first index at which it reaches its minimum are both unbounded, answering a question of Altman. Both are $O(2^D)$ in the stable defect $D$, and both exceed a constant times $\log\log n$ along the same sequence. These bounds persist when only additions of one are allowed, although this restriction can increase the stable cost by an unbounded amount. The proof traces the lower of two widely separated digit blocks along a single path in an optimal formula. In Zhang's model with base $b$, savings of order $2^D$ occur at every prescribed positive delay. For prime powers $b$ the delay can grow exponentially in $D$. We also improve Zhang's logarithmic bounds and disprove his conjectured formulas for powers of six and ten.
 \end{abstract}
 \maketitle
 
@@ -60,6 +60,8 @@ Moreover
 This answers the unboundedness and upper bound parts of Altman's Question 5.1.11 \cite{thesis}, also posed in \cite[Question 2]{alg}. The last inequality shows that restricting addition to increments can change even the stable cost by an unbounded amount. We also give an explicit family separating the compact sets of Arias de Reyna \cite{arias}.
 
 Altman also asked for the natural density of unstable integers, those with $K(n)>0$. This remains open. The companion paper \cite{counting} determines how often instability occurs among integers of bounded stable defect.
+
+Altman and Arias de Reyna \cite[references 6 and 8]{aa} list work in preparation on other bases and on the complexity of $q3^k+r$. Here we use Zhang's convention of counting copies of the base itself.
 
 Zhang's Question 3 asks about eventual stability, which follows from monotonicity and integrality \cite{stable}. The saving can be exponentially large in the stable defect even if the very first shift realizes it in full.
 
@@ -125,7 +127,13 @@ Apply the estimate at $b^Kn$ to obtain the stable digit bound. It remains to con
 \emph{Classical shifts.}
 Take $N=3^Kn$ for $n>1$. Use the same expansion, with a single term if $J=0$. If $K>0$, some raw exponent $e_i$ (before expanding bounded coefficients) must be zero. Otherwise the formula can be divided by three at a saving of at least three. Indeed a marked power $3^r$ can be reduced at cost saving three, omitting a factor $3$ entirely in a product. In a product at least one factor has all exponents positive, and in a sum both do. An isolated $3$ saves only two, which suffices in each branch of a sum. The entire expression cannot be an isolated $3$. This contradicts minimality of $K$.
 
-There are at most $10D$ bounded nonpower atoms, since the least positive defect for nonunits is $2-3\log_3 2$ \cite{az}. Expanding the coefficients into digits therefore leaves a unit at a position at most $10D\log_3 B$. Each ternary carry decreases the count by two and moves a unit up just one place. Hence $K\ll2^D$ by the pre-carry estimate. For $n=1$ the first minimizing shift is one.
+There are at most $10D$ bounded nonpower atoms, since the least positive defect for nonunits is $2-3\log_3 2$ \cite{az}. Expanding the coefficients into digits therefore leaves a unit at a position at most $10D\log_3 B$. Each ternary carry decreases the count by two and moves a unit up just one place. Following this unit through the carries gives the explicit bounds
+\[
+ K\le 10D\log_3 B+\frac{13}{2\sqrt2}\,2^D,\qquad
+ \Delta\le\frac{13}{\sqrt2}\,2^D-D,
+ \qquad B=\lceil6+12(1+D)^2\rceil.
+\]
+To bound $K$ before computing the stable cost, replace $D$ throughout its upper bound by $\delta(n)$ or by $s_3(n)$. For $n=1$ the first minimizing shift is one.
 
 \emph{Shifts in Zhang's model.}
 At the first minimizing shift $K>0$ the formula cannot be divided by $b$ saving a leaf. In any such formula with $j$ sums the least exponent in the full expansion is at most $\max(1,j)$. At a sum one child must resist division, since dividing both would save two leaves. At a product both must, neither can be a leaf, and both must contain sums, so induction adds the bounds. Replacing the small factors by coefficient digits raises a selected minimum by at most $(D/\kappa)\log_b B$ after accounting for pure powers. The remaining $O_b(2^D)$ units need at most that many carries to reach positions at least $K+\max\{j:b^j\mid n\}$. This proves the claim. Using the full expansion alone gives the effective bound $K\le1+j+2^j$ with $j=\lfloor\delta(n)/\kappa\rfloor$.
@@ -166,14 +174,16 @@ Write $E$ for the greatest raw exponent and call $E-e$ the loss of a term with e
 \]
 The two groups supply exactly the upper and lower blocks, respectively, since no carry bridges the gap.
 
-At a product, losses add. Any one factor's loss occurs globally by choosing maximal terms in the other factors. Two losses in the first interval cannot sum to the second, and two losses in the second would exceed the maximum. These assertions follow from the hypothesis on $k$ with $C_b$ large enough. Thus at a product meeting both blocks precisely one factor meets both, and the other factors preserve block membership. At a sum meeting both, the frozen addend has exponent zero locally and hence maximal local loss. It belongs to the lower block.
+Along the descent from the root, complete each local term by choosing maximal terms in the surrounding factors and the larger operand at every ancestor sum. This preserves its loss, since the frozen operand has raw exponent zero. Thus every local loss belongs to one of the two intervals.
+
+At a product, losses add. The gap hypothesis gives $k>A+B'+3W$ and $k>2B'-A+3W$. The first inequality prevents two small losses from adding to a large one. The second makes the sum of two large losses impossible. Hence precisely one factor of a mixed product meets both blocks, and the other factors preserve block membership. At a mixed sum the frozen addend has maximal local loss and belongs to the lower block.
 
 Starting at the root, descend into the unique mixed factor at products, and delete the frozen addend at sums until only the upper block remains. At each step complete terms by maximal choices in the surrounding factors. The deleted addends $d_i$ contribute with multipliers $P_i$ given by all surrounding factors. In order from the innermost deletion outwards these multipliers form the stated divisibility chain. The retained formula gives the cost inequality.
 \end{proof}
 
 \subsection{Copying a block in the classical models}
 Here $f=c$ or $c_1$. We use $s_3(u)\le c(u)$, since $s_3(u)\le2(1+\log_3 u)$ for $u\ge9$ and direct inspection suffices below nine.
-For ordinary complexity and stable $n>1$, the eventual identity below follows from Altman and Arias de Reyna \cite[Theorem 1.18(2)]{aa} with $a=3$, $b=n$ and exponent $k-1$. The two-block estimate preserves the entire sequence even when $n$ is unstable and gives a threshold that can be iterated.
+For ordinary complexity, Altman and Arias de Reyna \cite[Corollary 5.4(3)]{aa} give the identity below for all sufficiently large $k$ and $h\ge K(n)$, by taking $a=1$ and $b=n$ in their notation. We include the shifts before stabilization and give a quantitative threshold that allows iteration.
 
 \begin{corollary}\label{copy}
 For $n>1$ and $k>2\log_3 n+C'2^{\delta(n)}$, uniformly in $h\ge0$,
@@ -232,7 +242,7 @@ Let $T$ grow, $t=\lfloor\epsilon T\rfloor$ with $\epsilon>0$ sufficiently small,
 \[
  3^{0.999T}<p<3^T,\quad p\equiv-1\pmod{3^t},\qquad b=(p+1)/3^t,
 \]
-with $2\lfloor\log_2 p\rfloor+s_2(p)\le3.97T$ and $s_3(b)\ge0.99(T-t)$. Indeed Maynard's lower bound \cite{may} with $x=3^T$, $q=3^t$, $x\ge q^8$, supplies $\gg_\epsilon 3^{T-3t/2}$ primes below $x$. At most $3^{0.999T-t}+1$ are too small. The binary and ternary tests discard $O(3^Te^{-cT})$ and $O(3^{T-t}e^{-c'(T-t)})$ candidates by the bounded independent digit tail bound, padding to full blocks and using $2.5\log_2 3<3.97$. Choose $\epsilon$ after these rates.
+with $2\lfloor\log_2 p\rfloor+s_2(p)\le3.97T$ and $s_3(b)\ge0.99(T-t)$. Indeed Maynard's lower bound \cite[Theorem 2]{may} with $x=3^T$, $q=3^t$, $x\ge q^8$, supplies $\gg_\epsilon 3^{T-3t/2}$ primes below $x$. At most $3^{0.999T-t}+1$ are too small. The binary and ternary tests discard $O(3^Te^{-cT})$ and $O(3^{T-t}e^{-c'(T-t)})$ candidates by the bounded independent digit tail bound, padding to full blocks and using $2.5\log_2 3<3.97$. Choose $\epsilon$ after these rates.
 
 Take $k=2^{10T}$ and $n=p3^k+b$. Binary Horner gives $c_1(p)\le3.97T$. Ternary Horner starting at $p$ gives defect below $4T$ for every shift. For $h<t$, $b3^h<p$, so all multipliers in Lemma \ref{two} are powers of three. Thus
 \[
@@ -242,10 +252,13 @@ But $3^tn=p(3^{k+t}+1)+1$ gives $f_t(n)\le3k+3.97T+2$. Both conclusions follow s
 \end{proof}
 
 \subsection{Ordinary and restricted complexity}
-The following example separates the compact sets of Arias de Reyna by the criterion in \cite[Section 4.2]{arias}.
-For all large $k$ and $n=73\cdot3^k+79$, every normalized cost is $3k+19$ in the ordinary model and $3k+20$ in the restricted model. Indeed $73=8\cdot9+1$ costs 13 even after stabilization. A cost of $12+3h$ for $73\cdot3^h$ would leave defect below both residual sum charges in the normalization of Section 2, forcing a product of twos and threes. Use $73(3^k+1)+6$ or Horner with $s_3(79)=7$ for the upper bounds.
+Arias de Reyna \cite[Section 4.2]{arias} proposed $73\cdot3^k+79$ to distinguish two compact sets associated with integer complexity and reported the ordinary cost $3k+19$ for large $k$. We show that this cost is stable and determine the restricted cost at every shift. For all sufficiently large $k$, if $n=73\cdot3^k+79$, then for every $h\ge0$,
+\[
+ c(3^hn)-3h=3k+19,\qquad c_1(3^hn)-3h=3k+20.
+\]
+Indeed $73=8\cdot9+1$ costs 13 even after stabilization. A cost of $12+3h$ for $73\cdot3^h$ would leave defect below both residual sum charges in the normalization of Section 2, forcing a product of twos and threes. Use $73(3^k+1)+6$ or Horner with $s_3(79)=7$ for the upper bounds.
 
-In particular the distinction persists under every shift. We do not need a numerical threshold for $k$, or a stability test at the particular exponent $21$ discussed in \cite{arias}.
+This separates the two sets by the criterion in \cite[Section 4.2]{arias}. The argument does not decide the particular case $k=21$ discussed there.
 
 A saving would leave budget five for the $d_i$ in Lemma \ref{two}, or six unit additions in the restricted case. Some multiplier must contain 73 by digit sums. Take the least exponent $u$ on such a multiplier, necessarily $u\le h$. Dividing by $3^u$ gives $79\cdot3^{h-u}=73A+R$, with $s_3(A)\le6$ and $0\le R\le5$. Indeed the remaining terms have exponents at most $u$ by nesting, and in the ordinary model each remaining summand has cost at most four and hence value at most its cost. The remainders for $h-u=0,\ldots,6$ are $6,18,54,16,48,71,67$. At seven the quotient has ternary prefix $10020122$, of digit sum eight, retained at all later steps.
 
@@ -256,7 +269,7 @@ Fix small $\epsilon>0$. Put $B=\lfloor(1-\epsilon)T\rfloor$, $L=\lfloor(1-\epsil
  b3^t\bmod p&>B\quad(0\le t\le T-M+L),\qquad
  s_3(\lfloor3^{T+L}/p\rfloor)>B.
 \end{align*}
-For the first test use the block construction of Amano \cite[Theorem 4]{amano}. In radix $2^{15}3^{14}5$ its bounded digit costs have mean per ternary place below $3.556$. Padding to a full block range and allowing bounded initial cost gives $O_\epsilon(3^Te^{-c_\epsilon T})$ exceptions by the exponential tail bound. The second test has the same estimate by ternary digit counting. For the third, each positive $b3^t-r$, $0\le r\le B$, excludes at most two such primes, hence $O(T^2)$ in all. For the last, each quotient between $3^L/2-1$ and $3^L$ occurs on an interval of length $O(3^{T-L})$, and exponentially few as a fraction have digit sum at most $B$. Apply the prime number theorem.
+The first bound holds for every such prime once $T$ is large. Indeed Konyagin and Oganesyan \cite[Theorem 1]{ko} give $c(n)\le(C_{\mathrm{avg}}+o(1))\ln n$ with Amano's constant \cite[Theorem 4]{amano}, where $C_{\mathrm{avg}}\ln 3<3.556$. The second test excludes $O(3^Te^{-c_\epsilon T})$ candidates by ternary digit counting. For the third, each positive $b3^t-r$, $0\le r\le B$, excludes at most two such primes, hence $O(T^2)$ in all. For the last, each quotient between $3^L/2-1$ and $3^L$ occurs on an interval of length $O(3^{T-L})$, and exponentially few as a fraction have digit sum at most $B$. Apply the prime number theorem.
 
 Put $k=2^T$ and $n=p3^k+p+b$. The expression $p(3^k+1)+b$ gives $c(n)\le3k+(3.556+\epsilon)T+1+3M$. If $(c_1)_*(n)\le3k+3\log_3p+B$, apply Lemma \ref{two} with $R=B$ at a minimizing shift. At most $B$ unit additions remain. As above, some multiplier contains $p$, and division at its least exponent gives $(p+b)3^t=pA+R'$ with $s_3(A)\le B$, $0\le R'\le B$. The remainder test forces $t>T-M+L$. But $A=3^t+\lfloor b3^t/p\rfloor$ has no carry into the leading digit and the second term retains the forbidden quotient prefix. This contradiction proves the assertion on letting $\epsilon$ tend to zero.
 \end{proof}
@@ -500,7 +513,7 @@ Even for unrestricted binary inputs the stable decision belongs to $\mathrm{MA}$
 
 \bibitem{alg} H. Altman, Integer complexity: Algorithms and computational results, Integers 18 (2018), A45.
 
-\bibitem{aa} H. Altman and J. Arias de Reyna, Integer complexity: Stability and self-similarity, Int. J. Number Theory 22 (2026), 1281--1326. Theorem numbering as in \href{https://arxiv.org/abs/2111.00671}{arXiv:2111.00671}.
+\bibitem{aa} H. Altman and J. Arias de Reyna, Integer complexity: Stability and self-similarity, Int. J. Number Theory 22 (2026), 1281--1326. Numbering as in \href{https://arxiv.org/abs/2111.00671}{arXiv:2111.00671}.
 
 \bibitem{az} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound, Integers 12A (2012), A1.
 

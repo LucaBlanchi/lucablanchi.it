@@ -26,12 +26,14 @@
 \keywords{Integer complexity, low-defect polynomials, rooted trees, stabilization}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We determine the leading term in the number of integers of complexity defect at most $D$, both before and after stabilization. For classical integer complexity at an integer threshold $D=d$ the coefficient of $(\log_3 X)^{d+1}$ is $(d+1)^{d-2}/(d!)^2$, as conjectured by Altman and Zelinsky. The same coefficient occurs for increments by one and, with $\log_b X$ in place of $\log_3 X$, in Zhang's model with any fixed base $b$. At nonintegral thresholds the coefficient includes a count of vertex labels, correcting one range in the conjectured formula for ordinary complexity. Recovering the tree of a formula from its digits also reveals a difference between the models. Among inputs up to $X$ of stable defect at most a fixed integer $d\ge3$, the proportion whose cost decreases after normalization is of order $(\log X)^{-3}$ in both classical models and is asymptotic to $(d-1)/\log_b X$ in Zhang's model.
+Let $c(n)$ be the least number of ones needed to express $n$ by addition and multiplication. Its defect is $c(n)-3\log_3 n$. For each fixed integer $d\ge0$ we prove that the number of integers up to $X$ of defect at most $d$ is asymptotic to $(d+1)^{d-2}(\log_3 X)^{d+1}/(d!)^2$, as conjectured by Altman and Zelinsky. We determine the leading constant for every real threshold, correcting one range of their conjecture. The same asymptotic holds after stabilization and when addition is restricted to increments by one. The proof recovers a rooted tree from the digits of a typical integer of bounded defect. This also gives a count of unstable integers, whose normalized cost drops under multiplication by a power of three. Among integers of stable defect at most a fixed integer $d\ge3$, their proportion is of order $(\log X)^{-3}$. In Zhang's model with base $b$, the integral thresholds give the same leading constants in base $b$, but the unstable proportion is asymptotic to $(d-1)/\log_b X$.
 \end{abstract}
 \maketitle
 
 \section{Counting by defect}
-The complexity of a positive integer is the least number of ones needed to express it by addition and multiplication. Altman and Zelinsky \cite{az} showed that the count at bounded defect has order $(\log X)^{\lfloor D\rfloor+1}$. They conjectured leading constants for integral thresholds \cite[Conjecture 8.7]{draft} and, in a longer draft \cite[Section 12]{longdraft}, for all real thresholds and for leaders. They also outlined a count by labelled trees, using Cayley's formula and automorphism groups. We follow this approach, using low-defect polynomials \cite{low} and their trees \cite{aa}. Two difficulties remain. Distinct trees might produce the same integers, and even a single tree may count its values repeatedly. We show that, to leading order, both multiplicities are accounted for by tree isomorphisms.
+The complexity of a positive integer is the least number of ones needed to express it by addition and multiplication. Altman and Zelinsky \cite{az} showed that the count at bounded defect has order $(\log X)^{\lfloor D\rfloor+1}$. They conjectured leading constants for integral thresholds \cite[Conjecture 8.7]{draft} and, in a longer draft \cite[Section 12]{longdraft}, for all real thresholds and for leaders. Their proposed count uses labelled trees, Cayley's formula and automorphism groups. In particular, they conjectured a generic multiplicity for a fixed tree and proved bounds for it \cite[Conjecture 12.6 and Proposition 12.7]{longdraft}. Altman and Arias de Reyna \cite[reference 7]{aa} also list a manuscript by Altman on refined counts as work in preparation.
+
+We use low-defect polynomials \cite{low} and their trees \cite{aa}. For the trees contributing to the leading term we recover both the tree and its parameters from the digits of the integer, up to isomorphism, outside a set of lower order. This accounts at once for repetitions within a tree and coincidences between different trees.
 
 We consider three costs $c$, always charging separately for repeated subformulae. In the classical models use ones, allowing all sums or only increments by one. Set $(b,a)=(3,3)$. In Zhang's model \cite{zhang} use copies of a fixed integer $b\ge2$ and arbitrary sums and products, on positive multiples of $b$. Set $a=1$. In each case put
 \[
@@ -136,7 +138,7 @@ Order nonroot vertices by ancestry, ancestors first. Expansion of $G_{\mathrm{ro
 \]
 where $W$ exceeds three times the maximum coefficient digit length. Each costs $O_D(L^{d-1})$ vectors for $d\ge1$, by fixing all but one coordinate. The digit blocks now identify their starting positions and coefficients uniquely, since the latter are indivisible by $b$ and internal gaps are shorter than the gaps between blocks.
 
-Suppose two separated representations agree. They have equal $H$, and some bijection of ideals preserves positions and coefficients. For each possible bijection the position equations form a linear system in $t,t'$. Each list of ideal vectors spans $\mathbb R^d$, by successive differences along a maximal chain. Thus either the projection to $t$ is lower dimensional, costing $O_D(L^{d-1})$ more vectors, or the system gives an invertible linear correspondence. In the latter case its transpose or inverse transpose, according to direction, identifies the two polytopes spanned by the ideal vectors.
+Suppose two separated representations agree. They have equal $H$, and some bijection of ideals preserves positions and coefficients. Fix such a bijection and let $U,V$ have as rows the corresponding ideal vectors in matching order. The position equations are $Ut=Vt'$. Both matrices have rank $d$, by successive differences along a maximal chain. If their column spaces differ, the admissible $t$ lie in a proper linear subspace, costing $O_D(L^{d-1})$ vectors. There are only boundedly many bijections to consider. Otherwise $V=UA$ for an invertible matrix $A$, so $A^{\mathsf T}$ maps the first ideal polytope onto the second.
 
 Each ideal vector is a vertex since all coordinates are zero or one. Incomparable ideals cannot span an edge, because their sum equals the sum of the intersection and union vectors. Ideals differing by one element do span an edge by fixing all other coordinates. Orient the edges by increasing block position. Positivity of $t$ makes every edge respect inclusion, and every cover occurs. Thus reachability recovers inclusion. The join-irreducible ideals are precisely the principal ideals, so we recover the forest, and adjoining the root recovers the tree. The empty coefficient gives the root label and successive coefficient ratios and position differences recover the other labels and parameters.
 
@@ -147,7 +149,9 @@ The logarithm of the value differs from $H+\sum t_v$ by $O_D(1)$. Each labelled 
 \section{Positive stabilization indices}
 Assume $d\ge1$. At fixed valuation $H$ the preceding errors are $O_D(L^{d-1})$. Indeed the root exponent before division is bounded by $H+K$, leaving at most $d-1$ free parameters in each exceptional family. Any improvement on \eqref{cost} after shifting saves at least one, so the resulting stable defect is at most $D-1$, also accounting for $O_D(L^{d-1})$ values in this slice. An optimal formula at an earlier shift that already realizes the stable minimum must therefore have the same tree and parameters up to isomorphism outside these exceptions. Apply the recovery argument after adjusting the two root levels to the same valuation.
 
-In the classical models the cost is available already at $H=0$. Thus only $O_D(L^{d-1})$ inputs of stable defect at most $D$ are unstable, since instability bounds $H$. For $d=0$ only the unit is unstable. Moreover all four classical costs (ordinary and stable in either model) agree except for $O_D(L^d)$ inputs in the unrestricted stable count, since the same label formulae work in both models. The number of classical leaders of defect at most $D$, meaning inputs indivisible by three or with $c(n)<c(n/3)+3$ when divisible, is
+In the classical models the cost is available already at $H=0$. Thus only $O_D(L^{d-1})$ inputs of stable defect at most $D$ are unstable, since instability bounds $H$. For $d=0$ only the unit is unstable. The same label formulae work in both classical models. If any of the four costs (ordinary and stable in either model) improves on the cost in \eqref{cost}, the unrestricted stable defect is at most $D-1$. By Theorem \ref{count} this excludes only $O_D(L^d)$ inputs over all valuations, and none when $D<1$. Thus all four costs agree outside $O_D(L^d)$ exceptions in the unrestricted stable count.
+
+The number of classical leaders of defect at most $D$, meaning inputs indivisible by three or with $c(n)<c(n/3)+3$ when divisible, is
 \[
  \frac{(d+1)^{d-1}}{(d!)^2}R_d(u)L^d+O_D(L^{d-1}).
 \]
@@ -193,6 +197,8 @@ Fix $r\ge1$. Choose integers $4^i T\le a_i\le1.1\cdot4^i T$ for $1\le i\le r$, w
 \[
  S=\sum_i a_i,\qquad n=\frac{32\prod_i(1+3^{a_i})+1}{3}.
 \]
+The size condition on $T$ matters. For $r=1$ and $a_1=4$ the construction gives $875=5^3\cdot7$, of cost at most $21$ rather than the $22$ predicted by the eventual formula.
+
 The coefficient $32$ is inexpensive and gives the constant term $11$ after division. The point is that $11$ cannot be obtained by two unit additions with nested multipliers dividing $32\cdot3^{S-1}$.
 
 \begin{proposition}\label{cube}
@@ -315,16 +321,17 @@ This concerns stable complexity. The stronger almost-everywhere bound for ordina
 
 \bibitem{alg} H. Altman, Integer complexity: Algorithms and computational results, Integers 18 (2018), A45.
 
-\bibitem{aa} H. Altman and J. Arias de Reyna, Integer complexity: Stability and self-similarity, Int. J. Number Theory 22 (2026), 1281--1326.
+\bibitem{aa} H. Altman and J. Arias de Reyna, Integer complexity: Stability and self-similarity, Int. J. Number Theory 22 (2026), 1281--1326. Reference numbering as in \href{https://arxiv.org/abs/2111.00671}{arXiv:2111.00671}.
 
 \bibitem{az} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound, Integers 12A (2012), A1.
 
 \bibitem{longdraft} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound, \href{https://hjaltman.github.io/onegendraft.pdf}{unpublished draft}, Section 12.
+
 \bibitem{draft} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound I, \href{https://hjaltman.github.io/onegenp1draft.pdf}{early draft}, Conjecture 8.7.
 
 \bibitem{shifts} L. Blanchi, Stabilization and digit sums in integer complexity, preprint, 2026.
 
-\bibitem{ko} S. Konyagin and K. Oganesyan, Upper and lower estimates for integer complexity, \href{https://arxiv.org/abs/2603.20876}{arXiv:2603.20876}, 2026.
+\bibitem{ko} S. Konyagin and K. Oganesyan, Upper and lower estimates for integer complexity, \href{https://arxiv.org/abs/2603.20876v2}{arXiv:2603.20876v2}, 2026.
 
 \bibitem{woods} K. Woods, Presburger arithmetic, rational generating functions, and quasi-polynomials, J. Symbolic Logic 80 (2015), 433--449.
 
