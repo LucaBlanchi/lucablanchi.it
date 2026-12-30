@@ -59,6 +59,8 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
       "ehrhart-periods-mcmullen-indices",
       "planar-block-gluing-entropies",
       "cheeger-constants-random-walk-speeds",
+      "realization-classification-fourier-spectra",
+      "refinement-monoids-regular-rings",
     ],
   },
   "Knot theory": ["alexander-quandle-colorings"],

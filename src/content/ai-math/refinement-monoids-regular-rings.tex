@@ -1,0 +1,2191 @@
+% date: 2026-12-30
+% subject: math.RA
+% cross-list: math.LO
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,textwidth=148mm,textheight=240mm,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Realization of Refinement Monoids and Classification of Regular Rings}}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Cl}{\operatorname{Clop}}
+\numberwithin{equation}{section}
+
+\title[Refinement monoids and regular rings]{Realization of Refinement Monoids and Classification of Regular Rings}
+\author{Luca Blanchi}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 16E50; Secondary 20M14, 03E15}
+\keywords{Refinement monoids, von Neumann regular rings, realization, Borel reducibility}
+\thanks{Research manuscript. AI systems developed arguments and prepared the text under the author's direction. The manuscript has not undergone independent human mathematical review.}
+\begin{document}
+\begin{abstract}
+We realize every countable conical tame refinement monoid as $V(R)$ for a countable von Neumann
+regular ring with local units. One unital regular algebra suffices to realize all nonzero pointed
+monoids in this class by central quotients. We also give a relative realization theorem for extensions
+with dimension monoid quotient. For several classes of fixed monoids, including countable primely
+generated monoids, we reduce graph isomorphism simultaneously to ring isomorphism and Morita
+equivalence. Finally, given a countable unital regular algebra $T$ over a countable field, we
+construct primitive regular extensions of $T$ with prescribed monoid $\{0\}\sqcup(\mathbb Q_{>0}\times
+V(T))$. Graph isomorphism has the same reduction among these extensions with centre, quotient and
+scaled monoid fixed. In one stably finite wild fibre every member of the resulting family has all
+countable unital regular algebras over the given field as quotients.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{intro}
+
+For a von Neumann regular ring \(R\), let \(V(R)\) denote the monoid of equivalence classes of
+idempotents in finite matrices over \(R\), with addition given by block sum. This is a conical
+refinement monoid. The realization problem asks which conical refinement monoids arise in this way. We
+consider the countable case. Recall that refinement means that any two finite sums with the same value
+are the row and column sums of a matrix over the monoid. Conicality means that a sum can be zero only
+if all its terms are zero.
+
+Ara and Goodearl \cite{AG} call a refinement monoid \emph{tame} if it is a direct limit of finitely
+generated refinement monoids. Ara, Bosa and Pardo \cite[Theorem B]{ABP} settled the realization
+problem for finitely generated conical refinement monoids. The recent work of Ara, Bosa, Cantier,
+Pardo and Vilalta \cite{ABCPV} gives realizations for countable super adaptable monoids. We address
+the passage from finitely generated monoids to general countable tame monoids.
+
+\par\noindent\textbf{Theorem A.}\ \itshape Let \(M\) be a countable conical tame refinement monoid and let \(k\) be a countable
+field. There exists a countable von Neumann regular \(k\)-algebra \(R\) with local units and
+\(V(R)\cong M\). If \(u\) is an order unit of \(M\), one may take \(R\) unital with \([R]\)
+corresponding to \(u\).\par\normalfont
+
+The difficulty with taking direct limits is that realization of the terms supplies no homomorphisms
+inducing the connecting maps. We use a weaker lifting property. At any one stage choose finitely many
+morphisms between projectives and finitely many equations they satisfy. We construct the next
+realization so that the morphisms can be assigned images satisfying those equations. In particular we
+may keep both equations defining an isomorphism. Repeating this construction preserves enough
+morphisms to determine the monoid in the limit.
+
+There is a second way to approximate a monoid. Suppose that $I$ is an order ideal of $M$ and that only
+$M/I$ has a presentation by simplicial monoids. We can retain a given realization of $I$ throughout
+the approximation. In this case relations in $M$ can identify distinct elements of $I$ after addition
+of an element outside $I$. Thus even the map on group completions induced by inclusion of $I$ need not
+be injective.
+
+A dimension monoid is a direct limit of finite powers of $\mathbb N$, equivalently the positive cone
+of a dimension group \cite{AG,EHS}. A regular category here is an additive category with split
+idempotents in which every morphism has an inner inverse. Its monoid $V$ consists of object classes
+under direct sum.
+
+\par\noindent\textbf{Theorem B.}\ \itshape Let \(M\) be a countable conical refinement monoid with order ideal \(I\). Let \(k\) be a
+countable algebraically closed field. Suppose \(I\) is cancellative and is realized by a countable
+regular additive idempotent-complete \(k\)-linear category \(\mathcal D\). If \(M/I\) is a dimension
+monoid, there is such a category realizing \(M\) and containing \(\mathcal D\) as a full subcategory
+representing \(I\).\par\normalfont
+
+In particular, if both \(I\) and \(M/I\) are dimension monoids, \(M\) is realized by a countable
+regular algebra with local units over any countable field. One can prescribe the class of the identity
+whenever \(M\) has an order unit. Indeed one can work over the algebraic closure, taking for
+\(\mathcal D\) an ultramatricial category. Such a category is the limit of categories of finite tuples
+of finite dimensional vector spaces under the direct sum functors of a simplicial presentation.
+
+A pointing is a specified order unit. The scaled monoid of a unital ring $R$ is $(V(R),[R])$. By a
+central quotient we mean a quotient by an ideal generated by central idempotents, possibly infinitely
+many. A single realization can account for an entire class of pointed monoids.
+
+\par\noindent\textbf{Theorem C.}\ \itshape
+For every countable field there is a countable unital regular algebra whose nonzero central quotients
+have as their scaled monoids exactly the nonzero countable pointed conical tame refinement monoids, up
+to pointed isomorphism.
+\par\normalfont
+
+\subsection*{Classification in a fixed fibre}
+We use the usual Borel spaces of countable structures, with operations and relations coded by their
+tables. Graphs are simple and undirected. Morita equivalence for rings with local units means
+equivalence of the categories of unitary modules, or equivalently additive equivalence on finitely
+generated projectives. An element $x$ is \emph{finite} if $x+y=x$ implies $y=0$, and \emph{regular} if
+$2x\le x$ in the algebraic preorder. These adjectives refer to elements of the monoid. A prime is a
+nonzero $p$ such that $p\le x+y$ implies $p\le x$ or $p\le y$. A monoid is primely generated if every
+element is a finite sum of primes.
+
+\par\noindent\textbf{Theorem D.}\ \itshape
+Let $M$ be a nonzero countable conical refinement monoid. Assume at least one of the following.
+(i) $M$ is tame and has a nonzero finite element,
+
+(ii) $M$ has an order ideal $I$ such that both $I$ and $M/I$ are dimension monoids,
+
+(iii) $M$ is realizable by a regular ring with local units and contains an atom, a nonzero element
+that is not a sum of two nonzero elements,
+
+(iv) $M$ is primely generated,
+
+(v) all elements of $M$ are regular, or
+
+(vi) $M$ is tame and has no nonzero regular element.
+
+
+There is a Borel assignment \(G\mapsto R_G\) on graphs with vertex set \(\mathbb N\) to countable
+regular rings with local units and \(V(R_G)\cong M\) such that \[G\cong H\quad\Longleftrightarrow\quad
+R_G\cong R_H
+\quad\Longleftrightarrow\quad R_G\text{ and }R_H\text{ are Morita equivalent}.\] If $M$ has an order
+unit, the rings can be taken unital with that prescribed class. The family contains a ring into which
+all its members embed by maps inducing the identity under the chosen identifications with \(M\).
+\par\normalfont
+
+We prove Theorem D in two steps. In cases (i)--(iii) we can change coefficients on a nonzero order
+ideal. The ideal need not be invariant under automorphisms of the monoid. In cases (iv)--(vi) we
+obtain functors on whole stages, compatible with embeddings of coefficient fields. Section~\ref{quot}
+also gives a single algebra among whose central quotients the reductions in (i) can be carried out for
+every such pointed monoid.
+
+\subsection*{Primitive extensions}
+For any conical monoid $M$ define
+\[
+           S(M)=\{0\}\sqcup(\mathbb Q_{>0}\times M),
+ \qquad (r,x)+(s,y)=(r+s,x+y),
+\]
+with a new zero. This construction allows us to prescribe a quotient ring in advance and to vary the
+extension while controlling the entire monoid.
+
+\par\noindent\textbf{Theorem E.}\ \itshape
+Let $T$ be a nonzero countable unital regular algebra over a countable field $k$. There is a Borel
+family of countable primitive unital regular $k$-algebras $A_G$ with centre $k$, indexed by graphs on
+$\mathbb N$, and exact sequences
+\[
+         0\longrightarrow J_G\longrightarrow A_G
+          \longrightarrow T\longrightarrow 0.
+\]
+The ideal $J_G$ is simple and essential. Under the identifications
+\[
+ V(J_G)\cong\mathbb Q_{\ge0},\qquad
+ (V(A_G),[A_G])\cong\bigl(S(V(T)),(1,[T])\bigr),
+\]
+the quotient induces projection to the second coordinate. The first coordinate gives a faithful
+rational rank. Moreover
+\[
+ G\cong H\quad\Longleftrightarrow\quad A_G\cong A_H
+ \quad\Longleftrightarrow\quad A_G\ \text{and}\ A_H\ \text{are Morita equivalent}.
+\]
+All members embed into one member by unital maps inducing the identity on the marked monoid and on $T$.
+\par\normalfont
+
+Theorem E concerns the fibre of $S(V(T))$. The quotient still has its original monoid $V(T)$. In
+Corollary~\ref{wildhost} we choose $T$ so that every $A_G$ has every nonzero countable unital regular
+$k$-algebra as a quotient. This gives a single wild fibre with both properties. The choice of field
+matters in the wild case. Ara and Goodearl \cite[Proposition 4.6 and Theorem 5.5]{AGW} exhibit a
+monoid realizable over every countable field but over no uncountable field. In our construction the
+graph field occurs in the centres of corners of the least ideal. The centre of the entire algebra
+remains the prescribed field.
+
+\subsection*{Organization}
+Section~\ref{tools} gives the categorical constructions. Sections~\ref{tame} and~\ref{ext} prove
+Theorems A and B. Sections~\ref{graphs} and~\ref{exact} prove Theorem D. The proof of Theorem E in
+Section~\ref{rational} uses only the graph fields from Section~\ref{graphs}. Section~\ref{quot} proves
+Theorem C. Section~\ref{test} reduces the remaining countable realization problem to a single stably
+finite monoid with rational group completion.
+
+\section{Finite diagrams and indices}\label{tools}
+
+We use commutative monoids with zero, algebraic order \(x\le y\) meaning \(x+z=y\), and finitely
+generated projective right modules. An order unit is an element whose multiples are cofinal in this
+order. \(\operatorname{Gr}\) denotes group completion. A small additive idempotent-complete linear
+category is called regular when each arrow \(a\) admits \(b\) with \(aba=a\). Equivalently, the
+endomorphism rings of finite sums are regular. Images and kernels then split. Its \(V\) is the monoid
+of isomorphism classes under direct sum. The finite-support matrix ring on a generating family has
+that same \(V\) since each matrix idempotent is supported on a finite subfamily. We freely take sums
+and split idempotents after specifying generating objects.
+
+We take $\mathbb N$ to contain zero. An order ideal is a hereditary submonoid. The quotient by $I$
+identifies $x,y$ if $x+a=y+b$ for some $a,b\in I$. In Sections~\ref{tools}--\ref{ext} we work over a
+countable algebraically closed field unless otherwise indicated. An order ideal of $V$ corresponds to
+the full subcategory on its classes, closed under sums and summands. For a morphism $a$ we call an
+inverse between chosen complements of the kernel and cokernel, extended by zero on the cokernel, a
+normalized inverse. It satisfies both $aba=a$ and $bab=b$.
+
+\subsection{Passage to a countable category}\label{limit}
+We use categories whose objects are words in a countable alphabet, with concatenation as direct sum.
+This entails no restriction if every object is isomorphic to such a sum. A finite diagram consists of
+finitely many morphisms and equations involving their sums, scalar multiples and composites,
+identities and the canonical injections and projections. A lift to another category assigns words to
+letters and morphisms to the indicated morphisms, respecting the equations and the specified canonical
+maps. We use no injectivity requirement.
+
+\begin{lemma}\label{diagonal}
+Suppose we can construct successive countable regular categories $\mathcal C_i$ with homomorphisms
+$\omega_i:V(\mathcal C_i)\to M$ as follows. After any finite diagram and any finite list of pairs of
+words of equal $\omega_i$-class have been specified, we can choose the next category and lift the
+diagram, preserving the $\omega_i$-class of every word. For each listed pair the two images must be
+isomorphic in the next category. Assume also that every element of $M$ occurs at some stage of every
+such construction. Then $M$ is realized by a countable regular category.
+\end{lemma}
+
+\begin{proof}
+For each stage enumerate its words and its ordered pairs of words. At step $n$ visit the first $n$
+entries from each of the first $n$ stages, using the intervening substitutions. Request the canonical
+maps of each visited word and its decompositions, and list the visited pairs of equal class. As soon
+as a listed pair has isomorphic images include an isomorphism and its inverse with both equations in
+the next diagram.
+
+Keep every morphism already selected, represented by the triple of its current source, target and
+value. Merge equal triples and retain the images of all equations previously imposed. On the finite
+list inherited at the beginning of a step include every currently defined sum and composite,
+negatives, identities, the first $n$ scalar multiples and an inner inverse with its equation for each
+morphism. For every current idempotent include a splitting to a word with both equations. Include the
+values of intermediate operations in all equations. New morphisms are processed at the following step.
+
+Take the set limits of words and of the retained triples. Any finite list with specified coincidences
+of endpoints occurs at a common stage with those coincidences. Operations on the limit are well
+defined since all recorded values persist and two evaluations of the same expression agree at a common
+later stage. Every instance of a category, linearity or biproduct axiom holds there. A limit
+idempotent becomes an actual idempotent once its square has been evaluated and the resulting equality
+has occurred. Thus idempotents split and every arrow has an inner inverse. An isomorphism gives equal
+classes because its inverse equations hold at some stage. The pair requests give the converse, and the
+occurrence hypothesis gives surjectivity.
+\end{proof}
+
+We use two variants. If $V(\mathcal C_i)=M_i$ and $M=\underset{\longrightarrow}{\lim} M_i$ with the given substitutions
+inducing the connecting maps, it suffices to request an isomorphism whenever the two current classes
+in $M_i$ agree. Every pair of equal limit class is revisited after that happens. Also, if all lifts
+fix a common full subcategory, we may include its morphisms successively. It stays full in the limit
+since every morphism between its objects already belongs to it at a common stage. A word of order-unit
+class generates under sums and summands, so its endomorphism ring gives a unital realization.
+
+\subsection{An index calculation}\label{idx}
+In each operator construction we have a full additive summand-closed category $\mathcal D$ of
+coefficient objects. The ideal of finite morphisms consists of maps factoring through its objects. Any
+finite family of these maps is supported on summands in $\mathcal D$ at its endpoints. This will
+follow either by taking finite subspaces or by taking a finite initial segment of the summands. Such
+an ideal is regular. If the quotient is regular, so is the category before idempotent completion.
+Indeed, for $d=a-aba$ in the ideal and $dhd=d$, an inner inverse of $a$ is $b+(1-ba)h(1-ab)$.
+
+For an arrow $a$ invertible in the quotient, the identity maps of its split kernel and cokernel factor
+through coefficient objects, by using an inverse modulo the ideal. Put
+\[
+ \operatorname{ind}a=[\ker a]-[\operatorname{coker}a]\in\operatorname{Gr}V(\mathcal D).
+\]
+The exact sequence
+
+\[
+0\to\ker a\to\ker(ba)\to\ker b\to
+\operatorname{coker}a\to\operatorname{coker}(ba)\to\operatorname{coker} b\to0
+\]
+
+splits into short split sequences. Hence the index is additive. A finite perturbation does not change
+it, since we may postcompose both arrows with projection away from a coefficient summand containing
+the image of their difference. An isomorphism $X+A\to Y+B$ with $A,B$ coefficient objects has an upper
+left block $a:X\to Y$ invertible in the quotient. Eliminating its invertible part gives
+\begin{equation}\label{balance}
+ \ker a+A\cong\operatorname{coker}a+B .
+\end{equation}
+Conversely this isomorphism and the invertible part of $a$ give an isomorphism of the two sums.
+Equality of the corresponding classes in the group completion suffices here only when the coefficient
+monoid is cancellative or one has supplied the necessary stabilizing summands.
+
+\subsection{Simultaneous correction of shifts}
+An operator chosen separately for each scalar need not come from a single operator. The following
+calculation lets us combine the choices while controlling the rows and columns of the inverses.
+
+\begin{lemma}\label{schur}
+Let $T_*$ act on $Z$, let $c_1,\ldots,c_h$ be distinct scalars and write
+$F_i=T_*-c_i+A_i B_i$ with $B_i:Z\to D_i$ and $A_i:D_i\to Z$.
+Put $D=\bigoplus_i D_i$. There is an operator $T'$ on $Z\oplus D^{\oplus h}$ with Schur complement
+$F_i$ at $c_i$. If $S_i$ is a normalized inverse of $F_i$, a normalized inverse of $T'-c_i$ can be
+chosen with upper left block $S_i$.
+\end{lemma}
+\begin{proof}
+Choose distinct $\mu_j$ outside the list and solve
+\[
+ -\sum_j(\mu_j-c_s)^{-1}b_{ji}=\delta_{si}.
+\]
+The Cauchy matrix is nonsingular by clearing denominators and counting roots. Let
+$H=\operatorname{diag}(\mu_j1_D)$, let $C$ repeat the column $(B_i)_i$ in each copy of $D$, and let
+the restriction of $R$ to the $j$th copy of $D$ be the row $(b_{ji}A_i)_i$. With $H_i=H-c_i$ we have
+\[
+ T'=\begin{pmatrix}T_*&R\\ C&H\end{pmatrix},\qquad
+ T'-c_i=
+ \begin{pmatrix}1&RH_i^{-1}\\0&1\end{pmatrix}
+ \begin{pmatrix}F_i&0\\0&H_i\end{pmatrix}
+ \begin{pmatrix}1&0\\H_i^{-1}C&1\end{pmatrix}.
+\]
+Invert the triangular factors in reverse order with $\operatorname{diag}(S_i,H_i^{-1})$ in the middle.
+The normalized inverse is
+\[
+ \begin{pmatrix} S_i&-S_iRH_i^{-1}\\-H_i^{-1}CS_i&H_i^{-1}+H_i^{-1}CS_iRH_i^{-1}\end{pmatrix}.
+\]
+If $E,G$ are the kernel and cokernel projections of $F_i$, those of the new operator are
+\begin{equation}\label{projection}
+ \begin{pmatrix}E&0\\-H_i^{-1}CE&0\end{pmatrix},
+ \qquad \begin{pmatrix}G&-GRH_i^{-1}\\0&0\end{pmatrix}.
+\end{equation}
+The off-diagonal blocks of the inverse are $-S_iRH_i^{-1}$ and $-H_i^{-1}CS_i$. These formulas apply
+to the individual summands of the defect projections as well.
+\end{proof}
+
+\subsection{Substitution of a full subcategory}
+The same operation will attach a quiver to an existing category and later change the coefficient field
+on an ideal.
+
+\begin{proposition}\label{subst}
+Let $\mathcal B$ be a full additive subcategory of a regular category $\mathcal C$, closed under
+direct summands, and let $F:\mathcal B\to\mathcal D$ be an additive functor (linear in the linear
+version) to a regular category. Freely identify each $B$ with $F(B)$ by isomorphisms natural on
+$\mathcal B$. After taking finite sums and splitting idempotents, the resulting category $\mathcal E$
+is regular, $\mathcal D$ embeds fully, and
+\[
+ V(\mathcal E)\cong V(\mathcal C)\amalg_{V(\mathcal B)}V(\mathcal D).
+\]
+\end{proposition}
+\begin{proof}
+In the additive version use tensors over $\mathbb Z$ in place of the ground field throughout. For
+objects $X,Y$ of $\mathcal C$ adjoin to $\mathcal C(X,Y)$ the tensors
+\[
+ \mathcal C(B',Y)\otimes_k\mathcal D(FB,FB')\otimes_k\mathcal C(X,B)
+\]
+summed over $B,B'$ and balanced over $\mathcal B$ at both ends of the middle factor. Identify
+$u\otimes F(b)\otimes w$ with $ubw$. For one endpoint in $\mathcal D$ use the corresponding two
+factors. Between two objects of $\mathcal D$ use just the given morphisms. Products contract every
+intervening $\mathcal C$-map between objects of $\mathcal B$ by applying $F$. Associativity follows
+from functoriality and balancing. These rules both evaluate arbitrary paths and preserve the defining
+identifications, giving the asserted free construction and fullness.
+
+For a finite list of maps from and to objects of $\mathcal B$ at $X$, split off the image of the
+combined incoming map and then, on the complement, the coimage of the combined outgoing map. Both are
+summands of objects of $\mathcal B$. Thus all the terms through $\mathcal D$ in any finite list are
+supported on summands in $\mathcal D$. The quotient is $\mathcal C$ modulo the ideal through $\mathcal
+B$ and is regular. Section~\ref{idx} gives regularity.
+
+An idempotent in the quotient lifts in $\mathcal C$. For a lift $a$ choose $aba=a$, put $p=ab$ and use
+$p+pa(1-p)$. This is idempotent because $pa=a$, and its image is $\bar p+\bar a-\bar a\bar p=\bar a$
+since $\bar a^2=\bar a$. For an idempotent in the new category apply this to its quotient, extending
+the lift by zero on the $\mathcal D$-part. Support the difference on finite summands separately in the
+image and complement of the lift. Off these summands the idempotents coincide, and on them the new
+idempotent splits in $\mathcal D$. This proves generation by the two monoids.
+
+Finally lift the quotient of an isomorphism $X+D\cong Y+D'$ to an arrow $X\to Y$ in $\mathcal C$. Its
+kernel and cokernel belong to $\mathcal B$. Identify the two copies of its invertible part and split
+off the same $\mathcal B$-summand on both copies supporting all the corrections. The complement is
+unchanged and the remaining isomorphism belongs to $\mathcal D$. Adding back the common complement
+gives the equality in the pushout, without cancellation.
+\end{proof}
+
+\section{Tame refinement monoids}\label{tame}
+
+There are two types of primes in the finite presentation of \cite{AP}. At regular primes we arrange
+that graph expansions realize the required equations. At a free prime the relations prescribe several
+kernels and cokernels of shifts of a single operator. We first obtain the right differences of classes
+in the group completion. Separate corrections give the required kernels and cokernels at each of
+finitely many scalars. A Cauchy matrix allows us to realize all the corrections as Schur complements
+of one operator. This last step also works when some maximal primes in the image are regular.
+
+\subsection{The monoid at a finite stage}\label{finite}
+
+A countable tame conical refinement monoid is a sequential limit of finitely generated conical
+refinement monoids. From a directed presentation select stages capturing successive target elements
+and equalizing finitely many target-valid equalities from previous stages, diagonally over their
+countable lists. We may divide each stage by the order ideal going to zero in the limit. The quotient
+congruence is equality after adding possibly different ideal terms. It preserves refinement by
+refining such a lifted equality and omitting the ideal rows and columns. The limit stays the same, and
+each map is now zero-reflecting. The zero monoid is immediate.
+
+We use the \(I\)-system description \cite{AP} of a finitely generated stage \(A\) by a finite poset of
+points with finitely generated abelian groups \(G_p\). At regular points the letters are the group
+\(G_p\), with its own zero a genuine nonzero letter. At free points the letters are \(\mathbb
+Z_{>0}\times G_p\). Their group completions are \(H_p=G_p\) and \(H_p=\mathbb Z\oplus G_p\)
+respectively. For \(q<p\) the transfer \(t_{pq}:H_q\to G_p\) composes along chains. Adding a lower
+letter to an upper one adds its transfer to the latter. At free points the lower monoid maps onto
+\(G_p\) as a monoid. The letter \((1,0)\) will be called the mark at the point. In a direct sum of
+objects we also use \(+\) for \(\oplus\).
+
+The support of a word is the downset of its letters. At a fixed support \(D\) equality is equality in
+the abelian colimit of the \(H_p\) over \(D\), with positive integer coordinates at the free maxima.
+Indeed collapse a word onto the maxima. The remaining relations in the group presentation are
+differences of transports from a common lower point to two maxima, obtained by eliminating each lower
+generator at a chosen maximum. They are generated with both signs by actual lower letters. Move such a
+letter between maxima by subtracting its transfer and extracting it on one side and adding it on the
+other. The positive integer coordinates are unchanged. This also proves that the group completion of
+the monoid on a downset is that group colimit.
+
+Two consequences will be used. If \(A_{<p}\) denotes the strict lower monoid at a free point \(p\),
+set \[N_p=\ker(\operatorname{Gr} A_{<p}\to G_p).\] The submonoid of \(A_{<p}\) mapping to zero in
+\(G_p\) will be called the positive kernel. It is finitely generated. Pull it back to \(\mathbb N^d\)
+on a finite generating set and use Dickson's lemma and subtraction of comparable kernel vectors. It
+generates \(N_p\) as a group and is cofinal in the following sense. For any lower \(a\) choose a lift
+of the negative transfer of \(a\). If \(a,b\) have equal transfers the same complement works for both.
+Hence the free point can be attached by a mark absorbing the positive kernel generators. This is
+equivalent to the original presentation, since \(p+a+z=p=p+b+z\) implies \(p+a=p+b\) by computing
+\(p+a+b+z\) in two ways.
+
+For an arbitrary support \(D\) let \(S\) be its free maxima and put \(L=D\setminus S\), including the
+regular maxima. Two elements at this support with equal free multiplicities have equal classes
+precisely when their lower terms agree in
+\begin{equation}\label{lower}
+\operatorname{Gr} A_L\big/\sum_{w\in S}\operatorname{im} N_w.
+\end{equation}
+ This follows by adjoining the free group completions to the lower colimit, using surjectivity. If
+\(Y\) has support \(D\), every class \(a\) supported in \(L\) has a complement \(b\) supported there
+with \(Y+a+b=Y\). For a generator below a free maximum use the positive kernel. For one on or below a
+regular maximum use an inverse to its transfer at that maximum. Add such complements. In particular
+any finite list of objects of this ideal can be made simultaneous summands of \(Y\), with a remaining
+copy of \(Y\) after adding a suitable complement. This holds also for lower objects of nonregular
+class.
+
+\begin{proposition}[Finite homomorphism data]
+For two explicitly given finite $I$-systems with finitely generated abelian groups the homomorphisms
+of the corresponding monoids admit an effective finite list of semilinear parameter sets, disjointly
+indexed by supports of generator images.
+\end{proposition}
+\begin{proof}
+Present the source in increasing order. At a free point use the mark and the positive kernel
+absorptions above. The kernel vectors can be computed by introducing integer slack variables for
+congruences, writing signed variables as differences of nonnegative ones and projecting a Hilbert
+basis of the resulting homogeneous system by Gordan's lemma. At a regular point use its local identity
+$e$, pairs of signed group generators, the relations $e+e=e$, $e+g=g$ for each signed generator,
+$g+(-g)=e$, and the group relators with right side $e$. Include $e+a=t(a)$ for each lower generator,
+writing the transfer as a group word with local identity. These imply the corresponding rule for every
+upper letter. The preceding presentations therefore suffice.
+
+Choose a target downset for each generator, allowing empty support for zero. At each nonempty support
+the coordinates are positive free multiplicities and an arbitrary element of \eqref{lower}, by
+surjectivity of lower transfers to free maxima and the presence of the local identities at regular
+maxima. Compute these groups in Smith coordinates, choosing canonical torsion residues. Addition takes
+unions of supports and adds the images under the fixed group maps to the colimit on the union. For
+each relation check equal support unions and impose the resulting linear equations and congruences.
+These sets are effectively semilinear by Presburger arithmetic and each assignment gives exactly one
+homomorphism. This answers the description requested in \cite[Problem 8.2.2]{ABCPV}. It makes no claim
+of joint linearity of composition.
+\end{proof}
+
+\subsection{Adjoining a free prime}\label{adj}
+
+We adjoin points in a linear extension of the order. The category on a downset consists of all
+summands of words supported there. For pairings of scalar spaces with separating duals we use the
+following observation. Any finite lists of vectors and covectors lie in perfectly paired
+finite-dimensional subspaces. First enlarge the covector list to separate the given vector space, then
+extend the vectors to a basis dual to a basis of the enlarged covector space, retaining their original
+span. This provides projections supporting both lists.
+
+Fix a lower category, and a finite downset of coefficients. Let \(L\) be the corresponding monoid.
+Write \(N=\ker(\operatorname{Gr}L\to G)\) for the desired free point. Work over an algebraically
+closed infinite field \(K\). Choose finitely many distinct points \(c\in K\) with labels
+\[n_c=[A_c]-[B_c]\in N,\] including the positive kernel generators with \(B_c=0\). Additional labels
+in \(N\) are arbitrary. Unspecified labels are zero. On the coefficient objects take sectors \[
+P_c\otimes A_c,\quad O_c\otimes B_c,\qquad
+P_c=(t-c)^{-1}K[(t-c)^{-1}],\quad O_c=K[t]_{(t-c)}.\] Include countably many bilateral sectors
+\(K(t)\otimes Q\) for each individual lower generator \(Q\). On \(P_c\) let \(T\) act by \(t\) with
+the regular part discarded, on \(O_c\) and the bilateral space by multiplication. On \(P_c\),
+multiplication by \(t-c\) drops the coefficient of \((t-c)^{-1}\) and shifts the other basis vectors
+down one place. On \(O_c\) its image has complement \(K\cdot1\). Thus the kernel and cokernel of
+\(T-c\) are \(A_c\) and \(B_c\), respectively. On a principal part at a different point the shift is a
+nonzero scalar plus a locally nilpotent operator, and on every other summand it is invertible as well.
+Write \(S_c\) for the inverse between the standard complements, zero on the cokernel. At points at
+which both defect objects vanish take the actual inverse. All of these descriptions concern the formal
+sum of sector spaces.
+
+Adjoin an object with symbol field \(K(t)\) and these lifts of \(t,(t-c)^{-1}\) modulo finite
+operators. A sector \(W\otimes Q\) denotes copies of \(Q\) indexed by a scalar basis. Finite operators
+between sectors are finite sums of scalar rank-one maps tensored with lower arrows on finitely many
+pairs of sectors. Old objects are one-dimensional sectors for cross arrows. Use a separating subspace
+of the algebraic dual on each space containing coordinate functionals, the defect functionals, and
+closed under precomposition by \(T,S_c\) on that sector. One may take their generated span, countable
+over a countable field. The endomorphisms are pairs of a symbol and an operator lifting it, differing
+from a chosen rational expression by finite operators. This is well defined since all \(T-c\) are
+invertible modulo these operators, and \(K(t)\) is the localization of \(K[t]\) at the nonzero
+polynomials. Empty sector spaces retain the formal symbol. For example, the product of a row and a
+column on a single sector is the scalar pairing times the identity of its coefficient object. Rows and
+columns belonging to distinct sectors have product zero in this order. The old category is full. For
+coefficients of a specified downset we use only sectors there, with arrows to other old objects
+through their lower coefficient maps.
+
+Every finite family in the finite ideal is supported in a finite corner over the old category by
+choosing finite perfectly paired subspaces. Thus the enlarged category is regular. An idempotent
+diagonalizes over the symbol field by elementary changes of basis (adjust the determinant on a
+diagonal slot), which lift invertibly. Cut off the remaining finite perturbation separately on each
+side of the diagonal. At rank \(m>0\) the class has form \((mX-A)+B\) with \(X\) the new object and
+\(A\) a removed finite lower summand. In the lower downset with the new point attached the invariant
+is \([B]-[A]\) modulo \(N\).
+
+Apply Section~\ref{idx} in the subcategory on the lower downset and the new point. Elementary symbol
+matrices lift to automorphisms, and a normalized inverse has the negative index. The index of a symbol
+matrix is therefore the sum of indices of its diagonal factors after elementary reduction. For \(h\in
+K(t)^\times\) this is \(\sum_c\operatorname{ord}_c(h)n_c\). The indices give exactly \(N\). An
+isomorphism of two normal forms induces this index comparison by splitting the common image of its top
+block and comparing the remaining kernel, cokernel and finite additions. For the converse it is enough
+to use the positive labels. Given the removed summand \(A\), choose \(C\) so \(A+C\) is in the
+positive kernel. Express it as a sum of the positive generators. The corresponding product of powers
+of \(T-c\) is a split epimorphism with kernel isomorphic to \(A+C\) by the split composition formula.
+Use it on one copy in \(mX\). Inside its kernel choose the indicated copy of \(A\). This placement and
+the original placement of \(A\) are conjugate by a finite automorphism. Choose a common supporting
+finite corner, take a fresh disjoint copy of \(A\) in bilateral sectors, and successively swap each
+placement with that copy. Thus \(mX-A\) is isomorphic to \(mX+C\) (any two complements to a given
+split inclusion are isomorphic). Each positive generator is absorbed by the epimorphism for its own
+label. The transfer argument of Section~\ref{finite} now gives all asserted identifications.
+Conversely, for an isomorphism \(mX+B\cong mX+B'\) its top block has kernel \(H\) and cokernel \(J\)
+in the strict lower category. Eliminate the invertible block by elementary operations to get
+\(H+B\cong J+B'\). As \([H]-[J]\in N\), no extra relation arises. The upper component is exactly
+\(\mathbb Z_{>0}\times G\).
+
+When other incomparable old objects are present, generation still follows from the same cut. An
+isomorphism with external additions splits on the common top block, leaving an actual isomorphism of
+old terms plus finite lower corrections. The index comparison is in the group of the indicated lower
+downset. Explicitly, if $H+B\cong J+B'$ remains and $t(H)=t(J)$, choose a lower $C$ transferring to
+$-t(H)$. Then
+\[
+ mX+B=mX+C+H+B=mX+C+J+B'=mX+B'
+\]
+in the presented monoid, without cancellation. Thus the only new monoid relations are the stated lower
+absorptions.
+
+\subsection{Regular primes and quiver presentations}\label{regprime}
+
+In the regular case we need a positive integer presentation matrix with a specified number of columns.
+Extra free abelian summands allow us to obtain such a presentation without changing the limit.
+
+Replace a finite stage by a retract enlargement \(A^\sharp\). At regular points only replace \(G_p\)
+by \(G_p\oplus\mathbb Z^{d_p}\). Write \(\iota,\pi\) for the inclusions and projections, extended by
+the identity on the free multiplicity. Use transfers \(\iota_p t_{pq}\pi_q\). They compose, and free
+surjectivity persists. We get monoid maps \(s,\pi\) with \(\pi s=1\), both preserving support. Use
+stage arrows \(s_{i+1}f_i\pi_i\). Their limit is the original limit since every element lands in the
+section at the next step.
+
+Build the stage in increasing order of the points. The generating objects are the free marks of
+Section~\ref{adj} and the upper graph vertices described below. Keep all earlier objects. At a regular
+point \(p\) take a separate vertex, called a port, for each earlier generating object strictly below
+\(p\). Give it the value in \(G_p\) of the transfer of its projected class. Start with a finite
+abelian presentation of \(G_p\), with rows for generators and columns for relations. Add a row for
+each port and a relation equating it to its prescribed value. If there are more columns than nonport
+rows, add unconstrained nonport rows until these numbers agree. This determines \(d_p\). In the
+opposite case add zero relations. Add one more nonport generator and one relation summing all rows
+once, defining the new generator. Add multiples of this last column to the others to make every entry
+strictly positive. Denote the matrix by \(B\). The upper vertices are the nonport rows. For each upper
+vertex \(i\) prescribe the graph decomposition \[i\ \cong\ i\oplus B_i,\] where \(B_i\) is column
+\(i\), and the displayed copy is a distinguished loop. Ports have no decomposition. In the convention
+of \cite[equation (3.1)]{AB}, a real arrow acts on right projectives from the vertex being decomposed
+to one of the summands. Thus a port is a vertex with no incoming edges.
+
+The graph monoid has a free port part. Words containing an upper letter are classified by the cokernel
+of \(B\). Indeed expand once on each side so every color occurs, then realize a signed difference of
+columns by further expansions on opposite sides, retaining each expanded vertex. The graph algebra of
+\cite{AB} is regular with this monoid. The ports are mutually orthogonal scalar objects by the path
+description (a real path ending at a port in the incoming decomposition convention must be trivial,
+and a ghost beginning there must be trivial). Apply Proposition~\ref{subst} to the category of sums of
+ports, sending each port to its assigned earlier object by scalar matrices. On the lower downset with
+\(p\) added the upper group is exactly the prescribed enlarged group since every lower generator acts
+by its assigned transfer. With all earlier points present the pushout simply adjoins these same
+relations. In particular every projective is represented by a word, including after splitting
+idempotents. At free points the same conclusion follows from Section~\ref{adj}. Choices of graph sizes
+and monoid classes are independent of extra labels at free points.
+
+\subsection{The finite lifting problem}\label{diag}
+
+From now on work over a fixed countable algebraically closed field \(K\) containing \(k\). At a source
+stage constructed as above take finitely many arrows between words and finitely many true equations
+involving sums, scalar multiples, products, identities and biproduct maps. Given a stage monoid map
+\(f\) into the next enlarged monoid, we claim that one can choose its extra free labels and assign
+images to these arrows satisfying the equations, sending each generator to a fixed word of class \(f\)
+of that generator. All choices of decompositions below can be transported back to these fixed words by
+isomorphisms.
+
+We first reduce the given equations to finitely many relations at each point. Use the full subcategory
+on words. At a graph adjunction the presentation in Proposition~\ref{subst} gives finite proofs of all
+equalities by linearity, composition in the two categories and the specified identifications. Thus it
+suffices to realize the finitely many defining relations used in the graph category with the assigned
+port objects and to keep finitely many old equations. At a free adjunction use the old arrows,
+\(T,S_c\), and the columns \(i_u:Q\to X\) and rows \(p_l:X\to Q\) of each sector. Impose linearity and
+contraction \(p_l i_u=l(u)1_Q\) on that sector and zero across sectors. Impose their actual left and
+right actions by \(T,S_c\) and \[S_c(T-c)=1-E_c,\qquad (T-c)S_c=1-F_c,\] where \(E_c,F_c\) are the
+standard kernel and cokernel projections written as column-row products. Include the zero actions of
+the normalized inverse on the defect sides.
+
+These relations suffice. The span of products of a column, an old morphism and a row is an ideal in
+the new corner by the action rules. Modulo it the presentation gives exactly \(K(t)\) by localization,
+since all polynomials split and the formal symbol gives the reverse map. A zero-symbol expression
+therefore reduces by a finite derivation to tensors. Their only linear relations follow by
+multilinearity and old equalities, as can be tested by finite dual bases on each sector. The mixed
+spaces reduce in the same way, with one endpoint omitted. This gives a finite list of required
+vectors, functionals, actions, contractions and points \(c\), and finitely many old equations. Include
+all active points and all defect vectors and functionals, and both arguments and results of every
+required action. One need not close these lists under further actions.
+
+Descend to the bottom before constructing any images. The extra labels requested in Section~\ref{free}
+depend only on these lists and the monoid map. They can all be installed at once, with separate points
+for different requests. Then ascend through the source adjunctions. Earlier expressions occurring in
+several proofs have one common assignment. No assertion about a homomorphism on the entire source ring
+is needed.
+
+\subsection{Lifting at a regular prime}\label{regular}
+
+Write \(B_S\) for the positive source matrix. All upper vertices generate the same order ideal and are
+regular in the monoid sense. Thus their images have common support \(D\) with exclusively regular
+maxima (a free maximal coordinate cannot satisfy \(2x\le x\)). We use zero-reflecting arrows, so \(D\)
+is nonempty. Put \(L=D\setminus\max D\). Each port image has support contained in \(D\).
+
+Write the image of each upper vertex and each port as a word of upper colors at the target maxima plus
+an old word on \(L\). Each upper image can have strictly positive counts of every upper color by
+expanding once at each maximum. Form the matrix \(X\) of these columns with lower terms initially read
+in \(\operatorname{Gr} A^\sharp_L\). Write \(B_T\) for the concatenated target maxima matrices with
+port rows interpreted as actual lower classes. The group completion on \(D\) is \[\left(\mathbb
+Z^{\text{upper colors}}\oplus\operatorname{Gr} A^\sharp_L\right)/\operatorname{im} B_T.\] Indeed
+present the lower monoid first and eliminate the private ports by substitution. Hence \[XB_S=B_T Y\]
+for an integral matrix \(Y\) with possibly negative entries. Expand the upper images by \(C\) target
+columns, leaving port images unchanged. This replaces \(X\) by \(X+B_TC\) and \(Y\) by \(Y+CB_S\).
+Large equal positive entries of \(C\) on all source upper columns make \(Y\) positive. These
+expansions are possible since roots of all colors are retained.
+
+We still need the lower equalities in the monoid itself. For each column choose a common stabilizer
+witnessing the equality in group completion. Increase \(C\) again by \(C'\) of the same form. This
+adds exactly the same lower word from \(B_TC'B_S\) to both sides. Every lower generator occurs at a
+port below some maximum, every target column of that block contains the port and every source column
+contains upper rows. Consequently the added words dominate the finitely many stabilizers. This proves
+actual equality on the lower rows.
+
+For the decomposition at \(i\), reserve its entire resulting lower word \(W_i\) for the distinguished
+loop by identity. Expand its upper roots by column \(i\) of the resulting \(Y\), retaining roots.
+Match the upper leaves by color with the upper slots in \(i+B_{S,i}\), and the exits by the proved
+lower isomorphism with the lower slots in \(B_{S,i}\). This gives the graph isomorphisms. In the
+direction from roots to summands, upper-to-upper entries are real target paths, lower-to-upper entries
+vanish, and lower-to-lower entries on upper-vertex arrows are identities or zeros. Upper-to-lower
+entries can be arbitrary. The ports are separate terminal slots. Multiply real arrows by a common
+nonzero scalar \(\lambda\) to be chosen below and their inverse components by \(\lambda^{-1}\).
+
+To check the rational localization, separate port slots first by triangularity. For a path matrix with
+invertible augmentation the port diagonal is scalar. On the other slots split off the \(W_i\) by
+triangularity. Their diagonal block is a scalar polynomial matrix on the copies of each \(W_i\),
+invertible at \(\lambda=0\) and hence except for finitely many choices of \(\lambda\). The upper
+diagonal separates by target maximum. Each block is a matrix of real target paths whose target
+augmentation is invertible outside a finite set, since at \(\lambda=0\) this augmentation is already
+invertible. Complete vertex corners by the identity on the complementary summands and use \cite{AB}.
+The universal localization in \cite[Section 2 and Theorem 4.2]{AB} has a presentation obtained by
+adjoining decomposition inverses and inverses for path matrices with invertible augmentation, with
+their two inverse equations. Any finite set of proofs uses only finitely many such matrices. Choose
+\(\lambda\) avoiding the union of their exceptional sets and zero. The same choice works for every
+occurrence of an arrow in these proofs. Conjugate back to the assigned objects, in particular on all
+ports. The free identification now preserves the finite proofs of Section~\ref{diag}.
+
+\subsection{Lifting at a free prime}\label{free}
+
+Let \(Y\) be the assigned word for the mark, \(D\) its support, \(S\) its free maxima and
+\(L=D\setminus S\). Every source lower generator has image supported in \(L\), because a word
+containing it is absorbed and free maximal multiplicities cannot change. In particular \(L\) may
+contain regular maxima of \(D\). Denote the finite set of tested source points by \(F\). For \(c\in
+F\) let \(a_c,b_c\) be the assigned words of the source defect objects \(A_c,B_c\). By \eqref{lower},
+\[[a_c]-[b_c]=\sum_e n_{e,c}\quad\text{in }\operatorname{Gr} A^\sharp_L,\] where \(e\) runs through
+occurrences of maximal free marks in a decomposition of \(Y\), and \(n_{e,c}\) comes from the kernel
+at its point \(w(e)\). Indeed the source mark plus either defect has the same class. Use zero terms
+for repeated occurrences if desired. With no free maximum the left side vanishes.
+
+\textbf{Producing the indices.} Install at \(w(e)\) a new point \(\beta_{e,c}\) of label \(n_{e,c}\),
+represented by any difference of lower words there. On occurrence \(e\) use \(h_e(T_{w(e)})\) where
+\(h_e\) is a polynomial with value \(c\) and derivative one at \(\beta_{e,c}\) for each \(c\),
+avoiding \(F\) at every other active point of that target mark. These are simultaneous congruences
+modulo coprime powers of linear factors. Take a nonconstant solution. On the lower remainder use a
+scalar outside \(F\). Call the result \(T_0\) on \(Y\). Factoring \(h_e(t)-c\) shows that \(T_0-c\)
+has split defects \(H_c,J_c\) in \(L\) with \[[H_c]-[J_c]=[a_c]-[b_c].\] Only the designated simple
+root can contribute on each occurrence. All other factors are actual isomorphisms. This also covers a
+wholly regular image by the scalar choice.
+
+\textbf{Finite compressions.} Work first on the source scalar spaces sector by sector. Include all the
+columns and rows of Section~\ref{diag} in common finite lists. For each \(c\) choose a finite domain
+projection \(U_c\) and a finite range projection \(V_c\) supporting both lists, meaning the
+projections fix the vectors and their transposes fix the functionals. Require \(T-c\) to be block
+diagonal between these splittings, with an isomorphism on the complements, and include both defect
+projections on their respective sides. To do this split off the kernel and cokernel first. On the two
+remaining spaces \(T-c\) is an isomorphism with inverse \(S_c\), transporting the chosen duals because
+both actions preserve them. Pull the finite requirements to one side, take finite perfectly paired
+subspaces there and transport the projection back. Only finitely many sectors are needed. Writing
+$E,G$ for the defects and $U_0$ for the projection on the domain complement, the projections are
+$U_c=E+U_0$ and $V_c=G+(T-c)U_0 S_c$. Thus $(T-c)U_c=V_c(T-c)$ and $S_cV_c=U_cS_c$.
+
+Choose one larger finite projection \(W\) supporting the images and dual images of all these
+projections and the lists. Thus \(WU_c=U_cW=U_c\) and likewise for \(V_c\). For empty \(F\) include a
+harmless test point. Compress \(T\) to \(W\). The block \(U_c\to V_c\) of \(WTW-c\) is still the
+specified one, with no cross terms, and its normalized inverse is the corresponding restriction of
+\(S_c\). Tensor each finite space with the assigned word of its sector, using the same letters for the
+resulting objects. This uses scalar matrices only. All lie in \(L\).
+
+\textbf{Correcting one test at a time.} Append \(W\) and a complementary lower word to \(Y\) by
+Section~\ref{finite} so its class is unchanged. Use \(T_0\), the compression, and a scalar outside
+\(F\) on the complement. On this enlarged object the desired correction for test \(c\) will leave
+\(U_c\to V_c\) untouched. On the complementary block provisionally set the map \(W-U_c\to W-V_c\) of
+the shifted operator to zero. The defects on the complementary block are now \[H_c+(W-U_c),\qquad
+J_c+(W-V_c).\] They agree in group completion since \([U_c]-[V_c]=[a_c]-[b_c]\). Choose an actual
+common stabilizer \(Q_c\) in \(L\). Append all \(Q_c\) and one further compensating word, again with
+generic scalar operator. Write \(Z\) for the whole object and \(T_*\) for its uncorrected operator.
+For test \(c\) zero the shifted map on \(Q_c\) alone and match the stabilized defects by an
+isomorphism. The result \[D_c=T_*-c+\Delta_c\] is invertible on the complementary block and has
+precisely the desired finite block on \(U_c\to V_c\). The change factors through objects of \(L\),
+since only finite lower summands, split defects and the stabilizer are involved. It satisfies
+\(\Delta_c U_c=V_c\Delta_c=0\). In a factorization \(\Delta_c=A_c'B_c'\) insert the complementary
+projections at the two ends so \(B_c'U_c=V_cA_c'=0\).
+
+\textbf{Simultaneous correction.}
+Apply Lemma~\ref{schur} to the maps $D_c=T_*-c+A'_c B'_c$. Every common column is killed by $C$ and
+every common row kills $R$, since all columns and rows on the lists are supported by the respective
+projections for every $c$. The auxiliary objects lie in $L$, so append one more compensating lower
+word with a scalar outside $F$ to retain the class of $Y$. Denote the resulting operator by $T'$ and
+the normalized inverses supplied by the lemma by $S'_c$. Formula \eqref{projection} leaves the
+required kernel and cokernel projections unchanged. Hence both defect equations hold exactly. On a
+tested input column for \(S_c\) the middle normalized inverse acts as prescribed on \(V_c\), and the
+result belongs to the common list, so the final triangular correction vanishes. The row argument uses
+\(U_c\) and the same observation on the prescribed resulting row. For \(T'\) the statement follows
+directly from compression and the common annihilations. Contractions are the original scalar
+contractions. Transport everything through one isomorphism to \(Y\).
+
+In the notation of Lemma~\ref{schur}, $CE=GR=0$ on the retained defects. For tested input columns $v$
+and output rows $w$ of the inverse, $CS_i v=wS_iR=0$ because the prescribed results were included on
+the common lists. In particular the auxiliary blocks need not annihilate every \(U_c\) simultaneously.
+They annihilate the common lists. Only the individual Schur complement must respect the entire
+splitting at its own test. This distinction permits all the tests to coexist.
+
+\subsection{Completion of the tame realization}\label{tamend}
+
+The choices at a target stage are made after the finite diagrams in Section~\ref{diag} have been
+specified. The two lifting arguments assign morphisms to these diagrams with the prescribed word
+substitutions. Every object class of the enlarged stage has a word representative. Apply the direct
+limit variant of Lemma~\ref{diagonal} to the enlarged sequence. Its monoid limit is $M$ by
+Section~\ref{regprime}. The ring on the resulting countable category, or the endomorphism ring of a
+word representing the specified order unit, gives Theorem A after restriction of scalars.
+
+If the given sequence consists entirely of regular monoids, the countability restriction on the ground
+field can be dropped, with the corresponding change in the cardinality bound for the algebra. Indeed
+only the graph step occurs. At each transition extend the field by a transcendental element and take
+it for \(\lambda\). Every nonzero determinant polynomial over the preceding field then stays nonzero.
+This gives actual functors at each step, and one takes their ordinary direct limit. The equations for
+inner inverses, splittings and isomorphisms pass to this limit and are detected at finite stages.
+Restrict scalars from the union of the fields. This includes the finite sums of cyclic groups with
+external zeros of \cite[Problem 8.2.3]{ABCPV} over every prescribed field.
+
+\subsection{Control of the finite elements}\label{ideal}
+
+For the later application we record an additional choice in the proof of Theorem A. Here $k$ denotes
+the algebraically closed coefficient field.
+
+Call \(x\) finite if \(x+y=x\) implies \(y=0\). Let \(J\) be the set of finite elements of the limit.
+At any stage a word mapping to a finite element uses only minimal free points. Indeed a regular letter
+absorbs its nonzero local identity, and a nonminimal free mark absorbs a nonzero lower word by
+surjectivity. These nonzero absorbed classes survive because the maps reflect zero. Conversely sums of
+words mapping to finite elements remain finite in the limit. At every later stage they consist only of
+minimal free letters, and any absorption would be witnessed at one such stage where the free
+multiplicities and support exclude it. Heredity follows by addition. Thus \(J\) is an intrinsic order
+ideal. The submonoids on generators mapping into \(J\) form a simplicial system with limit \(J\). A
+minimal free letter at one stage alone need not have finite limit class.
+
+On the generators mapping into $J$ take fixed ordered decompositions of their images into minimal free
+marks. Each minimal free object has endomorphism field \(k(t)\) with no cross arrows to the other
+minimal free objects, since there are no sectors and subsequent adjunctions preserve fullness. For a
+minimal free source mapping into \(J\), send its tested variable to a scalar outside the finite list
+of poles on the entire assigned word. This is allowed in Section~\ref{free} since there are no lower
+constraints. For retained matrices between such words include the entry expressions in
+Section~\ref{diag}, and always take scalar matrices to their canonical block amplifications. Schedule
+also every scalar matrix over \(k\) on these words by the same diagonal enumeration as
+Section~\ref{limit}, tracking its canonical amplifications from its birth stage.
+
+It follows that the full category \(\mathcal B\) on classes in \(J\) is, up to equivalence, the
+ultramatricial category over \(k\) of this simplicial diagram. Every retained arrow between its words
+becomes scalar at the next step, every scalar matrix occurs after transport, and equality of scalar
+matrices is exactly eventual equality under the canonical amplifications. Splittings of matrices give
+no further classes. This identification works even for a diffuse dimension monoid with no atoms.
+
+\section{Extensions with dimension monoid quotient}\label{ext}
+
+We turn to Theorem B. In Section~\ref{free} a class could absorb extra summands after compensation.
+Here such an addition may alter the class. Instead we remove summands from a lift of a quotient
+element, keeping track of every removal.
+
+\subsection{Relations over a quotient element}\label{relations}
+
+Put \(Q=M/I\) and write \(\rho:M\to Q\) for the quotient map. Let \(G=\operatorname{Gr}I\). For \(q\in
+Q\) put \[K_q=\{a-b\in G:x+a=x+b,\ a,b\in I,\ \rho x=q\}.\] If \(x,y\) have the same image, refine
+\(x+l=y+m\) for \(l,m\in I\). There is a common lift \(t\) with \(x=t+u,\ y=t+v\) for ideal terms
+\(u,v\). A finite collection has a common lower lift by iteration. Also any decomposition of \(\rho
+x\) into finitely many terms lifts to a decomposition of \(x\) with at most an extra ideal term.
+Choose lifts on the other side, add ideal terms for equality and refine. The row at \(x\) supplies the
+desired pieces.
+
+If \(x+a=x+b\) and \(\rho y=\rho x\), write \(x=t+u,\ y=t+v\). Refine \(t+(u+a)=t+(u+b)\). Write the
+refinement as \(\bigl(\begin{smallmatrix}t'&j\\h&w\end{smallmatrix}\bigr)\). The two off-diagonal
+entries give \(t=t'+h=t'+j\) with \(h-j=a-b\) in \(G\), since \(h+w=u+a\) and \(j+w=u+b\).
+Consequently \(t+h=t+j\). In fact \(t+a=t+b\), because \(j+a=h+b\) in \(I\) and \(t=t'+j=t'+h\). The
+same proof works with any representatives of the difference. Thus \(K_q\) is a subgroup independent of
+the lift, \(K_0=0\), and on every lift \(y\) each \(d\in K_q\) has a pair \[y=z+u=z+v,\quad
+u-v=d,\quad u,v\in I.\]
+
+For all \(q,r\in Q\) one has
+\begin{equation}\label{sum}
+K_{q+r}=K_q+K_r.
+\end{equation}
+ Only containment to the right needs proof. Take lifts \(x,y\) and refine \(x+y+a=x+y+b\) as a three
+by three matrix with these ordered margins. Its off-diagonal entries at \((1,2),(2,1)\) have the same
+quotient by cancellation in \(Q\). Write them as one common lift plus ideal offsets. Now the first row
+and first column share their diagonal entry and that lift. Write the matrix as
+\[
+\begin{pmatrix}d&t+u&l\\t+v&e&m\\s&w&z\end{pmatrix},
+\qquad u,v,l,m,s,w,z\in I .
+\]
+Comparing the first row and column gives \((u+l)-(v+s)\in K_q\), since \(d+t\) lifts \(q\). The second
+comparison gives \((v+m)-(u+w)\in K_r\). The sum is \(b-a\) by the last column and row. This proves
+\eqref{sum}.
+
+In particular \(K_{mq}=K_q\) for \(m>0\).
+
+\subsection{One quotient coordinate}\label{one}
+
+Fix \(q\ne0\) in \(Q\) and put \(K=K_q\). We first realize the monoid of pairs \((x,m)\) with \(\rho
+x=mq\) and \(m\in\mathbb N\). We call \(m\) the rank. Our object of rank one will have a decreasing
+sequence of direct summands whose successive complements belong to \(\mathcal D\). We must choose
+these complements so as to realize all the differences in \(K\).
+
+By Section~\ref{relations}, for every \(d\in K\) and every rank-one \(x\) we have \[x=t+u=t+v,\qquad
+u-v=d,\qquad u,v\in I.\] The pair can be chosen with any prescribed finite number \(N\) of copies of
+each available in a single segment of the sequence of summands. Repeat the preceding extraction \(2N\)
+times on successive rank-one remainders. For two pairs of the same difference, refine
+\(u_1+v_2=u_2+v_1\) in \(I\). This gives \(u_i=u'+c_i\), \(v_i=v'+c_i\) for a common pair of the same
+difference. Iterate finitely. Use the \(u\)-decompositions on the first \(N\) extractions and the
+\(v\)-decompositions on the last \(N\). Thus \(x=x'+N(u+v)+w\) with \(x'\) rank one and \(w\in I\).
+This argument does not produce or require a fixed infinitely repeatable pair.
+
+Starting at an arbitrary lift of \(q\), we build \(x_0=x_1+l_1\), \(x_1=x_2+l_2\), and so on, with
+\(l_i\in I\). The layers \(L_i\) in \(\mathcal D\) have classes \(l_i\). At each step we may append
+arbitrary extra finite segments obtained by the preceding extractions. By also shrinking the rank-one
+remainder for one enumerated element per step, every element of positive rank \(m\) is eventually
+\(mx_n+a\), \(a\in I\). At any fixed \(n\), two such expressions coincide exactly when their offsets
+differ by an element of \(K\), by \(K_{mq}=K_q\) and Section~\ref{relations}. In making the sequence
+cofinal, a finite reserve retained in \(x_n\) will be taken out at the next step. Thus the remainder
+below a prescribed lift occurs at latest one step after that lift is considered.
+
+\subsection{Operators on successive summands}\label{moving}
+
+Enumerate \(k\) without repetitions as \(c_1,c_2,\ldots\) and choose \(d_i\in K\) generating \(K\)
+(zeros allowed). Write \(W_n=\bigoplus_{j\le n} L_j\). We construct row- and column-finite matrices on
+the formal sum of layers, giving an operator \(T\) for which \(T-c_i\) has a normalized inverse
+\(S_i\) modulo finite-support matrices. Its actual split kernel and cokernel will be supported on a
+finite prefix, of difference \(d_i\).
+
+Inductively \(T_n\) on \(W_n\) has, at \(i\le n\), a normalized inverse for \(T_n-c_i\) with specified
+kernel and cokernel projections each split into a fixed and a moving part. Fixed projections are
+unchanged from the step of introduction and their class difference is \(d_i\). Moving projections are
+supported entirely on \(L_n\) (on rows and columns), with classes \(U_i,V_i\) of difference \(-d_i\).
+We use object names also for their classes. A reserve of \(n+1\) copies of each \(U_i,V_i\) per index
+has already been extracted from the tail for the next layer. More precisely \(x_n=r_n+\sum_{i\le
+n}(n+1)(U_i+V_i)\) with \(r_n\) rank one. The start has empty prefix.
+
+At the next step put \(h=n+1\). Use all the reserves in \(L_h\). From \(r_n\) extract pairs
+\(U'_i,V'_i\) of difference \(-d_i\) for \(i\le h\), with \(2h+4\) copies of each available. Put aside
+\(h+1\) copies for the following reserve in \(x_h\). Use the other \(h+3\) copies and extraction
+remainders in \(L_h\), also taking the scheduled extra segment from the remaining rank-one element.
+This precisely defines \(x_n=x_h+l_h\).
+
+First form a base object \(Z\) from \(W_n\) and one fresh summand \(P_i=U'_i\oplus V'_i\) per \(i\le
+h\). On it use \(T_*=T_n\oplus\lambda 1\) with \(\lambda\) outside the tested set. We specify separate
+changes \(\Delta_i\) of \(T_*-c_i\).
+
+\begin{itemize}\renewcommand{\labelitemi}{$\bullet$}
+\tightlist
+\item
+ For \(i\le n\), replace the zero map from the old moving kernel \(U_i\) to the old moving cokernel
+\(V_i\), together with the scalar block on \(P_i\), by a block with kernel \(U'_i\) and cokernel
+\(V'_i\) in \(P_i\). Use the isomorphism \(U_i\oplus V'_i\cong V_i\oplus U'_i\), which exists by
+cancellativity. All other blocks stay as before in the domain and codomain splittings for this test.
+\item
+ For \(i=h\), split the defects of \(T_n-c_h\) arbitrarily and keep them fixed. They have equal class
+by cancellativity. Zero the shifted block on \(P_h\). Designate \(V'_h\) as additional fixed kernel
+and \(U'_h\) as additional fixed cokernel, leaving \(U'_h,V'_h\) as moving kernel and cokernel.
+\end{itemize}
+
+For each \(i\) the change factors as \(A_i B_i\) through \(D_i=U_i\oplus P_i\) (omit \(U_i\) for
+\(i=h\)), using the domain projection. Its range lies in \(V_i\oplus P_i\) with the analogous
+omission. Put \(D=\bigoplus D_i\) and take \(h\) copies as auxiliary blocks. These fit by the explicit
+counts above. Apply Lemma~\ref{schur} to $F_i=T_*-c_i+\Delta_i$, writing $H_i=H-c_i$ as in the lemma.
+Use the resulting operator as $T_h$, with scalar $\lambda$ on any unused summands. By
+\eqref{projection} the new moving projections remain supported on the new layer. For persistence we
+maintain two more invariants. Write \(E_j,G_j\) for the moving kernel and cokernel projections
+respectively and \(S_{i,n}\) for the current normalized inverse.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+ Every moving kernel projection is orthogonal to every fixed kernel projection, even for different
+tests. The analogous assertion holds for cokernels.
+\item
+ \(E_j S_{i,n}\) kills inputs from \(W_{n-1}\), and \(S_{i,n}G_j\) has zero output into \(W_{n-1}\),
+for all \(i,j\le n\).
+\end{enumerate}
+
+The first ensures \(C\) kills old fixed kernels and old fixed cokernel projections kill \(R\), so the
+shears leave the old fixed projections exactly unchanged. It renews itself since on the base the new
+moving projections are on \(P_j\) disjoint from all fixed ones, including those just introduced (the
+two choices on \(P_h\) are complementary on each side). In the displayed projection formulas products
+across tests still vanish whenever the corresponding base products vanish.
+
+For old tests choose $F_i^{-}$ to retain $S_{i,n}$ on the unchanged complement, invert the new
+isomorphism on $V_i\oplus U'_i$, act by the inverse shifted scalar on unrelated fresh slots and vanish
+on the designated cokernel. For the second invariant the upper left block of the new inverse is
+exactly \(F_i^{-}\), the indicated normalized inverse. On \(W_n\) inputs this has no output into
+\(P_j\) for \(j\ne i\), and its output is killed by the base moving kernel projection at \(i\).
+Likewise the base moving cokernel at \(j\) has zero output through \(F_i^{-}\) into \(W_n\) for \(j\ne
+i\), and is killed by \(F_i^{-}\) for \(j=i\). The projection formulas now give the second invariant
+at \(h\).
+
+Consequently \(T_h\) and the inverses of all previously tested shifts agree with their previous values
+on all rows and columns of \(W_{n-1}\). For \(T_h\) this follows from support. For the inverse the
+upper left block \(F_i^{-}\) on old inputs and outputs differs from the old inverse only through the
+moving defects and fresh summands. On inputs from \(W_{n-1}\) it equals the old inverse with no fresh
+output, and likewise for output rows. The new lower left block \(-H_i^{-1}CF_i^{-}\) therefore
+vanishes on these inputs by the second invariant, and the upper right block \(-F_i^{-}RH_i^{-1}\)
+vanishes on these output rows for the same reason. This proves stabilization, including the absence of
+later new entries in those rows and columns.
+
+In particular, to compute any specified finite list of rows and columns of \(T\) and of the \(S_i\),
+one may stop at a stage at which those positions lie in \(W_{n-1}\) and all the indicated scalars have
+been introduced. This fact will allow us to change the remaining summands in Section~\ref{trans}.
+
+The resulting row- and column-finite limits obey the normalized inverse identities with precisely the
+fixed defects, since the moving projections escape each prefix and each product entry stabilizes. This
+proves the claimed operator construction.
+
+\subsection{The category and its monoid}\label{tail}
+
+Adjoin \(X\) represented by the formal sum of layers, with mixed arrows to and from old objects of
+finite support. Its endomorphisms are pairs of a symbol in \(k(t)\) and a row- and column-finite
+matrix reducing modulo finite support to that symbol evaluated at \(T\). This evaluation exists by
+factorization over \(k\) and the inverses just constructed. The symbol is retained even if the matrix
+quotient is zero. Products use matrix products and the evident symbols. Take finite sums and split
+idempotents. The old category remains full. The finite-support ideal has every finite list supported
+in a finite old corner. Hence Section~\ref{idx} gives regularity.
+
+Let \(X_n\) be \(X\) with the first \(n\) layers removed. Every class with positive symbol rank \(m\)
+is \(mX_n+A\) for some \(n\) and old \(A\). Indeed diagonalize the symbol idempotent by elementary
+matrices, adjusting determinant with a diagonal commuting with the diagonalized idempotent. Elementary
+changes lift invertibly. Cut off a prefix containing all finite corrections and old summands. Rank
+zero gives precisely old objects. Increasing \(n\) appends the corresponding \(m\) copies of the
+intervening layers to \(A\).
+
+By Section~\ref{idx}, the index of a morphism of $mX_n$ invertible in symbols belongs to
+$\operatorname{Gr}I$. Extending by identities on removed prefixes therefore gives the same index
+calculation as on \(mX\). Elementary symbol matrices have index zero, and \(t-c_i\) has index \(d_i\).
+Thus all indices lie in \(K\) and every element of \(K\) occurs already for \(m=1\) on every tail, by
+compressing lifts of products and inverses.
+
+An isomorphism \(mX_n+A\cong mX_n+B\) yields a top block of kernel \(H\) and cokernel \(J\) with
+\(H+A\cong J+B\) by eliminating the invertible image block. Hence \([B]-[A]\in K\). Conversely, if
+this difference belongs to \(K\), choose a top block with that index and use cancellativity in \(I\)
+to obtain \(H+A\cong J+B\). Combining it with the image block gives the desired isomorphism. The
+assignment \(mX_n+A\mapsto mx_n+[A]\) now gives the claimed monoid isomorphism, using a common prefix
+for sums and comparisons.
+
+\subsection{Several quotient coordinates}\label{many}
+
+Let \(q_1,\ldots,q_r\) be the nonzero basis images of a simplicial stage. Use
+Sections~\ref{one}--\ref{tail} on each axis over the same \(\mathcal D\). Between distinct new
+generators take only finite-support matrices through old layer objects. The symbol fields of distinct
+generators are orthogonal. Regularity and cutting idempotents work as before. The index of a
+symbol-invertible matrix is the sum of indices on its diagonal symbol blocks, since cross blocks are
+finite. Every sum of indices on the occupied axes is attainable. Thus the monoid is canonically
+\begin{equation}\label{pull}
+P(q_1,\ldots,q_r)=\{(x,m)\in M\times\mathbb N^r:\rho x=\textstyle\sum_j m_jq_j\}.
+\end{equation}
+ Indeed any \(x\) of this rank splits into the prescribed pieces plus ideal terms. On each occupied
+axis choose a deep common tail for the finitely many pieces. Two expressions on the same resulting
+tails are equal in \(M\) exactly when the offsets differ by \(K_{\sum_j m_jq_j}\). By \eqref{sum} this
+is exactly the criterion from the block indices and cancellativity in \(I\). If no axis is occupied
+this is equality in the full old category.
+
+Given \(m\) distinct prescribed scalar tests and labels in \(K_q\), process these simultaneously as
+the first layer from the zero prefix. For each label \(d_i\) extract a pair \(U_i,V_i\) of difference
+\(-d_i\). Start with a generic scalar operator on \(P_i=U_i+V_i\). At test \(i\) zero just the shifted
+map on \(P_i\), designating fixed kernel \(V_i\) and fixed cokernel \(U_i\), with the opposite moving
+pair. Use the same Schur construction for the \(m\) corrections. Shear transport keeps the fixed
+classes exactly \(V_i,U_i\). There are no accidental old defects. The two invariants hold because the
+initial old space is zero and the base projections are disjoint on each side. Continue by introducing
+one scalar at a time, indexing the number of copies by the total number of tests rather than by the
+layer number. At a late cut with \(s\) tests there are \(s+1\) reserves for each moving pair.
+Normalized inverses use the previous inverse on every unchanged block.
+
+Given a preliminary lift \(y\) and an integer \(H\), extract \(2m+2+H\) copies of both terms per pair
+using successive remainders. Of these leave \(H\) copies of each outside the chosen top \(x\), so
+\(y=x+B\) with \(B\) exactly this sum. Inside \(x\) use \(1+m\) copies for the base and auxiliary
+slots, and \(m+1\) for the next reserve. Extraction leftovers can be used as scalar blocks. For no
+requests use the ordinary start. Cutting a pre-existing operator to obtain external copies could
+create unwanted defects. In the cofinality schedule of Section~\ref{moving} a shrinkage of the
+rank-one remainder may leave a reserve in the current tail. That reserve is consumed at the very next
+step, so cofinality still holds.
+
+\subsection{Passing between simplicial stages}\label{trans}
+
+Let \(q_v=\sum_j A_{jv}q'_j\) give a transition, with \(A\) nonnegative integral. The desired map on
+\eqref{pull} is \((x,m)\mapsto(x,Am)\). We lift any finite diagram of true equations in the built
+source stage to a suitably initialized next stage. The old category is kept fixed.
+
+\textbf{Finite requirements.} Use words on old objects, tops and all named tails. Include the latter
+because lower removals need not be replaceable by positive additions. Work with the following
+presentation on tops and old objects. Include all old morphisms, layer injections and projections with
+their orthogonality and contraction equations, the operator \(T\) on each top and the normalized
+inverses \(S_i\). Include the row and column actions on individual layers, and the two inverse
+equations up to the fixed defect projections. Every such expression is finite by row and column
+finiteness. Impose also the normalized zero actions. Tails are named splittings of the complementary
+finite-prefix projections.
+
+These relations suffice. Products through finitely many layers form an ideal by the action equations.
+Modulo it the presentation is the orthogonal collection of symbol fields by ordinary polynomial
+localization, since each \(T-c_i\) becomes invertible and the actual symbols give the reverse map. A
+zero-symbol term therefore reduces by a finite derivation to a finite matrix. Its vanishing is tested
+by entries in the old category. Mixed maps and cross maps have just the finite matrices. Formally
+adjoining the specified splittings gives the corner presentation because any expression can be
+sandwiched by the relevant split maps. Thus finitely many equations require only finitely many such
+relations.
+
+For each source top choose a finite prefix of \(n\) layers so long that every required layer, tail
+prefix, fixed defect and tested input or output for a row or column action lies within \(W_{n-1}\),
+and all required shifts have been introduced. Retain all \(s\) tests introduced by the cut, even if
+fewer were requested. The finite prefix \(T_n\) and its normalized inverses agree with the limit on
+the tested rows and columns. This follows from the one-layer delay in Section~\ref{moving}. Write
+\(U_i,V_i\) for the moving defects at that cut. The remaining monoid class is
+\[x_n=r_n+(s+1)\sum_i(U_i+V_i).\] The remainder \(r_n\) maps to \(q_v\) in \(Q\). Use \(H=\max_v s\)
+for the extra summands below.
+
+\textbf{Target tests.} Split each \(r_n\) into the prescribed occurrences \(e\) of the target axes
+plus an ideal offset by Section~\ref{relations}. For all occurrences of each target axis choose a
+common preliminary lower lift \(y_j\), transferring the remainders to the offsets. By \eqref{sum}, for
+each test \(c_i\) at \(v\) write \[ d_i=\sum_{e\text{ from }v} d_{e,i},\qquad d_{e,i}\in
+K_{q'_{j(e)}}.\] Choose shifts \(\lambda_e\in k\) so that at each target axis all the requests
+\(c_i-\lambda_e\) are distinct. Only finitely many scalars are excluded successively. Initialize that
+axis with those requests and labels \(d_{e,i}\), using Section~\ref{many} with \(H\) external copies.
+Replace every occurrence of \(y_j\) by its actual top and its sum of extra summands. The originally
+chosen offsets and reserves are still present.
+
+On each occurrence use \(T'_j+\lambda_e\) as the preliminary operator. At test \(c_i\) the sums of
+resulting fixed kernel and cokernel objects over occurrences are denoted by \(H_i,J_i\), respectively.
+They have difference \(d_i\). By construction these summands contain at least \(s\) copies of each
+\(H_i\) to use separately for each test. The actual projections may be sheared, but the split objects
+are isomorphic to the reserved objects.
+
+\textbf{Last correction.} Use as base the old \(W_n\) carrying \(T_n\) and the new occurrences
+carrying the translated operators. At test \(i\) leave the old fixed defects alone. Replace the zero
+map from moving and new kernels to moving and new cokernels by an isomorphism \[U_i+H_i\ \cong\
+V_i+J_i.\] This holds because the differences are \(-d_i\) and \(d_i\), and \(I\) is cancellative. The
+correction factors through \(U_i+H_i\) using the domain projection. Its range lies in \(V_i+J_i\).
+Lemma~\ref{schur} now needs \(s\) copies of the sum of all these factor objects. These copies are
+provided by the reserves in the source and the extra summands set aside in the target. Use a scalar
+outside the tests on everything unused.
+
+The Schur complements now have precisely the old fixed defects. Orthogonality across tests leaves
+their projections unchanged by the shears. On \(W_{n-1}\) the old tested rows and columns of \(T_n\)
+are untouched since the moving projections live on \(L_n\). For the normalized inverses their base
+actions on these inputs and outputs are unchanged because the modification uses just the moving
+defects and the new objects. The auxiliary output on old inputs vanishes by \(E_j
+S_{i,n}|_{W_{n-1}}=0\) for all \(j\), and the opposite row vanishes by the dual invariant of
+Section~\ref{moving}. This verifies every action and inverse equation used in the proofs.
+
+Transport all assigned arrows on a top through a single isomorphism to a chosen word of its required
+class. For each named source tail in the proofs use the actual complement of its prefix in the
+displayed construction. Its class is correct by the decomposition of \(r_n\) and the intermediate
+layers. No prefix is cancelled in \(M\). Transport this complement independently to the chosen tail
+word. For other word generators choose any representatives supplied by \eqref{pull}. This proves the
+finite lifting assertion.
+
+\subsection{Proof of Theorem B}\label{endext}
+
+Choose a simplicial sequence for \(Q\) by countability and the dimension group theorem \cite{EHS}.
+Delete coordinates mapping to zero, projecting subsequent incidence matrices accordingly. Conicality
+ensures such coordinates map only to deleted coordinates, and the limit does not change. The limit of
+\eqref{pull} along \((x,m)\mapsto(x,Am)\) is \(M\). Indeed every quotient element occurs, and two
+occurrences of the same \(x\) eventually have the same vector. A stage with no coordinates simply uses
+\(\mathcal D\).
+
+The substitutions just constructed lift finite diagrams, fix the given category $\mathcal D$ and
+induce the required maps on \eqref{pull}. Use both variants of Lemma~\ref{diagonal}. Since all classes
+in $I$ have representatives in $\mathcal D$, this realizes $I$ as the prescribed full subcategory up
+to equivalence.
+
+\subsection{A stably finite wild example}\label{example}
+
+Put \(I=\{0\}\cup(\mathbb Q_{>0}\times\mathbb Z)\) with componentwise addition. Take \[M=I\ \sqcup\
+(\mathbb N[1/3]_{>0}\times\mathbb Q_{>0}).\] Write elements of the second part as pairs (rank, weight)
+and add them componentwise. An ideal element \((a,z)\) adds weight \(a\) and leaves rank unchanged.
+The integer disappears in a mixed sum. The quotient is \(\mathbb N[1/3]\). The ideal is a dimension
+monoid. The group \(\mathbb Q\times\mathbb Z\) ordered strictly by first coordinate is unperforated
+and interpolates by choosing an intermediate rational coordinate, or using the forced common element
+if extreme coordinates tie.
+
+To refine an equality of positive total rank, remove zero margins, refine the ranks over a common
+power of three and give every cell the positive rational weight equal to its row weight times its
+column weight divided by the total weight. For zero-rank cells give each ideal row its required
+integer in one positive-rank column and each ideal column its required integer in one positive-rank
+row. Put zero in other integer slots. The two sets of requirements are disjoint, and the positive-rank
+margins discard integer data. Rank-zero equalities refine in \(I\).
+
+Weight detects stable finiteness. Adding a positive-rank element identifies \((1,0)\) and \((1,1)\) of
+\(I\), so cancellation fails. By \cite[Theorem 2.14]{AG} this is wild. Each \(K_q\), \(q>0\), equals
+\(0\times\mathbb Z\). Inside any fixed element the number of copies of any fixed nonzero ideal element
+is bounded by the ratio of weights. Thus a construction using arbitrarily many copies of one fixed
+nonzero pair would fail here. This example has order units. More precisely the positive-rank element
+of rank and weight one is an order unit, by taking a sufficiently large multiple strictly larger in
+both coordinates.
+
+\section{Isomorphism in a fixed fibre of V}\label{graphs}
+We use elements of infinite prime height as in \cite[Section 6]{KS}. We need control of the extra
+vertices contributed by an arbitrary base field.
+
+\subsection{Coding over arbitrary constants}
+For a countable field $F$ fix distinct primes $\ell,q,r$ different from its characteristic. For a
+countable simple graph $L$ put
+\[
+ K_L=F\big(x_i^{1/\ell^n},(1+x_i)^{1/q^n},
+ (1+x_i x_j)^{1/r^n}\mid i\in L,\ \{i,j\}\in E(L),\ n\ge0\big),
+\]
+including isolated vertices in the first two families. Use independent variables and coherent roots,
+taking roots of units with constant coefficient one in formal power series at zero by successive
+comparison of homogeneous parts. Finite stages embed in iterated Laurent series in fractional
+variables. Variable permutations act on power series before passing to fractions, giving compatible
+maps for induced embeddings.
+
+Call a nonzero element $s$-high if it has an $s^n$-th root for every $n$. On any field of the same
+characteristic form the graph $\Gamma$ with vertices $z$ that are $\ell$-high with $1+z$ $q$-high,
+excluding $p$-th powers in characteristic $p>0$. Join distinct vertices $z,w$ when $1+zw$ is $r$-high.
+\begin{lemma}
+$\Gamma(K_L)=\Gamma(F)\sqcup L$, with $i$ represented by $x_i$.
+\end{lemma}
+\begin{proof}
+$F$ is relatively algebraically closed by successive Laurent valuations. In one variable a nonzero
+algebraic element has valuation zero, and subtracting its constant term would give an algebraic
+element of positive valuation over the coefficient field. Roots of elements supported on a finite
+variable set may be tested within that set. Take residues successively in the extra variables. A root
+of a nonzero element independent of the last variable has valuation zero. Its residue belongs to the
+smaller tower since all coefficients of the generators in the last fractional variable belong there,
+including those of mixed edge roots by expansion at zero.
+
+Work on finitely many variables over $k=\overline F$, with rational field $B=k(x_i)$. The tower is
+abelian Galois over $B$ since all relevant roots of unity are present. Suppose $z$ is $s$-high and
+lies in a finite radical stage $P$. For $\sigma$ over $B$ and $y^{s^n}=z$, the ratio $\sigma(y)/y$
+lies in $P$. Indeed each automorphism fixing $P$ multiplies $y$ by a constant root of unity and
+commutes with $\sigma$. Thus $\sigma(z)/z$ has roots of every such order in $P$ and belongs to $k$, by
+taking divisor orders on a normal projective model of $P$ over $k$. Applying this to $z$ and $1+z$,
+linear independence of $1,z$ for nonconstant $z$ forces both multipliers to be one. Hence $z\in B$.
+
+For an $s$-high rational function the order at any irreducible polynomial outside the $s$-family of
+radicands is zero. Indeed the $s$-power roots there are roots of units and give unramified extensions.
+The other radical extensions have degrees and ramification indices prime to $s$ by Galois theory.
+Taking orders of arbitrarily deep roots proves the assertion. Consequently
+\[
+ z=a\prod x_i^{m_i},\qquad 1+z=b\prod(1+x_i)^{n_i}.
+\]
+Neither expression can have a pole since their possible affine pole divisors are disjoint. Set
+$x_j=-1$ for $n_j>0$. This forces all $m_i$ for $i\ne j$ to vanish. The sole root of $1+a x_j^{m_j}$
+is $-1$, so $a=1$ and $m_j=1$ or a power of the positive characteristic. The tower is separable over
+$B$, hence $x_j$ has no $p$-th root and only exponent one survives the vertex test. Irreducibility of
+$1+x_i x_j$ gives the edge test by the same order argument. No $1+c x_i$ with $c\in F^\times$ can pass
+that test. Relative algebraic closure handles all constant tests.
+\end{proof}
+
+\subsection{Division coefficients}
+Let $D$ be a countable division ring with centre $F$. For finitely many central variables $X$, $D[X]$
+has a division ring of fractions $D(X)$. For two nonzero polynomials of degrees at most $d$, their
+right multiples by polynomials of degree at most $n$ give two subspaces of dimension
+$\binom{n+|X|}{|X|}$ in degree at most $n+d$. They intersect nontrivially for large $n$. The left
+argument is identical. In iterated Laurent series an element commuting with $D$ has central
+coefficients. If such an element $z$ satisfies $zQ=P$ for polynomials with $Q\ne0$, apply an
+$F$-linear functional on coefficients nonzero on some coefficient of $Q$. This gives $z\in F(X)$.
+
+For any finite radical stage $K$ on $X$ the ring $D(X)\otimes_{F(X)} K$ is simple with centre $K$. In
+a nonzero ideal take a shortest nonzero tensor sum with independent second factors and normalize the
+first coefficient to one. Commutators with $D(X)$ have shorter length and vanish, forcing every
+coefficient to be central. This gives a unit and also proves the centre assertion. The map to the
+Laurent division ring in fractional variables is therefore injective. A domain finite dimensional on
+both sides over $D(X)$ is a division ring by injectivity of multiplication. Taking the union gives a
+countable division ring $D_L$ with centre $K_L$, since a central element must already commute with its
+own stage. All maps are compatible on the specified generators and inverses.
+
+\subsection{Substitution and recognition}\label{recogn}
+In case (i) use Section~\ref{ideal} over $\overline{\mathbb Q}$ with the ideal $J$ of finite elements.
+In (ii) use Theorem B with an ultramatricial realization of $J=I$ over the same field, taking instead
+$J=M$ and a direct ultramatricial realization if $I=0$. In these cases put $D=F=\overline{\mathbb Q}$.
+
+In (iii) pass to a countable regular category realizing $M$. Start with representatives of every
+class, include witnesses to every valid isomorphism of finite sums and close iteratively under
+additive category operations, inner inverses and splittings inside the given category, including
+identifications of new objects with their representatives. No false isomorphisms are introduced. For
+an atom $d$ represented by $P$, $D=\operatorname{End}(P)$ is a division ring since every nonzero
+endomorphism has nonzero split image and coimage. Refining a decomposition of $nd$ against its $n$
+atomic terms shows that every summand is a multiple of $d$. Thus the full subcategory on the ideal $J$
+generated by $d$ is equivalent to finite dimensional right $D$-spaces.
+
+In each case substitute the same diagram of finite tuples of vector spaces with coefficients extended
+from $D$ to $D_L$, using Proposition~\ref{subst}. Its map on $V$ is the identity by the simplicial
+presentation. The original generating list still generates. Use its finite-support ring, or the
+endomorphism ring at a fixed order unit. The centre of the endomorphism ring of each nonzero object in
+the substituted ideal has all residue fields isomorphic to $K_L$. Indeed its endomorphism ring is a
+unital limit of finite products of matrix rings over $D_L$. Delete factors killed in the limit. A
+central element then comes from a central tuple at some stage, so satisfies a polynomial split over
+the global central scalars $K_L$. This proves the assertion in each residue field.
+
+For each old nonzero class whose generated ideal meets $J$ trivially choose one residue field of the
+centre of its endomorphism ring. This ring is unchanged by substitution, since any arrow in either
+direction to $J$ has zero split image. Consider the countable list of connected components of
+$\Gamma(F)$ and of the graphs of the chosen residue fields of the same characteristic.
+
+For an input graph $G$ on $\mathbb N$, attach infinitely many private leaves to every vertex and a
+root adjacent to all original vertices. At the root attach one separate pendant path of $n$ new
+vertices for each $n$ in a fixed infinite $S\subseteq\{2,3,\ldots\}$. In the connected graph $L(G)$
+the root is the unique vertex of infinite degree without a leaf neighbour. The other vertices of
+infinite degree induce $G$, and the finite components after root deletion recover $S$. Choose $S$
+avoiding every marker read this way from the countable list. Then $K_{L(G)}$ recovers $G$ and cannot
+be any of the excluded fields.
+
+A Morita equivalence induces an additive equivalence on finitely generated projectives. If the
+transported ideal meets the new designated ideal nontrivially, take a nonzero object in the
+intersection and a residue field of its endomorphism centre to recover both graphs. Otherwise its
+nonzero objects have the unchanged endomorphism rings just considered, which contradicts the marker
+choice.
+
+\subsection{Uniformity}\label{borel}
+Graph isomorphisms extend to isomorphisms of the marked constructions. Induced embeddings extend by
+matching the leaves and paths, and induce functors by the substitution presentation. They preserve the
+marked $V$ and are faithful since a nonzero arrow has nonzero split image. The countable random graph
+therefore gives the asserted host. For Borel uniformity fix tables for the countably many finite
+labelled radical stages, their division rings and inclusion maps. Equality in the union is tested on
+finite supports. Equality in the additive presentation is existence of a finite derivation, a
+countable union of Borel tests. Take least representatives and form matrices. Conversely the category
+of finite matrix idempotents with corner morphisms admits a Borel choice of skeleton by least
+representatives. Equivalence is isomorphism of these additive skeletons, and countable structures code
+into graphs. This proves cases (i)--(iii) of Theorem D.
+
+\subsection{An extension to increasing unions}\label{more}
+\begin{proposition}
+The conclusion of Theorem D also holds if a countable regular realization contains a nonzero finitely
+generated projective $P$ whose endomorphism ring is a unital increasing union of semisimple artinian
+rings.
+\end{proposition}
+\begin{proof}
+Pass to a sequence by countability. If some prime multiple of the identity is not invertible, its
+kernel is a nonzero central summand by regularity, and we replace $P$ by this summand. Its corner is
+again such a union by starting at a stage containing the projection. Otherwise the ring contains
+$\mathbb Q$. In either case all stage blocks have the same characteristic after adjoining the prime
+field (in characteristic zero each prime multiple is already invertible at every stage since its
+kernel cannot survive). Write $k$ for this prime field.
+
+Apply the preceding division construction block by block to the stages of $A=\operatorname{End}(P)$,
+with the same variables. We detail compatibility since a transition need not preserve centres. A
+unital map $D\to M_t(D')$ extends into $M_t(D'_L)$ by formal series. On any finite support the image
+of a nonzero series from $D_L$ has invertible leading coefficient, hence is invertible over the
+Laurent division ring in matrix size $t$. Inductively its entries belong to $D'_L$ since rational
+operations suffice and a square matrix over a division subring invertible over a larger division ring
+already has full rank over the subring. General block maps reduce to these by splitting the images of
+the diagonal matrix units, identifying their ranges by the other matrix units and conjugating.
+Coefficientwise expansion proves compatibility with composition and independence of these choices.
+Nonzero multiplicities are unchanged. The union $A_L$ is regular and $V(A)\to V(A_L)$ is an
+isomorphism by the finite stage descriptions. Substitute on the full category of summands of finite
+sums of $P$ by extension of scalars. This is precisely the category on the ideal generated by $[P]$.
+
+Consider any nonzero object in this ideal. Its endomorphism ring before substitution is a union
+$B=\bigcup B_i$ of the same kind, using a matrix corner from the first stage containing its
+idempotent. Taking this corner commutes with the extension by diagonalization at each stage. Put
+$H_i=B_i\cap Z(B)$. This is a regular subring of the finite product $Z(B_i)$, since the group inverse
+of a central element computed in $B_i$ is still central in $B$ by splitting its central support in
+$B$. Indeed for central $a$ and $aba=a$, $ab$ is the identity on the ideal $aB$ and is central, and
+the inverse there is unique. Hence $H_i$ is a finite product of fields, by splitting its finitely many
+idempotents.
+
+We claim that the extended centre is the union of the extensions of the $H_i$ by the same radical
+field construction. Centrality of these extensions follows coefficientwise. Conversely a central
+element at extended stage $i$ has every Laurent coefficient in $H_i$, by commuting with all later
+original stages. On a field factor $h$ of $H_i$ choose one supporting block of centre $F$. Its
+coordinate $z$ belongs to $K_L(F)$, where the base is shown explicitly. It belongs to $K_L(h)$ as
+well. Write
+\[
+ z\sum c_j e_j=\sum d_j e_j
+\]
+with $e_j$ a finite $k$-independent list in $K_L(k)$, $c_j,d_j\in F$ and nonzero denominator. Such a
+list stays independent after extending constants by coefficient comparison. Comparing coefficients
+gives a linear system over $h$ with finitely many columns, hence with the same kernel dimension after
+extension to $F$ by selecting a row basis. A nonzero solution over $h$ has nonzero denominator by
+independence. The other blocks supporting $h$ give the same expression since the coefficients agree
+under the embeddings of $h$. This proves the claim. In particular central idempotents are unchanged
+and at each point $x$ of their Stone space the residue field becomes $K_L(F_x)$ for the original
+residue field $F_x$, by taking the union along the selected factors.
+
+Finally the marker must avoid the graphs of possibly uncountably many $F_x$. Enumerate the original
+centre. Equality of two names in $F_x$ is clopen in $x$ by the support idempotent of their difference.
+All graph tests are thus Borel by countable quantification. For each named vertex read the set of
+sizes at least two of finite path components attached at that vertex after its deletion in its
+connected component. This is Borel by finite path tests and countable quantification. For each name
+only countably many values have nonmeagre inverse image, since disjoint nonmeagre Borel sets are
+comeagre on distinct basic open sets. Exclude those values for every name and every object, together
+with the earlier countable exclusions for disjoint objects. With the resulting marker, on a comeagre
+set of each Stone space the base graph has no component of the marked form. For a common nonzero
+object in the intersection of the two ideals the isomorphism of centres induces a homeomorphism of
+nonempty Stone spaces. By Baire choose a point good on both sides. Its residue fields recover the
+graphs as before. In the disjoint case one good point suffices against the single excluded residue
+field of the unchanged corner. All stage tables are countable, so the uniformity argument applies
+unchanged.
+\end{proof}
+
+\section{Exact lifts in selected tame presentations}\label{exact}
+
+We prove the remaining cases of Theorem D. For this purpose a lift must be compatible with embeddings
+of the graph fields. The finite choices in Section~\ref{diag} depend on the equations being tested. We
+give a different construction for the following presentations.
+
+\begin{theorem}\label{pure}
+Suppose a nonzero monoid is a sequential limit of finitely generated conical refinement monoids with
+zero-reflecting arrows. Assume that for each nonminimal free point of each stage the image of its mark
+has only free maximal points in its support. Then the conclusion of Theorem D holds.
+\end{theorem}
+
+The condition permits regular points below a free maximum. The proof occupies the next three
+subsections. It imposes no requirement on the image of a minimal free point.
+
+\subsection{Coefficient fields and rows}
+In this section we start over $\mathbb Q$ and take $k_i$ to be successive purely transcendental
+extensions by finitely many new independent parameters at each step. For a graph $L$ use at step $i$
+the field $K_i=K_L(k_i)$ in the notation of Section~\ref{graphs}. Equivalently, adjoin the same
+independent parameters to $K_L(\mathbb Q)$. All numerical choices of labels, decompositions, and
+isomorphisms of lower words will first be made over the $k_i$ and then transported to $K_i$.
+
+We record the changes needed in Section~\ref{adj} over a field $K$ which need not be algebraically
+closed. All active labels are $K$-rational. For each monic irreducible $f$ of degree greater than one,
+$f(T)$ is an actual isomorphism. On principal parts this follows from local nilpotence of $T-c$ and
+$f(c)\ne0$, and on $O_c$ and $K(t)$ it follows by multiplication. Include these inverses in the
+presentation and their actions on columns and rows. Polynomial localization gives the same symbol
+field and the additional factors have zero index. The proof of the monoid calculation is unchanged.
+
+On $K(t)$ use for rows the span of
+\[
+           w\longmapsto \mathrm{Res}_b(wr\,dt),
+           \qquad b\in K,\quad r\in K(t),
+\]
+and on $P_c,O_c$ take restrictions. These rows separate vectors by Laurent coefficients. They are
+stable under multiplication on the argument by rational functions and projection to principal parts,
+whenever these operations are composed on the full space before restriction. In fact, if $\pi_c$
+denotes principal part at $c$, then
+\[
+ \mathrm{Res}_c((\pi_c w)r\,dt)
+     =\mathrm{Res}_c(w(r-\pi_c r)\,dt).
+\]
+For $b\ne c$ only finitely many Taylor coefficients at $b$ of $\pi_c w$ are needed. The coefficient of
+degree $j$ is
+$(-1)^j\mathrm{Res}_c(w(t)(b-t)^{-j-1}dt)$, as is checked on $(t-c)^{-m}$. These formulas include the
+action of the normalized inverses, by division after removing the constant term on $O_c$ where
+necessary. Finite perfectly paired subspaces suffice for every finite cut in Section~\ref{adj}. For
+fresh copies in the placement argument one can always use unused bilateral sectors.
+
+The row maps are well defined under extensions of $K$. Indeed, if a sum of residues at distinct points
+vanishes on the full space, testing polynomials with arbitrary finite jets at these points shows that
+each coefficient $r_b$ is regular at its point. Testing $(t-b)^{-m}$ for $m\ge1$ then shows that
+$r_b=0$. On a summand $P_c$ or $O_c$ first compose with its projection on the full space and use the
+preceding formulas. Hence every linear relation among rows persists. Translations of the variable
+transport rows by translation of the rational functions and their points. This proves functoriality of
+the stage presentations over field embeddings fixing the active data. At a graph adjunction the same
+assertion follows directly from the universal localization and the presentation of
+Proposition~\ref{subst}. These maps preserve the word classes and are faithful by splitting the image
+of a nonzero morphism.
+
+\subsection{Translating the free operators}
+Make the retract enlargements of Section~\ref{regprime}. The retractions and sections preserve
+supports and the hypothesis of Theorem~\ref{pure}. All lower generators at a nonminimal free point
+occur in an absorbed lower word by the positive kernel argument. Their images are therefore supported
+strictly below the free maxima of its image.
+
+Use the notation of Section~\ref{free}, now testing all active labels of the source mark. For each
+occurrence $e$ of a maximal free mark in the image word choose its own new transcendental $b_e$. On
+that occurrence put $T_{w(e)}+b_e$. At the point
+\[
+                        \beta_{e,c}=c-b_e
+\]
+install the label $n_{e,c}$ given by \eqref{lower} and Section~\ref{free}. Do this for all source
+points before defining any arrows. All the $\beta_{e,c}$ requested at a target mark are distinct.
+Choose its positive kernel labels at additional rational points avoiding the requests. For occurrence
+$e$ every active point other than its own requests has translated value transcendental over the source
+field, by independence of the $b_e$. On a remaining lower summand of the image word take a fresh
+transcendental scalar. A minimal free source has no sectors and endomorphism field $K_i(t)$, so it can
+be sent to a fresh scalar on its entire image, regardless of the support.
+
+For a nonminimal source write $H_c,J_c$ for the two defect words of the translated operator at $c$,
+and $A_c,B_c$ for the images of the source defects. In the lower group
+\[
+                     [H_c]-[J_c]=[A_c]-[B_c].
+\]
+The translated principal and local sectors at the designated points are exactly $P_c\otimes H_c$ and
+$O_c\otimes J_c$ in the translated variable. The notation denotes a finite list of sectors after
+grouping the coefficient words. To check this, translation takes the Laurent basis at $\beta_{e,c}$ to
+that at $c$ and the local ring to the corresponding local ring. All other active sectors give
+invertible factors for this test.
+
+Choose $S$ with $H_c+B_c+S\cong J_c+A_c+S$, and put $Q=B_c+S$, $D=J_c+S$. Then
+\[
+                H_c+Q\cong A_c+D,\qquad J_c+Q\cong B_c+D.
+\]
+Every letter of $Q$ occurs strictly below some maximal free occurrence, so one can allocate a fresh
+bilateral sector for each letter, using different sectors for different tests. The decomposition
+$K(t)=P_c\oplus O_c$ splits multiplication by $t$ into the two sector operators except for the single
+map taking the coefficient of $(t-c)^{-1}$ to the constant term. Delete this map on $Q$. Use the two
+displayed coefficient isomorphisms to regroup the principal and local sectors. Restore the single map
+on $D$. This leaves precisely the desired defects on $A_c,B_c$ and an invertible bilateral sector on
+$D$ at the test $c$.
+
+Here the regrouping is a description of operators on the sector spaces. No infinite change of basis is
+required as a morphism of the target category. The coefficient isomorphisms commute with the scalar
+actions on equal types of sectors. Thus the only changes to the translated operator are the deleted
+and restored maps, each a finite sum of columns times lower arrows times rows. The residue identities
+above put them in the finite ideal, also when the source and range use different occurrences.
+
+On each of the resulting $A_c,B_c$ sectors send source vectors and covectors by extension of
+coefficients in the translated variable, transporting through the indicated coefficient isomorphisms.
+Assign each source bilateral sector a disjoint list of unused bilateral sectors for its image word,
+letter by letter. There are countably many available for each lower generator. The contraction
+equations hold by the residue formulas and disjointness. On the used sectors the operators give the
+prescribed actions. On unused sectors every source polynomial coprime to the active linear factors
+acts invertibly. Translated active values there are transcendental or are other designated source
+values at which the polynomial is nonzero. The same holds on the restored bilateral sectors. More
+explicitly, on the original blocks the inverse of such a polynomial in the translated operator is
+present by localization. On each modified block the sectorwise inverse differs from this inverse by a
+finite map, by the identity $U^{-1}-V^{-1}=U^{-1}(V-U)V^{-1}$ and stability of the vector and row
+spaces. For an active shift the same assertion holds for normalized inverses modulo finite maps, using
+their two inverse equations and the finite defects. Thus the indicated operators and normalized
+inverses are actual arrows in the target category. All relations of Section~\ref{diag}, including the
+extra polynomial inverse relations, are satisfied at once.
+
+At regular points use Section~\ref{regular} with a fresh transcendental scaling factor. The
+polynomials to be avoided have coefficients in the source field and nonzero constant term. The lower
+identifications do not enter the diagonal determinants. Thus this gives a functor on the entire stage.
+The coefficient isomorphisms needed in these constructions can be chosen over the target parameter
+field $k_{i+1}$ because the stage monoid calculation is valid there. All these choices are
+consequently independent of $L$. This proves that the stage functors commute with induced embeddings
+of graphs. They are faithful since the monoid maps reflect zero.
+
+\subsection{Centres in the limit}
+We give the centre argument explicitly. At a single stage the endomorphism ring of a word with just
+one maximal support point has no nontrivial central idempotent. Otherwise its two nonzero
+complementary summands would have no common nonzero summand even after taking multiples. One of them
+still contains the maximal point in its support and generates the order ideal of the word, a
+contradiction. Here the order ideal of a word consists of the words on its support, by the complement
+argument of Section~\ref{finite} and by taking enough multiples for the free multiplicities. The
+centre of a regular unital ring is regular. A central element $a$ with $aba=a$ generates the ideal
+with central identity $ab=ba$, and is invertible there. Thus the centre in question is a field.
+
+At a regular maximum kill the lower ideal. The graph presentation becomes that of the upper graph with
+ports deleted. Indeed the port objects become zero, and each localization relation specializes to the
+relation on the remaining vertices, with the reverse inclusion of the required inverse relations
+obtained by adjoining identity blocks. The centre injects into the centre of this nonzero quotient.
+Each upper vertex has two different real loops $a,b$ by positivity of the presentation matrix. For a
+central vertex endomorphism $z$, both $a^n z$ and $b^n z$ are rational real path series for large $n$.
+This follows by cancelling ghost prefixes in the finite ghost times rational expression of
+\cite[Proposition 2.5 and Section 4]{AB}, using the convention of Section~\ref{regprime}. The rational
+path algebra embeds in the formal path algebra and in the regular algebra. A series commuting with $a$
+is supported on powers of $a$. In each homogeneous degree compare multiplication on the two sides by a
+higher power of $a$. The same holds for $b$. In
+\[
+                    b^n(a^n z)=(b^n z)a^n
+\]
+the only common path is $b^n a^n$. Thus $za^n=a^n z=\lambda a^n$, and the ghost right inverse gives
+$z=\lambda$. The vertex is full in the upper graph by positivity, so all nonzero full corners have the
+same scalar centre.
+
+For a nonminimal free mark, let $z$ be central with symbol $h(t)$. On a bilateral sector untouched by
+the finite correction it acts by multiplication by $h(t)$. It commutes with the projection onto the
+constant vector along a functional taking value one on that vector. Applying this identity to the
+constant vector shows that $h(t)$ is scalar. The symbol map is injective on the centre by the field
+assertion. Every word with just this maximum has the same centre as the mark by Morita equivalence
+inside their common generated subcategory. A minimal free mark has endomorphism field $K_i(t)$.
+
+Now a central element of a limit corner is represented at a finite stage and commutes there with every
+endomorphism of its representative, by faithfulness. Decompose the word into maximal letters. Its
+restrictions are scalar except possibly on minimal free letters, and all these restrictions become
+scalar on their respective blocks at the next step by the chosen specializations. Hence the element
+satisfies a polynomial split over $\bigcup_i K_i$. Every residue field of every nonzero corner centre
+is therefore this union. Adjoining independent transcendentals to $K_L(\mathbb Q)$ does not change
+$\Gamma$. A high rational function has zero order at every affine prime in those variables and hence
+is constant in them. Rational field extension also adds no roots of constants.
+
+Taking the finite-support ring on a fixed generating list, or the endomorphism ring at a chosen order
+unit, now proves Theorem~\ref{pure} by the marker argument of Section~\ref{recogn}. Countable stage
+tables on finite graph supports suffice for Borel coding, since all field elements and all expressions
+in the presentations use finitely many vertices. Equality in the limit is witnessed at a finite stage.
+
+\subsection{Three sources of presentations}
+We check the hypotheses in reverse order for cases (vi), (v), and (iv) of Theorem D.
+
+If $M$ is tame and $2x\le x$ implies $x=0$, a zero-reflecting presentation cannot contain any regular
+point. This gives the first application.
+
+For a regular monoid, meaning $2x\le x$ for every $x$, use the tameness of regular conical refinement
+monoids \cite[Introduction]{AP}. At each finite stage change every free point to a regular one with
+group $H_p=\mathbb Z\oplus G_p$, putting incoming transfers in the second coordinate and retaining the
+group maps on completions. This is the universal map of that stage to a regular commutative monoid.
+Indeed in a semilattice of groups the letters of a given point land in one group by mutual domination
+by multiples. They extend uniquely to its group completion. For comparable points the lower group
+identity acts trivially on the upper group image, by the addition relation on positive letters. The
+transfer identities thus extend to differences as well. This gives the universal property.
+Consequently the new sequence has the same limit. The old maps to $M$ extend, and the two composites
+are identities by generation under addition and group inverses. The new stage arrows reflect zero
+since a nonempty support is generated by positive letters with nonzero images and the external zero is
+a separate group. This proves the regular case.
+
+Finally let $M$ be countable and primely generated. We use the finite factorization in the proof of
+\cite[Theorem 4.6]{AP}. For a finite set of letters of its $I$-system the submonoid they generate
+factors into a finite system and back to $M$, with composite inclusion. In the notation of that proof
+the first map retains the specified letters at their original points. The returning map on $I'$ is the
+inclusion of letters, and the additional points $J'$ of Lemma 4.5 are minimal free points with trivial
+group, sent to single nonzero letters strictly below each of their prescribed upper points. At each
+step include among the next finite data the images of a generating list of the preceding stage, as
+individual letters, together with the letters of the next enumerated element of $M$. Compose the
+return map with the next factorization map. The resulting arrows reflect zero and equalize at the next
+stage all equalities valid in $M$. Their limit is $M$. Every nonminimal free mark stays at its
+original free point. The additional minimal marks are unrestricted in Theorem~\ref{pure}. This
+completes the proof of Theorem D.
+
+\section{Primitive extensions with prescribed rational ranks}\label{rational}
+
+This section proves Theorem E independently of the realization theorems. We use only the field
+construction and the marker of Section~\ref{graphs}. Throughout, $T$ is a nonzero countable unital
+regular algebra over a countable field $k$, and $M=V(T)$. All algebra maps between unital algebras in
+this section preserve the identity.
+
+For a regular ring the image of a rectangular matrix is a finitely generated projective. We use
+\emph{rank} for the value on that image of an additive nonnegative function on $V$ normalized at the
+unit. It is faithful if positive on all nonzero classes.
+
+The monoid $S(M)$ in Theorem E has refinement. After deleting zero margins, let the rational row and
+column sums be $q_i,r_j$, of common total $s$. Give cell $(i,j)$ first coordinate $q_i r_j/s$ and
+second coordinate the corresponding entry of any refinement in $M$. The strict positivity of all these
+numbers is useful. Every nonzero element dominates $(d,0)$ for all sufficiently small $d>0$, and
+$(d,0)$ generates the least nonzero order ideal. The first coordinate detects zero and proves stable
+finiteness. Projection to the second coordinate is the quotient by this ideal, since rational offsets
+can equalize the first coordinates.
+
+\subsection{Finite compressions}\label{compress}
+
+Represent $T$ faithfully and unitally by row- and column-finite matrices on a countably infinite basis
+over $k$, as in \cite[Section 3]{Go}. Here is one construction. Take countably many copies of the left
+regular module and a countable-dimensional separating subspace of its algebraic dual stable under the
+transposes of all the operators, obtained by closing the coordinate functionals under these
+transposes. Exhaust this dual pair by nested finite perfectly paired subspaces, at each step working
+on the two orthogonal complements of the preceding pair. Dual bases of the successive pairs give
+biorthogonal bases on both sides. The action and the transpose action then give the two finiteness
+assertions.
+
+Enumerate the operators as $a_1,a_2,\ldots$. Choose increasing finite sets $F_n$ exhausting the basis
+indices, containing the first $n$ indices, and containing the supports of the images of $F_{n-1}$
+under $a_i$ and its transpose for $i\le n$. Put $F_l=\varnothing$ for $l\le0$. For $a\in T$ write
+$a[n]$ for compression to $F_n$.
+
+For each $m\ge1$ form a finite matrix model of size $d_m$ by taking copies of the blocks $F_n$, $1\le
+n\le m$, so that block type $n$ occupies the fraction
+\[
+             \frac{2^{-n}}{1-2^{-m}}
+\]
+of the total dimension. Clear denominators, including the block sizes. Write $L_a$ for the direct sum
+of the $a[n]$ in this model. Write $e_j$ for the coordinate projection onto $F_n\setminus F_{n-j}$ in
+each copy of block $n$. We use $\rho$ for ordinary matrix rank divided by $d_m$, also on rectangular
+matrices of blocks of size $d_m$. Thus the identity in matrix size $l$ has rank $l$.
+
+The following statements hold in every model. The assignment $a\mapsto L_a$ is unital and $k$-linear.
+The projections $e_j$ increase and
+\begin{equation}\label{mass}
+ \rho(1-e_j)\le 2^{1-j}.
+\end{equation}
+For each $a,b,j$ there is $h$, independent of the model, with
+\begin{equation}\label{support1}
+L_a e_j=e_h L_a e_j,\qquad e_j L_a=e_j L_a e_h,
+\end{equation}
+\begin{equation}\label{support2}
+L_aL_b-L_{ab}=e_h(L_aL_b-L_{ab})e_h.
+\end{equation}
+Indeed, for $a=a_i$ and $h\ge\max(i,j+1)$ the inner coordinates $F_{n-h}$ map into $F_{n-j}$ under
+both $a$ and its transpose. For the product defect, on all sufficiently late blocks the first
+operation on $F_{n-1}$ stays inside $F_n$, and the same holds for the transposed product in reverse
+order. Enlarging $h$ covers all earlier blocks.
+
+For $a\ne0$ and each fixed $j$,
+\begin{equation}\label{detect}
+ \liminf_{m\to\infty}\rho((1-e_j)L_a(1-e_j))>0.
+\end{equation}
+Choose a single $n$ with both indices of a nonzero entry in $F_{n-j}$. Its contribution is at least
+$2^{-n}/|F_n|$ from model $n$ onwards. The argument works also for $L_a-\lambda 1$ after extension to
+any field $K\supset k$, unless $a=\lambda1$ as an operator over $K$.
+
+\subsection{Making the ranks rational}\label{freeze}
+
+For each countable graph $L$ let $K_L$ be the field of Section~\ref{graphs} with $F=k$. An induced
+embedding of graphs acts on coefficients by the indicated field embedding. We first construct the
+ambient algebras in which the compressions will be used.
+
+\begin{lemma}\label{ambient}
+For every such $L$ there is a countable unital regular $K_L$-algebra $C_L$ with a faithful rational
+rank on all finite matrices. Two idempotents, possibly of different sizes, are equivalent exactly when
+their ranks agree. The elements $L_a,e_j$ satisfy \eqref{mass}--\eqref{support2} and the positivity
+conclusion of \eqref{detect}, including its scalar variant. Every rational number in $[0,\rho(e_j)]$
+occurs as the rank of an idempotent under $e_j$, and
+\[
+                    Z(e_j C_L e_j)=K_L e_j \qquad(j\ge1).
+\]
+The construction is Borel on countable graph codes and respects induced embeddings, preserving all the
+indicated elements and ranks.
+\end{lemma}
+
+\begin{proof}
+We describe the choices simultaneously for all graphs. At any finite step we have a sequence of matrix
+models, with the same sizes and block multiplicities for all coefficient fields. A named element has a
+matrix value in each model. Initially the names are the compressions, the coordinate projections and
+the scalars. At later steps the values of old names are always carried along by block sum. A
+rectangular matrix is transported by the same block sum on its domain and range, with the evident
+reordering of the coordinates.
+
+\smallskip
+\noindent\emph{One rank requirement.}
+To fix the normalized rank of a given expression, pass to a subsequence on which the ranks $r_m$
+converge to $l$. A constant subsequence suffices if one exists. Otherwise take a term with value $a\ne
+l$ and choose a rational $q$ strictly between $a$ and $l$, sufficiently close to $l$. For all
+sufficiently late $m$,
+\[
+ q=\theta_m a+(1-\theta_m)r_m,\qquad
+ \theta_m=\frac{q-r_m}{a-r_m}\in\mathbb Q,\qquad
+ 0<\theta_m<\varepsilon_s ,
+\]
+where $s$ counts the rank requirements and $\varepsilon_s=2^{-s-3}$ for $s\ge1$. Replace model $m$ by
+copies of itself and of the chosen model in these dimension proportions. This fixes the rank exactly
+at $q$. Earlier fixed ranks are unchanged because they have the same value in every model still in
+use. Every equation already true in all models remains true. If all $r_m$ are positive the chosen rank
+is positive, even when $l=0$.
+
+Each such step reduces any positive lower limit of ranks by at most a factor $1-\varepsilon_s$. Taking
+subsequences or sums of pairs whose two indices tend to infinity preserves lower limits as lower
+bounds. Since $\prod_s(1-\varepsilon_s)>0$, each test in \eqref{detect} still has a positive lower
+bound when its rank is fixed. Here the equations \eqref{support1} and \eqref{support2} are exact even
+in the early model used in a mixture. Merely asymptotic equations would not justify this operation.
+
+\smallskip
+\noindent\emph{Names and witnesses.}
+Use ring expressions in the names, matrices of these expressions, and the following operations for
+adding fresh names. First fix the ranks of any finite list needed for a request, including the
+differences of the two sides of each tested equation. A fixed rank zero is exact equality on every
+current model.
+\begin{enumerate}
+\item For each matrix add an inner inverse, using Gaussian elimination with the first available pivots.
+\item For each pair of idempotents of equal fixed rank add rectangular equivalence witnesses. Use
+ordered bases of the two images, identifying them by their basis vectors and extending by zero on the
+two kernels.
+\item For $q\in\mathbb Q\cap[0,\rho(e_j)]$ amplify all models as necessary to clear its denominator
+and select the first $q d$ coordinate positions in the range of $e_j$ in a model of current size $d$.
+\item For each expression $z=e_j z e_j$, decide whether to retain a scalar equality or a witness to
+noncentrality as follows. If infinitely many restrictions to the range of $e_j$ are nonscalar, pass to
+those models. Otherwise pass to scalar restrictions. If one scalar occurs infinitely often, retain
+that subsequence and its equality. In the remaining case pair successive models with distinct scalars
+by direct sum. The restrictions are now nonscalar in every model. In either nonscalar case choose the
+first matrix unit in the corner not commuting with the restriction. Fix the rank of the commutator
+immediately. It is positive by the preceding argument.
+\end{enumerate}
+
+We specify how these operations give a single schedule independent of the input graph. A request is
+made over a finite labelled graph $H$, with a finite list of expressions and scalar parameters in
+$K_H$. The new names are indexed by the request and a copy of $H$ in the input graph, that is, an
+induced embedding of its labelled vertices. On a given copy use the images of the chosen matrices. If
+an expression involves names belonging to several copies, the request is made on their finite union
+with the full induced graph and with all the specified inclusions. Include vertices used by scalar
+parameters as well. There are countably many such requests. At each step perform the selected
+subsequence, amplifications and mixtures for \emph{all} graphs, even those with no copy of $H$. All
+operations on a copy commute with extension of fields, since ranks, zero tests and the ordered pivot
+choices do. Later mixtures transport each witness block by block. They do not recompute the witness.
+Distinct presentations of a request may introduce distinct witnesses, which is harmless.
+
+Enumerate the requests fairly, for example by listing finite expressions at each step of birth and
+visiting successive finite initial segments of the lists. Include the rank of every rectangular
+matrix, and process every conditional request after fixing its prerequisite ranks. A failed
+prerequisite then remains false. If a scalar equality is retained in step (4), its scalar belongs to
+$K_H$ and the equality is transported on every copy. This countable schedule requires no choice
+depending on an infinite input graph.
+
+\smallskip
+\noindent\emph{Passage to the algebra.}
+For each graph take all expressions modulo equality in every model from some step onwards.
+Equivalently, two expressions are identified when the fixed rank of their difference is zero. Every
+finite calculation can be performed at a common step. The matrix rank identities and inequalities pass
+to the resulting algebra, as do the equations for the witnesses. In particular the rank is faithful
+and the algebra regular. The corner tests prove the centre assertion, since every corner element is
+represented by a compressed expression. The scalar map is injective by the rank of the identity.
+
+For clarity about measurability, fix the tables for the countably many finite graph fields and all
+their labelled inclusions, and the outcomes of the schedule on them. Expressions on a graph have
+finite supports. Their availability and equality are determined by these tables on the union of their
+supports. Taking least representatives gives Borel countable algebra codes. The same description gives
+injective maps for induced graph embeddings, by faithfulness of the preserved rank.
+\end{proof}
+
+\subsection{The ideal and the quotient}\label{idealrank}
+Put $C=C_L$ and set
+\[
+ J=\bigcup_{j\ge1}e_jCe_j,\qquad
+ A=\{L_a+x:a\in T,\ x\in J\}.
+\]
+It follows from \eqref{support1}--\eqref{support2} that $A$ is a unital $k$-algebra, $J$ is a
+two-sided ideal in $A$, and $a\mapsto L_a+J$ is a homomorphism onto $A/J$. By \eqref{detect} it is
+injective. In particular the quotient identification is independent of the graph. The ideal $J$ need
+not be an ideal of the ambient algebra $C$. Its ideal property is used only in $A$.
+
+The ideal $J$ is regular with local units. For idempotents in matrices over $J$, equality of ranks
+gives equivalence in $C$. Sandwiching the witnesses by the idempotents puts them in matrices over $J$.
+Conversely equivalence preserves rank. By \eqref{mass} and Lemma~\ref{ambient}, sums of subprojections
+of the $e_j$ realize all nonnegative rational ranks. Hence $V(J)=\mathbb Q_{\ge0}$. In particular $J$
+is simple, since any nonzero idempotent generates every other one up to finite sums and summands.
+Every nonzero $x\in A$ satisfies $xe_j\ne0$ for large $j$, as otherwise $\rho(x)\le\rho(1-e_j)$. Thus
+$J$ is essential and is the unique least nonzero ideal.
+
+For $x\in A$ lift an inner inverse modulo $J$ to $y\in A$. Then $d=x-xyx\in J$. Choose $z\in J$ with
+$dzd=d$. The element $y+(1-yx)z(1-xy)$ is an inner inverse of $x$. This also works for rectangular
+maps between idempotent summands, with the corresponding identities on the two sides. The ring $A$ is
+also dense in $C$ for the rank metric since $e_jce_j\in J$ and $\rho(c-e_jce_j)\le2\rho(1-e_j)$ for
+$c\in C$.
+
+The ring $A$ is primitive. Indeed for a nonzero idempotent $e\in J$ take a simple quotient of $eA$ by
+a maximal proper submodule. The image of $e$ survives and is fixed by $e$, so the annihilator cannot
+contain $J$. It must be zero.
+
+For $z\in Z(A)$ each $e_jze_j$ is scalar in its corner by Lemma~\ref{ambient}, with the same scalar
+$\lambda\in K_L$ by nesting. Since $z$ commutes with the $e_j$, \eqref{mass} gives $z=\lambda1$ in
+$C$. Writing $z=L_a+x$ with $x\in J$ and using the scalar version of \eqref{detect} shows that
+$a=\lambda1$ over $k$, hence $\lambda\in k$. This proves $Z(A)=k$.
+
+\subsection{Computing the entire monoid}\label{rankmon}
+For an idempotent $p$ over $A$ write $\bar p$ for its quotient. Define
+\[
+ \Phi([p])=(\rho(p),[\bar p])\quad(p\ne0),\qquad \Phi(0)=0.
+\]
+It is additive. Suppose $p,q$ have equal rank and equivalent images. Lift the two inverse arrows in
+the quotient to $x:p\to q$ and $y:q\to p$. Correct $y$ as above to an inner inverse $b$ and normalize
+it by replacing it with $bxb$. Its image in the quotient is still the specified inverse. The residual
+idempotents
+\[
+                       p-bx,\qquad q-xb
+\]
+belong to matrices over $J$ and have equal rank since $bx$ and $xb$ are equivalent. Their equivalence
+in $J$ completes $x$ on the complementary summands to an isomorphism. This proves injectivity.
+
+Given $(r,v)$ with $r>0$, lift a size $l$ idempotent of class $v$ to a matrix $a$ over $A$. With $E_j$
+the sum of $l$ copies of $e_j$, put $x=(1-E_j)a$. It still lifts the given idempotent and $\rho(x)\le
+l\rho(1-e_j)<r$ for large $j$. For any inner inverse $y$ of $x$, the idempotent $xy$ has rank
+$\rho(x)$ and its image generates the same right module as $\bar x$. Append an idempotent over $J$ of
+rank $r-\rho(x)$. This proves surjectivity and gives $\Phi([1])=(1,[T])$.
+
+\subsection{Recognition and the common host}
+Use $L=L(G)$ with the marker of Section~\ref{recogn} chosen to avoid the components of $\Gamma(k)$. A
+Morita equivalence preserves the unique minimal nonzero ideal via the corresponding subcategory of
+projectives. Every nonzero matrix corner on that ideal has centre isomorphic to $K_L$. Indeed its
+idempotent belongs to a matrix ring over some $e_jCe_j$, and is full there by the rank comparison.
+Centres are invariant under passage to full corners. Hence the equivalence recovers the field, and
+thus $G$. In the other direction an isomorphism of graphs induces an isomorphism of the constructions.
+Induced embeddings preserve both entries of $\Phi$ and act identically on the quotient $T$. The
+algebra $A$ has a Borel enumeration by $L_a+e_jze_j$, with $z$ running through the expressions of
+Lemma~\ref{ambient}. The countable random graph gives the common host. This proves Theorem E.
+
+\subsection{One wild fibre with all countable regular quotients}\label{allrings}
+\begin{corollary}\label{wildhost}
+For each countable field $k$ there is a single countable pointed, atomless, stably finite wild
+refinement monoid $W_k$ for which the family of Theorem E can be chosen so that every member has every
+nonzero countable unital regular $k$-algebra as a unital quotient.
+\end{corollary}
+\begin{proof}
+Consider congruences on closed $k$-algebra terms with countably many names and a unary operation $s$.
+Impose the unital algebra identities, $0\ne1$, and $as(a)a=a$ on all terms. These are closed
+conditions in a countable product of two-point spaces. On this compact zero-dimensional space take the
+algebra $T_*$ of sections given by terms on finite clopen partitions, modulo pointwise equality. It is
+countable and regular by using $s$ piecewise. Each desired algebra occurs by enumerating its elements
+and choosing inner inverses. Evaluation is onto, and equality of terms is clopen.
+
+Take $W_k=S(V(T_*))$. It is atomless by splitting off a smaller positive rational rank with zero
+second coordinate. To see that $V(T_*)$ is noncancellative, take a countable unital regular
+$k$-subalgebra of the endomorphism ring of a countably infinite dimensional space containing an
+isomorphism between one and two copies of that space and its inverse, in matrix form. Start with their
+entries and close successively under algebra operations and inner inverses, which exist by taking
+complements of subspaces. At the corresponding point the finite inverse equations hold on a nonempty
+clopen neighbourhood. Cutting the identity and the witnesses down to it gives $2x=x\ne0$ in $V(T_*)$.
+Thus in $W_k$ the distinct classes $(1,x),(1,0)$ become equal on adding $(1,x)$. Stable finiteness was
+proved above, so wildness follows from \cite[Theorem 2.12]{AG}. Composing the fixed quotient onto
+$T_*$ with evaluations proves the assertion.
+\end{proof}
+
+\section{Universal central quotients}\label{quot}
+All monoids in this section are conical. We use a compact space to parametrize the quotients. The
+distinguished order unit specifies the central cuts in any realization.
+
+\subsection{Evaluation}
+Let $X$ be compact, metrizable and zero-dimensional. Suppose $P$ is a pointed refinement monoid of
+sections of $(P_x,u_x)$ over $X$, closed under finite clopen pasting. Assume evaluation is onto at
+every point, and sections equal at $x$ agree near $x$. Write $p_C$ for the unit section restricted to
+a clopen $C$ and extended by zero.
+
+\begin{lemma}\label{eval}
+Evaluation at $x$ is the quotient by the order ideal generated by the $p_C$ with $x\notin C$. In any
+unital regular realization $(V(R),[R])=(P,u)$ the classes $p_C$ are represented by a Boolean
+homomorphism
+\[
+           \Cl(X)\longrightarrow \operatorname{Idem} Z(R),\qquad C\longmapsto e_C .
+\]
+For $J_x=\bigcup_{x\notin C}e_CR$ one has $(V(R/J_x),[R/J_x])\cong(P_x,u_x)$.
+\end{lemma}
+\begin{proof}
+A section vanishing near $x$ is bounded by a multiple of the complementary unit. Sections equal near
+$x$ become equal on adding to each the restriction of the other to the complement. Split $R_R$ into
+projectives of classes $p_C,p_{X\setminus C}$. Cross homomorphisms vanish since a nonzero image would
+be a common nonzero summand. Thus the projection is central. Central projections of the same class
+coincide since an isomorphism of their right ideals preserves their central supports. Splitting along
+the atoms of a finite partition proves the Boolean identities. The quotients by $e_CR$ are
+complementary factors. Their directed limit is $R/J_x$. Idempotents and equivalences of idempotents
+are given by finite matrix equations, so $V$ commutes with this limit.
+\end{proof}
+When zero sets of sections are clopen the same holds for the set of points where any fixed ring
+element becomes zero. Use the class of its principal right ideal, which is generated by an idempotent.
+
+\subsection{A universal tame monoid}
+\begin{theorem}\label{tree}
+There is a countable pointed tame monoid $P$ on the Cantor space with all nonzero countable pointed
+tame refinement monoids as its evaluation quotients and no other evaluation quotients. The zero set of
+each section is clopen.
+\end{theorem}
+\begin{proof}
+Use a countable list of representatives of nonzero finitely generated pointed refinement monoids. Such
+a list exists by the finite $I$-system description \cite{AP}. For each representative list all
+order-unit preserving, zero-reflecting arrows to members of the list. There are countably many, and
+identities allow repetition.
+
+Start at $(\N,1)$. At a node with object $A$ and counter $j$ the left successor keeps $A$ by the
+identity and increments $j$. The right successor uses arrow $j$ out of $A$ and resets the counter to
+zero. At level $n$ take the finite product of the objects at that level. Send a coordinate to both
+children by their assigned arrows. The direct limit $P$ is countable and tame, and the compatible
+units give an order unit.
+
+Evaluation at a branch is projection to the direct limit along it. Every branch class extends by zero
+on the other nodes at a representing level. Equality at a branch holds at a finite level and hence on
+a cylinder. Equality at all branches therefore holds at one common level by compactness. This
+identifies the limit with a monoid of sections closed under clopen pasting. Zero reflection gives
+clopen zero sets already at the representing level.
+
+Take a sequential tame presentation, divide out at each stage the order ideal dying in the limit,
+represent the given unit at some stage and propagate it forward. A sequence suffices by selecting
+representatives of successive elements and equalizing successive finite lists of equalities valid in
+the limit. Restrict each later stage to the order ideal of its propagated unit. An order ideal of a
+finitely generated monoid is generated by the original generators lying in it, by heredity. The
+restricted sequence exhausts the limit, because every inequality $x\le nu$ holds at a finite stage.
+The initial arrow from $\N$ sends $1$ to the chosen unit. This sequence occurs on a branch by finite
+delays. An infinite delay gives a constant tail.
+\end{proof}
+
+\begin{corollary}
+Over any countable field a single countable unital regular algebra has as the pointed monoids of its
+nonzero central quotients exactly the nonzero countable pointed tame refinement monoids.
+\end{corollary}
+\begin{proof}
+To prove Theorem C, realize $P$ by Theorem A and apply Lemma~\ref{eval}. Conversely, for any order
+ideal of a sequential tame limit divide each stage by the preimage of that ideal. The stage quotients
+are finitely generated refinement monoids and the limit is the desired quotient since the defining
+equalities with ideal offsets occur at finite stages. For a central quotient use the directed system
+of complementary factors as in Lemma~\ref{eval}.
+\end{proof}
+
+\subsection{Varying both the monoid and the ring}
+We now use the additional assertion in Section~\ref{ideal}, namely that in the tame realization over
+$k=\overline{\mathbb Q}$ the full category on the ideal of finite elements can be chosen
+ultramatricial. We also use the substitution result of Proposition~\ref{subst}. A finite element $d$
+means one satisfying $d+a=d\Rightarrow a=0$.
+
+\begin{theorem}\label{both}
+One countable unital regular $k$-algebra $S$ suffices for the following two assertions.
+\begin{enumerate}
+\item Its nonzero central quotients realize exactly the nonzero countable pointed tame monoids.
+\item Fix any such $(M,u)$ with a nonzero finite element. There is a Borel family of central quotients
+$S_G$ of $S$, indexed by simple graphs on $\N$, with $(V(S_G),[S_G])\cong(M,u)$, such that
+\[
+ G\cong H\ \Longleftrightarrow\ S_G\cong S_H\
+ \Longleftrightarrow\ S_G\ \text{and}\ S_H\ \text{are Morita equivalent}.
+\]
+All members embed into a common member preserving the marked monoid.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First modify the tree of Theorem~\ref{tree}. Use finitely generated pointed objects marked with a
+nonzero finite $d$ and require arrows to preserve the mark too. Start with a forest of two trees,
+rooted at $(\N,1,1)$ and $(\N^2,(1,1),(1,0))$. Indeed one can arrange $0\ne d\le u$ by refining a
+nonzero finite element below a multiple of $u$ and choosing a nonzero piece. If $d=u$ use the first
+root. Otherwise choose a nonzero complement and use the second. Represent the decomposition $u=d+b$ at
+a common stage in a zero-reflecting sequence. The representatives of $d$ remain finite since a nonzero
+absorbed summand would survive to the limit. The construction therefore covers every desired marked
+monoid. Write $P_*$ for its limit, $d_*$ for its mark and $B$ for the branch space. The element $d_*$
+is finite by detection at finite stages.
+
+Fix the category realizing $P_*$ as above. The full category on the order ideal $L$ generated by $d_*$
+is ultramatricial, by restricting the simplicial presentation of the finite elements to classes
+landing in $L$. For a graph $G$, finite or countably infinite, change the field on this subcategory to
+$E_G$ by substitution as in Section~\ref{graphs}, using $E_G=K_G$ over $k$. Take the endomorphism ring
+$A_G$ of the fixed unit object. Substitution does not change $P_*$. Inclusions of induced subgraphs
+induce unital maps acting identically on $P_*$. They are injective, since the nonzero image of any
+nonzero morphism splits and has nonzero class. The category presentation by finite paths and relations
+gives
+\[
+                A_G=\underset{\longrightarrow}{\lim}_n A_{G|_{[n]}}
+\]
+with $[n]=\{0,\ldots,n-1\}$. Indeed each field element uses finitely many vertex and pair coordinates.
+The ultramatricial subcategory over the enlarged field is generated under sums and summands by the
+original objects, so the presentation on the unit corner uses only finitely many coefficients at a
+time.
+
+Form the countable unital regular algebra
+\[
+ A=\underset{\longrightarrow}{\lim}_n \prod_{H\ \mathrm{on}\ [n]} A_H
+\]
+using restriction of graphs and the inclusions just described. It is regular by the finite equation
+for an inner inverse. Its monoid is the locally constant functions on graph space with values in
+$P_*$, a tame monoid since finite products and sequential direct limits preserve tameness \cite{AG}.
+Quotient at a graph by the complementary cylinder idempotents to obtain $A_G$. The central projections
+for clopens in $B$ are compatible at all stages by uniqueness in Lemma~\ref{eval} and preservation of
+$P_*$. They remain central in the limit because at every later stage they are the prescribed central
+projections. Consequently a further evaluation at $b\in B$ still yields a central quotient of $A$, say
+$A_{G,b}$.
+
+Fix $b$ representing $(M,u,d)$. The image of $L$ is the order ideal generated by $d$. Indeed any $z\le
+nd$ lifts together with a complement at the branch. Their equality with $nd_*$ holds near the branch,
+so cutting both lifts down to that neighbourhood gives lifts in $L$. For every nonzero object in this
+ideal the endomorphism ring is still an ultramatricial corner over $E_G$. The quotient simply
+restricts to the corresponding ideal quotient on this full subcategory. Equivalently, cut down by the
+directed family of complementary central projections and take the limit. Each such quotient of an
+ultramatricial algebra is ultramatricial, by taking the images of its finite matrix-product stages.
+Every residue field of the centre of a nonzero unital such algebra is $E_G$. A central element lies in
+a unital finite product of matrix algebras and commutes with it, so it satisfies a product of distinct
+scalar linear factors. In a field quotient one factor vanishes, and scalars inject.
+
+The chosen ideal need not be characteristic. If a Morita equivalence carries it to an ideal meeting
+the second chosen ideal nontrivially, the centre of a nonzero object in the intersection recovers both
+fields. Otherwise consider the countably many original representatives at $b$ of nonzero classes
+disjoint from the ideal, meaning they have no common nonzero lower bound with $d$ or any multiple of
+it. Their endomorphism rings at $b$ are unchanged by substitution. Indeed a representative $x$ may at
+other branches have maps through $L$. Each such map vanishes at $b$ since its split image has class
+below both the given class and an element of $L$. It therefore vanishes on a clopen neighbourhood of
+$b$. Every substituted term through $L$ has original incoming and outgoing factors, and is killed by
+such a cut. Original arrows inject after evaluation because the substitution preserves their image
+classes. This proves the assertion even if no single neighbourhood works for all arrows.
+
+Choose a residue field of the centre of each of these countably many nonzero original corners. Use the
+connected graph $\widehat G=L(G)$ of Section~\ref{recogn}, choosing the marker to avoid the components
+associated to the chosen fields and the base field. No $E_{\widehat G}$ occurs among the chosen
+fields. Thus disjointness of the transported ideal would contradict the residue field assertion. The
+choice is made once for the fixed $b$, without any assertion of Borel choice in $b$.
+
+Set $S_G=A_{\widehat G,b}$. Graph isomorphisms induce isomorphisms of these quotients, and induced
+embeddings remain faithful after evaluation by preservation of image classes. The countable random
+graph gives the common host. Membership of an element of $A$ in the evaluation kernel is Borel in the
+graph since it is killed on some cylinder about the graph after a clopen cut about $b$, a countable
+union of cylinder tests. Taking least representatives gives Borel ring codes. Finally take $S$ to be
+the product of $A$ and the unmarked algebra constructed from $P$ over $k$. Both factors are central
+quotients and $V(S)$ is tame.
+\end{proof}
+
+\subsection{Extensions of dimension monoids}
+To apply Theorem B uniformly we use a different parameter space. Start with names $0,u,a_i,b_i$ for
+$i\in\mathbb N$ and a binary addition. Impose the identities of a commutative conical monoid, $u\ne0$,
+and $a_i+b_i=u$. Add four quaternary operations giving a refinement of each equality $x_1+x_2=y_1+y_2$
+and returning zero on other inputs. A diagram is a congruence on the closed terms together with the
+specified predicates. Its relations are required on all terms. A section uses terms on finite clopen
+partitions.
+
+\begin{proposition}
+Over any countable field a countable unital regular algebra realizes by central quotients every
+nonzero countable pointed refinement monoid having an ideal and quotient both dimension monoids.
+\end{proposition}
+\begin{proof}
+Add an ideal predicate on terms and require heredity, closure under addition, and membership of zero.
+For each pair $a,b$ use a predicate $E(a,b)$ and functions $l,r$ with
+\[
+ E(a,b)\ \Rightarrow\ l,r\in I,\quad a+l=b+r .
+\]
+Require the converse for each choice of ideal offsets. Here $l,r$ are evaluated at $(a,b)$. Require
+cancellation and unperforation in $I$ and modulo $E$. For the latter, unperforation means that
+$E(nb,na+c)$ implies $E(b,a+d)$ for a chosen $d$. In $I$ require the analogous literal equality with
+$d$ in $I$. All predicates respect the congruence.
+
+For compactness with an order unit one needs bounds on the chosen witnesses. Refine $a+s=b+t$ with
+$s,t\in I$. We get $a=z+u$, $b=z+v$ with $u,v\in I$. Thus one can take $l=v\le b$, $r=u\le a$.
+Likewise if the class of $d$ is needed modulo $E$, refine $b+s=a+d+t$ and take the portion of the
+$b$-row in the $d$-column. It is below $b$ and represents the same quotient class. Require these
+bounds by naming complements, both also bounded. For the unperforation condition in $I$ the bound is
+automatic. Use zero off the relevant conditions. These choices give a compact space with a uniformly
+bounded evaluation for each term.
+
+The sections everywhere in $I$ constitute an order ideal. Equality modulo this ideal is exactly
+pointwise $E$, by the named offsets on a common partition. Every target with an order unit occurs by
+naming all elements of its unit interval, their complements, and witnesses as above. The interval
+generates by refinement against a finite sum of copies of the unit. The witness bounds and clopen
+pasting ensure that the section monoid itself is pointed. Thus the ideal and quotient are cancellative
+unperforated refinement monoids, hence dimension monoids by \cite{AG,EHS}. Apply Theorem B with an
+ultramatricial realization of the ideal over the algebraic closure, then Lemma~\ref{eval} and
+restriction of scalars.
+\end{proof}
+
+\begin{corollary}
+One countable unital regular algebra suffices simultaneously for all the pointed monoids in
+Theorem~\ref{tree} and the preceding proposition. For each of these monoids satisfying condition (i)
+or (ii) of Theorem D, the reduction in Theorem~\ref{both} can be made among the central quotients of
+this same algebra.
+\end{corollary}
+\begin{proof}
+It remains to consider the extension diagrams with nonzero ideal. Use the algebra from the preceding
+proposition over $\overline{\mathbb Q}$, with the full ultramatricial subcategory on the ideal of
+sections everywhere in $I$. This ideal maps onto the entire designated ideal at each point. Indeed
+membership of a term is a clopen condition, so extend the term by zero off the clopen where it
+belongs. Repeat the finite graph product construction of Theorem~\ref{both} with this ideal and the
+compact term space in place of the marked tree. The central projections commute with the maps for
+induced graph embeddings by the same uniqueness argument. On evaluation the image of the designated
+ideal is exactly the prescribed nonzero ideal. The disjointness argument uses only this equality and
+the fact that original morphisms whose image classes vanish at the point vanish on some neighbourhood.
+Both properties hold here. The case $I=0$ is already covered by the tame construction, since a nonzero
+dimension monoid has nonzero finite elements. Take the product with the algebra of Theorem~\ref{both}.
+No assertion is needed that every quotient of this product remains in the union of the two classes.
+\end{proof}
+
+\section{A single stably finite test for realization}\label{test}
+We now allow all countable conical refinement monoids. We first specify a universal pointed monoid
+$U$, without assuming it has a regular realization. Then we replace it by a stably finite monoid with
+a unique state.
+
+\subsection{A single instance}
+Take names $0,u,a_i,b_i$ for $i\in\N$, addition and four quaternary function symbols $r_{ij}$, $1\le
+i,j\le2$. Let $\mathcal T$ be the set of closed terms. A point of $X$ is a congruence on $\mathcal T$
+satisfying the following conditions on all closed terms.
+\begin{enumerate}
+\item Addition gives a conical commutative monoid with zero, $u\ne0$ and $a_i+b_i=u$.
+\item On a quadruple $(x_1,x_2,y_1,y_2)$ with $x_1+x_2=y_1+y_2$ the four $r_{ij}$ have the given row
+and column sums. Otherwise they are zero.
+\end{enumerate}
+A violation is detected on finitely many coordinates of $2^{\mathcal T\times\mathcal T}$, so $X$ is
+closed. Every term is bounded by a fixed multiple of $u$ independently of the point, by induction
+using the row bound. Define $U$ to consist of sections given by terms on finite clopen partitions,
+identifying sections pointwise.
+
+\begin{theorem}\label{universal}
+$U$ is a countable pointed refinement monoid. Every nonzero countable pointed refinement monoid is an
+evaluation quotient. The following are equivalent.
+\begin{enumerate}
+\item Every countable conical refinement monoid is $V(R)$ for a von Neumann regular ring with local units.
+\item $U$ is $V(R)$ for such a ring.
+\item A single countable unital regular ring with $(V(R),[R])\cong(U,u)$ realizes all nonzero
+countable pointed refinement monoids by central quotients.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+There are countably many clopens by compactness and second countability. To refine an equality use the
+four specified terms on a common partition. Equality of sections is clopen. Given $(M,v)$ enumerate
+the interval $[0,v]$ by the $a_i$, allowing repetitions, choose complements $b_i$ and choose a
+refinement for each valid quadruple. The names generate $M$ because every $x\le nv$ is a sum of $n$
+elements below $v$, by refinement. Equality of term values gives the required point.
+
+Condition (1) implies (2). Given the second, take the endomorphism ring of a projective of class $u$.
+This projective generates under sums and summands. To make the realization countable, start with a
+countable unital subring containing matrix entries representing every class. At each step adjoin inner
+inverses for all current elements and matrices realizing all equivalences of current matrix
+idempotents valid in the ambient ring. The union is regular and induces a bijection on $V$. Apply
+Lemma~\ref{eval}.
+
+Finally $M$ is an order ideal of the pointed refinement monoid $M\sqcup\{\infty\}$ obtained by making
+$\infty$ absorbing. For an equality with infinite total choose an infinite row and column. Put
+$\infty$ at their intersection, every other row sum in the chosen column and every other column sum in
+the chosen row. All other entries are zero. The order ideal $M$ is realized by the corresponding ring
+ideal. Indeed an idempotent with entries in the ideal generated by entries of the prescribed
+idempotents factors through a finite sum of their projectives and hence is a summand. Regular ideals
+have local units.
+\end{proof}
+
+\begin{proposition}
+$U$ is nonseparative and therefore wild.
+\end{proposition}
+\begin{proof}
+Start with $\{0,a,b\}$ with $2a=a+b=2b=b$ and $b\not\le a$. Use the embedding into a conical
+refinement monoid given by \cite[the consequence of Theorem 1.8]{We}. It preserves the distinction
+between $a$ and $b$. Close the two elements under addition and chosen refinements of all equalities in
+countably many steps, then take the principal order ideal generated by $b$ in this countable
+submonoid. The result is a countable pointed conical refinement monoid with the indicated failure of
+separativity.
+
+At its point of $X$ choose terms representing $a,b$. The equalities and the inequality $a\ne b$
+persist on a clopen neighbourhood. Extend both terms by zero outside it. These sections violate
+separativity in $U$. Tame monoids are separative by \cite[Theorem 2.3]{AG}.
+\end{proof}
+
+\subsection{A primitive realization problem with fixed ordered group}
+Let $N=U\sqcup\{\infty\}$ with $\infty$ absorbing, and define
+\[
+                 \widehat U=S(N),\qquad \widehat u=(1,\infty).
+\]
+Here a state on a pointed monoid is an additive map into $\mathbb R_{\ge0}$ taking the order unit to
+one. The rank on an idempotent over a unital regular ring is its value under the state, and the rank
+on a matrix is the rank of its split image.
+
+\begin{theorem}\label{last}
+The following conditions are equivalent.
+\begin{enumerate}
+\item Every countable conical refinement monoid is realizable by a regular ring with local units.
+\item $\widehat U$ is realizable by a regular ring with local units.
+\item $(\widehat U,\widehat u)$ is realizable by a countable primitive stably finite unital regular
+ring with a unique normalized rank, which is faithful, and with scaled ordered group
+\[
+              (K_0(R),K_0(R)^+,[R])\cong
+                     (\mathbb Q,\mathbb Q_{\ge0},1).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The verification of refinement at the start of Section~\ref{rational} applies to any refinement
+monoid. Thus (1) implies (2). For (2) take the generating corner and the countable reduction of
+Theorem~\ref{universal}. The classes $(q,0)$, together with zero, form the unique least nonzero order
+ideal. The corresponding ideal of the ring is simple and essential, so the ring is primitive by the
+cyclic module argument of Section~\ref{idealrank}. The first coordinate detects zero and gives stable
+finiteness. For every $q,r>0$,
+\[
+              (q,x)+(r,\infty)=(q+r,\infty).
+\]
+In the group completion this identifies $(q,x)$ with $(q,\infty)$. The latter classes add as positive
+rationals, and the first coordinate is a left inverse. This proves the assertion on the ordered group
+and forces every state to be the first coordinate. This gives (3).
+
+Finally the quotient by the least nonzero order ideal is $N$. The corresponding ring quotient realizes
+$N$, and its ideal for $U$ realizes $U$. Here we use the elementary correspondence for regular rings.
+The ideal generated by matrix entries of idempotents in an order ideal realizes exactly that order
+ideal, and passage to the quotient gives the monoid quotient. Indeed idempotents lift by taking a
+split image of a lift as in Section~\ref{rankmon}. Lifting an isomorphism of quotient projectives and
+splitting the lift gives two residual summands in the ideal, hence equality after adding ideal terms.
+The converse follows by applying the quotient. Now apply Theorem~\ref{universal}.
+\end{proof}
+
+\subsection{Scope}
+The monoid $\widehat U$ is nonseparative, as is seen by giving the two witnesses in $U$ the same
+positive rational coordinate. Realizing it would in particular answer the separativity question of
+\cite[Question F]{ABCPV} negatively. Theorem E requires a regular realization of its quotient in
+advance, so it leaves this existence problem open. A second question is whether Theorem D holds for
+every nonzero countable realizable refinement monoid. In particular, Theorem~\ref{pure} requires a
+restriction on free marks in a chosen presentation. The finite diagram argument of Theorem A supplies
+no such restriction.
+
+\begin{thebibliography}{99}
+
+\bibitem{AB} P. Ara and M. Brustenga, \emph{The regular algebra of a quiver}, \href{https://arxiv.org/abs/math/0605151}{arXiv:math/0605151}.
+
+\bibitem{ABP} P. Ara, J. Bosa and E. Pardo, \emph{The realization problem for finitely generated refinement monoids}, \href{https://arxiv.org/abs/1907.03648}{arXiv:1907.03648}.
+
+\bibitem{ABCPV} P. Ara, J. Bosa, L. Cantier, E. Pardo and E. Vilalta, \emph{Super adaptable graphs and the realization problem}, \href{https://arxiv.org/abs/2609.21420}{arXiv:2609.21420}.
+
+\bibitem{AG} P. Ara and K. R. Goodearl, \emph{Tame and wild refinement monoids}, \href{https://arxiv.org/abs/1405.7582}{arXiv:1405.7582}.
+
+\bibitem{AGW} P. Ara and K. R. Goodearl, \emph{The realization problem for some wild monoids and the Atiyah problem}, \href{https://arxiv.org/abs/1410.8838}{arXiv:1410.8838}.
+
+\bibitem{AP} P. Ara and E. Pardo, \emph{Primely generated refinement monoids}, \href{https://arxiv.org/abs/1407.5406}{arXiv:1407.5406}.
+
+\bibitem{EHS} E. G. Effros, D. E. Handelman and C.-L. Shen, \emph{Dimension groups and their affine representations}, Amer. J. Math. \textbf{102} (1980), 385--407.
+
+\bibitem{FS} H. Friedman and L. Stanley, \emph{A Borel reducibility theory for classes of countable structures}, J. Symbolic Logic \textbf{54} (1989), 894--914.
+
+\bibitem{Go} K. R. Goodearl, \emph{Torsion in $K_0$ of unit-regular rings}, Proc. Edinburgh Math. Soc. (2) \textbf{38} (1995), 331--341.
+
+\bibitem{KS} I. Kaplan and S. Shelah, \emph{Automorphism towers and automorphism groups of fields without Choice}, Contemp. Math. \textbf{576} (2012), \href{https://doi.org/10.1090/conm/576/11337}{doi:10.1090/conm/576/11337}.
+
+\bibitem{We} F. Wehrung, \emph{Embedding simple commutative monoids into simple refinement monoids}, \href{https://arxiv.org/abs/math/0503155}{arXiv:math/0503155}.
+
+\end{thebibliography}
+
+\end{document}
+
