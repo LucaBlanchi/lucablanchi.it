@@ -1,0 +1,786 @@
+% date: 2026-12-30
+% subject: math.GR
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={The Permutation Stability Rate of Solvable Baumslag--Solitar Groups}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\SR}{SR}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\ee}{\mathrm e}
+\allowdisplaybreaks[1]
+\newcommand{\suppfile}[2]{#2}
+\begin{document}
+\title[Permutation stability of Baumslag--Solitar groups]{The Permutation Stability Rate of Solvable Baumslag--Solitar Groups}
+\author{Luca Blanchi}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 20F65; Secondary 20F05}
+\keywords{Permutation stability, Baumslag--Solitar groups, Hamming distance}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+For each integer $q$ with $|q|\ge2$, the permutation stability rate of the standard presentation of $\mathrm{BS}(1,q)$ has order $1/\log_{|q|}(1/\delta)$. Here $\delta$ bounds the fraction of points where $TA=A^qT$ fails, and the cost of correction is the sum of the normalized Hamming distances on the original set. After multiplication by $\log_{|q|}(1/\delta)$, the rate has limit inferior at least $2$ and limit superior at most $83/25$.
+
+If we may change $A$ on at most a fraction $\eta$ of the points, the worst-case cost of correcting $T$ tends to zero as $\delta,\eta\to0$ precisely when $\eta/\delta\to\infty$. In this regime the cost has order $1/\log_{|q|}(\eta/\delta)$. We obtain the lower bounds by counting changes along random closed paths and the upper bounds by using a stopping rule to partition the set into levels of equal size.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+How much must one change a permutation to make it conjugate to a given power of itself? We study how the answer depends on the changes allowed in a prescribed approximate conjugacy. Consider the standard presentation
+\[
+ \operatorname{BS}(1,q)=\langle a,t\mid tat^{-1}=a^q\rangle,\qquad
+ q\in\mathbb Z,\quad Q=|q|\ge2.
+\]
+Write $d$ for normalized Hamming distance on $\Sym(X)$, where $X$ is finite and nonempty. For $0<\delta,\eta<1$ put
+\begin{align*}
+ \SR_q(\delta)&=\sup_{X,A,T}\ \min_{SC=C^qS}
+       \bigl(d(A,C)+d(T,S)\bigr),\\
+ R_q(\delta,\eta)&=\sup_{X,A,T}\ \min_{\substack{SC=C^qS\\d(A,C)\le\eta}} d(T,S).
+\end{align*}
+Both suprema are over $A,T\in\Sym(X)$ with $d(TA,A^qT)\le\delta$.
+All corrections act on $X$. An empty minimum is $+\infty$.
+
+Becker, Lubotzky and Thom \cite[Theorem~1.2(ii)]{BLT} proved that $\SR_q(\delta)\to0$. Becker and Mosheiff \cite{BM} showed that every finitely generated abelian group is polynomially stable. Becker, Lubotzky and Mosheiff \cite[Problem~3]{BLM} asked whether stability can hold without a polynomial rate. Blanchi \cite[Theorems~1 and~2]{B} answered this question by proving a logarithmic lower bound for the presentation above. In our normalization the lower constant in that argument is $1/4$. The corresponding upper bound for the stability rate was left open. Bradford's permutation stability growth \cite[Definition~1.2 and Question~5.1]{Bradford} allows the relations tested to vary with the desired accuracy. Here we keep the single defining relation fixed.
+
+Write
+\[
+ H=\log_Q(1/\delta),\qquad D=\log_Q(\eta/\delta),\qquad c_* =83/25.
+\]
+Logarithms without a subscript are natural.
+\begin{theorem}\label{ordinary}
+For each $q$ as above,
+\[
+ 2\le\liminf_{\delta\downarrow0} H\SR_q(\delta)
+ \le\limsup_{\delta\downarrow0} H\SR_q(\delta)\le c_* .
+\]
+\end{theorem}
+\begin{theorem}\label{asym}
+Let $\eta=\eta(\delta)\to0$ as $\delta\downarrow0$. Then
+\[
+ R_q(\delta,\eta)\longrightarrow0
+ \quad\Longleftrightarrow\quad \eta/\delta\longrightarrow\infty.
+\]
+Along any sequence with $D\to\infty$ and $\eta\to0$ we have
+\[
+ \max\{3/2,\,2-\limsup D\eta\}
+ \le\liminf D R_q(\delta,\eta)
+ \le\limsup D R_q(\delta,\eta)\le c_* .
+\]
+\end{theorem}
+For example, $\eta=\delta^\alpha$ with $0<\alpha<1$ gives the same bounds as in Theorem~\ref{ordinary} on the scale $(1-\alpha)H$. Both theorems admit an elementary upper estimate with $\ee+\log 2$ in place of $c_*$. Only the improvement to $c_*$ uses a finite computation. We do not know whether $H\SR_q(\delta)$ has a limit.
+
+Each nonempty null word $w$ gives the lower bound $d(w(A,T),1)/|w|$ by changing one letter at a time. By \cite[Theorem~2]{B} the supremum of these bounds over nonempty reduced null words and pairs of defect at most $\delta$ is asymptotic to $1/(4H)$. Theorem~\ref{ordinary} separates the actual cost from this supremum by a factor of at least eight in the limit inferior. We use many closed paths that differ in a small number of digits. If an exact solution preserves all steps on a long interval, the free digits satisfy a congruence. Reversing the sign on alternate digits makes the proportion of solutions tend to zero. A second construction, using only periodic orbits of $T$, is useful when the changes allowed in $A$ are too numerous to count in this way.
+
+For the upper bound we partition the set into levels. On adjacent levels the relation determines one corrected permutation from the other by conjugation and taking a power. An error made near the bottom can therefore grow by a factor $Q$ at each level. We assign a point to level $i$ using only the first $i+1$ labels on its forward orbit. This keeps the boundary of each level small enough to compensate for the subsequent growth. The leading cost is then the frequency with which a shift of the labels fails to decrease the level by one.
+\section{Lower bounds}\label{sec:lower}
+
+We use two families of permutations. In the first, the relation fails only
+at two changes of the cycle length. The period of the second generator
+then forces at least three changes in most periods. In the second family
+we allow a step of the first generator between successive applications
+of the second. This gives a stronger bound when we count changes to both
+generators.
+
+\subsection{Changing the budget}\label{sec:budget}
+Let $A_0,T_0$ act on a finite set $X_0$ and let $K\ge1$ be coprime to $Q$.
+On $X_0\times\{0,\ldots,K-1\}$ let $A$ increase the second coordinate
+by one modulo $K$, applying $A_0$ to the first coordinate on passage
+from $K-1$ to $0$. Put
+\[
+ T(x,u)=\bigl(A_0^{\lfloor qu/K\rfloor}T_0x,\ qu\bmod K\bigr),
+\]
+where the residue lies in $\{0,\ldots,K-1\}$. This is a permutation.
+The equation $TA=A^qT$ holds off the level $K-1$. There the two
+first coordinates are $T_0A_0x$ and $A_0^qT_0x$, respectively. Thus
+\[
+ d(TA,A^qT)=K^{-1}d(T_0A_0,A_0^qT_0).
+\]
+
+Identify $X_0$ with the level $u=0$ and write $\mu_0$ for its uniform
+probability measure. On this level $A^K,T$ act as $A_0,T_0$.
+For any exact solution $SC=C^qS$ on the larger set put
+\[
+ a=d(A,C),\qquad t=d(T,S),\qquad
+ a_0=\mu_0\{C^K\ne A_0\},\qquad t_0=\mu_0\{S\ne T_0\}.
+\]
+Neither $C^K$ nor $S$ need preserve $X_0$. If the defect is at most
+$\delta$, then
+\begin{equation}\label{eq:sectioncost}
+ a_0\le Ka,\qquad
+ t_0\le t+K\bigl(\delta+(1+Q)a\bigr).
+\end{equation}
+Indeed, the first $K$ steps of $A$ from $X_0$ start on disjoint levels.
+For the second bound write $W=\{T\ne S\}$. Membership in $W$ agrees
+at $z$ and $Az$ whenever
+\[
+ TAz=A^qTz,\qquad Az=Cz,\qquad A^qSz=C^qSz.
+\]
+The exceptional fraction is at most $\delta+(1+Q)a$ by
+$d(A^q,C^q)\le Qa$. A column $\{x\}\times\{0,\ldots,K-1\}$ on which
+membership varies contains an exceptional point. This proves
+\eqref{eq:sectioncost}.
+
+For the summed cost take $K=1$ and $H_0=H$. For the constrained cost
+take the largest $K\equiv 1\pmod Q$ with
+$K\le\max(1,1/(\eta D^3))$. Then
+\[
+ H_0=\log_Q\frac1{K\delta}
+     =D+\log_Q\frac1{K\eta}=D+O_q(\log D).
+\]
+Indeed $K\eta\gg_q D^{-3}$, and $K\eta\le D^{-3}$ when $K>1$.
+Thus $a\le\eta$ gives $a_0=o(1)$ and $t_0\le t+o(1/D)$,
+using $t_0=t$ for $K=1$. In both constructions it suffices to have
+defect at most $Q^{-H_0}$ on $X_0$.
+
+\subsection{Two cycle lengths}\label{sec:twocycle}
+We first prove $\liminf D R_q(\delta,\eta)\ge3/2$. Fix $\epsilon>0$.
+Take $n$ to be the least even integer at least
+$H_0+3\log_Q H_0$ and choose $b$ even with $b/n\to\epsilon$. Set
+\[
+ L=Q^n-1,\qquad L'=Q^{n+b}-1,\qquad m=2n+b.
+\]
+On the integers modulo $\operatorname{lcm}(L,L')$ let $P$ act by
+cyclic increment on each consecutive block of length $L$, and let $R$
+do the same with length $L'$. Then $d(P,R)\le 1/L+1/L'$.
+
+Adjoin a coordinate $i$ modulo $m$ and let $T_0$ increase it by one,
+leaving the other coordinate fixed. On level $i$ let $A_0$ act by
+\[
+ \begin{cases}
+ P^{q^{n-1-i}} & (0\le i<n),\\
+ R^{q^{m-1-i}} & (n\le i<m).
+ \end{cases}
+\]
+Since $P^{q^n}=P$ and $R^{q^{n+b}}=R$, the defect is $2d(P,R)/m$.
+Write $B=T_0^n A_0 T_0^{-n}$. For any fixed $j,k\ge1$ we claim
+\begin{equation}\label{eq:blockcomm}
+ d(B^k A_0^j,A_0^j B^k)\gg_{Q,j,k}1/m .
+\end{equation}
+Choose a fixed \emph{odd} $i\ge1$ such that
+$\max(j,k)Q^{-1-i}<1/4$. For large $n$, at this level $A_0^j$ and
+$B^k$ act as $P^u$ and $R^v$ with
+$u=jQ^{n-1-i}$ and $v=kQ^{n-1-i}$, both positive for either sign of $q$.
+First replace $R^v$ by translation by $v$ on the whole cyclic group.
+The two orders of application differ exactly when just one of $x,x+v$
+crosses a block boundary of $P$ on adding $u$. Indeed, a crossing
+subtracts $L$, which is nonzero in the larger cyclic group.
+The two intervals of residues where a crossing occurs are translates
+by $v$ of an interval of length $u$ modulo $L$.
+As $u+v<L$, their symmetric difference has relative size $2\min(u,v)/L$. Restoring $R^v$
+costs at most $2v/L'=o(1)$. This proves \eqref{eq:blockcomm}.
+
+Now pass to the diagonal action on $n^2$ independent copies, retaining
+the notation $A_0,T_0,B$. The defect is $O_q(nQ^{-n})\le Q^{-H_0}$
+for large $H_0$, the period is still $m$, and the
+probability of commutation at a random point is at most
+$(1-c_{Q,j,k}/m)^{n^2}=o(1)$ for each fixed $j,k$, by
+\eqref{eq:blockcomm}. Apply the construction of Section~\ref{sec:budget}.
+
+For fixed $k\ge1$ let $E_k$ be the set in $X_0$ on which $B^k$ agrees
+with $S^n C^{Kk}S^{-n}$. The latter is a power of $C$. If $x,A_0^jx$
+both belong to $E_k$, then $B^k A_0^j x=A_0^j B^k x$ provided $C^{Kj}$
+agrees with $A_0^j$ at $x$ and $B^kx$. Thus
+\[
+ \mu_0(E_k\cap A_0^{-j}E_k)\le o(1)+2ja_0=o(1).
+\]
+For each fixed $p$ the first $p$ translates of $E_k$ by $A_0$ have
+pairwise intersections of measure $o(1)$. Hence $p\mu_0(E_k)\le1+o(1)$,
+so $\mu_0(E_k)=o(1)$.
+
+For $F=\{x\in X_0:T_0^nx=S^nx\}$ we likewise have
+\[
+ \mu_0(F\cap A_0^{-k}F)\le \mu_0(E_k)+ka_0.
+\]
+Indeed, if $x,A_0^k x\in F$ and $A_0^k x=C^{Kk}x$, then $T_0^n x\in E_k$.
+The same argument with translates gives $\mu_0(F)=o(1)$.
+
+Mark those positions in a period of $T_0$ of length $m$ where $S$
+disagrees with $T_0$, repeating a shorter orbit if necessary.
+At most two marks leave at least $m-2n=b$ starts of unmarked intervals
+of length $n$, all in $F$. As $b/m$ stays bounded away from zero,
+a uniform starting point gives at least three marks with probability
+$1-o(1)$. Consequently $mt_0\ge3-o(1)$. Since $n\sim D$, letting
+$\epsilon\downarrow0$ proves the assertion.
+
+\subsection{Counting changes to both generators}\label{sec:bothcost}
+We now construct a random closed path of length slightly greater
+than $H_0$. With high probability the corrected permutations must
+fail to follow this path at least twice. To charge the two generators
+at their respective Hamming distances, we shall occasionally follow
+a step of $T_0$ by a step of $A_0$ or $A_0^{-1}$. Each direction will
+have conditional probability at most $1/2$.
+
+Fix $0<\epsilon<1$. Choose $m$ even with $m=4\log_Q H_0+O(1)$ and put
+$p=\lfloor\sqrt{\log_Q H_0}\rfloor$. Let $n$ be the least multiple of
+$m$ at least $H_0+m$, and choose a multiple $l$ of $m$ with $l/n\to
+\epsilon$. Write $N=Q^n$. We use words of $m$ base-$Q$ digits, most
+significant digit first. Pair the digits as $\{0,1\},\{2,3\},\ldots$,
+leaving $Q-1$ unpaired if $Q$ is odd. A word is good if at least
+$p$ of its digits are paired. In each good word record just the pair
+at the rightmost $p$ such positions, retaining all other digits.
+This partitions the good words into classes of size $2^p$. Number
+the omitted bits from right to left by ranks $1,\ldots,p$. The value
+$0$ denotes the smaller member of a pair. The fraction $\rho$ of words that are
+not good is zero for even $Q$ and for odd $Q$ satisfies
+\[
+ \rho=Q^{-m}\sum_{j=0}^{p-1}\binom mj(Q-1)^j=Q^{-m+o(m)}.
+\]
+In particular $n\rho=o(1)$.
+
+A point of $X_0$ consists of an integer $x$ modulo $N$, a list of
+$l/m$ classes in order, and a phase $i$ modulo $m$. Let
+$\sigma_i=(\operatorname{sgn}q)^i$. The permutation $A_0$ adds
+$\sigma_i$ to $x$ and leaves the other coordinates fixed.
+
+The permutation $T_0$ rotates the $n$ digits of $x$ one place to the
+left, moving the first digit to the units position, and advances the
+phase by one. At phase zero, \emph{before} rotating, it performs the
+following operation on the leading word and the list. If the word
+is good, remove the first class from the list and append the class
+of the leading word. Fill the removed class with the omitted bits of
+the leading word in rank order, complementing the even ranks. Replace
+the leading word by the resulting word. For a bad leading word do
+nothing before rotating. This operation is invertible. On good words
+the last class of the new list and the bits of the new leading word
+recover the old word, and the class of the new word recovers the
+removed entry.
+
+At phase zero the initial operation is unaffected by adding $\sigma_i$
+unless the carry or borrow reaches the leading word. At all other
+phases it suffices to avoid a carry or borrow into the leading digit.
+Since $q\sigma_{i+1}=Q\sigma_i$, the defect is at most
+$Q^{m-n}\le Q^{-H_0}$.
+
+\paragraph{The path.}
+Place independent uniform good words around a circle of $n+l$ digits.
+At each word boundary take phase zero, read the next $n$ digits as
+$x$, and take the classes of the preceding $l$ digits in order as the
+list. During the next $m$ steps apply $T_0$ and after each rotation
+replace the units digit by the corresponding digit of the actual
+word whose class was removed. This is the next word after the $n$
+digits on the circle. The two digits can differ only within a pair,
+so the change is an addition of $b_i\in\{-1,0,1\}$, implemented by
+$A_0^{e_i}$ with $e_i=\sigma_{i+1}b_i$. After $m$ steps the state
+is exactly the one prescribed at the next boundary. This gives
+a closed path with $n+l$ steps.
+
+At each step the distribution of its starting point has density at
+most
+\[
+ \Lambda=(1-\rho)^{-n/m}=1+o(1)
+\]
+relative to uniform measure on that phase. At a boundary this follows
+from independence and the equal class sizes. Inside a word, join the
+already corrected prefix to the part of the replacement word still to
+be rotated. Conditional on the removed class, the $p$ omitted bits
+of the joined word are independent and fair. The prefix uses bits of the actual
+word and the suffix uses independent bits of the former leading word, complemented at even ranks. Only the class of the latter word
+was appended to the list. Thus the joined word is uniform among good
+words and independent of the list and the other $n-m$ digits. Undoing
+the fixed rotation of the digits proves the density bound.
+
+Mark a step if $S$ disagrees with $T_0$ at the start or if $C^{K e_i}$
+disagrees with $A_0^{e_i}$ just after applying $T_0$. Conditioning only on the state
+just after $T_0$, we find that the actual bit being supplied, if any, is still
+fair. Indeed it is independent of its class and all previously supplied
+bits of that word. The replacement bits come from a different word,
+independent of this one, since $l>0$.
+Thus each sign of $e_i$ has conditional probability at most $1/2$.
+The uncorrected image also has density at most $\Lambda$ on its phase,
+by bijectivity of $T_0$ between phases. Within each phase the number of
+disagreements of $C^{-K}$ and $A_0^{-1}$ equals the corresponding
+forward count by reindexing with $A_0^{-1}$, even if $C^K$ moves
+points out of $X_0$. Averaging over the equally frequent phases gives
+\begin{equation}\label{eq:pathmarks}
+ \E[\text{number of marks}]\le (n+l)\Lambda(t_0+a_0).
+\end{equation}
+
+\paragraph{Intervals without marks.}
+Suppose $a_0+t_0=O(1/H_0)$. We show that the probability of seeing
+no mark in the next $n$ steps from a given boundary tends to zero.
+Write $z,z'$ for the initial and final states of this interval.
+In the absence of marks the relation $SC=C^qS$ implies
+\begin{equation}\label{eq:cleanword}
+ z'=C^{KB}S^n z,\qquad
+ B=\sum_{i=0}^{n-1} q^{n-1-i}e_i
+   =\sum_{i=0}^{n-1}Q^{n-1-i} b_i ,
+\end{equation}
+where we number the steps from zero. The last equality uses that $n$
+is even.
+
+Condition on all the circle except the $p$ omitted bits of the last
+word of the initial $n$ digits, keeping its class fixed. These bits
+remain independent and fair. The initial list and the final state
+are fixed. Indeed the final integer consists of the following $l$
+digits and the first $n-l$ initial digits, and the final list records
+only classes. The only corrections in \eqref{eq:cleanword} that can
+vary are those of the last $m$ steps. The word then being filled
+is the one $l$ digits before the varying word, so its actual digits
+are fixed as well.
+
+With probability $1-o(1)$ in the conditioning data, all $p$ positions
+of interest in each of these two words lie in its last $3p$ digits.
+For an unconditioned word the number of paired digits there is
+binomial with success probability at least $2/3$, and conditioning on
+goodness increases the probability of failure by at most
+$(1-\rho)^{-1}$. We may also assume that the possible starts form
+part of a single segment on which $C^K$ follows $A_0$, in a cycle of
+$C^K$ of length $M>Q^{8p}$. Indeed, at the sampled start require
+agreement at $A_0^jz$ for all $|j|\le Q^{8p}$. By the density bound
+and the mass $1/m$ of phase zero, the probability of failure is
+\[
+ O(m\Lambda Q^{8p}a_0)=o(1).
+\]
+Since $A_0$ increments the integer at phase zero, this segment
+contains more than $Q^{8p}$ distinct points and covers every possible
+start in the conditional sample, whose integers differ by less than
+$Q^{3p}$. Discard only those fibres of the conditioning in which no start has this property. Their total probability is bounded by the same failure estimate. On every remaining fibre one such segment covers all $2^p$ choices, so the bits retain their uniform joint law.
+
+Denote these bits by $\beta_j$, and their positions counted from the
+units digit by $s_j$ in the input word and $t_j$ in the replacement
+word. Both sequences increase with $j$. Put
+\[
+ U=\sum_{j=1}^p Q^{s_j}\beta_j,\qquad
+ V=\sum_{j=1}^p (-1)^{j+1} Q^{t_j}\beta_j .
+\]
+Changing the bits changes the initial integer by the change in $U$
+and changes $B$ by the negative of the change in $V$. All cycle lengths
+of $C^K$ are coprime to $Q$, since taking the $q$-th power preserves
+the cycle count. Thus $S^n$ takes our cycle onto one of the same
+length, by $S^n C^K S^{-n}=(C^K)^N$. Comparing two instances of
+\eqref{eq:cleanword} with the same endpoint shows that every successful
+choice satisfies
+\[
+ NU-V\equiv\text{constant}\pmod M .
+\]
+
+For two distinct successful choices differing only at odd ranks, the
+differences $\Delta U_+,\Delta V_+$ have the same sign, since the
+largest differing rank determines both signs. For a pair differing
+only at even ranks the differences $\Delta U_-,\Delta V_-$ have
+opposite signs. If both pairs exist, $M$ divides
+\[
+ \Delta U_+\Delta V_- - \Delta U_-\Delta V_+ ,
+\]
+a nonzero integer of absolute value less than $2Q^{6p}<M$.
+Consequently projection onto one of the two sets of ranks is injective
+on the successful choices. Their conditional probability is at most
+$2^{-\lfloor p/2\rfloor}$. This proves the claimed $o(1)$ bound.
+
+With at most one mark, at least $l/m$ of the $(n+l)/m$ boundary starts
+give $n$ consecutive unmarked steps. Hence at least two marks occur
+with probability $1-o(1)$. By \eqref{eq:pathmarks},
+\[
+ H_0(t_0+a_0)\ge \frac{2-o(1)}{1+\epsilon}.
+\]
+It suffices to consider subsequences on which the scaled cost is
+bounded, as assumed above. Taking $K=1$ for the summed cost and
+letting $\epsilon$ decrease to zero gives
+$\liminf H\,\SR_q(\delta)\ge2$.
+
+For the constrained problem with $D\eta=O(1)$, take corrections
+with $Dt$ bounded and $a\le\eta$. Then $H_0\sim D$ and
+\eqref{eq:sectioncost} gives $D(t_0+a_0)\le Dt+D\eta+o(1)$, since
+$K\eta\le D^{-3}$ whenever $K>1$. Applying the preceding bound
+to minimizers and letting $\epsilon$ decrease to zero yields
+\[
+ \liminf D R_q(\delta,\eta)\ge 2-\limsup D\eta .
+\]
+\section{From stopping times to permutations}\label{sec:transfer}
+
+The point of stopping at level $i$ is that membership in this level can
+be decided before reading the label at time $i+1$. The error in making
+the level invariant under $A$ will grow like $Q^i$. In passing to an
+exact solution we raise permutations to the $q$th power at most $h-1-i$
+more times. Thus the two losses together cost at most a factor $Q^h$.
+
+\begin{lemma}\label{lem:transfer}
+Suppose that for every sufficiently large even $h$ there is a rule $f$
+on a sequence of independent identically distributed labels, uniform
+on $\{0,\ldots,h-1\}$ in its output, such that $\{f=i\}$ depends only on
+the labels at times $0,\ldots,i$. Write $f'$ for the output on shifting
+the sequence forward by one place. If
+\[
+  \Pr(f'\ne f-1)\le (c+o(1))/h,
+\]
+then, as $\eta\to0$ and $D=\log_Q(\eta/\delta)\to\infty$, every pair
+$A,T\in\Sym(X)$ with $d(TA,A^qT)\le\delta$ admits $C,S\in\Sym(X)$ with
+\[
+ SC=C^qS,\qquad d(A,C)=o(\eta),\qquad d(T,S)\le(c+o(1))/D.
+\]
+The estimates are uniform in $X,A,T$.
+\end{lemma}
+
+\begin{proof}
+Write $n=|X|$, $\mu(U)=|U|/n$, and let $d_U$ count disagreements on
+$U$ divided by $n$. We use
+\[
+ h=2\left\lfloor (D-50\log_Q D)/2\right\rfloor,\quad
+ L=\lceil\delta^{-1}D^{-3}\rceil,\quad
+ M=\lceil\delta^{-1}D^{-40}\rceil.
+\]
+In particular $Q^h\le M<L$ for large $D$.
+
+We shall twice complete a partial bijection between sets of equal size
+equipped with permutations. List the unused source points by concatenating
+their maximal consecutive intervals in the source cycles. Count each
+whole unused cycle as one interval. Do the same in the target cycles and
+match the lists in order. At an unused source point the resulting map
+intertwines the permutations unless the point or its image ends an
+interval.
+
+\smallskip\noindent\emph{Short cycles.}
+The numbers of cycles of two permutations differing at $m$ points
+differ by at most $m$, since one can pass between them by at most $m$
+transpositions. Applying this to $A^q$ and $TAT^{-1}$ gives
+\[
+ \sum_{\gamma\ \mathrm{cycle\ of}\ A}
+       \bigl(\gcd(|\gamma|,Q)-1\bigr)\le n\delta.
+\]
+From each cycle with a positive summand remove fewer than $Q$ points
+at one end of a cyclic listing so that the remaining length is $1$
+modulo $Q$. Close up the remaining cycle and fix the removed points.
+The cost is $O_q(\delta)$, and the defect is still $O_q(\delta)$ by
+$d(U^q,V^q)\le Qd(U,V)$. Now $A$ and $A^q$ have the same cycle supports.
+
+Let $Y$ be the union of the $A$-cycles longer than $L$. On every
+short cycle free of defects, $T$ is a conjugacy onto a short cycle
+of the same length. Keep these maps and pair the remaining short
+cycles by length, at cost $O_q(L\delta)$. On $Y$ keep $T$ wherever
+its image lies in $Y$. The unused source set has the same size as
+the unused target set and has mass $O_q(L\delta)$, since only short
+cycles containing defects could send points into $Y$.
+Each proper unused interval in the source ends at a defect of
+$TA=A^qT$. A whole unused cycle also contains a defect, since otherwise
+it would map onto a short cycle of its own length. The same argument
+for $T^{-1}A^q=AT^{-1}$ bounds the number of unused intervals in the
+target, in the order of $A^q$. Thus matching the lists costs
+$O_q(L\delta)$ in $T$ and leaves only $O_q(n\delta)$ defects in $Y$.
+Indeed an edge entering an unused interval was already defective.
+
+Continue to write $A,T$ for the modified permutations, which preserve
+$Y$, and put $e=d_Y(TA,A^qT)$. The relation holds on $X\setminus Y$.
+If $\mu(Y)\le D^{-2}$, take any conjugacy from $A$ to $A^q$ on $Y$
+and we are done. Otherwise $n>L$.
+
+\smallskip\noindent\emph{Labels along orbits.}
+Divide each cycle of length $l>L$ into $\lceil l/M\rceil$ consecutive
+blocks of size at most $M$. Give the blocks independent labels with
+the law in the hypothesis. At $x\in Y$ apply the rule to the labels
+at $x,Tx,\ldots,T^{h-1}x$ and denote the output by $f(x)$. We use
+a rule defined on every input, as one may arrange by testing the
+stopping conditions in order and stopping by default at $h-1$.
+
+We estimate the mass of points for which $x,Tx,\ldots,T^hx$ visit
+a block twice. For $1\le j\le h$ iteration gives
+\[
+ d_Y(T^j A,A^{q^j}T^j)\le e\,(Q^j-1)/(Q-1).
+\]
+Cut each $A$-cycle in $Y$ at the failures of this identity, counting a cycle
+without failures as one interval. There are $O_q(n(Q^je+1/L))$
+intervals. If $T^j$ maps a point of an interval of size $z$ into the
+same cycle, it does so throughout the interval. Its displacement
+in cyclic coordinates advances by $q^j-1$ at every step. A return to
+the same block requires displacement in $[-M,M]$ modulo the cycle
+length. The progression meets $O_q(1+Q^jz/L)$ translates of this
+interval, each in $O_q(1+M/Q^j)$ positions. Summing over the intervals
+and using $Q^j\le M$ gives a return mass $O_q(M(e+1/L))$. By
+$T$-invariance and a union bound the mass of repeated visits is
+\[
+ O_q(h^2M(e+1/L))=O_q(D^{-35}).
+\]
+At every other point the pair $f(x),f(Tx)$ has the law of $f,f'$.
+
+\smallskip\noindent\emph{Equal levels.}
+Set aside a set $B$ of $\lceil nD^{-3}\rceil$ consecutive points in
+a concatenation of the cycles in $Y$, chosen independently of the
+labels. The expected mass of each level outside $B$ differs from
+$\mu(Y\setminus B)/h$ by $O_q(D^{-35})$. Its variance is at most
+$h^2M/n=O(D^{-35})$. Indeed two indicators are independent unless
+their windows share a block, and each window can share a block with
+at most $h^2M$ windows, by bijectivity of $T$. By Chebyshev's
+inequality, with probability tending to one all these masses lie
+within $D^{-6}$ of $\mu(Y\setminus B)/h$. On this event some labelling
+satisfies
+\[
+ \mu\{x\in Y:f(Tx)\ne f(x)-1\}\le(c+o(1))/h,
+\]
+since the unconditional expectation has this bound and the random
+variable is nonnegative.
+
+Every level outside $B$ now has fewer than $\lfloor |Y|/h\rfloor$
+points, since $\mu(B)/h>D^{-6}+1/n$. Bring each up to this size with
+one consecutive piece of $B$. Denote the resulting sets by $X_i$,
+$0\le i<h$, and let both final permutations fix the fewer than $h$
+points left over. Reassignment can affect descent only at points of
+$B\cup T^{-1}B$.
+
+Put $\rho=e+1/M$. The boundary of each level satisfies
+\[
+ b_i=\mu\{x\in X_i:Ax\notin X_i\}\ll_q Q^i\rho .
+\]
+Indeed, before reassignment, membership can change only if the blocks
+of $T^jx$ and $T^jAx$ differ for some $0\le j\le i$. Replacing $T^jAx$
+by $A^{q^j}T^jx$ costs $O_q(Q^je)$ in measure. A shift by $q^j$
+crosses a block boundary on mass at most $Q^j(1/M+1/L)$. Sum the
+geometric series. In the cyclic orders, $B$ and each consecutive piece
+of $B$ have at most two outgoing edges each, even if they span several cycles. Removing $B$ and adding a piece thus costs at most $4/n$ per level.
+
+\smallskip\noindent\emph{Matching adjacent levels.}
+Complete the partial restriction of $A$ to $X_i$ to a permutation $D_i$,
+then make its cycle lengths coprime to $Q$ as above. Every cycle
+requiring this second change contains one of the $nb_i$ newly assigned
+edges. Thus $d_{X_i}(A,D_i)\ll_q b_i$, and $D_i$ has at most
+$n/L+O_q(nb_i)$ cycles, since every unchanged cycle is long.
+
+For $1\le i<h$ retain $T$ wherever it sends $X_i$ into $X_{i-1}$.
+We claim that the resulting partial bijection extends to a bijection
+$S_i:X_i\to X_{i-1}$ with
+\[
+ \epsilon_i=d_{X_i}(S_iD_i,D_{i-1}^{q}S_i)\ll_q Q^i\rho .
+\]
+To see this, extend each $D_j$ to $Y$ by completing the partial
+restriction of $A$ to $Y\setminus X_j$. This adds just $nb_j$
+disagreements, since entries and exits balance. For these extensions
+$TD_i=D_{i-1}^qT$ fails on mass $O_q(e+b_i+b_{i-1})$. Every transition
+between used and unused points along $D_i$ in $X_i$ is such a failure,
+as $D_{i-1}^q$ preserves $X_{i-1}$ and its complement. The inverse
+equation gives the same estimate for transitions along $D_{i-1}^q$
+in the target. Whole unused cycles are covered by the cycle counts
+above, since taking the $q$th power preserves the cycles of $D_{i-1}$.
+Match the two lists of unused points in order. At a used source, a new failure would require an unused successor, in which case the old equation already failed. At an unused source only the ends of source or target intervals can cause a failure. This proves the claim.
+
+Finally set $C_0=D_0$ and $C_i=S_i^{-1}C_{i-1}^q S_i$ for $1\le i<h$.
+All $C_i$ have the same cycle type. Choose $S_0:X_0\to X_{h-1}$
+conjugating $C_0$ to $C_{h-1}^q$. Together these maps give $SC=C^qS$.
+Writing $u_i=d_{X_i}(C_i,D_i)$, we have $u_0=0$ and
+$u_i\le Q u_{i-1}+\epsilon_i$, whence $u_i\ll_q iQ^i\rho$.
+Including the preliminary changes and the leftover points gives
+\[
+ d(A_{\mathrm{orig}},C)\ll_q\delta+h/L+hQ^h(\delta+1/M)=o(\eta),
+\]
+since $Q^h\le(\eta/\delta)D^{-50}$, $hQ^h/M\le\eta D^{-9}$ and $h/L\le\eta D^4Q^{-D}$. Every descent outside
+$B\cup T^{-1}B$ was retained, and departures from level zero were
+already counted as failures. Hence
+\[
+ d(T_{\mathrm{orig}},S)\le O_q(L\delta)+2\mu(B)+(c+o(1))/h
+                   \le(c+o(1))/D .
+\]
+\end{proof}
+\section{Choosing the levels}\label{levels}
+
+An early decision has to be made without seeing most of the labels. By the time half of them have been read there is more freedom. We use the first half twice, once to decide whether to stop early and once to choose a time by which we must stop. The second choice should usually move one place to the left when we shift the labels.
+
+Let $h=2k$, $r=1+1/k$. The labels are independent pairs $(U_i,E_i)$,
+$i\ge0$, with independent uniform $[0,1]$ and rate-one exponential entries.
+Stop at the first $i<k$ with $U_i\le1/(h-i)$, if any. This gives
+each early level mass $1/h$. On reaching $k$, let $G$ count failures
+from index $k$ before the first $U_i\le1/(k+1)$. Put
+\begin{equation}\label{stopping}
+ f=k+\min(G,Y),\qquad \Pr(Y=j)=w_j=(j+1)r^j/k^2,\quad 0\le j<k,
+\end{equation}
+where $Y$ uses only $E_0,\ldots,E_{k-1}$. These weights are chosen so that
+\[
+ S_j=\sum_{i=j}^{k-1}w_i=(1-j/k)r^j,\qquad
+ \Pr(G\ge j)S_j=1-j/k \qquad(0\le j\le k).
+\]
+Thus $f$ is uniform and we can stop reading at $f$.
+
+The contribution of the early levels to $h\Pr(f'\ne f-1)$ is
+\begin{equation}\label{early}
+ 1+\sum_{i=1}^{k-1}\frac1{h-i+1}\ \longrightarrow\ 1+\log 2 .
+\end{equation}
+Indeed level zero always fails. For $0<i<k$, all previous misses remain misses upon shifting, and the successful uniform at $i$ has to meet the smaller threshold $1/(h-i+1)$.
+
+Suppose we reach $k$. If $G=0$, the shifted rule stops at $k-1$.
+Otherwise it returns $k+\min(G-1,Y')$, where $Y'$ uses $E_1,\ldots,E_k$.
+Given $Y=j$ and $Y'=i-1$, failure occurs precisely when
+\begin{equation}\label{loss}
+ i\ne j\quad\text{and}\quad G>\min(i,j).
+\end{equation}
+This follows by comparing $\min(G,j)$ and $\min(G,i)$.
+
+\smallskip\noindent\emph{Constant rates.}
+Take $Y$ to be the index of the smallest $E_j/w_j$. The minimum has rate one and is independent of the winning index, whose law is $(w_j)$. For $j\ge1$ put
+$R_j=w_{j-1}/w_j=j/((j+1)r)$. These ratios increase, so if $j$ wins, no surviving index $i<j$ can win after shifting. By \eqref{loss} we need only count changes of winner when $G>j$.
+
+Given that $j\ge1$ wins at time $t$, each other exponential has an independent rate-one excess over $tw_i$. The shifted time of $j$ is $t/R_j$. Including the new index $k$, the probability of retaining $j$ is $\exp(-td_j)$ with
+\[
+ d_j=\frac{w_{k-1}+\sum_{i=j+1}^{k-1}(w_{i-1}-R_jw_i)}{R_j}
+     =\frac{S_j}{R_j}-S_{j+1}=\frac{r^{j+1}}j .
+\]
+Integrating in $t$, the contribution at $j$ conditional on reaching $k$ is
+\[
+ w_j r^{-j-1}\frac{d_j}{1+d_j}
+ =\frac{r^j(j+1)}{k^2(j+r^{j+1})}\le \frac{r^j}{k^2}.
+\]
+For $j=0$ use $w_0=1/k^2$. Multiplying the sum by $h\Pr(f\ge k)=k$
+gives at most $r^k-1$. Together with \eqref{early} this gives
+\[
+ \limsup_{k\to\infty} h\Pr(f'\ne f-1)\le \ee+\log 2 .
+\]
+
+\begin{proof}[Completion of the proofs of Theorems~\ref{ordinary} and~\ref{asym}]
+The appendix gives a choice of $Y$ in \eqref{stopping} for which the last upper bound is $c_*$. Lemma~\ref{lem:transfer} then gives the constrained upper bound. Taking $\eta=H^{-2}$ gives $D\sim H$ and $H\eta\to0$, proving the summed upper bound as well. The lower estimates were proved in Section~\ref{sec:lower}.
+
+It remains to check necessity in the equivalence. Suppose along a sequence that $\eta/\delta$ stays bounded while $R=R_q(\delta,\eta)\to0$. Put
+\[
+ D'=\min\{\sqrt H,1/\sqrt R\},\qquad \eta'=\delta Q^{D'},
+\]
+with $1/\sqrt0=+\infty$. Then $D'\to\infty$, $\eta'\to0$ and eventually $\eta'\ge\eta$. By monotonicity,
+$D'R_q(\delta,\eta')\le D'R\to0$, contradicting Section~\ref{sec:twocycle}.
+\end{proof}
+\appendix
+\section{Time-dependent rates}\label{appendix}
+
+In Section~\ref{levels} the time of the minimum is independent of its index. Allowing dependence between them improves the bound on the weighted loss in \eqref{loss}. To retain the uniform law of the level, we need only preserve the marginal probabilities $w_j$. We give an explicit choice for which
+\[
+ \limsup_{k\to\infty} h\Pr(f'\ne f-1)\le c_* .
+\]
+The two time functions below integrate to zero against the law of the minimum. The spatial factors have mean zero for the limiting distribution of the index. These are the two constraints that allow us to vary the rates.
+
+\subsection{Choice of rates}
+Put
+\begin{align*}
+ P(x)&=2x+4-2\ee, & R(x)&=6x^2-6x+18\ee-48,\\
+ A(x)&=-2.55P(x)+1.37R(x), & B(x)&=0.94P(x)-0.87R(x).
+\end{align*}
+Here $A,B$ denote polynomials. Both have mean zero under the density $xe^x$ on $[0,1]$, by integration by parts. With $u=e^{-t}$ write
+\begin{align*}
+ p(x,u)&=1+A(x)(1-2u)+B(x)(1-3u^2),\\
+ F(x,t)&=t(1+A+B)-2A(1-u)-\tfrac32 B(1-u^2).
+\end{align*}
+Thus $F_t=p$. We verify below that $p>1/200$ on the unit square.
+
+Put $x_j=j/k$. Replace $A(x)$ by $A(x)-\sum_j w_j A(x_j)$ and do the same for $B$. Call the resulting functions $p_k,F_k$. The means tend to zero by Riemann sums, so $p_k$ stays uniformly positive for large $k$. Define
+\[
+ \lambda_j(t)=w_jp_k(x_j,e^{-t}),\qquad
+ \Lambda_j(t)=w_j F_k(x_j,t),\qquad
+ Y=\arg\min_j\Lambda_j^{-1}(E_j).
+\]
+The aggregate rate is one and the aggregate integrated rate is $t$. By independence, the survival probability of the minimum is $e^{-t}$. The joint density of winning at $j$ and time $t$ is $e^{-t}\lambda_j(t)$. Its integral is $w_j$ since both $1-2u$ and $1-3u^2$ integrate to zero on $[0,1]$. Ties have probability zero.
+
+
+Unlike the constant rates, these rates need not preserve the order of the relative losses of the indices. We use \eqref{loss} for competitors on both sides of $j$. The case $j=0$ costs at most $kw_0=1/k$ after scaling.
+
+Condition on $j\ge1$ winning at time $t$. Its shifted time is $t'=\Lambda_{j-1}^{-1}(\Lambda_j(t))$. Each surviving rival $i\ne j$ has an independent rate-one exponential excess over $\Lambda_i(t)$. A rival can win only if this excess is at most $\Lambda_{i-1}(t')-\Lambda_i(t)$. The new index $k$ has an unconditioned exponential label, which must be at most $\Lambda_{k-1}(t')$ for it to win. By $1-e^{-z}\le z$ for $z\ge0$ and independence of $G$, the scaled second-stage loss is bounded by
+\[
+ \frac1k+k\sum_{j=1}^{k-1}\int_0^\infty e^{-t}\lambda_j(t)
+ \left\{r^{-j-1}\Lambda_{k-1}(t')+
+ \sum_{i=1}^{k-1}r^{-\min(i,j)-1}
+ [\Lambda_{i-1}(t')-\Lambda_i(t)]_+\right\}dt .
+\]
+The factor $k$ is $h\Pr(f\ge k)$. The summand for $i=j$ vanishes.
+
+\subsection{Passage to the limit}
+
+Write $\lambda(x,t)=xe^xp(x,e^{-t})$ and $\Lambda(x,t)=xe^x F(x,t)$. On compact time intervals the interpolants of $k\Lambda_j$ obtained using $kw_j=(x+1/k)\exp(kx\log r)$ converge in $C^1$ to $\Lambda$. For $x=j/k$ bounded away from zero and $y=i/k$, the mean value theorem gives uniformly
+\[
+ k(t'-t)=v(x,t)+o(1),\qquad v=\partial_x\Lambda/\lambda,
+\]
+\[
+ k^2(\Lambda_{i-1}(t')-\Lambda_i(t))
+ =\lambda(y,t)v(x,t)-\partial_y\Lambda(y,t)+o(1),\quad
+ k\Lambda_{k-1}(t')=\Lambda(1,t)+o(1).
+\]
+For all $t\ge0$, $|\Lambda_j(t)-\Lambda_{j-1}(t)|\le C t/k^2$ and $\lambda_{j-1}\ge c j/k^2$ for constants $C,c>0$. Hence $|t'-t|\le Ct/j$ after changing $C$. Summing the absolute differences over rivals at fixed time costs $O(t/k)$, and changing the time costs at most $|t'-t|$ since rates sum to one. The entrant contributes $O(t/k)$. Multiplication by $k\lambda_j(t)\le C(j+1)/k$ bounds each summand by $O(t/k)$ before the factor $e^{-t}$. Thus omitting $j/k<\epsilon$ and $t>T$ costs $O(\epsilon+(T+1)e^{-T})$ uniformly in $k$.
+
+Put $c(x,u)=xp(x,u)$, $d(x,t)=(1+x)F(x,t)+x\partial_x F(x,t)$. The Riemann sums, followed by $u=e^{-t}$, give the following upper bound on the limiting scaled loss, with $t=-\log u$ and time arguments suppressed.
+\begin{align*}
+ C_0&=1+\log2+\int_0^1\biggl\{
+ \mathrm e F(1,t)\int_0^1 c(x)\,dx\\
+ &\quad+ \int_{[0,1]^2}e^{\max(x,y)}
+ [d(x)c(y)-c(x)d(y)]_+\,dx\,dy
+ \biggr\}du .
+\end{align*}
+Indeed $\lambda(x,t)=e^xc(x,u)$ and $\partial_x\Lambda(x,t)=e^xd(x,t)$. Multiplying the positive part of the limiting difference by $\lambda(x,t)$ clears the denominator in $v$. The geometric weight contributes $e^{-\min(x,y)}$, leaving $e^{\max(x,y)}$ in the double integral.
+
+\subsection{Bounding the integral}
+The expression inside the positive part changes sign when we interchange $x$ and $y$. Pairing the two triangles therefore gives an absolute value on $y\le x$. Write $y=xz$ and put
+\[
+ G=x\bigl(d(x)c(xz)-c(x)d(xz)\bigr),\qquad
+ J=F(1,t)\int_0^1 c(x,u)\,dx .
+\]
+The factor $x$ is the Jacobian. Thus
+\[
+ C_0=1+\log 2+\int_0^1\left(\ee J+
+ \int_{[0,1]^2}e^x|G|\,dx\,dz\right)du .
+\]
+Treat $t$ as an independent variable in the polynomial expressions for $F$ and $d$. Both $G$ and $J$ are affine in $t$, of degree at most four in $u$. The degrees of $G$ in $x,z$ are at most seven and three, respectively. We integrate the monomials in $c$ exactly for $J$.
+
+\smallskip\noindent\emph{Polynomial bounds.}
+On each interval $[a,b]$ use the Bernstein basis
+$B_{d,i}(v)=\binom di v^i(1-v)^{d-i}$ with $v=(s-a)/(b-a)$.
+The coefficient of $s^j$ at index $i$ is the mean product of $j$ entries drawn without replacement from $i$ copies of $b$ and $d-i$ copies of $a$. This follows by expanding $(a(1-v)+bv)^j$ and multiplying by $(1-v+v)^{d-j}$. In particular these coefficients lie in $[0,1]$ on subintervals of the unit interval.
+
+Use $68$ equal intervals in $x$, $36$ in $z$ and endpoints $(j/156)^3$ in $u$. Expand $G$ in the product basis of degrees $(7,3,4)$ and $J$ in degree four. Since the basis functions are nonnegative and sum to one, replacing each coefficient $\alpha+t\beta$ by its absolute value gives an upper bound for the absolute value of the polynomial.
+
+Let $E(s)=\sum_{j=0}^{44}s^j/j!+2/45!$. The chord joining the endpoint values of $E$ bounds $e^x$ from above on each $x$-interval $[a,b]$. Integrating this chord against the spatial basis gives the weight
+\[
+ \frac{(8-i)E(a)+(i+1)E(b)}{9\cdot8\cdot4\cdot68\cdot36}
+\]
+at $x$-index $i$, since the mean local coordinate is $(i+1)/9$. For $J$ use $E(1)$.
+
+\smallskip\noindent\emph{Time integration.}
+On a $u$-interval $[a,b]$ write $\ell=-\log b$ and let
+\[
+ m=(b-a)/5,\qquad
+ M=\int_a^b B_{4,i}\bigl((u-a)/(b-a)\bigr)(-\log u)\,du .
+\]
+These are the mass and first time moment of the basis function. Compute $M$ by expansion, using the primitive
+$u^{j+1}(-\log u+1/(j+1))/(j+1)$ for $u^j(-\log u)$, extended by zero at zero.
+For $a>0$ put $h=-\log a$. Convexity bounds the integral of $|\alpha+t\beta|$ against the basis function by
+\[
+ (m-w)|\alpha+\ell\beta|+w|\alpha+h\beta|,
+ \qquad w=(M-\ell m)/(h-\ell).
+\]
+For $a=0$ the triangle inequality gives $m|\alpha+\ell\beta|+(M-\ell m)|\beta|$.
+
+\smallskip\noindent\emph{Arithmetic margins.}
+First replace $\ee$ in $P,R$ by $E(1)-2/45!$. The error is below $2/45!$ by the series tail. As this parameter varies in $[2,3]$, the sums of absolute monomial coefficients of $P,R$ are at most $4,24$, hence those of $A,B$ are at most $44,25$. Their parameter derivatives have bounds $30,18$. Consequently $p$ and its parameter derivative have bounds $233,162$. The degree $(2,2)$ Bernstein coefficients of the substituted $p$ on an $8\times8$ grid all exceed $6/1000$, proving $p>1/200$ for the original polynomial.
+Since $F$ is the time integral of $p$, its absolute coefficient sum in $x$ is at most $233t$. The operator defining $d$ increases this bound by a factor at most four. The same estimates hold for the parameter derivatives with $162$ in place of $233$. By the product rule and $\int_0^1(-\log u)\,du=1$, the change in the integral is less than $10^7\cdot2/45!$.
+
+Dyadic reduction uses at most $21$ copies of $\log 2$ and one residual logarithm. For each, the first $55$ terms of $2\operatorname{atanh}(v)$, $|v|\le1/3$, leave a tail of at most $2\cdot3^{-111}/(111(1-1/9))$. Rounding down to $48$ decimal places after summation gives endpoint errors below $2\cdot10^{-48}$.
+Since $b/(b-a)<53$, expanding the local monomials of degree at most four amplifies these errors by at most $2\cdot106^4$ in their moments. The absolute coefficient sum of $B_{4,i}$ is at most $81$, so the error in $M$ is below $10^{-37}$. For $a>0$ we have $h-\ell\ge1/52$ and $0\le w\le m$. Thus each weight error is below $10^{-34}$, also for the first interval. We add $10^{-29}$ to each weight.
+
+Before spatial weighting, $|\beta|\le 2\cdot4\cdot70\cdot233$ since $1+A+B$ has coefficient sum at most $70$ in absolute value. The spatial weights sum to less than six, and the time weights for each spatial term to less than two including the slope term. A final addition of $10^{-12}$ therefore covers the endpoint errors in the absolute values, the initial substitution and the error in $\log 2$.
+
+The verifier \suppfile{verify_bs_rate.py}{\texttt{anc/verify\_bs\_rate.py}} uses integer and rational arithmetic throughout. Running it with Python~3.10 or later gives, rounding upwards,
+\[
+ C_0\le \frac{3319846623}{10^9}<\frac{83}{25}.
+\]
+\begin{thebibliography}{9}
+
+\bibitem{BLM} O.~Becker, A.~Lubotzky and J.~Mosheiff,
+\href{https://doi.org/10.1007/s11856-023-2503-y}{Testability in group theory},
+Israel J. Math. \textbf{256} (2023), 61--90.
+
+\bibitem{BLT} O.~Becker, A.~Lubotzky and A.~Thom,
+\href{https://arxiv.org/abs/1801.08381}{Stability and invariant random subgroups},
+Duke Math. J. \textbf{168} (2019), 2207--2234.
+
+\bibitem{BM} O.~Becker and J.~Mosheiff,
+\href{https://doi.org/10.1093/imrn/rnaa017}{Abelian groups are polynomially stable},
+Int. Math. Res. Not. IMRN \textbf{2021} (2021), 15574--15632.
+
+\bibitem{B} L.~Blanchi,
+\href{https://hexagonmath.org/2612.03020v1}{Logarithmic lower bounds for permutation stability of solvable Baumslag--Solitar groups},
+Hexagon 2612.03020v1 (2026).
+
+\bibitem{Bradford} H.~Bradford,
+\href{https://arxiv.org/abs/2604.14903}{Groups with arbitrarily poor permutation stability},
+arXiv:2604.14903 (2026).
+\end{thebibliography}
+\end{document}

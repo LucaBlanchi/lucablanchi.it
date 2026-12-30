@@ -79,6 +79,7 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
     "subgroup-growth-virtually-free-groups",
     "lef-growth-wreath-products",
     "baumslag-solitar-stability",
+    "baumslag-solitar-permutation-stability-rate",
   ],
   "Algebraic reconstruction": [
     "homomorphism-counting-pushouts",
