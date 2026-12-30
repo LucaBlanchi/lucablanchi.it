@@ -5,7 +5,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[a4paper,textwidth=148mm,textheight=240mm,centering]{geometry}
 \usepackage[hidelinks,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={Realization and Universal Classification of Fourier Spectra},pdfauthor={Luca Blanchi}}
+\hypersetup{pdftitle={Realization of Fourier Spectra and Classification in Their Fibres},pdfauthor={Luca Blanchi}}
 \providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
@@ -15,14 +15,27 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \begin{document}
-\title{Realization and Universal Classification of Fourier Spectra}
+\title{Realization of Fourier Spectra and Classification in Their Fibres}
 \author{Luca Blanchi}
 \date{December 30, 2026}
 \subjclass[2020]{Primary 42B10, 28A80; Secondary 03E15, 54H05}
 \keywords{Fourier spectrum, Fourier dimension, Hausdorff dimension, Borel reducibility}
 \thanks{Research manuscript. AI systems developed arguments and prepared the text under the author's direction. The manuscript has not undergone independent human mathematical review.}
 \begin{abstract}
-We study the range of the Fourier spectrum and the classification of the measures and compact sets realizing it. For compactly supported probability measures on $\mathbb R^d$, the range consists of the finite nonnegative, nondecreasing, concave $d$-Lipschitz functions on $[0,1]$ and the constant infinite function. The realizations can be made with a common support, and we characterize the profiles attainable by $L^p$ densities. For compact sets, a variational characterization implies that the range is a compact complete lattice. We construct set spectra with positive initial value and initial slope approaching the general upper bound $d$, and prove an asymptotic sharpness statement to first order in the Fourier dimension. We characterize the families of profiles which can be realized by continuous maps into the hyperspace of compact sets, and obtain a continuous right inverse of the spectrum map. Bi-Lipschitz equivalence has the complete $K_\sigma$ degree in every spectrum fibre, with a continuous joint realization of profiles and equivalence classes. We also determine the Borel complexity of the fibres and give a relative classification of homeomorphism in a fibre.
+Which functions occur as Fourier spectra of measures or compact sets in $\mathbb R^d$?
+For compactly supported probability measures, the finite spectra are exactly the nonnegative,
+nondecreasing, concave $d$-Lipschitz functions on $[0,1]$. Such a function $f$ is realized by an
+$L^p$ density if and only if $f(t_p)\ge dt_p$, where $t_p=\min\{1,2-2/p\}$. The constant
+infinite spectrum occurs for every $p$. For compact sets we give a variational criterion for
+realizability and show that the range is a compact complete lattice. Whether the elementary
+necessary inequalities suffice remains open. Using random trigonometric polynomials, we show
+that for each fixed $0\le\theta<1$ the supremum of $D_K(\theta)$ over compact sets of Fourier
+dimension at most $a$ is $d\theta+a+o(a)$ as $a\downarrow0$.
+The spectrum map for compact sets has a continuous right inverse. We determine the Borel
+complexity of its fibres and relate homeomorphism within each fibre to homeomorphism of
+compacta of bounded Hausdorff dimension. In every nonempty fibre, bi-Lipschitz equivalence
+of compact sets and its measure-preserving analogue for measures each have the complete
+$K_\sigma$ degree.
 \end{abstract}
 \maketitle
 
@@ -56,7 +69,7 @@ In the case of sets, Körner \cite{r6} showed that the familiar inequality betwe
 Let $\mathcal{F}_{d}$ denote the space of finite nonnegative, nondecreasing, concave $d$-Lipschitz functions on $[0,1]$, and put $\mathcal{F}^{\infty}_{d}=\mathcal{F}_{d}\cup\{\infty\}$, where $\infty$ is the constant infinite function. We use the uniform topology on the finite functions and let $f$ tend to $\infty$ if $\min f\to\infty$. The bounds in \cite{r5,r3} imply that every compactly supported probability measure has spectrum in $\mathcal{F}^{\infty}_{d}$. Our first result is the converse, including a uniformity statement.
 
 \begin{theorem}\label{th1.1}
-There exist a compact cube $I\subset\mathbb{R}^{d}$, a probability measure $\lambda$ with an absolutely continuous density supported on $I$, and a continuous map $f\mapsto\mu_{f}$ from $\mathcal{F}^{\infty}_{d}$ to $\mathcal{P}(I)$ with its total variation topology, such that
+There exist a compact cube $I\subset\mathbb{R}^{d}$, an absolutely continuous probability measure $\lambda$ supported on $I$, and a continuous map $f\mapsto\mu_{f}$ from $\mathcal{F}^{\infty}_{d}$ to $\mathcal{P}(I)$ with its total variation topology, such that
 \[
 D_{\mu_f}=f,\quad\operatorname{supp}\mu_f=I,\quad\mu_f\le C\lambda,\quad\mu_f\sim\lambda.
 \]
@@ -134,7 +147,17 @@ Write $\langle k\rangle=1+|k|$, with any fixed Euclidean norm on the lattice. Fo
 \begin{equation}\label{eq4}
 \|c\|_{s,\theta}=\left\|\big(c(k)\langle k\rangle^{(s-d\theta)/2}\big)_{k\in\mathbb Z^d}\right\|_{\ell^{2/\theta}},
 \end{equation}
-where $2/0=\infty$. The same notation on a sequence restricted to $k\ne 0$ means that its value at zero is omitted. By \cite[Theorem 3.1 and Corollary 4.1]{r3}, if a measure is supported in a compact subcube of $(0,1)^{d}$, the finiteness of $\mathcal{J}_{s,\theta}$ is equivalent to that of \eqref{eq4} for its Fourier coefficients. The endpoint $\theta=0$ is included in the discrete characterization of the Fourier dimension. We will also use this characterization on the torus $\mathbb{T}^{d}=\mathbb{R}^{d}/\mathbb{Z}^{d}$.
+where $2/0=\infty$. The same notation on a sequence restricted to $k\ne 0$ means that its value at zero is omitted. Suppose $\mu$ is supported in a compact subcube of $(0,1)^d$. For $\theta>0$, the energy
+$\mathcal J_{s,\theta}(\mu)$ is finite if and only if the Fourier coefficients of $\mu$ have
+finite norm \eqref{eq4} by \cite[Theorem 3.1]{r3}. For $\theta=0$ the continuous bound implies the discrete one by restriction. Conversely,
+choose $\chi\in C_c^\infty((0,1)^d)$ equal to one on the support. Multiplying the periodization
+of $\mu$ by $\chi$ recovers $\mu$, so
+\[
+\widehat\mu(\xi)=\sum_{k\in\mathbb Z^d}\widehat\mu(k)\widehat\chi(\xi-k).
+\]
+The weight inequality below and rapid decay of $\widehat\chi$ give the continuous bound at the
+same exponent, since the lattice translates of $\langle\xi\rangle^{s/2}|\widehat\chi(\xi)|$ have
+uniformly bounded sum. We will also use this characterization on the torus $\mathbb{T}^{d}=\mathbb{R}^{d}/\mathbb{Z}^{d}$.
 
 We record two elementary facts about these norms. Convolution with a rapidly decreasing sequence is bounded on each of them, since for every real $w$,
 \begin{equation}\label{eq5}
@@ -214,7 +237,7 @@ We first note two useful facts. If compact sets $K_{j}$ are contained in pairwis
 \begin{equation}\label{eq10}
 D_{\{z\}\cup\bigcup_j K_j}=\sup_j D_{K_j}.
 \end{equation}
-Indeed, a measure with positive spectrum at any parameter has positive Sobolev dimension, hence has no atoms. Such a measure gives positive mass to some component, and smooth localization to that component preserves its spectrum. The same maximum formula holds for a finite union of compact sets, even if they intersect. To see the upper bound, apply the Baire category theorem to the support of a measure on the union. One of the closed components contains a nonempty relatively open subset of this support; localizing there gives a nonzero measure on that component. Similarities preserve spectra. It follows that $\mathcal{S}_{d}$ is closed under countable pointwise suprema.
+Indeed, a measure with positive spectrum at any parameter has positive Sobolev dimension, hence has no atoms. Such a measure gives positive mass to some component, and smooth localization to that component cannot lower its spectrum by the weighted convolution estimate \eqref{eq5}. The same maximum formula holds for a finite union of compact sets, even if they intersect. To see the upper bound, apply the Baire category theorem to the support of a measure on the union. One of the closed components contains a nonempty relatively open subset of this support; localizing there gives a nonzero measure on that component. Similarities preserve spectra. It follows that $\mathcal{S}_{d}$ is closed under countable pointwise suprema.
 
 By concavity and nonnegativity of the measure spectra and by \eqref{eq1}, all set spectra belong to $\mathcal{A}_{d}$. The truncation and the pointwise supremum preserve each of the defining inequalities. In particular the spectrum map is Borel on the hyperspace of compact subsets of a cube. More precisely, for $0\le t<d$ and fixed $\theta$,
 \begin{equation}\label{eq11}
@@ -298,7 +321,9 @@ We may assume $h>0$. We will construct smooth nonnegative periodic functions $F_
 \begin{equation}\label{eq15}
 \|\widehat F_{R}-\delta_{0}\|_{s,\theta}\le R^{o(1)}(R^{(s-h)/2}+R^{(s-a-b\theta)/2})
 \end{equation}
-for each fixed $0<s<d$ and $0\le\theta\le1$. Here and below a factor $R^{o(1)}$ denotes one whose logarithm divided by $\log R$ tends to zero; its constants may depend on the fixed exponents. The support of $F_{R}$ will be covered by at most $O(R^{h})$ balls of radius $c/R$ for a fixed sufficiently small $c>0$. In addition, the support will satisfy a condition forcing a lower bound for the weighted norms of every probability measure on it. Two different constructions are needed, depending on whether $a+b$ is at most or greater than $d$. The case $a+b\le d$. Set
+for each fixed $0<s<d$ and $0\le\theta\le1$. Here and below a factor $R^{o(1)}$ denotes one whose logarithm divided by $\log R$ tends to zero; its constants may depend on the fixed exponents. The support of $F_{R}$ will be covered by at most $O(R^{h})$ balls of radius $c/R$ for a fixed sufficiently small $c>0$. In addition, the support will satisfy a condition forcing a lower bound for the weighted norms of every probability measure on it.
+
+\emph{The case $a+b\le d$.} Set
 \[
 q=\max\{1,\lfloor R^{b/d}/\log R\rfloor\},\quad N=\lfloor R/q\rfloor,\quad M=\max\{1,\lfloor R^a/\log R\rfloor\},\quad J=\lceil R^h\rceil.
 \]
@@ -332,11 +357,11 @@ the exponent in the sum is greater than $-d$ because $s<d$. The cases $\theta=1$
 \begin{equation}\label{eq19}
 \|\widehat \tau\|_{s,\theta}\gtrsim R^{(s-a-b\theta)/2-o(1)}.
 \end{equation}
-The case $a+b>d$. Here $b>0,b<d$ and $2(d-b)-a\ge0$. Set $q=\lfloor R^{b/d}\rfloor,N=\lfloor R/q\rfloor$, $M=\max\{1,\lfloor R^{2(d-b)-a}\rfloor\}$ and $J=\lceil R^{h}\rceil$. Then
+\emph{The case $a+b>d$.} Here $b>0,b<d$ and $2(d-b)-a\ge0$. Set $q=\lfloor R^{b/d}\rfloor,N=\lfloor R/q\rfloor$, $M=\max\{1,\lfloor R^{2(d-b)-a}\rfloor\}$ and $J=\lceil R^{h}\rceil$. Then
 \[
 M/N^d\longrightarrow0,\qquad\sqrt M/N^d=R^{-a/2+o(1)}.
 \]
-Instead of concentrating mass near $M$ translates of a lattice, we remove small balls. Take $M$ independent uniform centres $U_{j}$ on $\mathbb{T}^{d}$. Let $A$ be the complement of the union of the balls of radius $4c/N$ about these centres. The normalized indicator of $A$ has mass one because $|A|\ge1-CM/N^{d}>1/2$ for large $R$. For each nonzero frequency the expectation of the Fourier coefficient of the unnormalized indicator is zero by translation invariance. Replacing a single centre changes the indicator in $L^{1}$ by at most $C_{d}N^{-d}$. The bounded differences inequality thus gives
+We now remove small balls. Take $M$ independent uniform centres $U_{j}$ on $\mathbb{T}^{d}$. Let $A$ be the complement of the union of the balls of radius $4c/N$ about these centres. The normalized indicator of $A$ has mass one because $|A|\ge1-CM/N^{d}>1/2$ for large $R$. For each nonzero frequency the expectation of the Fourier coefficient of the unnormalized indicator is zero by translation invariance. Replacing a single centre changes the indicator in $L^{1}$ by at most $C_{d}N^{-d}$. The bounded differences inequality thus gives
 \[
 \mathbb P\big(|\widehat{\mathbf1_A}(k)|>t\big)\le4\exp(-c_dt^2N^{2d}/M).
 \]
@@ -362,7 +387,9 @@ Use rapid decay alone for the remaining frequencies. The smooth real function $Q
 \[
 \|Q_R\|^*_{s,\theta}\lesssim R^{o(1)}M^{-1/2}N^{d/p'}(qN)^{(d\theta-s)/2}=R^{(a+b\theta-s)/2+o(1)}.
 \]
-The summation at the lower end is valid since $d+p^{\prime}(d\theta-s)/2=(2d-s)/(2-\theta)>0$. The tail estimate follows by choosing the decay order $A$ sufficiently large. Integrating $Q_{R}$ against any probability on $\operatorname{supp} F_{R}$ and applying the dual norm inequality yields \eqref{eq19} in this case as well. Passage to a compact set. In either case choose a sequence $R_{n}\to\infty$ inductively and multiply an initial smooth probability density $g_{0}$, supported inside a fixed torus chart, by the factors $F_{R_n}$. For every rational pair $(s,\theta)$ with $0<s<\min\{h,a+b\theta\}$ the right side of \eqref{eq15} tends to zero. At stage $n$ choose $R_{n}$ sufficiently large that the difference between the new density and the preceding one has Fourier norm less than $2^{-n-2}$ for the first $n$ such pairs, in a fixed enumeration. This is possible by \eqref{eq5}. As in the proof of Theorem~\ref{th3.2}, the product densities converge weakly to a nonzero measure $\mu$ with the indicated finite norms. Let $K=\operatorname{supp} \mu$. Continuity gives $D_{K}(\theta)\ge\min\{h,a+b\theta\}$ everywhere.
+The summation at the lower end is valid since $d+p^{\prime}(d\theta-s)/2=(2d-s)/(2-\theta)>0$. The tail estimate follows by choosing the decay order $A$ sufficiently large. Integrating $Q_{R}$ against any probability on $\operatorname{supp} F_{R}$ and applying the dual norm inequality yields \eqref{eq19} in this case as well.
+
+\emph{Passage to a compact set.} In either case choose a sequence $R_{n}\to\infty$ inductively and multiply an initial smooth probability density $g_{0}$, supported inside a fixed torus chart, by the factors $F_{R_n}$. For every rational pair $(s,\theta)$ with $0<s<\min\{h,a+b\theta\}$ the right side of \eqref{eq15} tends to zero. At stage $n$ choose $R_{n}$ sufficiently large that the difference between the new density and the preceding one has Fourier norm less than $2^{-n-2}$ for the first $n$ such pairs, in a fixed enumeration. This is possible by \eqref{eq5}. As in the proof of Theorem~\ref{th3.2}, the product densities converge weakly to a nonzero measure $\mu$ with the indicated finite norms. Let $K=\operatorname{supp} \mu$. Continuity gives $D_{K}(\theta)\ge\min\{h,a+b\theta\}$ everywhere.
 
 The covering of each $\operatorname{supp} F_{R_n}$ gives $\dim_{H}K\le h$, and \eqref{eq19} applied at every $R_{n}$ precludes a finite $(s,\theta)$ norm for any measure on $K$ when $a+b\theta<s<d$. Hence the reverse bound holds, proving \eqref{eq14}.
 \end{proof}
@@ -503,7 +530,9 @@ The exponent is arbitrarily negative as $j$ increases (with $\kappa,w$ fixed), s
 \end{equation}
 When $w\le0$, the unweighted estimates themselves show that the norm tends to zero.
 
-Put $a=(2\tau+1)/\kappa$ and $b=d-1/\kappa=d-\eta a$. Choose $\kappa$ sufficiently large that $b>0$ and $\sigma(2\tau+1)/(2\kappa)<1-\theta_{0}$. When $s<a+b\theta$ and $\theta\le\theta_{0}$, the two exponents on the right of \eqref{eq29} are strictly negative. When $s>a+b\theta$, the dual norm \eqref{eq27} tends to zero for every $\theta\in[0,1]$. Thus we may multiply a smooth density supported in a torus chart by these normalized $F_{N}$ at a sufficiently rapidly increasing sequence of scales, as in the proof of Proposition~\ref{th4.1}. More explicitly, enumerate all rational lower pairs $0<s<\min(d,a+b\theta)$ with $\theta\le\theta_{0}$, and choose $N$ at the $n$th stage so that the changes of the first $n$ Fourier norms are less than $2^{-n-2}$. The resulting measure is nonzero and is supported on all the closed supports of the factors. By \eqref{eq27}, integrating the corresponding $Q_{N}$ against any probability on this limiting support rules out a finite $(s,\theta)$ norm for $s>a+b\theta,s<d$. The spectrum of the support is therefore $\min(d,a+b\theta)$ on $[0,\theta_{0}]$ and at most this function everywhere. By monotonicity it is at least $h$ for $\theta\ge\theta_{0}$. Its pointwise infimum with the constant profile $h$ is realizable by Corollary~\ref{th3.3}, and equals \eqref{eq21}. All choices except $\kappa$ can be made in terms of $\eta,\theta_{0},d$; taking $\kappa=(2\tau+1)/a$ completes the proof for all sufficiently small $a>0$.
+Put $a=(2\tau+1)/\kappa$ and $b=d-1/\kappa=d-\eta a$. Choose $\kappa$ sufficiently large that $b>0$ and $\sigma(2\tau+1)/(2\kappa)<1-\theta_{0}$. When $s<a+b\theta$ and $\theta\le\theta_{0}$, the two exponents on the right of \eqref{eq29} are strictly negative. When $s>a+b\theta$, the dual norm \eqref{eq27} tends to zero for every $\theta\in[0,1]$.
+
+Thus we may multiply a smooth density supported in a torus chart by these normalized $F_{N}$ at a sufficiently rapidly increasing sequence of scales, as in the proof of Proposition~\ref{th4.1}. More explicitly, enumerate all rational lower pairs $0<s<\min(d,a+b\theta)$ with $\theta\le\theta_{0}$, and choose $N$ at the $n$th stage so that the difference of successive product densities has norm less than $2^{-n-2}$ for each of the first $n$ pairs, including the zero frequency in each norm. The resulting measure is nonzero and is supported on all the closed supports of the factors. By \eqref{eq27}, integrating the corresponding $Q_{N}$ against any probability on this limiting support rules out a finite $(s,\theta)$ norm for $s>a+b\theta,s<d$. The spectrum of the support is therefore $\min(d,a+b\theta)$ on $[0,\theta_{0}]$ and at most this function everywhere. By monotonicity it is at least $h$ for $\theta\ge\theta_{0}$. Its pointwise infimum with the constant profile $h$ is realizable by Corollary~\ref{th3.3}, and equals \eqref{eq21}. All choices except $\kappa$ can be made in terms of $\eta,\theta_{0},d$; taking $\kappa=(2\tau+1)/a$ completes the proof for all sufficiently small $a>0$.
 \end{proof}
 
 \begin{corollary}\label{th5.3}
@@ -604,7 +633,7 @@ The set $V$ is compact, nowhere dense and of positive Lebesgue measure. After a 
 \[
 \|\widehat{P_j\mu_v}-\widehat{P_{j-1}\mu_v}\|_{s,\theta}\lesssim\varepsilon_j^\eta C_1^{j-1}\|\widehat\mu\|_{t,\theta}.
 \]
-Here $\mu_{v}$ denotes the translate of $\mu$; its Fourier coefficients have the same modulus. The estimate follows by repeated application of \eqref{eq32} to the factors $1-\psi_{\varepsilon_n,z_n}$ and then \eqref{eq33}. The series of bounds is summable. The decreasing products converge pointwise, so $P_{j}\mu_{v}\to P\mu_{v}$ weakly. It follows that multiplication by $P$ preserves every critical exponent up to $d$, for every $v$, if the resulting measure is nonzero.
+Here $\mu_{v}$ denotes the translate of $\mu$; its Fourier coefficients have the same modulus. The estimate follows by repeated application of \eqref{eq32} to the factors $1-\psi_{\varepsilon_n,z_n}$ and then \eqref{eq33}. The series of bounds is summable. The decreasing products converge pointwise, so $P_{j}\mu_{v}\to P\mu_{v}$ weakly. Thus, whenever $P\mu_v$ is nonzero, its spectrum truncated at $d$ is at least that of $\mu$ truncated at $d$.
 
 To ensure nonzero mass, average over the translation cube. Since $1-P\le\sum _{n}\psi_{\varepsilon_n,z_n}$, Fubini gives
 \[
@@ -666,7 +695,7 @@ The ball components and the main cube are the connected components of the common
 
 For sufficiency suppose $f=g$ and $|x_{n}-y_{n}|\le M$ for all $n$. Exchange the two selected ball locations at level $n$ by translations, fixing all other components, and fix the main cube. This carries the measure to the other one. The distance between two different marker locations of indices $i,j$ is comparable to $\max(\delta_{n,i},\delta_{n,j})$ uniformly in the indices. Exchanging two indices at distance at most $M$ changes these maxima by a factor at most $2^{M}$. Distances from the reference ball obey the same bound, distances from the auxiliary balls are comparable to $r_{n}$, and distances between different levels are comparable to the larger $r_{n}$. The radii are negligible relative to the minimum separation, so the same comparisons hold between points in the closed balls. This proves the uniform bi-Lipschitz bound, and gives the claimed equivalence.
 
-For the upper bound, on probabilities on a fixed compact cube the existence of a measurepreserving $L$-bi-Lipschitz map between supports is closed in the weak topology. Indeed choose couplings concentrated on the corresponding graphs and pass to a weak limit. Its marginals are the limiting measures; its support satisfies the two distance inequalities, by testing pairs of support points using the convergence of the couplings. The projections of that support are precisely the marginal supports. Thus it is the graph of a bijection with the required inequalities. Taking the countable union and applying \cite{r9} gives the upper reduction. All measure fibres under consideration are Borel by the discrete norm description. The condition of having an $L^{p}$ density is Borel: for $1<p\le\infty$ use the union of the weakly closed balls in $L^{p}$ on a bounded cube, and for $p=1$ use the usual countable absolute continuity tests on finite unions of rational boxes. This completes the proof of Theorem~\ref{th1.3}.
+For the upper bound, on probabilities on a fixed compact cube the existence of a measure-preserving $L$-bi-Lipschitz map between supports is closed in the weak topology. Indeed choose couplings concentrated on the corresponding graphs and pass to a weak limit. Its marginals are the limiting measures; its support satisfies the two distance inequalities, by testing pairs of support points using the convergence of the couplings. The projections of that support are precisely the marginal supports. Thus it is the graph of a bijection with the required inequalities. Taking the countable union and applying \cite{r9} gives the upper reduction. All measure fibres under consideration are Borel by the discrete norm description. The condition of having an $L^{p}$ density is Borel: for $1<p\le\infty$ use the union of the weakly closed balls in $L^{p}$ on a bounded cube, and for $p=1$ use the usual countable absolute continuity tests on finite unions of rational boxes. This completes the proof of Theorem~\ref{th1.3}.
 
 \section{Homeomorphism of compact sets in a fibre}
 

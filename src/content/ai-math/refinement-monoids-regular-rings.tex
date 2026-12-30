@@ -28,15 +28,16 @@
 \begin{document}
 \begin{abstract}
 We realize every countable conical tame refinement monoid as $V(R)$ for a countable von Neumann
-regular ring with local units. One unital regular algebra suffices to realize all nonzero pointed
-monoids in this class by central quotients. We also give a relative realization theorem for extensions
-with dimension monoid quotient. For several classes of fixed monoids, including countable primely
-generated monoids, we reduce graph isomorphism simultaneously to ring isomorphism and Morita
-equivalence. Finally, given a countable unital regular algebra $T$ over a countable field, we
-construct primitive regular extensions of $T$ with prescribed monoid $\{0\}\sqcup(\mathbb Q_{>0}\times
-V(T))$. Graph isomorphism has the same reduction among these extensions with centre, quotient and
-scaled monoid fixed. In one stably finite wild fibre every member of the resulting family has all
-countable unital regular algebras over the given field as quotients.
+regular algebra with local units over any countable field. We lift finite diagrams of projectives
+along a sequence of finitely generated monoids. For regular monoids the construction works over
+any field, answering Problem 8.2.3 of Ara, Bosa, Cantier, Pardo and Vilalta. We also prove a relative realization theorem for extensions with dimension monoid quotient.
+One unital algebra realizes all nonzero pointed countable conical tame refinement monoids by central
+quotients. For several classes of fixed monoids, including countable primely generated ones, we reduce
+graph isomorphism to both ring isomorphism and Morita equivalence. Given a nonzero countable unital
+regular algebra $T$ over a countable field, we obtain the same reductions among primitive extensions
+with fixed centre, quotient $T$ and monoid $\{0\}\sqcup(\mathbb Q_{>0}\times V(T))$. Finally, the
+general countable realization problem is equivalent to realizing a single prescribed monoid by a
+primitive stably finite regular ring with a unique normalized rank.
 \end{abstract}
 \maketitle
 
@@ -51,9 +52,11 @@ if all its terms are zero.
 
 Ara and Goodearl \cite{AG} call a refinement monoid \emph{tame} if it is a direct limit of finitely
 generated refinement monoids. Ara, Bosa and Pardo \cite[Theorem B]{ABP} settled the realization
-problem for finitely generated conical refinement monoids. The recent work of Ara, Bosa, Cantier,
+problem for finitely generated conical refinement monoids. The work of Ara, Bosa, Cantier,
 Pardo and Vilalta \cite{ABCPV} gives realizations for countable super adaptable monoids. We address
-the passage from finitely generated monoids to general countable tame monoids.
+the passage from finitely generated monoids to general countable tame monoids. We describe homomorphisms between finite stages
+in terms of their $I$-systems and, for regular monoids, obtain realization over arbitrary fields
+(Corollary~\ref{regfield}). These results address Problems 8.2.2 and 8.2.3 of \cite{ABCPV}, respectively.
 
 \par\noindent\textbf{Theorem A.}\ \itshape Let \(M\) be a countable conical tame refinement monoid and let \(k\) be a countable
 field. There exists a countable von Neumann regular \(k\)-algebra \(R\) with local units and
@@ -388,7 +391,7 @@ congruence is equality after adding possibly different ideal terms. It preserves
 refining such a lifted equality and omitting the ideal rows and columns. The limit stays the same, and
 each map is now zero-reflecting. The zero monoid is immediate.
 
-We use the \(I\)-system description \cite{AP} of a finitely generated stage \(A\) by a finite poset of
+We use the \(I\)-system description \cite[Definition 1.1, Theorem 2.7 and Proposition 2.9]{AP} of a finitely generated stage \(A\) by a finite poset of
 points with finitely generated abelian groups \(G_p\). At regular points the letters are the group
 \(G_p\), with its own zero a genuine nonzero letter. At free points the letters are \(\mathbb
 Z_{>0}\times G_p\). Their group completions are \(H_p=G_p\) and \(H_p=\mathbb Z\oplus G_p\)
@@ -564,9 +567,12 @@ of \cite[equation (3.1)]{AB}, a real arrow acts on right projectives from the ve
 to one of the summands. Thus a port is a vertex with no incoming edges.
 
 The graph monoid has a free port part. Words containing an upper letter are classified by the cokernel
-of \(B\). Indeed expand once on each side so every color occurs, then realize a signed difference of
-columns by further expansions on opposite sides, retaining each expanded vertex. The graph algebra of
-\cite{AB} is regular with this monoid. The ports are mutually orthogonal scalar objects by the path
+of \(B\). Indeed, if the multiplicity vectors differ by \(Bz\), expand once at an upper vertex
+\(i\) on the first side and \(j\) on the second. Every color now occurs and the difference
+is \(B(z+e_i-e_j)\). Expand on the second side according to the positive part of this new
+coefficient vector and on the first according to its negative part. The distinguished loops
+retain every vertex needed for these expansions. The graph algebra of
+\cite[Proposition 2.5 and Theorem 4.2]{AB} is regular with this monoid. The ports are mutually orthogonal scalar objects by the path
 description (a real path ending at a port in the incoming decomposition convention must be trivial,
 and a ghost beginning there must be trivial). Apply Proposition~\ref{subst} to the category of sums of
 ports, sending each port to its assigned earlier object by scalar matrices. On the lower downset with
@@ -746,14 +752,27 @@ limit variant of Lemma~\ref{diagonal} to the enlarged sequence. Its monoid limit
 Section~\ref{regprime}. The ring on the resulting countable category, or the endomorphism ring of a
 word representing the specified order unit, gives Theorem A after restriction of scalars.
 
-If the given sequence consists entirely of regular monoids, the countability restriction on the ground
-field can be dropped, with the corresponding change in the cardinality bound for the algebra. Indeed
-only the graph step occurs. At each transition extend the field by a transcendental element and take
-it for \(\lambda\). Every nonzero determinant polynomial over the preceding field then stays nonzero.
-This gives actual functors at each step, and one takes their ordinary direct limit. The equations for
-inner inverses, splittings and isomorphisms pass to this limit and are detected at finite stages.
-Restrict scalars from the union of the fields. This includes the finite sums of cyclic groups with
-external zeros of \cite[Problem 8.2.3]{ABCPV} over every prescribed field.
+\begin{corollary}\label{regfield}
+Let \(M\) be a countable conical refinement monoid satisfying \(2x\le x\) for every \(x\in M\).
+Over any field \(k\) there is a von Neumann regular \(k\)-algebra \(R\) with local units such that
+\(V(R)\cong M\) and \(|R|\le\max\{|k|,\aleph_0\}\).
+\end{corollary}
+\begin{proof}
+By Pardo and Wehrung \cite[Theorem 3.1]{PW}, \(M\) is a direct limit of finitely generated
+regular conical refinement monoids. As in Section~\ref{finite}, pass to a sequence and divide
+out the order ideals mapping to zero. The inequality \(2x\le x\) passes to these quotients,
+so only the graph construction is needed.
+
+At each transition extend the current field by one indeterminate and use it for \(\lambda\).
+Every nonzero determinant polynomial over the preceding field then stays nonzero. We obtain
+functors on the entire stages and can take their ordinary direct limit. The equations for inner
+inverses, splittings and isomorphisms pass to the limit and are detected at finite stages.
+Restrict scalars to \(k\). The countably many field extensions and graph presentations give
+the stated cardinality bound.
+\end{proof}
+
+In particular this answers \cite[Problem 8.2.3]{ABCPV}. A cyclic group with an external zero
+satisfies \(2x\le x\), and this property passes to finite sums and sequential direct limits.
 
 \subsection{Control of the finite elements}\label{ideal}
 
@@ -1035,10 +1054,11 @@ adjoining the specified splittings gives the corner presentation because any exp
 sandwiched by the relevant split maps. Thus finitely many equations require only finitely many such
 relations.
 
-For each source top choose a finite prefix of \(n\) layers so long that every required layer, tail
-prefix, fixed defect and tested input or output for a row or column action lies within \(W_{n-1}\),
-and all required shifts have been introduced. Retain all \(s\) tests introduced by the cut, even if
-fewer were requested. The finite prefix \(T_n\) and its normalized inverses agree with the limit on
+Fix the finite list of relations first. For each source top choose a cut after \(n\) layers
+so that all shifts on this list have been introduced and every layer, tail prefix, fixed defect,
+input and output required by the list lies in \(W_{n-1}\). Retain all \(s\) tests introduced
+by the cut. For the additional tests the fixed defects may lie in the last layer.
+The finite prefix \(T_n\) and its normalized inverses agree with the limit on
 the tested rows and columns. This follows from the one-layer delay in Section~\ref{moving}. Write
 \(U_i,V_i\) for the moving defects at that cut. The remaining monoid class is
 \[x_n=r_n+(s+1)\sum_i(U_i+V_i).\] The remainder \(r_n\) maps to \(q_v\) in \(Q\). Use \(H=\max_v s\)
@@ -1056,9 +1076,11 @@ chosen offsets and reserves are still present.
 
 On each occurrence use \(T'_j+\lambda_e\) as the preliminary operator. At test \(c_i\) the sums of
 resulting fixed kernel and cokernel objects over occurrences are denoted by \(H_i,J_i\), respectively.
-They have difference \(d_i\). By construction these summands contain at least \(s\) copies of each
-\(H_i\) to use separately for each test. The actual projections may be sheared, but the split objects
-are isomorphic to the reserved objects.
+They have difference \(d_i\). For each request \((e,i)\) the external summand \(B_{j(e)}\)
+contains \(H\) copies of the corresponding fixed kernel object, up to the shear isomorphism.
+Distinct requests on the same axis use distinct tests. Summing over occurrences therefore
+provides \(H\ge s\) disjoint copies of each \(H_i\) outside the new tops, simultaneously for
+all \(i\).
 
 \textbf{Last correction.} Use as base the old \(W_n\) carrying \(T_n\) and the new occurrences
 carrying the translated operators. At test \(i\) leave the old fixed defects alone. Replace the zero
@@ -1440,9 +1462,14 @@ values at which the polynomial is nonzero. The same holds on the restored bilate
 explicitly, on the original blocks the inverse of such a polynomial in the translated operator is
 present by localization. On each modified block the sectorwise inverse differs from this inverse by a
 finite map, by the identity $U^{-1}-V^{-1}=U^{-1}(V-U)V^{-1}$ and stability of the vector and row
-spaces. For an active shift the same assertion holds for normalized inverses modulo finite maps, using
-their two inverse equations and the finite defects. Thus the indicated operators and normalized
-inverses are actual arrows in the target category. All relations of Section~\ref{diag}, including the
+spaces. For an active shift let $U,V$ be the modified and original shifted operators and $S,R$
+their respective normalized inverses on the sectors. There we have
+\[
+ S-R=S(1-VR)+S(V-U)R+(SU-1)R.
+\]
+The defects $1-VR$ and $SU-1$ and the difference $V-U$ are finite maps. Since $S$ preserves
+columns and $R$ preserves rows, each term on the right is finite. Thus the indicated operators
+and normalized inverses are actual arrows in the target category. All relations of Section~\ref{diag}, including the
 extra polynomial inverse relations, are satisfied at once.
 
 At regular points use Section~\ref{regular} with a fresh transcendental scaling factor. The
@@ -1489,7 +1516,8 @@ assertion. Every word with just this maximum has the same centre as the mark by 
 inside their common generated subcategory. A minimal free mark has endomorphism field $K_i(t)$.
 
 Now a central element of a limit corner is represented at a finite stage and commutes there with every
-endomorphism of its representative, by faithfulness. Decompose the word into maximal letters. Its
+endomorphism of its representative, by faithfulness. Use the transfer relations to absorb each
+nonmaximal letter into a comparable maximal one, then group the remaining letters by maximum. Its
 restrictions are scalar except possibly on minimal free letters, and all these restrictions become
 scalar on their respective blocks at the next step by the chosen specializations. Hence the element
 satisfies a polynomial split over $\bigcup_i K_i$. Every residue field of every nonzero corner centre
@@ -1591,8 +1619,9 @@ L_a e_j=e_h L_a e_j,\qquad e_j L_a=e_j L_a e_h,
 \begin{equation}\label{support2}
 L_aL_b-L_{ab}=e_h(L_aL_b-L_{ab})e_h.
 \end{equation}
-Indeed, for $a=a_i$ and $h\ge\max(i,j+1)$ the inner coordinates $F_{n-h}$ map into $F_{n-j}$ under
-both $a$ and its transpose. For the product defect, on all sufficiently late blocks the first
+Indeed, for $a=a_i$ and $h\ge i+j$ the inner coordinates $F_{n-h}$ map into $F_{n-j}$ under
+both $a$ and its transpose. Indeed, for $n\le h$ the inner set is empty. Otherwise $n-j\ge i$
+and $F_{n-h}\subseteq F_{n-j-1}$, so the defining condition for $F_{n-j}$ applies. For the product defect, on all sufficiently late blocks the first
 operation on $F_{n-1}$ stays inside $F_n$, and the same holds for the transposed product in reverse
 order. Enlarging $h$ covers all earlier blocks.
 
@@ -1934,10 +1963,11 @@ Form the countable unital regular algebra
 using restriction of graphs and the inclusions just described. It is regular by the finite equation
 for an inner inverse. Its monoid is the locally constant functions on graph space with values in
 $P_*$, a tame monoid since finite products and sequential direct limits preserve tameness \cite{AG}.
-Quotient at a graph by the complementary cylinder idempotents to obtain $A_G$. The central projections
-for clopens in $B$ are compatible at all stages by uniqueness in Lemma~\ref{eval} and preservation of
-$P_*$. They remain central in the limit because at every later stage they are the prescribed central
-projections. Consequently a further evaluation at $b\in B$ still yields a central quotient of $A$, say
+Quotient at a graph by the complementary cylinder idempotents to obtain $A_G$. The image of
+a clopen projection and its complement still have disjoint classes $p_C$ and $p_{B\setminus C}$
+in the target. Both cross homomorphism groups therefore vanish as in Lemma~\ref{eval}.
+The image is central, so uniqueness identifies it with the prescribed projection at each later stage.
+It remains central in the limit. Consequently a further evaluation at $b\in B$ still yields a central quotient of $A$, say
 $A_{G,b}$.
 
 Fix $b$ representing $(M,u,d)$. The image of $L$ is the order ideal generated by $d$. Indeed any $z\le
@@ -2031,7 +2061,7 @@ sections everywhere in $I$. This ideal maps onto the entire designated ideal at 
 membership of a term is a clopen condition, so extend the term by zero off the clopen where it
 belongs. Repeat the finite graph product construction of Theorem~\ref{both} with this ideal and the
 compact term space in place of the marked tree. The central projections commute with the maps for
-induced graph embeddings by the same uniqueness argument. On evaluation the image of the designated
+induced graph embeddings by the same disjointness and uniqueness argument. On evaluation the image of the designated
 ideal is exactly the prescribed nonzero ideal. The disjointness argument uses only this equality and
 the fact that original morphisms whose image classes vanish at the point vanish on some neighbourhood.
 Both properties hold here. The case $I=0$ is already covered by the tame construction, since a nonzero
@@ -2182,6 +2212,8 @@ no such restriction.
 \bibitem{Go} K. R. Goodearl, \emph{Torsion in $K_0$ of unit-regular rings}, Proc. Edinburgh Math. Soc. (2) \textbf{38} (1995), 331--341.
 
 \bibitem{KS} I. Kaplan and S. Shelah, \emph{Automorphism towers and automorphism groups of fields without Choice}, Contemp. Math. \textbf{576} (2012), \href{https://doi.org/10.1090/conm/576/11337}{doi:10.1090/conm/576/11337}.
+
+\bibitem{PW} E. Pardo and F. Wehrung, \emph{Generating classes of regular refinement monoids}, \href{https://hdl.handle.net/10498/16139}{preprint}.
 
 \bibitem{We} F. Wehrung, \emph{Embedding simple commutative monoids into simple refinement monoids}, \href{https://arxiv.org/abs/math/0503155}{arXiv:math/0503155}.
 
