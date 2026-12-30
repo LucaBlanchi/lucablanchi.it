@@ -26,7 +26,7 @@
 \keywords{Integer complexity, low-defect polynomials, rooted trees, stabilization}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We determine the leading term in the number of integers of complexity defect at most $D$, both before and after stabilization. For integer $D=d$ the coefficient of $(\log_3 X)^{d+1}$ is $(d+1)^{d-2}/(d!)^2$, as conjectured by Altman and Zelinsky. The same coefficient occurs when additions are restricted to increments by one and in Zhang's model with any fixed base. At nonintegral thresholds the coefficient includes a count of vertex labels, correcting one range in the conjectured formula for ordinary complexity. The proof recovers a labelled rooted tree from separated blocks of digits. In Zhang's model the degree of the root determines the distribution of positive stabilization indices.
+We determine the leading term in the number of integers of complexity defect at most $D$, both before and after stabilization. For classical integer complexity at an integer threshold $D=d$ the coefficient of $(\log_3 X)^{d+1}$ is $(d+1)^{d-2}/(d!)^2$, as conjectured by Altman and Zelinsky. The same coefficient occurs for increments by one and, with $\log_b X$ in place of $\log_3 X$, in Zhang's model with any fixed base $b$. At nonintegral thresholds the coefficient includes a count of vertex labels, correcting one range in the conjectured formula for ordinary complexity. Recovering the tree of a formula from its digits also reveals a difference between the models. Among inputs up to $X$ of stable defect at most a fixed integer $d\ge3$, the proportion whose cost decreases after normalization is of order $(\log X)^{-3}$ in both classical models and is asymptotic to $(d-1)/\log_b X$ in Zhang's model.
 \end{abstract}
 \maketitle
 
@@ -49,6 +49,15 @@ inputs $n\le X$. Constants may depend on the model and base.
 \end{theorem}
 
 The first five integral thresholds give coefficients $1$, $1/2$, $1/4$, $1/9$ and $25/576$, starting at $D=0$. At $D=7/4$ Zhang's bases $2,3,10$ give $5/2,3,3/2$. Within either count the limiting distribution of the corresponding defect is the law of $d$ plus the sum of weights for a uniform admissible list. Indeed apply the theorem at smaller thresholds and divide.
+
+The two counts in Theorem \ref{count} agree to leading order. How often do the costs themselves differ? Call an input unstable if $K(n)>0$. For fixed integral $d\ge3$, among inputs of stable defect at most $d$ the proportion of unstable inputs is
+\[
+ \begin{cases}
+ \Theta_d(L^{-3}) &\text{in the classical models},\\
+ (d-1)L^{-1}+O_d(L^{-2}) &\text{in Zhang's model}.
+ \end{cases}
+\]
+The root of a typical tree explains the second estimate. The first requires counting exceptional trees, where two further parameters are lost. We also obtain a uniform upper bound for growing $d$. These estimates concern a sparse set of inputs. Altman's question about the natural density of unstable integers \cite[Question 2]{alg} remains open.
 
 \section{Labels below defect one}\label{labels}
 A label $z$ has normalized cost $\lambda(z)$ and weight $\beta(z)=\lambda(z)-a\log_b z$. We strip factors of $b$ and subtract $a$ per factor from cost. An omitted factor has label one and cost zero.
@@ -138,7 +147,7 @@ The logarithm of the value differs from $H+\sum t_v$ by $O_D(1)$. Each labelled 
 \section{Positive stabilization indices}
 Assume $d\ge1$. At fixed valuation $H$ the preceding errors are $O_D(L^{d-1})$. Indeed the root exponent before division is bounded by $H+K$, leaving at most $d-1$ free parameters in each exceptional family. Any improvement on \eqref{cost} after shifting saves at least one, so the resulting stable defect is at most $D-1$, also accounting for $O_D(L^{d-1})$ values in this slice. An optimal formula at an earlier shift that already realizes the stable minimum must therefore have the same tree and parameters up to isomorphism outside these exceptions. Apply the recovery argument after adjusting the two root levels to the same valuation.
 
-Classically the cost is available already at $H=0$. Thus only $O_D(L^{d-1})$ inputs of stable defect at most $D$ are unstable, since instability bounds $H$. For $d=0$ only the unit is unstable. Moreover all four classical costs (ordinary and stable in either model) agree except for $O_D(L^d)$ inputs in the unrestricted stable count, since the same label formulae work in both models. The number of classical leaders of defect at most $D$, meaning inputs indivisible by three or with $c(n)<c(n/3)+3$ when divisible, is
+In the classical models the cost is available already at $H=0$. Thus only $O_D(L^{d-1})$ inputs of stable defect at most $D$ are unstable, since instability bounds $H$. For $d=0$ only the unit is unstable. Moreover all four classical costs (ordinary and stable in either model) agree except for $O_D(L^d)$ inputs in the unrestricted stable count, since the same label formulae work in both models. The number of classical leaders of defect at most $D$, meaning inputs indivisible by three or with $c(n)<c(n/3)+3$ when divisible, is
 \[
  \frac{(d+1)^{d-1}}{(d!)^2}R_d(u)L^d+O_D(L^{d-1}).
 \]
@@ -156,23 +165,127 @@ In Zhang's model put $R=R_d(u)$, $R_+=J+d\mathbf1_{\{u\ge2\kappa\}}$ and $Y\sim\
 By \eqref{root} the generic index at fixed $H\ge1$ is $\max(0,q_0+\mathbf1_{\{z_0\ne1\}}-H)$. Every positive index occurs at most once per tree and parameter vector. There are $R_+$ assignments with nonunit root. The root degree minus one counts occurrences of the root in the Pr\"ufer code, hence has law $Y$. Count the possible levels $H\ge1$ and use the fixed-level simplex volume $L^d/d!$ and the same orbit count as before. Only boundedly many levels can contribute.
 \end{proof}
 
-For integral $d\ge2$ the conditional law of $K$ among unstable inputs thus converges, first as $X\to\infty$ and then as $d\to\infty$, to
+For integral $d\ge2$ summing over $r$ and dividing by Theorem \ref{count} gives the proportion $(d+1)\mathbb E Y/L+O_d(L^{-2})=(d-1)/L+O_d(L^{-2})$. The conditional law of $K$ among unstable inputs thus converges, first as $X\to\infty$ and then as $d\to\infty$, to
 \[
  \Pr(K=r)\longrightarrow\Pr(Z\ge r),\qquad Z\sim\operatorname{Pois}(1),\quad r\ge1.
 \]
 Indeed $R=1$, $R_+=0$ and the normalizing sum of the binomial tails is $\mathbb E Y\to1$. At $d=2$ only a root with two children at $H=1$ contributes to leading order. Outside the exceptional set its value $b(1+b^i)(1+b^j)$ has stable cost $i+j+3$ and Horner cost at most $i+j+4$. Hence $L^2/4+O(L)$ inputs save one and only $O(L)$ save more.
 
+\section{Instability in the classical models}
+Here $c$ denotes either classical cost. Put $\phi_h(n)=c(3^hn)-3h$ and, in this section only, round $L=\log_3 X$ down to an integer. Among the integers $n\le X$ with $D(n)\le d$, let $p_d(X)$ be the proportion with $K(n)>0$.
+
+\begin{theorem}\label{frequency}
+For each fixed integer $d\ge3$,
+\[
+ p_d(X)\asymp_d L^{-3}.
+\]
+Uniformly for integers $3\le d\le(1-\epsilon)\log_2 L$ with fixed $0<\epsilon<1$,
+\[
+ p_d(X)\ll_\epsilon 4^d(d+1)^C L^{-3}
+\]
+for an absolute $C$.
+\end{theorem}
+
+The upper bound comes from a loss of two free exponents in addition to the root exponent. To see why two suffice, we first construct examples with many free exponents.
+
+\subsection{An exact family}
+Fix $r\ge1$. Choose integers $4^i T\le a_i\le1.1\cdot4^i T$ for $1\le i\le r$, with $T$ sufficiently large in terms of $r$. Put
+\[
+ S=\sum_i a_i,\qquad n=\frac{32\prod_i(1+3^{a_i})+1}{3}.
+\]
+The coefficient $32$ is inexpensive and gives the constant term $11$ after division. The point is that $11$ cannot be obtained by two unit additions with nested multipliers dividing $32\cdot3^{S-1}$.
+
+\begin{proposition}\label{cube}
+For all $h\ge0$,
+\[
+ \phi_h(n)=3(S-1)+10+
+ \begin{cases}2r+1&h=0,\\r+1&h\ge1.\end{cases}
+\]
+Thus $K(n)=1$, $c(n)-c_*(n)=r$ and $D(n)<r+2$.
+\end{proposition}
+\begin{proof}
+For $h\ge1$ use the displayed product and one increment. For $h=0$ put
+\[
+ Q_i=\frac{\prod_{j=i}^r(1+3^{a_j})-1}{3^{a_i}}.
+\]
+Then $Q_r=1$ and $Q_i=1+3^{a_{i+1}-a_i}(1+3^{a_i})Q_{i+1}$ for $i<r$. Omitting the final unit factor gives $X_0=3^{a_1-1}Q_1$ at cost at most $3(S-1)+2(r-1)$. Now use $n=2(4(4X_0+1)+1)+1$.
+
+\emph{Blocks at a product.}
+These bounds keep the defect bounded in terms of $r$ for every $h$. In the expansion of \eqref{tree} group terms by the block they supply in $3^hn$. The blocks have values
+\[
+ 11\cdot3^h\quad(I=\varnothing),\qquad
+ 32\cdot3^{h-1+\sum_{i\in I}a_i}\quad(I\ne\varnothing).
+\]
+Every raw exponent differs from $h+\sum_{i\in I}a_i$ by $O_r(1)$ for its label $I$, by the carry bound. Identify labels with binary vectors ordered by their highest differing coordinate. A nonzero combination of the $a_i$ with integer coefficients of absolute value at most two has magnitude $\gg T$ by its last nonzero term.
+
+Complete a subformula's terms by fixed terms in all surrounding factors. At a product the labels $\lambda_{ij}$ for pairs of terms satisfy
+\[
+ \lambda_{ij}+\lambda_{i'j'}=\lambda_{ij'}+\lambda_{i'j}.
+\]
+Indeed the raw exponents satisfy this identity, so separation gives it coordinatewise. Each binary coordinate therefore varies in at most one factor. The occupied labels form a Cartesian product on disjoint coordinates, and their block values factor as well, by summing term values over each fibre. Changing an outside factor translates the labels without changing their order or which terms share a label.
+
+\emph{Cost of pruning.}
+Keep single-block factors intact. At other products prune both factors to their highest blocks. At a sum meeting several blocks remove the frozen addend, which occupies the least label. Starting with a final segment of binary order, each resulting support is again a final segment on its varying coordinates. Indeed removing the least label has this property. In a Cartesian splitting, setting the highest varying bit to one frees all smaller varying bits, so the factor without that bit is a full cube. The other projection is a final segment by fixing the cube bits at one.
+
+For $m$ occupied labels this pruning discards cost at least
+\[
+ P(m)=\lfloor\log_2 m\rfloor+s_2(m)-1,\qquad s_2(m)=\text{binary digit sum of }m.
+\]
+Induct on the formula using $P(1)=0$, $P(m)\le1+P(m-1)$ and $P(2^j m)=j+P(m)$. A partial removal leaving the least label occupied costs at least one and leaves $P$ unchanged. The retained top block costs at least $3(S+h-1)+10$ by Selfridge's bound.
+
+\emph{The first split.}
+Follow the formula until the least label disappears or a product splits the full cube into two nontrivial factors. Until then all other factors are single blocks. Removed summands contribute with nested multipliers dividing the top block, since each multiplier is the product of the surrounding single blocks. Moving inward only adds factors.
+
+If the product splits first, the remaining least block must equal $32\cdot3^{h-1}$. Indeed take the two-by-two minor indexed by the empty set and one singleton in each factor. Its determinant vanishes, and the other three entries are unchanged. This value is not integral at $h=0$. At positive $h$ at least one removal has already occurred and pruning the full cube costs another $P(2^r)=r$.
+
+If the least label disappears first, pruning what remains costs at least $P(2^r-1)=2r-2$. Removing $11\cdot3^h$ costs at least two since it does not divide the top block. At $h=0$ it costs at least three. A single summand of cost two contributes an even number. Two units would require $u+v=11$ with $u\mid v\mid32\cdot3^{S-1}$, forcing $u=1$ and $v=10$, impossible. This proves both lower bounds.
+\end{proof}
+
+Take $r=d-2$ and $T$ a sufficiently small fixed multiple of $L$ depending on $d$. This gives $\gg_d L^{d-2}$ distinct unstable inputs, since the ternary digits of $(3n-1)/32$ recover the subset sums. Each exponent exceeds the sum of its predecessors, so the smallest subset sum still unaccounted for recovers the next exponent. Theorem \ref{count} now gives the lower bound for $p_d$.
+
+\subsection{Counting the parameters uniformly in the defect}
+Consider an optimal formula for $N=3^{K(n)}n$ of defect at most $d$. Set aside $n=1$. Collapse maximal subformulas of value at most $B=1000(d+1)$ or a power of three. Freeze the smaller operand $y$ at each remaining sum $x+y$. The increase over the defect of $x$ is
+\[
+ c(y)-3\log_3(1+y/x).
+\]
+As $x>B/2$, this is at least $1-1/(100d)$ for $y=1$ and at least $1.1$ otherwise (check $y=2$ separately). Hence there are $j\le d$ visible sums. Put $s=d-j$. The total defect of nonpower atoms plus the sum of the increments in excess of one for $y>1$ is at most $s+0.01$. Thus the number of such atoms and the total cost of the $y>1$ are $O(s)$, both zero for $s=0$, since the minimum positive defect for nonunits is $2-3\log_3 2>0.1$ \cite{az} and $c(y)-3\log_3(1+y/x)\ge c(y)-3\log_3 2$.
+
+In \eqref{tree}, now letting $A_v$ collect the nonpower atoms, there are at most $4^j$ plane shapes and $(C(d+1))^{Cs}$ choices of constants per shape. Indeed specify each bounded atom by its vertex and its value in $[2,B]$. Specify each nonunit addend by its edge and encode all these addends by formulas of total length $O(s)$.
+
+For the uniform estimate we need an explicit bound on the shift. Write $K=K(n)$. Expanding the tree gives at most $2^j$ terms. Each coefficient is a product of bounded atoms and frozen addends, so its ternary length is $O(1+s\log(d+1))$. Before carrying between terms there are thus at most
+\[
+ O(2^{d-s}(1+s\log(d+1)))=O(2^d\log(d+1))
+\]
+units. If $K>0$, the root exponent vanishes by minimality of the shift. Choosing every frozen addend at the root then gives a term at exponent zero. A unit from this term must reach position at least $K$, and each carry reduces the unit count. Thus $K=O(2^d\log(d+1))$ and the full term gives $\sum e_v\le M=L+O(2^d\log(d+1))$.
+
+For a uniform lower bound on the denominator, sums of $d+1$ distinct powers of three with exponents in $[1,L-1]$ have defect at most $d$ by Horner, giving at least $\binom{L-1}{d+1}$ inputs.
+
+Suppose now that $n$ is unstable. Let $H=\lceil C_0\log(d+1)\rceil$ for a large absolute $C_0$. We claim that for $s\le2$ at least $2-s$ nonroot exponents vanish. If precisely $2-s$ nonroot exponents are below $H$, then $K(n)=O(H)$.
+
+For $s=0$ all constants are one. Divisibility by three forces a root child $w$ with $e_w=0$ and $F_w\equiv2\bmod3$. Some child of $w$ must also have exponent zero. For $s=1$ all frozen addends are at most two, by the increment bound (check $y=3$ separately). No root atom can be divisible by three. Indeed a multiple of three of defect at most $1.01$ can be divided by three saving three, with a lone factor three omitted. To see this, induct through products. For a value $a\ge30$ a sum of nonunits charges at least $3\log_3(2-4/a)>1.01$, and a unit addition would give
+\[
+ \delta(a-1)\le0.01+3\log_3(30/29)<\delta(2),
+\]
+impossible since $a-1$ is not a power of three. For $a=3,6,\ldots,27$ the costs are $3,5,6,7,8,8,9,9,9$ by the last-operation recurrence. Thus for $s=1$ some root child has exponent zero. This proves the first claim.
+
+In the equality case set every power with exponent at least $H$ to zero. This preserves $N$ modulo $3^H$. The remaining value is positive and polynomially bounded in $d$. The root product contains only $O(1)$ nonunit constants and at most two surviving nonroot vertices, both with exponent zero. Thus $3^H$ exceeds this value for large enough $C_0$, proving the claim about $K$.
+
+\emph{Summing the bounds.}
+Finally $i$ free exponents allow at most $\binom{M+i}i$ choices. Dividing by $\binom{L-1}{d+1}$ gives $O(((d+1)/L)^{d+1-i})$ uniformly, since $d(2^d\log(d+1)+d)=o(L)$. For $s\le2$ fixing the required zeros leaves $i=d-2$ and polynomially many choices of their locations and of $K$. If an additional exponent is below $H$, fix it too and allow $O(2^d\log(d+1))$ choices of $K$ instead. For $s\ge3$ take $i=d-s$ and again allow $O(2^d\log(d+1))$ shifts. In both cases the extra factor $O(2^d\log(d+1))$ is absorbed by one fewer free exponent. Summation over $s\ge3$ is geometric with ratio bounded by $(C(d+1))^{C+1}/L$. This proves Theorem \ref{frequency}.
+
+\section{Effective counting and varying thresholds}
 \subsection{Multiplicity of optimal formulae}
 Up to associativity and commutativity, identifying also $2+2$ with $2\cdot2$ in Zhang's base two, the number of optimal formulae for $n$ is at most $\exp(O((1+\delta(n))^2))$. Indeed retain the formulae of all frozen atoms and addends in \eqref{tree}. They have total size $O(1+\delta(n))$ after extracting pure powers, whose optimal products are unique under these conventions. Put $M=b^{O(1+\delta(n))}$ large enough to bound the expanded unit count. Every exponent lies within $M$ places of one of at most $M$ nonzero digits. The full term and one term omitting each nonroot subtree recover all parameters by subtraction, as their differences give subtree sums up to known offsets. This gives at most $(O(M^2))^{O(1+\delta(n))}$ choices per shape. For Zhang's $b\ge4$ even the formula is unique outside $O_D(L^d)$ inputs of ordinary defect at most $D$. Indeed the recovered tree fixes all the exponents, and each remaining vertex product has defect below one and thus at most one sum, uniquely determined by the label and the available powers.
 
-\section{Effective counting and varying thresholds}
+\subsection{Counting profiles}
 For rational $D$ one can determine every profile $(c(b^hn)-ah-c_*(n))_{h\ge0}$ occurring below stable defect $D$, and count inputs of each profile up to $b^m$ by eventual quasi-polynomials in $m$.
 
 Here are details on the inequality defining the domain. In a fixed tree the set of parameters with declared defect exceeding $D$ is upward closed. To find its minimal elements, compare the limiting defect with $D$ by clearing rational powers. If the limit is at most $D$ the set is empty. Otherwise increase all free parameters equally until a violating vector is found. Outside its upper orthant some coordinate is smaller, so recurse in finitely many slices, fixing that coordinate. The same test applies with coordinates already fixed by using the surviving leading terms. This gives a Presburger description.
 
 Equality and order between two tree evaluations are Presburger conditions. Expand the coefficients into units and perform all possible carries, branching on equality of affine positions. There are boundedly many steps. Compare the resulting finite digit lists from the highest differing place. This also handles a variable shift or the bound $b^m$. At fixed $D$ the effective bounds of Section 3 on $K$ and saving bound the ordinary defects at all relevant shifts, so all minima are taken over finite lists of tree types. Minimize their affine costs by quantification over parameters. Choose one representation per input by minimizing the type index and then the parameter vector lexicographically. The resulting fibres are finite. Presburger decision enumerates the attainable profiles and Woods's counting theorem \cite{woods} gives eventual quasi-polynomiality.
 
-Finally for $L\ge1$ and variable $D$, Section 3 gives
+\subsection{Growing defect}
+For $L\ge1$ and variable $D$, Section 3 gives
 \[
  \#\{n\le b^L:D(n)\le D\}
  \le e^{C(D+1)}(L+C(D+1)+2)^{D/(1-\rho)+2}
@@ -190,6 +303,8 @@ This concerns stable complexity. The stronger almost-everywhere bound for ordina
 \begin{thebibliography}{99}
 
 \bibitem{low} H. Altman, Integer complexity: Representing numbers of bounded defect, Theoret. Comput. Sci. 652 (2016), 64--85.
+
+\bibitem{alg} H. Altman, Integer complexity: Algorithms and computational results, Integers 18 (2018), A45.
 
 \bibitem{aa} H. Altman and J. Arias de Reyna, Integer complexity: Stability and self-similarity, Int. J. Number Theory 22 (2026), 1281--1326.
 

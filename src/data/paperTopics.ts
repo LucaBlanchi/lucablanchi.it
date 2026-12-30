@@ -96,7 +96,6 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
     ],
     "Integer complexity": [
       "stabilization-integer-complexity",
-      "stabilization-generalized-integer-complexity",
       "counting-integers-bounded-defect",
     ],
   },
