@@ -87,7 +87,6 @@ const topics: Record<string, string[] | Record<string, string[]>> = {
     "Addition chains": [
       "derived-sets-addition-chain-defects",
       "unbounded-stabilization-gains",
-      "continued-fraction-addition-chains",
     ],
     "Addition–multiplication chains": [
       "squaring-and-subtraction",
