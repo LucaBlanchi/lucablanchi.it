@@ -27,7 +27,7 @@
 \keywords{Integer complexity, stable defect, generalized integer complexity, digit sums}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-How much can one save by multiplying $n$ by a power of three and deducting three ones per shift? In integer complexity both the largest saving and the first shift attaining it are $O(2^D)$, where $D$ is the stable defect. Both exceed a constant times $\log\log n$ along the same sequence, even if additions are restricted to increments by one. In Zhang's model, where every leaf is a fixed integer $b\ge2$ and shifts are by powers of $b$, savings of order $2^D$ occur at every prescribed positive delay. For prime powers the delay can grow exponentially in $D$. The proofs use digit sums and a common description of optimal formulae for two distant blocks of digits. We also separate the two classical stable costs, improve Zhang's logarithmic bounds and disprove his conjecture on powers of six and ten.
+Let $c(n)$ be the least number of ones needed to write $n$ using addition and multiplication. How much smaller than $c(n)$ can $c(3^hn)-3h$ be? The maximum saving and the first shift attaining it are both $O(2^D)$, where $D$ is the stable defect of $n$. Both exceed a constant times $\log\log n$ along the same sequence, even if additions are restricted to increments by one. In Zhang's model, where every leaf is a fixed integer $b\ge2$ and shifts are by powers of $b$, savings of order $2^D$ occur at every prescribed positive delay. For prime powers the delay can grow exponentially in $D$. The key observation is that in an optimal formula of small defect for an integer with two widely separated blocks of digits, the additions supplying the lower block lie on a single path. We also show that restricting addition to increments can increase the stable cost by an unbounded amount. In Zhang's model we improve the logarithmic bounds and disprove the conjectured formulas for powers of six and ten.
 \end{abstract}
 \maketitle
 
@@ -57,7 +57,9 @@ Moreover
 \]
 \end{theorem}
 
-This answers the unboundedness and upper bound parts of Altman's Question 5.1.11 \cite{thesis}, also posed in \cite[Question 2]{alg}. His density question remains open. Restricting addition thus changes even the stable cost by an unbounded amount. We also give an explicit family separating the compact sets of Arias de Reyna \cite{arias}.
+This answers the unboundedness and upper bound parts of Altman's Question 5.1.11 \cite{thesis}, also posed in \cite[Question 2]{alg}. The last inequality shows that restricting addition to increments can change even the stable cost by an unbounded amount. We also give an explicit family separating the compact sets of Arias de Reyna \cite{arias}.
+
+Altman also asked for the natural density of unstable integers, those with $K(n)>0$. This remains open. The companion paper \cite{counting} determines how often instability occurs among integers of bounded stable defect.
 
 Zhang's Question 3 asks about eventual stability, which follows from monotonicity and integrality \cite{stable}. The saving can be exponentially large in the stable defect even if the very first shift realizes it in full.
 
@@ -65,9 +67,11 @@ Zhang's Question 3 asks about eventual stability, which follows from monotonicit
 In Zhang's model, at stable defect at most $D$, both delay and saving are $O_b(2^D)$. For every fixed $r\ge1$ the maximum saving subject to $K=r$ is $\asymp_{b,r}2^D$ as $D\to\infty$. If $b$ is a prime power, the maximum delay is $\gg_b 2^{2D/5}$. In base two every positive delay occurs with saving one.
 \end{theorem}
 
-The difference between the models is already visible when we copy the digits of $n$ across a long gap. For large $k$, replacing $n>1$ by $n(1+3^k)$ preserves the entire sequence of classical savings. In Zhang's model, replacing $n$ by $n(1+b^k)$ increases the delay by exactly one if $n>b$ and $b^2\nmid n$. Both assertions follow from the same divisibility constraint on the multipliers of the lower block.
+The proofs turn on the form of an optimal formula for $Ub^k+V$ when the two blocks of digits are far apart. At a multiplication, only one factor can contribute digits to both blocks. Following this factor down the formula leaves a single path along which the lower block is assembled. Each addend is multiplied by a divisor of the upper block, and these divisors are nested. By choosing $U$ and $V$ we can make this restriction costly until a prescribed shift.
 
-Sections \ref{small} and \ref{blocks} establish the common estimates. We then construct large delays and savings, first in the classical models and then in Zhang's. We also determine the derived sets of Zhang's defects. The last section treats Zhang's questions about ordinary costs, including two conjectured exact formulae for powers.
+The simplest example is a copy of the same block, $U=V=n$. For large $k$, replacing $n>1$ by $n(1+3^k)$ preserves the entire sequence of classical savings. In Zhang's model, replacing $n$ by $n(1+b^k)$ increases the delay by exactly one if $n>b$ and $b^2\nmid n$. Both assertions follow from the same divisibility constraint on the multipliers of the lower block.
+
+Section \ref{small} bounds the number of digits before carrying, which determines how wide a gap suffices in Section \ref{blocks}. Section \ref{classical} proves Theorem \ref{main}, and Sections 5 and 6 prove Theorem \ref{zhangmain}. We then describe the limit points of Zhang's defects and treat his questions on ordinary complexity. The appendix collects further applications to sparse ternary expansions and to computing the classical costs.
 
 \section{Formula trees and digit sums}\label{small}
 Write $s_b(n)$ for the digit sum in base $b$. We shall need a bound on the number of digits counted with multiplicity even before the last carries are performed.
@@ -206,7 +210,7 @@ For the upper bound put $Q=(P_d-1)/b^{t_1}$ and define $Q'$ similarly on the tai
 Starting with $Q=1$ for one factor gives $c(bQ)\le S_d-t_1+2d-1$. Use $bP_d=b+b^{t_1}(bQ)$ and split off up to $H-1$ individual factors multiplied by $b$. For the lower bound induct from one factor using Proposition \ref{step}. Each previous positive drop forces one extra leaf at that shift, as does $H=1$ when adding a second or later factor.
 
 \section{Classical complexity}\label{classical}
-We return to $f=c$ or $c_1$, with $c$ counting ones. In the next two constructions the base is three and $b$ denotes a coefficient. First, iterating Corollary \ref{copy} gives many integers with identical savings at every shift.
+We return to $f=c$ or $c_1$, with $c$ counting ones. In the prime constructions below the base is three and $b$ denotes a coefficient. First, iterating Corollary \ref{copy} gives many integers with identical savings at every shift.
 
 \begin{corollary}
 For every fixed $n>1$, at least
@@ -256,37 +260,6 @@ For the first test use the block construction of Amano \cite[Theorem 4]{amano}. 
 
 Put $k=2^T$ and $n=p3^k+p+b$. The expression $p(3^k+1)+b$ gives $c(n)\le3k+(3.556+\epsilon)T+1+3M$. If $(c_1)_*(n)\le3k+3\log_3p+B$, apply Lemma \ref{two} with $R=B$ at a minimizing shift. At most $B$ unit additions remain. As above, some multiplier contains $p$, and division at its least exponent gives $(p+b)3^t=pA+R'$ with $s_3(A)\le B$, $0\le R'\le B$. The remainder test forces $t>T-M+L$. But $A=3^t+\lfloor b3^t/p\rfloor$ has no carry into the leading digit and the second term retains the forbidden quotient prefix. This contradiction proves the assertion on letting $\epsilon$ tend to zero.
 \end{proof}
-
-\subsection{Separated ternary digits}
-Consider $n=\sum_{i=0}^s a_i3^{k_i}$ with $s\ge1$, fixed positive $a_i$, $0=k_0<\cdots<k_s$. Ternary Horner expansion bounds the defect of every optimal formula for $3^hn$ independently of $h$ and the gaps. In \eqref{tree} the full monomial has exponent $S=\sum e_v$. Omitting one subtree gives exponent $S-\sum_{v\text{ in subtree}}e_v$. Each monomial occurs positively. Expanding coefficients and carrying shows that each exponent lies within a bounded distance of some $h+k_i$. Hence $S=h+k_s+O(1)$ and each subtree sum is a difference of two such positions up to a bounded integer. In particular the root parameter, obtained by subtracting child sums from $S$, is $h$ plus an affine function of the $k_i$.
-
-This gives a finite algorithm for all the normalized costs $f_h(n)-3k_s$. Enumerate the indicated offsets, recover every parameter by subtraction, impose nonnegativity and leaf bounds and test equality by carrying on both sides. The cost offsets are constant for each choice. All tests are linear, and only the lower bound on the root parameter involves $h$ after cancelling the common shift. In particular for two blocks the profile is eventually independent of $k_1$ uniformly in $h$, since $K$ is uniformly bounded.
-
-\subsection{More than two blocks}
-Suppose $s\ge1$ and $a_s=1$. If distinct unordered pairs of indices, repetitions allowed, have sums of positions separated by a sufficiently large constant, then
-\[
- f_h(n)=3k_s+\sum_{i<s}s_3(a_i).
-\]
-In fact every subformula's exponents translate into the full expansion by choosing one term at each surrounding product. Thus they form groups of bounded diameter separated by arbitrarily large gaps. At a product, two factors with multiple groups would give four sums forming a parallelogram, with both extremes separated from the middle terms. This contradicts the pair assumption. At a sum the smaller side is bounded. Delete it whenever it is below the highest group, stopping at single groups. The surviving highest group costs at least $3(h+k_s)$. Its single-group multipliers divide that power of three and hence are powers of three. The discarded terms therefore cost at least the digit sum of the lower part. Horner expansion gives equality.
-
-Without the pair assumption, take $m\ge2$ unit coefficients with widely separated positions from $0$ to $K'$. Then $f_*(n)\ge3K'+\lceil\log_2 m\rceil$. Indeed the same pruning retains the highest group at products by retaining both highest groups, since a lower choice loses more than the combined widths. The number of groups at a product is at most the product of the counts, and at a sum increases by at most one. Thus $j$ deletions allow at most $2^j$ groups. For $m=2^r$ equality requires every deleted summand to be one and every sum to join two single groups. All single groups retained in the highest product divide a power of three. The formula is therefore a power of three times $r$ binomials $3^{d_i}+1$, whose subset sums must be distinct. Conversely if the positions are exactly these distinct subset sums, the product attains equality already at shift zero.
-
-\subsection{Polynomial values}
-Let $P$ have integer coefficients, degree $d$, positive leading coefficient and a negative coefficient. In either model,
-\[
- \liminf_{k\to\infty}\frac{f_*(P(3^k))-3dk}{\log_2 k}
- =\liminf_{k\to\infty}\frac{f(P(3^k))-3dk}{\log_2 k}=1.
-\]
-The lowest negative coefficient forces a borrow leaving $k-O(1)$ consecutive ternary twos. Apply Theorem \ref{digit}. For the reverse inequality choose a large fixed integer $A$ so $P=(X-A)Q+P(A)$ with $Q$ positive coefficientwise by synthetic division. Horner gives $f(Q(3^k))\le3(d-1)k+O(1)$. Choose $3^u>A$ and write $3^k-A=3^u(3^{k-u}-1)+(3^u-A)$. For $R_j=(3^j-1)/2$, the identities $R_{2j}=R_j(3^j+1)$ and $R_{2j+1}=3R_{2j}+1$ starting at $R_2,R_3$ give
-\[
- c_1(3^j-1)\le3j+\lfloor\log_2 j\rfloor+s_2(j)-2.
-\]
-Take $k-u$ a power of two. For $3^j-1$ itself the excess over $3j+\log_2 j$ is eventually constant along $j=m2^r$ for fixed $m$. It is bounded below by the digit estimate and nonincreasing by the doubling factorization, with changes in integer steps. In the restricted model add the fixed constants by increments.
-
-\subsection{Decision procedures}
-Deciding $f(n)\le t$ or $f_*(n)\le t$ is fixed-parameter tractable in $r=\max(0,t-\lfloor3\log_3 n\rfloor)$. For stable cost try $h\ll2^r$ by Section 2. In \eqref{tree} enumerate tree types for budget $r+1$. Every full or omitted exponent is within a computably bounded distance of a nonzero digit position of $3^hn$, by the carry argument. The number of positions is bounded in terms of $r$ or the answer is negative. Enumerating these choices recovers all parameters, leaving polynomial-time evaluation in the input length with parameter-dependent overhead.
-
-Even for unrestricted binary inputs the stable decision belongs to $\mathrm{MA}$. Above a binary Horner bound accept immediately. Otherwise $r=O(\log n)$, so $h$ has polynomial bit length. In a witnessing tree each frozen summand has logarithm $O(r+1)$ and admits a formula of that size. The tree and all binary exponents have polynomial descriptions. Check costs and syntax deterministically, and equality to $3^hn$ by modular evaluation at a random prime. Indeed repeated squaring gives a circuit of polynomial size $s$, so a nonzero difference has at most $2^{O(s)}$ distinct prime divisors. Sample uniformly in a sufficiently long $O(s)$-bit interval until a prime is found, testing primality in polynomial time and rejecting on timeout after $O(s)$ trials. The prime number theorem makes both error probabilities arbitrarily small with suitable constants.
 
 \section{Stabilization in Zhang's model}
 Throughout this section $c=c_b$, $c_*=f_*$ and $v$ denotes the order of divisibility by $b$. For example, $30$ costs seven copies of $2$, and so does $60$. The upper bounds follow from $30=2+2(2+2(2+4))$ and $60=(2+4)(2+8)$. By the charge bound in Section \ref{small}, six leaves can produce only $64$ or a value at most $48$. For $30$ the last operation must be a sum, with smaller summand $2$ or at least $4$. In the former case the other summand $28$ needs at least six leaves since a five-leaf formula of positive defect has value at most $32\cdot3/4$. In the latter the product of the summands is at least $104>2^6$.
@@ -376,9 +349,9 @@ Each tree gives a nondecreasing function of the nonroot parameters, hence no inf
 \end{proof}
 
 \section{Ordinary complexity in Zhang's model}
-Shifts compare different inputs along a geometric progression of ratio $b$. Zhang also asked for bounds on $c_b(n)$ itself, both on specific progressions and over all multiples of $b$. We begin with the former.
+Zhang's conjectured costs for $6^r$ and $10^r$ amount to saying that multiplying $r$ optimal formulas for the base gives an optimal formula for the power. A saving of just one leaf for one exponent gives a saving linear in $r$ by repetition. We first exhibit such exponents, then turn to bounds valid across all multiples of $b$.
 
-\subsection{Powers in base two}
+\subsection{Counterexamples to Zhang's Conjecture 2}
 Since $6=2+2^2$ and $10=2+2^3$, we have $c_2(6^r)\le3r$ and $c_2(10^r)\le4r$. Zhang \cite[Conjecture 2]{zhang} conjectured equality in both bounds, with each additional factor of two costing one more leaf.
 
 \begin{theorem}\label{powers}
@@ -409,19 +382,19 @@ Hence
 Use $82=2+2^3\cdot10$ and $386=2+2^6\cdot6$. The first cost is at most $15+1+3+4+6+8+10=47$. Using $130=2+2^7$ twice, in $1042=2+2^3\cdot130$ and $1562=2+2\cdot6\cdot130$, gives $9+1+1+3+12+13=39$. Removing eight outer factors of two from the first formula gives $18^8$ at cost $39$. Multiply independent blocks and use the elementary formulas for the remaining factors.
 \end{proof}
 
-This answers Zhang's Question 4 negatively for three values of $u$ in $(2^u+2)^r$. For Question 2 in variable base, take $q,t\ge2$ and $b=q^t-1$. Then
+\emph{Other powers and bases.} This answers Zhang's Question 4 negatively for three values of $u$ in $(2^u+2)^r$. For Question 2 in variable base, take $q,t\ge2$ and $b=q^t-1$. Then
 \[
  c_b(b^m(qb)^t)=m+t+2.
 \]
 Indeed $b^{m+t-1}(b+b^2)$ has this cost and exceeds $b^{m+t+1}$. Taking $q=2$, $t\ge3$, or $q=3$, $t\ge2$, disproves the respective formulas in infinitely many bases.
 
-\subsection{Replacing ones by twos}
+\subsection{Replacing ones by twos (Question 5)}
 Zhang's Question 5 asks whether an optimal formula in ones, with additive blocks of at most three ones, remains optimal after replacing each one by two. TrureTuring \cite{replace} gives two optimal formulas for $11$ with different outcomes. For $3^r$ every optimal formula wastes at least $\lfloor r/16\rfloor$ leaves after replacement.
 
 Indeed the maximum value with $k$ ones is at most $3^{k/3}$ by Selfridge's bound \cite{az}. Equality for $k=3r$ forces a product of triples. For $r\ge2$ a sum with child costs $i,j\ge2$ has relative size at most $2\cdot3^{-2/3}<1$, and $1+3^{r-1/3}<3^r$ handles a unit child. At a product both children attain equality and their costs are multiples of three by integrality. The base case is $1+1+1$. Thus replacement always gives $6^r$ with $3r$ leaves, and Theorem \ref{powers} applies.
 
 
-\subsection{Logarithmic bounds}\label{ordinary}
+\subsection{Logarithmic bounds (Question 1)}\label{ordinary}
 Write $c=c_b$ and $s=s_b$. Zhang's Proposition 1 gives $\log_b n\le c_b(n)\le b\log_b n-1$. The lower bound is exact on powers. In answer to Question 1 we improve it on a set of relative density one and improve the upper bound for all sufficiently large inputs.
 
 \begin{theorem}\label{bounds}
@@ -482,7 +455,44 @@ Counting all formulas of at most $t$ leaves gives $O(8^t)$ values, so $A_b\ge\lo
 Omit empty rows and the unit factor. Each row costs at most $2u+2(\lfloor\log_b n\rfloor-u)$ since $2b=b+b$. All omitted low positions together contribute a multiple of $b$ bounded in terms of $b$ alone. Hence $A_b\le2d$.
 \end{proof}
 
+\appendix
+\section{Ternary expansions and decision problems}
+We return to the classical costs $f=c,c_1$. The argument of Section \ref{blocks} used a quantitative bound on the gap between two blocks. For a fixed number of nonzero digits, the finite list of trees in Section \ref{small} gives another way to determine the cost.
+
+\subsection{Separated ternary digits}
+Consider $n=\sum_{i=0}^s a_i3^{k_i}$ with $s\ge1$, fixed positive $a_i$, $0=k_0<\cdots<k_s$. Ternary Horner expansion bounds the defect of every optimal formula for $3^hn$ independently of $h$ and the gaps. In \eqref{tree} the full monomial has exponent $S=\sum e_v$. Omitting one subtree gives exponent $S-\sum_{v\text{ in subtree}}e_v$. Each monomial occurs positively. Expanding coefficients and carrying shows that each exponent lies within a bounded distance of some $h+k_i$. Hence $S=h+k_s+O(1)$ and each subtree sum is a difference of two such positions up to a bounded integer. In particular the root parameter, obtained by subtracting child sums from $S$, is $h$ plus an affine function of the $k_i$.
+
+This gives a finite algorithm for all the normalized costs $f_h(n)-3k_s$. Enumerate the indicated offsets, recover every parameter by subtraction, impose nonnegativity and leaf bounds and test equality by carrying on both sides. The cost offsets are constant for each choice. All tests are linear, and only the lower bound on the root parameter involves $h$ after cancelling the common shift. In particular for two blocks the profile is eventually independent of $k_1$ uniformly in $h$, since $K$ is uniformly bounded.
+
+\subsection{More than two blocks}
+Suppose $s\ge1$ and $a_s=1$. If distinct unordered pairs of indices, repetitions allowed, have sums of positions separated by a sufficiently large constant, then
+\[
+ f_h(n)=3k_s+\sum_{i<s}s_3(a_i).
+\]
+In fact every subformula's exponents translate into the full expansion by choosing one term at each surrounding product. Thus they form groups of bounded diameter separated by arbitrarily large gaps. At a product, two factors with multiple groups would give four sums forming a parallelogram, with both extremes separated from the middle terms. This contradicts the pair assumption. At a sum the smaller side is bounded. Delete it whenever it is below the highest group, stopping at single groups. The surviving highest group costs at least $3(h+k_s)$. Its single-group multipliers divide that power of three and hence are powers of three. The discarded terms therefore cost at least the digit sum of the lower part. Horner expansion gives equality.
+
+Without the pair assumption, take $m\ge2$ unit coefficients with widely separated positions from $0$ to $K'$. Then $f_*(n)\ge3K'+\lceil\log_2 m\rceil$. Indeed the same pruning retains the highest group at products by retaining both highest groups, since a lower choice loses more than the combined widths. The number of groups at a product is at most the product of the counts, and at a sum increases by at most one. Thus $j$ deletions allow at most $2^j$ groups. For $m=2^r$ equality requires every deleted summand to be one and every sum to join two single groups. All single groups retained in the highest product divide a power of three. The formula is therefore a power of three times $r$ binomials $3^{d_i}+1$, whose subset sums must be distinct. Conversely if the positions are exactly these distinct subset sums, the product attains equality already at shift zero.
+
+\subsection{Polynomial values}
+Let $P$ have integer coefficients, degree $d$, positive leading coefficient and a negative coefficient. In either model,
+\[
+ \liminf_{k\to\infty}\frac{f_*(P(3^k))-3dk}{\log_2 k}
+ =\liminf_{k\to\infty}\frac{f(P(3^k))-3dk}{\log_2 k}=1.
+\]
+The lowest negative coefficient forces a borrow leaving $k-O(1)$ consecutive ternary twos. Apply Theorem \ref{digit}. For the reverse inequality choose a large fixed integer $A$ so $P=(X-A)Q+P(A)$ with $Q$ positive coefficientwise by synthetic division. Horner gives $f(Q(3^k))\le3(d-1)k+O(1)$. Choose $3^u>A$ and write $3^k-A=3^u(3^{k-u}-1)+(3^u-A)$. For $R_j=(3^j-1)/2$, the identities $R_{2j}=R_j(3^j+1)$ and $R_{2j+1}=3R_{2j}+1$ starting at $R_2,R_3$ give
+\[
+ c_1(3^j-1)\le3j+\lfloor\log_2 j\rfloor+s_2(j)-2.
+\]
+Take $k-u$ a power of two. For $3^j-1$ itself the excess over $3j+\log_2 j$ is eventually constant along $j=m2^r$ for fixed $m$. It is bounded below by the digit estimate and nonincreasing by the doubling factorization, with changes in integer steps. In the restricted model add the fixed constants by increments.
+
+\subsection{Decision procedures}
+For $n>1$, deciding $f(n)\le t$ or $f_*(n)\le t$ is fixed-parameter tractable in $r=\max(0,t-\lfloor3\log_3 n\rfloor)$. The case $n=1$ is immediate. For stable cost try $h\ll2^r$ by Section 2. In \eqref{tree} enumerate tree types for budget $r+1$. Every full or omitted exponent is within a computably bounded distance of a nonzero digit position of $3^hn$, by the carry argument. The number of positions is bounded in terms of $r$ or the answer is negative. Enumerating these choices recovers all parameters, leaving polynomial-time evaluation in the input length with parameter-dependent overhead.
+
+Even for unrestricted binary inputs the stable decision belongs to $\mathrm{MA}$. Above a binary Horner bound accept immediately. Otherwise $r=O(\log n)$, so $h$ has polynomial bit length. In a witnessing tree each frozen summand has logarithm $O(r+1)$ and admits a formula of that size. The tree and all binary exponents have polynomial descriptions. Check costs and syntax deterministically, and equality to $3^hn$ by modular evaluation at a random prime. Indeed repeated squaring gives a circuit of polynomial size $s$, so a nonzero difference has at most $2^{O(s)}$ distinct prime divisors. Sample uniformly in a sufficiently long $O(s)$-bit interval until a prime is found, testing primality in polynomial time and rejecting on timeout after $O(s)$ trials. The prime number theorem makes both error probabilities arbitrarily small with suitable constants.
+
 \begin{thebibliography}{99}
+
+\bibitem{counting} L. Blanchi, Counting integers of bounded complexity defect, preprint, 2026.
 
 \bibitem{thesis} H. Altman, Integer Complexity, Addition Chains, and Well-Ordering, Ph.D. thesis, University of Michigan, 2014.
 

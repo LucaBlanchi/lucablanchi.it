@@ -27,7 +27,7 @@
 \keywords{Addition chains, continued fractions, Euclidean algorithm}
 \thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
 \begin{abstract}
-We determine the worst-case constants for dichotomic continued fraction chains, as conjectured by Brlek, Cast\'eran, Habsieger and Mallette. For extremal residual pairs the Euclidean quotients alternate between $7$ and $1$, up to exceptions of negligible total logarithmic weight. The total strategy, which optimizes over one auxiliary integer at a time, exceeds the shortest addition chain by a fixed positive proportion for almost all integers. We give upper and lower bounds for the size of the exceptional set and prove the geometric sum bound for Fermat's strategy conjectured by Bergeron, Berstel and Brlek.
+We determine the worst-case constants for dichotomic continued fraction chains, as conjectured by Brlek, Cast\'eran, Habsieger and Mallette. For extremal residual pairs the Euclidean quotients alternate between $7$ and $1$, up to exceptions of negligible total logarithmic weight. For almost all integers, even the total strategy, which optimizes over one auxiliary integer at a time, takes more than $1.005$ times the minimum number of additions. We give upper and lower bounds for the size of the exceptional set and prove the geometric sum bound for Fermat's strategy conjectured by Bergeron, Berstel and Brlek.
 \end{abstract}
 \maketitle
 
@@ -132,28 +132,38 @@ Uniformly for integers $1\le u\le m/2$,
 For almost all $n$, $h_*(n)>1.005\,\ell(n)$.
 \end{theorem}
 \begin{proof}
+\emph{Counting short chains.}
+Exact divisions give products, and a string of Euclidean divisions gives a continuant. We first bound the number of entries in these continuants in terms of the excess over $\log n$.
+
 Expand \eqref{cost} recursively into products and continuants. For the reversed quotients $u_1,\ldots,u_j$ we have $a=gK_j$, with $K_0=1$, $K_1=u_1\ge2$ and $K_i=u_iK_{i-1}+K_{i-2}$. Use $3=K_2(2,1)$ and leaves $2^e$, including $1$. The length is the sum of leaf exponents plus $B$, the sum of $j-1$ over continuants of arity $j\ge2$. For $\phi=(1+\sqrt5)/2$,
 \[
  K_j/(u_1\cdots u_j)\le\phi^{j-1}
 \]
 by the Fibonacci recurrence inequality for the ratios and the initial bounds $1,3/2$. Consequently $B\le(h_*(n)-\log n)/(1-\log\phi)$.
 
-Flatten adjacent products and combine power-of-two children of each product. The sum of product arities minus one per product is at most the number of continuant nodes, hence at most $B$. There are at most $2B+1$ leaves and $4B+1$ vertices. Plane trees with three vertex types therefore give at most
+Flatten adjacent products and combine power-of-two children of each product. Each product of arity $k$ now has at least $k-1$ continuant children. Since each child has just one parent, the sum of $k-1$ over products is at most the number of continuant nodes, hence at most $B$. There are at most $2B+1$ leaves and $4B+1$ vertices. Plane trees with three vertex types therefore give at most
 \[
  O(12^{4b+1})\binom{m+u+2b+1}{2b+1},\qquad b=\lfloor u/(1-\log\phi)\rfloor,
 \]
-possibilities by distributing the leaf exponents. The binary method supplies $\binom mu$ inputs. This proves the first estimate. For $u=\lfloor m/100\rfloor$ the upper bound is $O(2^{0.9m})$ by $b<0.033m$ and $\binom nk\le(en/k)^k$. Brauer's bound $\ell(n)\le m+O(m/\log m)$ \cite{brauer} gives the density assertion and the upper bound for $E$.
+possibilities by distributing the leaf exponents. Conversely, placing $u$ ones among the $m$ bits below the leading bit gives $\binom mu$ inputs of binary cost $m+u$. The total strategy allows the binary method. This proves the first estimate. For $u=\lfloor m/100\rfloor$ the upper bound is $O(2^{0.9m})$ by $b<0.033m$ and $\binom nk\le(en/k)^k$. Brauer's bound $\ell(n)\le m+O(m/\log m)$ \cite{brauer} gives the density assertion and the upper bound for $E$.
 
-For the other direction put $r=\lfloor(\log m)/2-3\log\log m\rfloor$, $d=2r+3$, $M=\lfloor(m-1)/(rd)\rfloor$. Choose two independent uniform vectors $x,y\in\{1,\ldots,M\}^r$. Consider
+\emph{Many optimal chains.}
+We construct two families with known upper bounds. A lower bound for the length of a chain for the product of two independent samples will show that, in at least one family, almost every sample attains its bound.
+
+Put $r=\lfloor(\log m)/2-3\log\log m\rfloor$, $d=2r+3$, $M=\lfloor(m-1)/(rd)\rfloor$. Choose two independent uniform vectors $x,y\in\{1,\ldots,M\}^r$. Consider
 \[
  U=2^{m-d\sum x_i}\prod_i(1+2^{dx_i}),\qquad
  V=3\cdot2^{m-1-d\sum y_i}\prod_i(1+2^{dy_i}).
 \]
-Both lie in the block for large $m$ since $(1+2^{-d})^r=1+o(1)$. Exact division and the binary method give costs at most $m+r,m+r+1$. Among the $2^{2r}$ subset sums of the combined list the expected number of colliding pairs is at most $2^{4r}/(2M)=o(2^{2r})$, by conditioning on all but one coordinate. With probability tending to one almost all sums occur once. In the product after removing the initial shift, each such sum contributes a separate digit $3$ in base $2^d$, since even $3\cdot2^{2r}<2^d$. Thus the binary weight $s_2(UV)$ is at least $(2-o(1))2^{2r}$. Sch\"onhage's bound \cite{sch} gives
+Both lie in the block for large $m$ since $(1+2^{-d})^r=1+o(1)$. Exact division and the binary method give costs at most $m+r,m+r+1$.
+
+Among the $2^{2r}$ subset sums of the combined list the expected number of colliding pairs is at most $2^{4r}/(2M)=o(2^{2r})$, by conditioning on all but one coordinate. With probability tending to one almost all sums occur once. In the product after removing the initial shift, each such sum contributes a separate digit $3$ in base $2^d$, since even $3\cdot2^{2r}<2^d$. Thus the binary weight $s_2(UV)$ is at least $(2-o(1))2^{2r}$. Sch\"onhage's bound \cite{sch} gives
 \[
  \ell(UV)\ge\log(UV)+\log s_2(UV)-2.13>2m+2r-1.
 \]
-Saving a step on each factor would contradict this by concatenation. Independence implies at least one family attains its stated cost on a proportion $1-o(1)$ of vectors. Each value has at most $r!$ preimages. Strip the shift and the known factor $3$ if present. In the resulting polynomial in $2^d$ no carries occur, so the least positive exponent identifies a factor which can be divided out repeatedly. Taking logarithms of $(1-o(1))M^r/r!$ proves the claim.
+If both factors admitted a saving of one step, concatenation would give length at most $2m+2r-1$. Thus the product of the two failure probabilities is $o(1)$ by independence. The smaller probability is $o(1)$, so in one family the proposed chains are optimal for a proportion $1-o(1)$ of vectors.
+
+It remains to count distinct values. Each value has at most $r!$ preimages. Strip the shift and the known factor $3$ if present. In the resulting polynomial in $2^d$ no carries occur, so the least positive exponent identifies a factor which can be divided out repeatedly. Taking logarithms of $(1-o(1))M^r/r!$ proves the claim.
 \end{proof}
 
 \section{Fermat's strategy}

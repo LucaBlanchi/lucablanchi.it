@@ -57,7 +57,7 @@ The two counts in Theorem \ref{count} agree to leading order. How often do the c
  (d-1)L^{-1}+O_d(L^{-2}) &\text{in Zhang's model}.
  \end{cases}
 \]
-The root of a typical tree explains the second estimate. The first requires counting exceptional trees, where two further parameters are lost. We also obtain a uniform upper bound for growing $d$. These estimates concern a sparse set of inputs. Altman's question about the natural density of unstable integers \cite[Question 2]{alg} remains open.
+The root of a typical tree explains the second estimate. The first requires counting exceptional trees, where two further parameters are lost. We also obtain a uniform upper bound for growing $d$. These estimates concern a sparse set of inputs. Altman's question about the natural density of unstable integers \cite[Question 2]{alg} remains open. For bounds on how large the delay $K(n)$ and the saving $c(n)-c_*(n)$ can be, see \cite{shifts}.
 
 \section{Labels below defect one}\label{labels}
 A label $z$ has normalized cost $\lambda(z)$ and weight $\beta(z)=\lambda(z)-a\log_b z$. We strip factors of $b$ and subtract $a$ per factor from cost. An omitted factor has label one and cost zero.
@@ -186,7 +186,7 @@ Uniformly for integers $3\le d\le(1-\epsilon)\log_2 L$ with fixed $0<\epsilon<1$
 for an absolute $C$.
 \end{theorem}
 
-The upper bound comes from a loss of two free exponents in addition to the root exponent. To see why two suffice, we first construct examples with many free exponents.
+The count in Theorem \ref{count} has $d+1$ free exponents. At the first stable shift of an unstable input the root exponent vanishes. We shall see that divisibility by three costs two further parameters, leaving at most $d-2$. We first construct a family with exactly this many free exponents.
 
 \subsection{An exact family}
 Fix $r\ge1$. Choose integers $4^i T\le a_i\le1.1\cdot4^i T$ for $1\le i\le r$, with $T$ sufficiently large in terms of $r$. Put
@@ -210,6 +210,9 @@ For $h\ge1$ use the displayed product and one increment. For $h=0$ put
 \]
 Then $Q_r=1$ and $Q_i=1+3^{a_{i+1}-a_i}(1+3^{a_i})Q_{i+1}$ for $i<r$. Omitting the final unit factor gives $X_0=3^{a_1-1}Q_1$ at cost at most $3(S-1)+2(r-1)$. Now use $n=2(4(4X_0+1)+1)+1$.
 
+\emph{The lower bound.}
+The nonempty subsets of $\{1,\ldots,r\}$ all have the same coefficient before the powers of three are collected. Only the empty subset has a different coefficient. We track what an optimal formula must spend on this exceptional term before it can factor the remaining sum.
+
 \emph{Blocks at a product.}
 These bounds keep the defect bounded in terms of $r$ for every $h$. In the expansion of \eqref{tree} group terms by the block they supply in $3^hn$. The blocks have values
 \[
@@ -222,7 +225,7 @@ Complete a subformula's terms by fixed terms in all surrounding factors. At a pr
 \[
  \lambda_{ij}+\lambda_{i'j'}=\lambda_{ij'}+\lambda_{i'j}.
 \]
-Indeed the raw exponents satisfy this identity, so separation gives it coordinatewise. Each binary coordinate therefore varies in at most one factor. The occupied labels form a Cartesian product on disjoint coordinates, and their block values factor as well, by summing term values over each fibre. Changing an outside factor translates the labels without changing their order or which terms share a label.
+Indeed the raw exponents satisfy this identity, so separation gives it coordinatewise. For each coordinate the identity makes the difference between two rows independent of the column. If this difference is nonzero, the two rows must be constant in that coordinate, one zero and the other one. All other rows are then constant as well. Thus each binary coordinate varies in at most one factor. The occupied labels form a Cartesian product on disjoint coordinates, and their block values factor as well, by summing term values over each fibre. Changing an outside factor translates the labels without changing their order or which terms share a label.
 
 \emph{Cost of pruning.}
 Keep single-block factors intact. At other products prune both factors to their highest blocks. At a sum meeting several blocks remove the frozen addend, which occupies the least label. Starting with a final segment of binary order, each resulting support is again a final segment on its varying coordinates. Indeed removing the least label has this property. In a Cartesian splitting, setting the highest varying bit to one frees all smaller varying bits, so the factor without that bit is a full cube. The other projection is a final segment by fixing the cube bits at one.
@@ -236,7 +239,11 @@ Induct on the formula using $P(1)=0$, $P(m)\le1+P(m-1)$ and $P(2^j m)=j+P(m)$. A
 \emph{The first split.}
 Follow the formula until the least label disappears or a product splits the full cube into two nontrivial factors. Until then all other factors are single blocks. Removed summands contribute with nested multipliers dividing the top block, since each multiplier is the product of the surrounding single blocks. Moving inward only adds factors.
 
-If the product splits first, the remaining least block must equal $32\cdot3^{h-1}$. Indeed take the two-by-two minor indexed by the empty set and one singleton in each factor. Its determinant vanishes, and the other three entries are unchanged. This value is not integral at $h=0$. At positive $h$ at least one removal has already occurred and pruning the full cube costs another $P(2^r)=r$.
+If the product splits first, choose one coordinate $i$ in one factor and $j$ in the other. Write $z$ for the remaining least block and $A=32\cdot3^{h-1}$. The four blocks indexed by $\varnothing,\{i\},\{j\},\{i,j\}$ form the matrix
+\[
+ \begin{pmatrix}z&A3^{a_j}\\ A3^{a_i}&A3^{a_i+a_j}\end{pmatrix}.
+\]
+It has rank one by the product decomposition, so $z=A$. This value is not integral at $h=0$. At positive $h$ at least one removal has already occurred and pruning the full cube costs another $P(2^r)=r$.
 
 If the least label disappears first, pruning what remains costs at least $P(2^r-1)=2r-2$. Removing $11\cdot3^h$ costs at least two since it does not divide the top block. At $h=0$ it costs at least three. A single summand of cost two contributes an even number. Two units would require $u+v=11$ with $u\mid v\mid32\cdot3^{S-1}$, forcing $u=1$ and $v=10$, impossible. This proves both lower bounds.
 \end{proof}
@@ -252,7 +259,7 @@ As $x>B/2$, this is at least $1-1/(100d)$ for $y=1$ and at least $1.1$ otherwise
 
 In \eqref{tree}, now letting $A_v$ collect the nonpower atoms, there are at most $4^j$ plane shapes and $(C(d+1))^{Cs}$ choices of constants per shape. Indeed specify each bounded atom by its vertex and its value in $[2,B]$. Specify each nonunit addend by its edge and encode all these addends by formulas of total length $O(s)$.
 
-For the uniform estimate we need an explicit bound on the shift. Write $K=K(n)$. Expanding the tree gives at most $2^j$ terms. Each coefficient is a product of bounded atoms and frozen addends, so its ternary length is $O(1+s\log(d+1))$. Before carrying between terms there are thus at most
+\emph{A bound for the shift.} Write $K=K(n)$. Expanding the tree gives at most $2^j$ terms. Each coefficient is a product of bounded atoms and frozen addends, so its ternary length is $O(1+s\log(d+1))$. Before carrying between terms there are thus at most
 \[
  O(2^{d-s}(1+s\log(d+1)))=O(2^d\log(d+1))
 \]
@@ -260,7 +267,7 @@ units. If $K>0$, the root exponent vanishes by minimality of the shift. Choosing
 
 For a uniform lower bound on the denominator, sums of $d+1$ distinct powers of three with exponents in $[1,L-1]$ have defect at most $d$ by Horner, giving at least $\binom{L-1}{d+1}$ inputs.
 
-Suppose now that $n$ is unstable. Let $H=\lceil C_0\log(d+1)\rceil$ for a large absolute $C_0$. We claim that for $s\le2$ at least $2-s$ nonroot exponents vanish. If precisely $2-s$ nonroot exponents are below $H$, then $K(n)=O(H)$.
+\emph{The two missing parameters.} Suppose now that $n$ is unstable. Let $H=\lceil C_0\log(d+1)\rceil$ for a large absolute $C_0$. We claim that for $s\le2$ at least $2-s$ nonroot exponents vanish. If precisely $2-s$ nonroot exponents are below $H$, then $K(n)=O(H)$.
 
 For $s=0$ all constants are one. Divisibility by three forces a root child $w$ with $e_w=0$ and $F_w\equiv2\bmod3$. Some child of $w$ must also have exponent zero. For $s=1$ all frozen addends are at most two, by the increment bound (check $y=3$ separately). No root atom can be divisible by three. Indeed a multiple of three of defect at most $1.01$ can be divided by three saving three, with a lone factor three omitted. To see this, induct through products. For a value $a\ge30$ a sum of nonunits charges at least $3\log_3(2-4/a)>1.01$, and a unit addition would give
 \[
@@ -268,19 +275,21 @@ For $s=0$ all constants are one. Divisibility by three forces a root child $w$ w
 \]
 impossible since $a-1$ is not a power of three. For $a=3,6,\ldots,27$ the costs are $3,5,6,7,8,8,9,9,9$ by the last-operation recurrence. Thus for $s=1$ some root child has exponent zero. This proves the first claim.
 
-In the equality case set every power with exponent at least $H$ to zero. This preserves $N$ modulo $3^H$. The remaining value is positive and polynomially bounded in $d$. The root product contains only $O(1)$ nonunit constants and at most two surviving nonroot vertices, both with exponent zero. Thus $3^H$ exceeds this value for large enough $C_0$, proving the claim about $K$.
+\emph{Bounding the shift when all $d-2$ parameters are free.} In the equality case set every power with exponent at least $H$ to zero. This preserves $N$ modulo $3^H$. The remaining value is positive and polynomially bounded in $d$. The root product contains only $O(1)$ nonunit constants and at most two surviving nonroot vertices, both with exponent zero. Thus $3^H$ exceeds this value for large enough $C_0$, proving the claim about $K$.
 
 \emph{Summing the bounds.}
 Finally $i$ free exponents allow at most $\binom{M+i}i$ choices. Dividing by $\binom{L-1}{d+1}$ gives $O(((d+1)/L)^{d+1-i})$ uniformly, since $d(2^d\log(d+1)+d)=o(L)$. For $s\le2$ fixing the required zeros leaves $i=d-2$ and polynomially many choices of their locations and of $K$. If an additional exponent is below $H$, fix it too and allow $O(2^d\log(d+1))$ choices of $K$ instead. For $s\ge3$ take $i=d-s$ and again allow $O(2^d\log(d+1))$ shifts. In both cases the extra factor $O(2^d\log(d+1))$ is absorbed by one fewer free exponent. Summation over $s\ge3$ is geometric with ratio bounded by $(C(d+1))^{C+1}/L$. This proves Theorem \ref{frequency}.
 
 \section{Effective counting and varying thresholds}
 \subsection{Multiplicity of optimal formulae}
-Up to associativity and commutativity, identifying also $2+2$ with $2\cdot2$ in Zhang's base two, the number of optimal formulae for $n$ is at most $\exp(O((1+\delta(n))^2))$. Indeed retain the formulae of all frozen atoms and addends in \eqref{tree}. They have total size $O(1+\delta(n))$ after extracting pure powers, whose optimal products are unique under these conventions. Put $M=b^{O(1+\delta(n))}$ large enough to bound the expanded unit count. Every exponent lies within $M$ places of one of at most $M$ nonzero digits. The full term and one term omitting each nonroot subtree recover all parameters by subtraction, as their differences give subtree sums up to known offsets. This gives at most $(O(M^2))^{O(1+\delta(n))}$ choices per shape. For Zhang's $b\ge4$ even the formula is unique outside $O_D(L^d)$ inputs of ordinary defect at most $D$. Indeed the recovered tree fixes all the exponents, and each remaining vertex product has defect below one and thus at most one sum, uniquely determined by the label and the available powers.
+An integer $n$ has at most $\exp(O((1+\delta(n))^2))$ optimal formulae up to associativity and commutativity, identifying also $2+2$ with $2\cdot2$ in Zhang's base two. Retain the formulae for the atoms and addends in \eqref{tree}. After extracting pure powers, whose optimal products are unique under these conventions, their total size is $O(1+\delta(n))$. Let $M=b^{O(1+\delta(n))}$ bound the expanded unit count. Each exponent in the expansion lies within $M$ places of one of at most $M$ nonzero digits. The full term and one term omitting each nonroot subtree determine the parameters by subtraction, giving at most $(O(M^2))^{O(1+\delta(n))}$ choices per shape.
+
+For Zhang's $b\ge4$ the formula is unique outside $O_D(L^d)$ inputs of ordinary defect at most $D$. The recovered tree fixes all exponents. Each remaining vertex product has defect below one, hence at most one sum, determined by the label and the available powers.
 
 \subsection{Counting profiles}
 For rational $D$ one can determine every profile $(c(b^hn)-ah-c_*(n))_{h\ge0}$ occurring below stable defect $D$, and count inputs of each profile up to $b^m$ by eventual quasi-polynomials in $m$.
 
-Here are details on the inequality defining the domain. In a fixed tree the set of parameters with declared defect exceeding $D$ is upward closed. To find its minimal elements, compare the limiting defect with $D$ by clearing rational powers. If the limit is at most $D$ the set is empty. Otherwise increase all free parameters equally until a violating vector is found. Outside its upper orthant some coordinate is smaller, so recurse in finitely many slices, fixing that coordinate. The same test applies with coordinates already fixed by using the surviving leading terms. This gives a Presburger description.
+In a fixed tree the set of parameters with declared defect exceeding $D$ is upward closed. To find its minimal elements, compare the limiting defect with $D$ by clearing rational powers. If the limit is at most $D$ the set is empty. Otherwise increase all free parameters equally until a violating vector is found. Outside its upper orthant some coordinate is smaller, so recurse in finitely many slices, fixing that coordinate. The same test applies with coordinates already fixed by using the surviving leading terms. This gives a Presburger description.
 
 Equality and order between two tree evaluations are Presburger conditions. Expand the coefficients into units and perform all possible carries, branching on equality of affine positions. There are boundedly many steps. Compare the resulting finite digit lists from the highest differing place. This also handles a variable shift or the bound $b^m$. At fixed $D$ the effective bounds of Section 3 on $K$ and saving bound the ordinary defects at all relevant shifts, so all minima are taken over finite lists of tree types. Minimize their affine costs by quantification over parameters. Choose one representation per input by minimizing the type index and then the parameter vector lexicographically. The resulting fibres are finite. Presburger decision enumerates the attainable profiles and Woods's counting theorem \cite{woods} gives eventual quasi-polynomiality.
 
@@ -312,6 +321,8 @@ This concerns stable complexity. The stronger almost-everywhere bound for ordina
 
 \bibitem{longdraft} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound, \href{https://hjaltman.github.io/onegendraft.pdf}{unpublished draft}, Section 12.
 \bibitem{draft} H. Altman and J. Zelinsky, Numbers with integer complexity close to the lower bound I, \href{https://hjaltman.github.io/onegenp1draft.pdf}{early draft}, Conjecture 8.7.
+
+\bibitem{shifts} L. Blanchi, Stabilization and digit sums in integer complexity, preprint, 2026.
 
 \bibitem{ko} S. Konyagin and K. Oganesyan, Upper and lower estimates for integer complexity, \href{https://arxiv.org/abs/2603.20876}{arXiv:2603.20876}, 2026.
 
